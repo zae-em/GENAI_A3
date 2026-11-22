@@ -8,6 +8,8 @@ from app.memory.scope import instruction_status, parse_clock_time
 
 def matches(target, address):
     target, address = target.casefold().strip(), address.casefold().strip()
+    # Supported role aliases are explicit product vocabulary, not model-made permissions.
+    target = {"مینیجر": "manager", "منیجر": "manager", "کلائنٹ": "client"}.get(target, target)
     if "@" in target:
         return target == address
     return target in re.split(r"[^\w]+", address.split("@")[0])

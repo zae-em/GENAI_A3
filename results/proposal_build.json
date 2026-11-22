@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-11-22T13:44:49.900097+00:00",
+  "built_at": "2026-11-22T14:41:16.965819+00:00",
   "pages": 8,
   "within_official_page_range": true,
   "headings_present": {
@@ -54,7 +54,7 @@
     },
     {
       "page": 7,
-      "content_height_pt": 616.1,
+      "content_height_pt": 668.9,
       "scale": 1
     },
     {
@@ -63,6 +63,6 @@
       "scale": 1
     }
   ],
-  "sha256": "b8b03ccccd9f2a3f8ad0a84e6c2cf0e7d721c1d425d994b43a08240dde09fc90",
+  "sha256": "83247d3a6fdb9a8cfce1aab460643c1cf6209b5a34a50e2d8445067e16d776b5",
   "visual_qa": "Required separately after rendering; not certified by this script"
 }

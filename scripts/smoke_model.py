@@ -17,8 +17,10 @@ def main():
     settings, sessions, clock, client = runtime()
     settings.model = f"yaad-{args.model}"
     settings.tokenizer_path = str(ROOT / "models" / args.model / "tokenizer")
+    if args.model == "alif":
+        settings.prompt_format, settings.tool_mode = "plain_roles", "json"
     from app.llm.client import LocalTokenizer
-    client.tokenizer = LocalTokenizer(settings.tokenizer_path)
+    client.tokenizer = LocalTokenizer(settings.tokenizer_path, settings.prompt_format)
     reports = []
     for language, text in [("en", "For today only, do not CC the manager."),
                            ("ru", "Sirf aaj ke liye manager ko CC mat karna."),
@@ -43,9 +45,12 @@ def main():
     except Exception as exc:
         reports.append({"purpose": "agent", "latency_ms": (time.perf_counter()-start)*1000, "error": str(exc)})
     result = {"model": settings.model, "quantization": settings.quantization, "development_only": True,
+        "prompt_format": settings.prompt_format, "tool_mode": settings.tool_mode,
         "status": "smoke_test_only", "human_label_acceptance": False, "quality_score": None, "rows": reports,
         "note": "These inputs are development examples. No evaluation accuracy is claimed and no tools execute."}
+    result["all_calls_completed"] = all(row.get("error") is None for row in reports)
     (ROOT / "results" / f"dev_smoke_{args.model}.json").write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
+    raise SystemExit(0 if result["all_calls_completed"] else 1)
 
 if __name__ == "__main__":
     main()

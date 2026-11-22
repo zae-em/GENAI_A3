@@ -17,10 +17,12 @@ class Agent:
         context = [{"role": "system", "content": system + "\nMEMORY DATA\n" + memory}] + messages
         if mode == "json":
             context[0]["content"] += "\nReturn the AgentDecision JSON schema. Tools: " + json.dumps(definitions())
+        schema = AgentDecision.model_json_schema()
+        schema["required"] = list(schema["properties"])
         for attempt in range(self.settings.max_agent_steps):
             result = self.client.call(context, purpose="agent", prompt_version=version, user_id=user_id,
                 tools=definitions() if mode == "native" else None,
-                schema=AgentDecision.model_json_schema() if mode == "json" else None)
+                schema=schema if mode == "json" else None)
             response = result["message"]
             try:
                 if mode == "json":

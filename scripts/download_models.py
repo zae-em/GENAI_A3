@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import time
 import urllib.request
 from datetime import datetime, timezone
@@ -21,12 +22,59 @@ def metadata(repo):
     error = None
     for attempt in range(4):
         try:
-            with urllib.request.urlopen(f"https://huggingface.co/api/models/{repo}?blobs=true", timeout=20) as response:
+            with urllib.request.urlopen(f"https://huggingface.co/api/models/{repo}", timeout=20) as response:
                 return json.load(response)
         except OSError as exc:
             error = exc
             time.sleep(min(2**attempt, 5))
     raise RuntimeError(f"Official metadata unavailable for {repo}; cannot verify downloads") from error
+
+
+def file_metadata(repo, revision, entry):
+    """Read the tiny Git LFS pointer instead of the slow repository-wide blobs endpoint."""
+    url = f"https://huggingface.co/{repo}/raw/{revision}/{entry['rfilename']}"
+    with urllib.request.urlopen(url, timeout=30) as response:
+        prefix = response.read(300).decode("utf-8", errors="replace")
+        size = response.headers.get("Content-Length")
+    result = dict(entry)
+    if prefix.startswith("version https://git-lfs.github.com/spec/"):
+        result["lfs"] = {"sha256": re.search(r"oid sha256:([0-9a-f]{64})", prefix)[1],
+                         "size": int(re.search(r"size (\d+)", prefix)[1])}
+        result["size"] = result["lfs"]["size"]
+    elif size:
+        result["size"] = int(size)
+    return result
+
+
+def weight_chunks(url, partial, size):
+    """Bound each network request; validate byte ranges before resuming a large file."""
+    while (partial.stat().st_size if partial.exists() else 0) < size:
+        start = partial.stat().st_size if partial.exists() else 0
+        end = min(size-1, start+64*1024*1024-1)
+        for attempt in range(8):
+            try:
+                request = urllib.request.Request(url, headers={"Range": f"bytes={start}-{end}"})
+                with urllib.request.urlopen(request, timeout=30) as response:
+                    if response.status != 206 or not response.headers.get("Content-Range", "").startswith(f"bytes {start}-"):
+                        raise RuntimeError("Server did not honor the exact resume range")
+                    remaining = end-start+1
+                    with partial.open("ab") as handle:
+                        while remaining:
+                            block = response.read(min(1024*1024, remaining))
+                            if not block:
+                                raise RuntimeError("Short range response")
+                            handle.write(block)
+                            remaining -= len(block)
+                print(f"Downloaded bytes: {partial.stat().st_size} / {size}", flush=True)
+                break
+            except Exception as exc:
+                print(f"Range retry {attempt+1}: {type(exc).__name__}", flush=True)
+                # A mid-range interruption is resumed from the actual written boundary.
+                start = partial.stat().st_size if partial.exists() else 0
+                end = min(size-1, start+64*1024*1024-1)
+                if attempt == 7:
+                    raise
+                time.sleep(min(2**attempt, 5))
 
 def digest(path):
     h = hashlib.sha256()
@@ -48,6 +96,16 @@ def download(repo, revision, entry, directory):
                     "sha256": digest(destination), "official_lfs_sha256": expected}
     partial = destination.with_suffix(destination.suffix + ".partial")
     url = f"https://huggingface.co/{repo}/resolve/{revision}/{name}?download=true"
+    if name.endswith(".gguf") or (expected and size and size > 4*1024*1024):
+        if not expected or not size:
+            raise RuntimeError("An official LFS size and SHA-256 are required for model weights")
+        weight_chunks(url, partial, size)
+        actual = digest(partial)
+        if actual != expected:
+            raise RuntimeError("Official LFS hash mismatch; unverified partial retained for diagnosis")
+        os.replace(partial, destination)
+        return {"file": str(destination.relative_to(ROOT)), "bytes": size,
+                "sha256": actual, "official_lfs_sha256": expected, "source": url}
     for attempt in range(20):
         start = partial.stat().st_size if partial.exists() else 0
         request = urllib.request.Request(url, headers={"Range": f"bytes={start}-"} if start else {})
@@ -86,10 +144,11 @@ def main():
         repo, weight_name, tokenizer_repo = MODELS[key]
         info = metadata(repo)
         token_info = metadata(tokenizer_repo)
-        weights = next(x for x in info["siblings"] if x["rfilename"] == weight_name)
+        weights = file_metadata(repo, info["sha"], next(x for x in info["siblings"] if x["rfilename"] == weight_name))
         records = [download(repo, info["sha"], weights, ROOT / "models" / key)]
         for entry in token_info["siblings"]:
             if entry["rfilename"] in TOKENIZER_FILES:
+                entry = file_metadata(tokenizer_repo, token_info["sha"], entry)
                 records.append(download(tokenizer_repo, token_info["sha"], entry,
                                         ROOT / "models" / key / "tokenizer"))
         report["models"][key] = {"repository": repo, "revision": info["sha"],

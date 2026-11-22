@@ -19,7 +19,7 @@ items = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if
 identifier = st.selectbox("Item", [x["id"] for x in items])
 item = next(x for x in items if x["id"] == identifier)
 role = st.radio("My role", ["student", "independent_reader"], horizontal=True)
-reviewer = st.selectbox("Student", MEMBERS) if role == "student" else st.text_input("Agreed independent reader's full name")
+reviewer = st.selectbox("Student", MEMBERS) if role == "student" else st.text_input("Agreed anonymous independent reviewer ID")
 st.caption(f"{item['language']} · {item['component']} · {item['split']} · authored fictional data")
 st.json({k: v for k, v in item.items() if k not in {"gold", "gold_items", "probes"}})
 if "probes" in item:
@@ -39,7 +39,7 @@ if st.button("Save corrections; existing acceptance records become stale"):
             st.error("Keep the item ID and split unchanged")
         else:
             items[items.index(item)] = changed
-            path.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in items), encoding="utf-8")
+            path.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in items), encoding="utf-8", newline="\n")
             st.success("Corrections saved. Review the corrected item before accepting.")
             st.rerun()
 st.subheader("Check every unit")
@@ -63,6 +63,6 @@ if st.button("Record my acceptance", type="primary"):
         record = {"item_id": identifier, "item_sha256": hashlib.sha256(json.dumps(item, sort_keys=True, ensure_ascii=False).encode()).hexdigest(),
             "reviewer": reviewer, "role": role, "accepted": True, "checked_units": checked, "language_checks": checks,
             "comment": comment, "checked_at": datetime.now(timezone.utc).isoformat()}
-        with (ROOT / "data" / "reviews.jsonl").open("a", encoding="utf-8") as handle:
+        with (ROOT / "data" / "reviews.jsonl").open("a", encoding="utf-8", newline="\n") as handle:
             handle.write(json.dumps(record, ensure_ascii=False) + "\n")
         st.success("Recorded your acceptance. This does not freeze the test set or approve other items.")

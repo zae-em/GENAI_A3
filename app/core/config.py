@@ -26,6 +26,7 @@ class Settings(BaseSettings):
     demo_clock_enabled: bool = False
     api_url: str = "http://127.0.0.1:8000"
     tool_mode: str = "native"
+    prompt_format: str = "official_chat"
     seed: int = 1
 
     def permits_user(self, user_id: str) -> bool:

@@ -1,0 +1,41 @@
+{
+  "model": "yaad-alif",
+  "quantization": "Q4_K_M",
+  "development_only": true,
+  "status": "smoke_test_only",
+  "human_label_acceptance": false,
+  "quality_score": null,
+  "rows": [
+    {
+      "error": "Official tokenizer chat template is missing",
+      "invalid_attempts": [],
+      "purpose": "extraction",
+      "language": "en",
+      "source": "For today only, do not CC the manager.",
+      "latency_ms": 72.40529998671263
+    },
+    {
+      "error": "Official tokenizer chat template is missing",
+      "invalid_attempts": [],
+      "purpose": "extraction",
+      "language": "ru",
+      "source": "Sirf aaj ke liye manager ko CC mat karna.",
+      "latency_ms": 9.014400013256818
+    },
+    {
+      "error": "Official tokenizer chat template is missing",
+      "invalid_attempts": [],
+      "purpose": "extraction",
+      "language": "ur",
+      "source": "صرف آج کے لیے مینیجر کو CC نہ کرنا۔",
+      "latency_ms": 6.411599984858185
+    },
+    {
+      "purpose": "agent",
+      "latency_ms": 7.177299994509667,
+      "error": "Official tokenizer chat template is missing"
+    }
+  ],
+  "note": "These inputs are development examples. No evaluation accuracy is claimed and no tools execute.",
+  "all_calls_completed": false
+}

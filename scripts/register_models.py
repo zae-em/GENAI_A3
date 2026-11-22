@@ -14,6 +14,8 @@ def main():
     args = parser.parse_args()
     manifest = json.loads((ROOT / "results" / "model_downloads.json").read_text())
     for key in args.models:
+        if key not in manifest["models"]:
+            raise SystemExit(f"{key} assets are not completely verified; finish the approved downloader first")
         info = manifest["models"][key]
         entry = next(x for x in info["files"] if x["file"].endswith(".gguf"))
         weight = ROOT / entry["file"]

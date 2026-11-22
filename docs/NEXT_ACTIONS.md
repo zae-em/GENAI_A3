@@ -1,7 +1,8 @@
 # Outstanding work
 
-- Complete and hash-verify the already approved model downloads, register them in Ollama,
-  and run real development smoke checks. Do not confuse functional model doubles with AI accuracy.
+- Inspect results/model_downloads.json and the actual smoke reports for the model setup state.
+  Real-model smoke checks are separate from the required full-history model comparison.
+  Do not confuse successful calls or functional model doubles with accepted-label AI accuracy.
 - The approved generic ntfy setup test passed real acknowledgement and read-back checks.
   A human must still confirm browser inbox display.
 - Students review authored development items; an agreed independent fluent reader checks

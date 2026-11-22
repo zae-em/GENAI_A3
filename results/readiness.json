@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-22T13:59:01.104035+00:00",
+  "generated_at": "2026-11-22T15:12:43.006790+00:00",
   "fully_submission_ready": false,
   "reason": "Required human acceptance, held-out evaluations and genuine member contributions are incomplete.",
   "supervisor": "Akhter Jameel",
@@ -9,8 +9,8 @@
   "all_final_results_present": false,
   "protocol_approved_by_students": false,
   "functional_tests": {
-    "functional_test_cases": 53,
-    "passed": 53,
+    "functional_test_cases": 57,
+    "passed": 57,
     "failed": 0,
     "all_checks_passed": true
   },
@@ -18,7 +18,7 @@
     {
       "id": "S13-01",
       "requirement": "Proposal has all required sections, tables, diagrams, track, team, research and business plan.",
-      "status": "PENDING",
+      "status": "PASS",
       "evidence": [
         "submission/Yaad_Proposal.pdf",
         "results/proposal_build.json",
@@ -31,14 +31,15 @@
       "requirement": "Every cited reference opened; metadata and attributed claims checked.",
       "status": "PASS",
       "evidence": [
-        "proposal/references.json"
+        "proposal/references.json",
+        "results/reference_review.json"
       ],
       "limitation": "Reading scope is recorded. Abstract-based claims are limited accordingly; preprints are identified."
     },
     {
       "id": "S13-03",
       "requirement": "Real chat, extraction, confirmation, ledger, compaction, guarded approval and scheduled reminder work end to end.",
-      "status": "PENDING",
+      "status": "PARTIAL",
       "evidence": [
         "results/workflow_check.json",
         "results/web_check.json",
@@ -142,8 +143,8 @@
     }
   ],
   "checklist_status_counts": {
-    "PASS": 3,
-    "PARTIAL": 3,
-    "PENDING": 5
+    "PASS": 4,
+    "PARTIAL": 4,
+    "PENDING": 3
   }
 }

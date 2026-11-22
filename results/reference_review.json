@@ -1,0 +1,133 @@
+{
+  "checked_at": "2026-11-22T14:55:14.622013+00:00",
+  "primary_pages_opened_by": "Codex during source review",
+  "references": [
+    {
+      "id": 1,
+      "url": "https://arxiv.org/abs/2608.11242",
+      "read_scope": "Abstract and relevant full-text method passages",
+      "claim_checked": true
+    },
+    {
+      "id": 2,
+      "url": "https://arxiv.org/abs/2610.31710",
+      "read_scope": "Abstract and metadata",
+      "claim_checked": true
+    },
+    {
+      "id": 3,
+      "url": "https://arxiv.org/abs/2610.20116",
+      "read_scope": "Abstract and metadata",
+      "claim_checked": true
+    },
+    {
+      "id": 4,
+      "url": "https://arxiv.org/abs/2611.06545",
+      "read_scope": "Abstract and metadata",
+      "claim_checked": true
+    },
+    {
+      "id": 5,
+      "url": "https://arxiv.org/abs/2512.06869",
+      "read_scope": "Abstract and metadata",
+      "claim_checked": true
+    },
+    {
+      "id": 6,
+      "url": "https://arxiv.org/abs/2608.26175",
+      "read_scope": "Abstract and metadata",
+      "claim_checked": true
+    },
+    {
+      "id": 7,
+      "url": "https://arxiv.org/abs/2610.31778",
+      "read_scope": "Abstract and metadata",
+      "claim_checked": true
+    },
+    {
+      "id": 8,
+      "url": "https://arxiv.org/abs/2609.01836",
+      "read_scope": "Abstract and metadata",
+      "claim_checked": true
+    },
+    {
+      "id": 9,
+      "url": "https://arxiv.org/abs/2410.15553",
+      "read_scope": "Abstract and metadata",
+      "claim_checked": true
+    },
+    {
+      "id": 10,
+      "url": "https://arxiv.org/abs/2410.10813",
+      "read_scope": "Abstract, metadata and relevant full-text task passages",
+      "claim_checked": true
+    },
+    {
+      "id": 11,
+      "url": "https://aclanthology.org/2024.tacl-1.9/",
+      "read_scope": "Abstract and publisher metadata",
+      "claim_checked": true
+    },
+    {
+      "id": 12,
+      "url": "https://arxiv.org/abs/2510.09051",
+      "read_scope": "Abstract and metadata",
+      "claim_checked": true
+    },
+    {
+      "id": "P1",
+      "url": "https://help.openai.com/en/articles/8590148-memory-in-chatgpt",
+      "read_scope": "Relevant public documentation",
+      "claim_checked": true
+    },
+    {
+      "id": "P2",
+      "url": "https://huggingface.co/Qwen/Qwen3-8B-GGUF",
+      "read_scope": "Model card and official file metadata",
+      "claim_checked": true
+    },
+    {
+      "id": "P3",
+      "url": "https://huggingface.co/large-traversaal/Alif-1.0-8B-Instruct",
+      "read_scope": "Model card and file metadata",
+      "claim_checked": true
+    },
+    {
+      "id": "P4",
+      "url": "https://docs.ntfy.sh/publish/",
+      "read_scope": "Publishing, web subscription and API read-back documentation",
+      "claim_checked": true
+    },
+    {
+      "id": "F1",
+      "url": "https://cloud.google.com/startup/faq",
+      "read_scope": "Program eligibility and application sections",
+      "claim_checked": true
+    },
+    {
+      "id": "F2",
+      "url": "https://learn.microsoft.com/en-us/startups/microsoft-for-startups/application",
+      "read_scope": "Eligibility, application and billing sections",
+      "claim_checked": true
+    },
+    {
+      "id": "C1",
+      "url": "https://www.runpod.io/pricing",
+      "read_scope": "A40 Pods price row; page updated November 12, 2026",
+      "claim_checked": true
+    },
+    {
+      "id": "C2",
+      "url": "https://docs.runpod.io/pods/pricing",
+      "read_scope": "Storage pricing table",
+      "claim_checked": true
+    },
+    {
+      "id": "V1",
+      "url": "https://sigtyp.github.io/ws2026-mrl.html",
+      "read_scope": "Scope and workshop program",
+      "claim_checked": true
+    }
+  ],
+  "limitation": "This records source verification, not peer review or student approval. Claims based on abstracts remain limited to those abstracts."
+}

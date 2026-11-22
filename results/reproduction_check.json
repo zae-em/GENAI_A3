@@ -1,0 +1,68 @@
+{
+  "checked_at": "2026-11-22T14:53:40.489322+00:00",
+  "fresh_virtual_environment": true,
+  "independent_clean_machine": false,
+  "model_assets_reused": true,
+  "steps": [
+    {
+      "command": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "-r",
+        "requirements.lock"
+      ],
+      "exit_code": 0,
+      "stdout_tail": "m -r requirements.lock (line 41)) (2.16.3)\nRequirement already satisfied: pydantic_core==2.50.5 in d:\\sem7\\genai a3\\.verify-venv\\lib\\site-packages (from -r requirements.lock (line 42)) (2.50.5)\nRequirement already satisfied: pydeck==0.9.3 in d:\\sem7\\genai a3\\.verify-venv\\lib\\site-packages (from -r requirements.lock (line 43)) (0.9.3)\nRequirement already satisfied: Pygments==2.21.0 in d:\\sem7\\genai a3\\.verify-venv\\lib\\site-packages (from -r requirements.lock (line 44)) (2.21.0)\nRequirement already satisfied: pytest==9.2.0 in d:\\sem7\\genai a3\\.verify-venv\\lib\\site-packages (from -r requirements.lock (line 45)) (9.2.0)\nRequirement already satisfied: python-dateutil==4.0.0 in d:\\sem7\\genai a3\\.verify-venv\\lib\\site-packages (from -r requirements.lock (line 46)) (4.0.0)\nRequirement already satisfied: python-dotenv==1.2.4 in d:\\sem7\\genai a3\\.verify-venv\\lib\\site-packages (from -r requirements.lock (line 47)) (1.2.4)\nRequirement already satisfied: python-multipart==0.0.34 in d:\\sem7\\genai a3\\.verify-venv\\lib\\site-packages (from -r requirements.lock (line 48)) (0.0.34)\nRequirement already satisfied: PyYAML==6.0.4 in d:\\sem7\\genai a3\\.verify-venv\\lib\\site-packages (from -r requirements.lock (line 49)) (6.0.4)\nRequirement already satisfied: referencing==0.37.0 in d:\\sem7\\genai a3\\.verify-venv\\lib\\site-packages (from -r requirements.lock (line 50)) (0.37.0)\nRequirement already satisfied: requests==2.34.2 in d:\\sem7\\genai a3\\.verify-venv\\lib\\site-packages (from -r requirements.lock (line 51)) (2.34.2)\nRequirement already satisfied: rpds-py==2026.9.1 in d:\\sem7\\genai a3\\.verify-venv\\lib\\site-packages (from -r requirements.lock (line 52)) (2026.9.1)\nRequirement already satisfied: ruff==0.17.6 in d:\\sem7\\genai a3\\.verify-venv\\lib\\site-packages (from -r requirements.lock (line 53)) (0.17.6)\nRequirement already satisfied: scipy==1.18.1 in d:\\sem7\\genai a3\\.verify-venv\\lib\\site-packages (from -r requirements.lock (line 54)) (1.18.1)\nRequirement already satisfied: SQLAlchemy==2.0.58 in d:\\sem7\\genai a3\\.verify-venv\\lib\\site-packages (from -r requirements.lock (line 55)) (2.0.58)\nRequirement already satisfied: starlette==1.10.0 in d:\\sem7\\genai a3\\.verify-venv\\lib\\site-packages (from -r requirements.lock (line 56)) (1.10.0)\nRequirement already satisfied: streamlit==1.67.0 in d:\\sem7\\genai a3\\.verify-venv\\lib\\site-packages (from -r requirements.lock (line 57)) (1.67.0)\nRequirement already satisfied: tokenizers==0.23.3 in d:\\sem7\\genai a3\\.verify-venv\\lib\\site-packages (from -r requirements.lock (line 58)) (0.23.3)\nRequirement already satisfied: tqdm==4.70.1 in d:\\sem7\\genai a3\\.verify-venv\\lib\\site-packages (from -r requirements.lock (line 59)) (4.70.1)\nRequirement already satisfied: truststore==0.10.5 in d:\\sem7\\genai a3\\.verify-venv\\lib\\site-packages (from -r requirements.lock (line 60)) (0.10.5)\nRequirement already satisfied: typing-inspection==0.4.5 in d:\\sem7\\genai a3\\.verify-venv\\lib\\site-packages (from -r requirements.lock (line 61)) (0.4.5)\nRequirement already satisfied: typing_extensions==4.16.0 in d:\\sem7\\genai a3\\.verify-venv\\lib\\site-packages (from -r requirements.lock (line 62)) (4.16.0)\nRequirement already satisfied: tzdata==2026.6 in d:\\sem7\\genai a3\\.verify-venv\\lib\\site-packages (from -r requirements.lock (line 63)) (2026.6)\nRequirement already satisfied: tzlocal==5.4.5 in d:\\sem7\\genai a3\\.verify-venv\\lib\\site-packages (from -r requirements.lock (line 64)) (5.4.5)\nRequirement already satisfied: urllib3==2.8.0 in d:\\sem7\\genai a3\\.verify-venv\\lib\\site-packages (from -r requirements.lock (line 65)) (2.8.0)\nRequirement already satisfied: uvicorn==0.54.0 in d:\\sem7\\genai a3\\.verify-venv\\lib\\site-packages (from -r requirements.lock (line 66)) (0.54.0)\nRequirement already satisfied: watchdog==7.1.1 in d:\\sem7\\genai a3\\.verify-venv\\lib\\site-packages (from -r requirements.lock (line 67)) (7.1.1)\nRequirement already satisfied: websockets==17.4 in d:\\sem7\\genai a3\\.verify-venv\\lib\\site-packages (from -r requirements.lock (line 68)) (17.4)\n",
+      "stderr_tail": "\n[notice] A new release of pip is available: 25.0.1 -> 26.3\n[notice] To update, run: D:\\Sem7\\GENAI A3\\.verify-venv\\Scripts\\python.exe -m pip install --upgrade pip\n"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "-e",
+        ".",
+        "--no-deps"
+      ],
+      "exit_code": 0,
+      "stdout_tail": "Obtaining file:///D:/Sem7/GENAI%20A3\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Checking if build backend supports build_editable: started\n  Checking if build backend supports build_editable: finished with status 'done'\n  Getting requirements to build editable: started\n  Getting requirements to build editable: finished with status 'done'\n  Preparing editable metadata (pyproject.toml): started\n  Preparing editable metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: yaad\n  Building editable for yaad (pyproject.toml): started\n  Building editable for yaad (pyproject.toml): finished with status 'done'\n  Created wheel for yaad: filename=yaad-0.1.0-0.editable-py3-none-any.whl size=2898 sha256=e76392325cacfafdd24e72f160cc43bdd2259bceb96375fa505182789383eb0a\n  Stored in directory: C:\\Users\\Hp\\AppData\\Local\\Temp\\pip-ephem-wheel-cache-1yn7cmzi\\wheels\\cc\\f7\\e5\\1b37816086418055583c0bb1cd4514444ef9dd867b75ae0e65\nSuccessfully built yaad\nInstalling collected packages: yaad\n  Attempting uninstall: yaad\n    Found existing installation: yaad 0.1.0\n    Uninstalling yaad-0.1.0:\n      Successfully uninstalled yaad-0.1.0\nSuccessfully installed yaad-0.1.0\n",
+      "stderr_tail": "\n[notice] A new release of pip is available: 25.0.1 -> 26.3\n[notice] To update, run: D:\\Sem7\\GENAI A3\\.verify-venv\\Scripts\\python.exe -m pip install --upgrade pip\n"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "stdout_tail": "No broken requirements found.\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": [
+        "python",
+        "scripts/init_db.py"
+      ],
+      "exit_code": 0,
+      "stdout_tail": "Database migrations applied\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "exit_code": 0,
+      "stdout_tail": ".........................................................                [100%]\n57 passed in 8.04s\n",
+      "stderr_tail": ""
+    }
+  ],
+  "all_checks_passed": true,
+  "limitation": "Same Windows laptop, shared installed Python and cached wheels; no independent-machine or Docker claim"
+}

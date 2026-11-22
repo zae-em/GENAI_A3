@@ -50,11 +50,15 @@ def main():
     if errors:
         raise SystemExit("Freeze refused:\n" + "\n".join(errors))
     protected = files + [protocol_path, record_path, double_path] + list((ROOT / "app" / "llm" / "prompts").glob("*.md"))
+    # Match .gitattributes before hashing; canonical review hashes concern item content,
+    # while freeze hashes must match the exact committed UTF-8/LF bytes on Windows too.
+    for path in protected:
+        path.write_text(path.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
     hashes = {p.relative_to(ROOT).as_posix(): sha(p) for p in protected}
     manifest = {"files": hashes, "counts": counts, "pre_freeze_commit": git("rev-parse", "HEAD"),
                 "protocol": protocol, "purpose": "Final held-out runs only; commit this manifest before running"}
-    (ROOT / "data" / "freeze.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-    (ROOT / "data" / "HASHES.txt").write_text("\n".join(f"{h}  {p}" for p, h in hashes.items()) + "\n", encoding="utf-8")
+    (ROOT / "data" / "freeze.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8", newline="\n")
+    (ROOT / "data" / "HASHES.txt").write_text("\n".join(f"{h}  {p}" for p, h in hashes.items()) + "\n", encoding="utf-8", newline="\n")
     print("Freeze manifest written. Review and commit it and all protected files before final runs.")
 
 if __name__ == "__main__":

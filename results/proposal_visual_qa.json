@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-11-22T14:51:51.091592+00:00",
+  "pdf_sha256": "83247d3a6fdb9a8cfce1aab460643c1cf6209b5a34a50e2d8445067e16d776b5",
+  "page_count": 8,
+  "all_pages_visually_checked": true,
+  "method": "Codex inspected every Poppler-rendered page; changed pages were re-rendered and inspected",
+  "review_type": "AI visual layout QA, not student acceptance",
+  "issues_remaining": []
+}

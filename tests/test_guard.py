@@ -22,6 +22,12 @@ def test_conditional_sensitive_action_blocks_until_clarified():
                    [rule(condition_text="if the client is external")], "2026-11-22T12:00:00+05:00")
     assert not result.allowed
 
+
+def test_urdu_role_target_enforces_the_same_recipient_constraint():
+    args = {"to": ["colleague@example.test"], "cc": ["manager@example.test"]}
+    current = check("draft_email", args, [rule(target="مینیجر")], "2026-11-22T12:00:00+05:00")
+    assert current.allowed and current.arguments["cc"] == []
+
 def test_no_recipient_left_and_missing_obligation_block():
     args = {"to": ["manager@example.test"], "cc": []}
     assert not check("draft_email", args, [rule(action="recipient")], "2026-11-22T12:00:00+05:00").allowed

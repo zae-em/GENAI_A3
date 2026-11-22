@@ -27,8 +27,13 @@ def prompt(name):
 
 class LocalTokenizer:
     """No network access: tokenizer assets must already have been approved and downloaded."""
-    def __init__(self, path):
-        self.path = path
+    def __init__(self, path, prompt_format="official_chat"):
+        self.path, self.prompt_format = path, prompt_format
+
+    def raw_prompt(self, messages):
+        if self.prompt_format != "plain_roles":
+            raise ModelUnavailable("Raw prompt serialization was not explicitly configured")
+        return "\n\n".join(f"{m['role'].upper()}:\n{m['content']}" for m in messages) + "\n\nASSISTANT:\n"
 
     @cached_property
     def tokenizer(self):
@@ -41,6 +46,10 @@ class LocalTokenizer:
         return len(self.tokenizer.encode(text, add_special_tokens=False).ids)
 
     def chat_count(self, messages, tools=None):
+        if self.prompt_format == "plain_roles":
+            if tools:
+                raise ModelUnavailable("Plain-text completion has no native tool calling; configure JSON planning")
+            return self.count(self.raw_prompt(messages))
         from jinja2.sandbox import ImmutableSandboxedEnvironment
         config = json.loads(Path(self.path, "tokenizer_config.json").read_text(encoding="utf-8"))
         template = config.get("chat_template")
@@ -66,7 +75,7 @@ class LocalTokenizer:
 class ModelClient:
     def __init__(self, settings, sessions, clock: Clock, transport=None):
         self.settings, self.sessions, self.clock = settings, sessions, clock
-        self.tokenizer = LocalTokenizer(settings.tokenizer_path)
+        self.tokenizer = LocalTokenizer(settings.tokenizer_path, settings.prompt_format)
         self.transport = transport
 
     def call(self, messages, *, purpose, prompt_version, user_id="evaluation", schema=None,
@@ -80,7 +89,7 @@ class ModelClient:
         configuration = {"runtime": cfg.runtime, "quantization": cfg.quantization,
             "temperature": temperature, "seed": cfg.seed if seed is None else seed,
             "thinking": False, "max_tokens": maximum, "context_window": cfg.context_window,
-            "tokenizer_path": cfg.tokenizer_path, "tool_mode": cfg.tool_mode}
+            "tokenizer_path": cfg.tokenizer_path, "tool_mode": cfg.tool_mode, "prompt_format": cfg.prompt_format}
         try:
             input_tokens = self.tokenizer.chat_count(messages, tools)
             if input_tokens + maximum + 64 > cfg.context_window:
@@ -96,10 +105,19 @@ class ModelClient:
                         payload["format"] = schema
                     if tools:
                         payload["tools"] = tools
-                    response = client.post(f"{cfg.model_url.rstrip('/')}/api/chat", json=payload)
+                    endpoint = "/api/chat"
+                    raw = cfg.prompt_format == "plain_roles"
+                    if raw:
+                        if tools:
+                            raise ModelUnavailable("This candidate requires explicit JSON tool planning")
+                        endpoint = "/api/generate"
+                        payload.pop("messages")
+                        payload["prompt"] = self.tokenizer.raw_prompt(messages)
+                        payload["raw"] = True
+                    response = client.post(f"{cfg.model_url.rstrip('/')}{endpoint}", json=payload)
                     response.raise_for_status()
                     body = response.json()
-                    message = body["message"]
+                    message = {"role": "assistant", "content": body["response"]} if raw else body["message"]
                     input_tokens, output_tokens = body["prompt_eval_count"], body["eval_count"]
                     # Runtime context is verified after loading, rather than assuming the model card's maximum.
                     processes = client.get(f"{cfg.model_url.rstrip('/')}/api/ps")

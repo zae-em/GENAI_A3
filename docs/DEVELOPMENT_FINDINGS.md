@@ -21,8 +21,6 @@ a date-calculation problem. The development-only few-shot prompt now contrasts o
 arguments with standing instructions. The isolated real-model workflow is rerun and its actual
 outcome appears in `results/workflow_check.json`. No held-out item was used for this change.
 
-## Deployment constraints
-
 ## One-off reminder mistaken for an instruction
 
 Evidence: `results/workflow_check_reminder_failure.json`. The real model misclassified a
@@ -32,7 +30,27 @@ resolver now rejects a day duration unless the copied phrase explicitly contains
 Regression tests include minute/hour phrases in day scopes. Misclassification must lead to
 clarification, never an invented day-long interpretation.
 
-## Deployment constraints (continued)
+## Urdu role alias
+
+The current Qwen smoke output retained the Urdu target word for manager instead of the
+canonical English role. A guard that compared only English email-name tokens could miss it.
+The executor now has an explicit supported-role alias mapping, covered by a regression test.
+The original extracted target stays visible and exact-field evaluation may still count it
+as an extraction error. This fix does not create new permissions or change research labels.
+
+## Deployment constraints
+
+The downloaded Alif tokenizer and GGUF do not provide a chat template; the imported model
+advertises completion only. The original smoke attempt failed rather than silently inventing
+an official template. An explicit plain-role completion adapter now uses the official tokenizer
+for counts and the Ollama raw generation endpoint, with JSON action planning. This is project
+formatting, consistent with the model card's plain completion example, not validated native
+chat/tool support. That configuration difference is a limitation of the eventual comparison.
+
+The real Alif completion-adapter smoke run is in `results/dev_smoke_alif.json`. Its Urdu
+extraction reordered the original time phrase, so exact-copy validation rejected both
+attempts and asked for clarification. This negative result is preserved. Passing development
+smoke calls in other cases does not establish the full-history per-language selection gate.
 
 The inspected laptop has no CUDA GPU; local model calls can be slow. Timing comes from actual
 script outputs. SQLAlchemy is constrained to the working 2.0 line because the newer compiled

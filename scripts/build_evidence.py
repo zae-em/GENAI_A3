@@ -24,6 +24,9 @@ def main():
     costs = read("results/costs.json")
     authorizations = read("docs/authorizations.json")
     references = read("proposal/references.json", [])
+    reference_review = read("results/reference_review.json")
+    references_checked = bool(references) and len(reference_review.get("references", [])) == len(references) and all(
+        x.get("claim_checked") for x in reference_review.get("references", []))
     test_files = list((ROOT / "data/test").glob("*.jsonl"))
     counts = {p.name: sum(bool(line.strip()) for line in p.read_text(encoding="utf-8").splitlines()) for p in test_files}
     frozen = (ROOT / "data/freeze.json").is_file()
@@ -31,11 +34,11 @@ def main():
     final_results_present = all((ROOT / p).is_file() for p in final_files)
     checklist = [
         ("S13-01", "Proposal has all required sections, tables, diagrams, track, team, research and business plan.",
-         "PASS" if proposal.get("numbered_sections") == 13 and proposal.get("within_official_page_range") and visual.get("all_pages_visually_checked") else "PENDING",
+         "PASS" if proposal.get("numbered_sections") == 13 and proposal.get("within_official_page_range") and visual.get("all_pages_visually_checked") and visual.get("pdf_sha256") == proposal.get("sha256") else "PENDING",
          ["submission/Yaad_Proposal.pdf", "results/proposal_build.json", "results/proposal_visual_qa.json"],
          "Student approval of the final proposal is still required; structural and visual checks do not imply student signoff."),
-        ("S13-02", "Every cited reference opened; metadata and attributed claims checked.", "PASS" if references else "PENDING",
-         ["proposal/references.json"], "Reading scope is recorded. Abstract-based claims are limited accordingly; preprints are identified."),
+        ("S13-02", "Every cited reference opened; metadata and attributed claims checked.", "PASS" if references_checked else "PENDING",
+         ["proposal/references.json", "results/reference_review.json"], "Reading scope is recorded. Abstract-based claims are limited accordingly; preprints are identified."),
         ("S13-03", "Real chat, extraction, confirmation, ledger, compaction, guarded approval and scheduled reminder work end to end.",
          "PARTIAL" if workflow.get("all_checks_passed") else "PENDING",
          ["results/workflow_check.json", "results/web_check.json", "results/notification_integration.json"],

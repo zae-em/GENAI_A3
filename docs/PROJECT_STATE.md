@@ -17,6 +17,13 @@
 - The user explicitly approved enabling generic alerts and sending one generic ntfy setup test.
   The real service accepted the message and its read-back was verified; evidence is in
   results/notification_integration.json. Browser display is not yet human-confirmed.
+- Both approved model/tokenizer sets are hash-verified and registered locally. Qwen's current
+  development smoke calls complete; Alif's actual Urdu exact-copy failure is retained. Neither
+  smoke run is the required accepted-label full-history model selection experiment.
+- The actual isolated frontend/backend/database workflow passed extraction, confirmation,
+  guarded draft approval, compaction, ledger display and a scheduled local reminder. No external
+  alerts were enabled or sent by this check. Fresh-environment results and source tests are
+  stored under results/. The proposal and package are prepared; final assessment remains pending.
 
 ## Outstanding human inputs
 - Documentary supervisor approval evidence, if required by the instructor.

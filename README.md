@@ -84,6 +84,13 @@ material before choosing the research model. The initial CPU choice is not a mea
 The official tokenizer JSON and chat template are used locally, with no automatic tokenizer
 or dataset downloads. Requests that exceed the configured context budget are rejected.
 
+The inspected Alif distribution has no official chat template and its imported GGUF advertises
+completion only. Its smoke check therefore explicitly uses the model-card-compatible completion
+endpoint, with project-authored plain role labels and JSON planning. This adapter is not an
+official Alif chat template or native tool calling. To evaluate that candidate, set
+`YAAD_PROMPT_FORMAT=plain_roles` and `YAAD_TOOL_MODE=json` as well as its model/tokenizer paths.
+Record this formatting difference when interpreting the eventual development comparison.
+
 ### Launch
 
 ```powershell
@@ -193,7 +200,8 @@ The spec's first model check uses the development scenarios with full history:
 
 ```powershell
 .\.venv\Scripts\python.exe -m eval.run_pilot --data data/dev/memory.jsonl --development --full-history-only --out results/dev_qwen_full_history.json
-# For Alif, set YAAD_MODEL=yaad-alif and YAAD_TOKENIZER_PATH=models/alif/tokenizer in this shell, then repeat.
+# For Alif, also set YAAD_PROMPT_FORMAT=plain_roles and YAAD_TOOL_MODE=json,
+# with YAAD_MODEL=yaad-alif and YAAD_TOKENIZER_PATH=models/alif/tokenizer, then repeat.
 ```
 
 Only after the development check and required human decisions should remaining held-out data
@@ -220,6 +228,39 @@ and runtime failures count as wrong and are reported. No hard Urdu item is dropp
 Every cost estimate needs a dated, researched price input. The local API fee is zero, which does
 not assert that electricity, equipment or internet have zero cost. `ModelCall` records contain
 per-call tokens, latency, model settings and prompt hashes. No score or cloud price is invented.
+
+## Rebuild the submission artifacts
+
+The PDF builder uses Windows Arial fonts and optional document dependencies. The app does not
+need these packages. Build the estimates, proposal and evidence dashboard with:
+
+```powershell
+python -m pip install -r requirements-artifacts.txt
+python scripts/calculate_costs.py
+python scripts/build_proposal.py
+python scripts/build_evidence.py
+```
+
+Render the PDF with Poppler and inspect every page after editing. `results/proposal_visual_qa.json`
+records the inspected PDF hash, not an automatic student approval. The source is in
+`proposal/content.py`, `proposal/references.json` and `proposal/cost_inputs.json`.
+
+For a fresh virtual-environment check on the same laptop:
+
+```powershell
+python -m venv .verify-venv
+python scripts/check_reproduction.py
+```
+
+After reviewing and locally committing the source and generated evidence:
+
+```powershell
+python scripts/package_submission.py
+```
+
+The packager requires a clean Git working tree, scans for actual local keys and notification
+routes, includes only tracked files and an offline Git bundle, and verifies every archived
+file's SHA-256 on read-back. Outputs are under `dist/`. It performs no remote push or submission.
 
 ## Current limits and Assignment 4
 

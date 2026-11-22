@@ -26,6 +26,41 @@
           "official_lfs_sha256": null
         }
       ]
+    },
+    "alif": {
+      "repository": "large-traversaal/Alif-1.0-8B-Instruct",
+      "revision": "03d549fb1d23bef6315eeb54755c2fd260b589cc",
+      "tokenizer_repository": "large-traversaal/Alif-1.0-8B-Instruct",
+      "tokenizer_revision": "03d549fb1d23bef6315eeb54755c2fd260b589cc",
+      "checked_at": "2026-11-22T14:26:13.099335+00:00",
+      "files": [
+        {
+          "file": "models\\alif\\model-Q4_K_M.gguf",
+          "bytes": 4920734176,
+          "sha256": "b408ee56bc452598a3425e06e57310bf82ca3a4d4db19c2ccd8a029db87c1b31",
+          "official_lfs_sha256": "b408ee56bc452598a3425e06e57310bf82ca3a4d4db19c2ccd8a029db87c1b31"
+        },
+        {
+          "file": "models\\alif\\tokenizer\\special_tokens_map.json",
+          "bytes": 459,
+          "sha256": "32f404d626cf7b1b6eea36c241ae7cbd6ec29c777a8701ea48c0fe9ebb94c9b1",
+          "official_lfs_sha256": null
+        },
+        {
+          "file": "models\\alif\\tokenizer\\tokenizer.json",
+          "bytes": 17209920,
+          "sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+          "official_lfs_sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+          "source": "https://huggingface.co/large-traversaal/Alif-1.0-8B-Instruct/resolve/03d549fb1d23bef6315eeb54755c2fd260b589cc/tokenizer.json?download=true"
+        },
+        {
+          "file": "models\\alif\\tokenizer\\tokenizer_config.json",
+          "bytes": 50601,
+          "sha256": "3b9d9f96f6a796ecbeb394b2721988b5580f15e8fd6216a326f645fcc9694821",
+          "official_lfs_sha256": null,
+          "source": "https://huggingface.co/large-traversaal/Alif-1.0-8B-Instruct/resolve/03d549fb1d23bef6315eeb54755c2fd260b589cc/tokenizer_config.json?download=true"
+        }
+      ]
     }
   }
 }
