@@ -1,0 +1,16 @@
+{
+  "provenance": "Explicit user messages in this chat; no fabricated approval document",
+  "supervisor": "Akhter Jameel",
+  "supervisor_approval_user_confirmed": true,
+  "title_registration_user_confirmed": true,
+  "models_and_tokenizers": {"qwen": true, "alif": true},
+  "generic_ntfy_setup_test": {"enabled": true, "maximum_messages": 1},
+  "local_commit": true,
+  "create_submission_zip": true,
+  "remote_push": false,
+  "external_submission": false,
+  "paid_services": false,
+  "new_accounts_or_tokens": false,
+  "separate_demonstration_materials_requested": false,
+  "publish_language_reader_personal_name": false
+}

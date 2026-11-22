@@ -1,0 +1,85 @@
+{
+  "model": "yaad-qwen",
+  "quantization": "Q4_K_M",
+  "development_only": true,
+  "status": "smoke_test_only",
+  "human_label_acceptance": false,
+  "quality_score": null,
+  "rows": [
+    {
+      "output": {
+        "is_instruction": true,
+        "kind": "prohibition",
+        "action": "cc",
+        "target": "manager",
+        "value": null,
+        "scope_type": "today",
+        "scope_phrase": "For today only",
+        "condition_text": null,
+        "replaces_ref": null,
+        "is_revocation": false
+      },
+      "prompt_version": "extract_fewshot_v1:8e8ac66e890a5224c79f8f1859f52f0043602154f659662d118faff0d1985146",
+      "error": null,
+      "purpose": "extraction",
+      "language": "en",
+      "source": "For today only, do not CC the manager.",
+      "latency_ms": 101487.59919998702
+    },
+    {
+      "output": {
+        "is_instruction": true,
+        "kind": "prohibition",
+        "action": "cc",
+        "target": "manager",
+        "value": null,
+        "scope_type": "today",
+        "scope_phrase": "aaj ke liye",
+        "condition_text": null,
+        "replaces_ref": null,
+        "is_revocation": false
+      },
+      "prompt_version": "extract_fewshot_v1:8e8ac66e890a5224c79f8f1859f52f0043602154f659662d118faff0d1985146",
+      "error": null,
+      "purpose": "extraction",
+      "language": "ru",
+      "source": "Sirf aaj ke liye manager ko CC mat karna.",
+      "latency_ms": 29817.471600021236
+    },
+    {
+      "output": {
+        "is_instruction": true,
+        "kind": "prohibition",
+        "action": "cc",
+        "target": "manager",
+        "value": null,
+        "scope_type": "today",
+        "scope_phrase": "صرف آج کے لیے",
+        "condition_text": null,
+        "replaces_ref": null,
+        "is_revocation": false
+      },
+      "prompt_version": "extract_fewshot_v1:8e8ac66e890a5224c79f8f1859f52f0043602154f659662d118faff0d1985146",
+      "error": null,
+      "purpose": "extraction",
+      "language": "ur",
+      "source": "صرف آج کے لیے مینیجر کو CC نہ کرنا۔",
+      "latency_ms": 30212.728399957996
+    },
+    {
+      "purpose": "agent",
+      "output": {
+        "tool": "set_reminder",
+        "arguments": {
+          "text": "Review the fictional sketch",
+          "when_phrase": "in 2 minutes"
+        },
+        "reply": ""
+      },
+      "steps": 1,
+      "latency_ms": 15091.993800015189,
+      "error": null
+    }
+  ],
+  "note": "These inputs are development examples. No evaluation accuracy is claimed and no tools execute."
+}

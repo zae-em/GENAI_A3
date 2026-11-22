@@ -1,0 +1,42 @@
+{
+  "calculated_at": "2026-11-22T18:44:47.235265+05:00",
+  "price_inputs": {
+    "currency": "USD",
+    "prices_checked_on": "2026-11-22",
+    "optional_cloud_scenario": {
+      "gpu": "A40 Pod",
+      "gpu_hours_per_month_assumption": "20",
+      "gpu_usd_per_hour": "0.59",
+      "network_volume_gb_assumption": "20",
+      "network_volume_usd_per_gb_month": "0.07",
+      "price_sources": [
+        "https://www.runpod.io/pricing",
+        "https://docs.runpod.io/pods/pricing"
+      ],
+      "exclusions": [
+        "Container disk",
+        "tax",
+        "idle resources",
+        "backups",
+        "domain",
+        "internet",
+        "electricity",
+        "hardware depreciation"
+      ],
+      "not_purchased": true
+    },
+    "local_incremental_model_api_fee_usd": "0",
+    "local_hosting_subscription_usd": "0",
+    "local_storage_subscription_usd": "0",
+    "local_monitoring_subscription_usd": "0",
+    "domain": "Not required for localhost pilot; no domain purchased",
+    "local_total_economic_cost": null,
+    "note": "Zero subscription/API fees do not imply zero electricity, equipment or internet costs. Quantity assumptions are planning inputs, not measurements."
+  },
+  "cloud_gpu_monthly_usd": "11.80",
+  "cloud_network_volume_monthly_usd": "1.40",
+  "cloud_listed_subtotal_usd": "13.20",
+  "cloud_total_cost": null,
+  "prices_are_current_day": true,
+  "mrl_2026_event_has_passed": true
+}

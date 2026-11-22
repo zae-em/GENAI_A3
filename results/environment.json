@@ -1,0 +1,76 @@
+{
+  "checked_at": "2026-11-22T11:41:49.012570+00:00",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.10",
+  "commands": {
+    "ollama": null,
+    "python": "C:\\Users\\Hp\\AppData\\Local\\Programs\\Python\\Python312\\python.EXE",
+    "git": "C:\\Program Files\\Git\\cmd\\git.EXE",
+    "docker": "C:\\Users\\Hp\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.EXE",
+    "nvidia-smi": null
+  },
+  "hardware": {
+    "os": {
+      "Caption": "Microsoft Windows 11 Pro",
+      "Version": "10.0.26200",
+      "TotalVisibleMemorySize": 16578848
+    },
+    "cpu": {
+      "Name": "Intel(R) Core(TM) i5-8365U CPU @ 1.60GHz",
+      "NumberOfCores": 4,
+      "NumberOfLogicalProcessors": 8
+    },
+    "gpu": {
+      "Name": "Intel(R) UHD Graphics 620",
+      "AdapterRAM": 1073741824,
+      "DriverVersion": "31.0.101.2135"
+    },
+    "drives": [
+      {
+        "Name": "C",
+        "Free": 27343949824,
+        "Used": 233715818496
+      },
+      {
+        "Name": "D",
+        "Free": 448245968896,
+        "Used": 282360889344
+      }
+    ]
+  },
+  "ollama": {
+    "url": "http://127.0.0.1:11434/api/tags",
+    "ok": false,
+    "error": "<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"
+  },
+  "model_files": {
+    "Qwen/Qwen3-8B-GGUF": {
+      "url": "https://huggingface.co/api/models/Qwen/Qwen3-8B-GGUF/tree/main",
+      "ok": true,
+      "data": [
+        {
+          "path": "Qwen3-8B-Q4_K_M.gguf",
+          "size_bytes": 5027783488
+        }
+      ]
+    },
+    "large-traversaal/Alif-1.0-8B-Instruct": {
+      "url": "https://huggingface.co/api/models/large-traversaal/Alif-1.0-8B-Instruct/tree/main",
+      "ok": true,
+      "data": [
+        {
+          "path": "model-Q4_K_M.gguf",
+          "size_bytes": 4920734176
+        },
+        {
+          "path": "tokenizer.json",
+          "size_bytes": 17209920
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size_bytes": 50601
+        }
+      ]
+    }
+  }
+}

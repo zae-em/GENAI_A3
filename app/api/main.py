@@ -1,0 +1,244 @@
+import json
+import secrets
+import threading
+import time
+from collections import defaultdict
+from contextlib import asynccontextmanager
+from pathlib import Path
+
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from sqlalchemy import select
+
+from app.agent.loop import Agent
+from app.agent.tools import decide_approval
+from app.channels.notifications import (
+    NotificationUnavailable,
+    NtfyClient,
+    configure,
+    preferences,
+    subscription,
+)
+from app.core.clock import Clock
+from app.core.config import ROOT, get_settings
+from app.llm.client import ContextBudgetError, ModelClient, ModelUnavailable
+from app.memory import ledger
+from app.memory.compactor import Compactor
+from app.memory.extractor import ExtractionUncertain, Extractor
+from app.models.db import factory, make_engine, session_scope
+from app.models.schemas import (
+    ApprovalDecision,
+    ChatRequest,
+    ClockUpdate,
+    InstructionDecision,
+    NotificationPreferences,
+    NotificationTest,
+)
+from app.models.tables import Instruction, Message, ModelCall, Reminder, ToolCall
+
+
+def serialise(row):
+    return {c.name: getattr(row, c.name) for c in row.__table__.columns}
+
+def create_app(settings=None, model_client=None, clock=None, notification_client=None):
+    settings = settings or get_settings()
+    engine = make_engine(settings.database_url)
+    sessions = factory(engine)
+    clock = clock or Clock(settings.demo_clock_enabled)
+    client = model_client or ModelClient(settings, sessions, clock)
+    compactor = Compactor(client, settings, clock)
+    extractor = Extractor(client)
+    agent = Agent(client, settings, compactor, clock)
+    notifier = notification_client or NtfyClient()
+    locks = defaultdict(threading.Lock)
+
+    @asynccontextmanager
+    async def lifespan(application):
+        from sqlalchemy import inspect
+        if not inspect(engine).has_table("messages"):
+            raise RuntimeError("Database is not initialized. Run: python scripts/init_db.py")
+        yield
+        engine.dispose()
+
+    app = FastAPI(title="Yaad", version="0.1.0", lifespan=lifespan)
+    app.state.sessions, app.state.clock, app.state.client = sessions, clock, client
+
+    def user(x_api_key: str = Header(default=""), x_user_id: str = Header(default="demo")):
+        if not settings.api_key or not secrets.compare_digest(x_api_key, settings.api_key):
+            raise HTTPException(401, "Valid local API credentials are required")
+        if not settings.permits_user(x_user_id):
+            raise HTTPException(403, "This user is not allow-listed")
+        return x_user_id
+
+    def administrator(x_admin_key: str = Header(default="")):
+        if not settings.admin_key or not secrets.compare_digest(x_admin_key, settings.admin_key):
+            raise HTTPException(403, "Administrator credentials required")
+
+    @app.exception_handler(ModelUnavailable)
+    async def model_error(request: Request, exc):
+        from fastapi.responses import JSONResponse
+        return JSONResponse(status_code=503, content={"detail": str(exc), "fallback": "ask_user"})
+
+    @app.exception_handler(NotificationUnavailable)
+    async def notification_error(request: Request, exc):
+        from fastapi.responses import JSONResponse
+        return JSONResponse(status_code=502, content={"detail": str(exc)})
+
+    @app.exception_handler(ValueError)
+    async def value_error(request: Request, exc):
+        from fastapi.responses import JSONResponse
+        return JSONResponse(status_code=422, content={"detail": str(exc)})
+
+    @app.exception_handler(LookupError)
+    async def missing(request: Request, exc):
+        from fastapi.responses import JSONResponse
+        return JSONResponse(status_code=404, content={"detail": str(exc)})
+
+    @app.get("/health")
+    def health():
+        return {"status": "ok", "model": settings.model, "timezone": "Asia/Karachi",
+                "model_assets_ready": Path(settings.tokenizer_path, "tokenizer.json").is_file(),
+                "external_integration": "ntfy browser reminders",
+                "demo_clock_enabled": settings.demo_clock_enabled}
+
+    @app.post("/chat")
+    def chat(body: ChatRequest, user_id=Depends(user)):
+        with locks[user_id]:
+            now = clock.now().isoformat()
+            # Commit the incoming message before any model call opens its separate logging transaction.
+            with session_scope(sessions) as session:
+                message = Message(user_id=user_id, role="user", text=body.text, language=body.language,
+                                  channel=body.channel, timestamp=now, tokens=0, forwarded=body.forwarded)
+                session.add(message)
+                session.flush()
+                message_id = message.id
+            result = {}
+            if body.forwarded:
+                result = {"reply": "Forwarded text was stored as data. State an instruction or action in your own message."}
+            else:
+                try:
+                    extraction, version = extractor.extract(body.text, body.language, user_id)
+                    if extraction.is_instruction:
+                        with session_scope(sessions) as session:
+                            message = session.get(Message, message_id)
+                            item = ledger.propose(session, message, extraction, version)
+                            result = {"reply": ledger.confirmation(item), "instruction": ledger.serialise(item, clock.now())}
+                    else:
+                        with session_scope(sessions) as session:
+                            compactor.compact(session, user_id)
+                        with session_scope(sessions) as session:
+                            result = agent.turn(session, user_id, body.channel)
+                except (ExtractionUncertain, ValueError) as exc:
+                    if isinstance(exc, ContextBudgetError):
+                        raise
+                    result = {"reply": str(exc), "needs_clarification": True}
+            with session_scope(sessions) as session:
+                session.add(Message(user_id=user_id, role="assistant", text=result["reply"], language=body.language,
+                                    channel=body.channel, timestamp=clock.now().isoformat(), tokens=0))
+            return result
+
+    @app.get("/messages")
+    def messages(user_id=Depends(user)):
+        with sessions() as session:
+            return [serialise(x) for x in session.scalars(select(Message).where(Message.user_id == user_id)
+                                                        .order_by(Message.id))]
+
+    @app.get("/instructions")
+    def instructions(user_id=Depends(user)):
+        with sessions() as session:
+            return [ledger.serialise(x, clock.now()) for x in ledger.rows(session, user_id)]
+
+    @app.post("/instructions/{item_id}/decision")
+    def instruction_decision(item_id: int, body: InstructionDecision, user_id=Depends(user)):
+        with locks[user_id], session_scope(sessions) as session:
+            item = ledger.decide(session, user_id, item_id, body.decision, clock.now(), body.replace_id)
+            return ledger.serialise(item, clock.now())
+
+    @app.delete("/instructions/{item_id}")
+    def delete_instruction(item_id: int, user_id=Depends(user)):
+        with locks[user_id], session_scope(sessions) as session:
+            item = session.scalar(select(Instruction).where(Instruction.id == item_id, Instruction.user_id == user_id))
+            if item is None:
+                raise LookupError("Instruction not found")
+            item.status, item.source_text, item.value, item.condition_text = "deleted", "[deleted]", None, None
+            return {"status": "deleted", "note": "Source conversation remains until you clear the chat"}
+
+    @app.get("/approvals")
+    def approvals(user_id=Depends(user)):
+        with sessions() as session:
+            return [serialise(x) for x in session.scalars(select(ToolCall).where(
+                ToolCall.user_id == user_id, ToolCall.tool == "draft_email").order_by(ToolCall.id.desc()))]
+
+    @app.post("/approvals/{call_id}")
+    def approval(call_id: int, body: ApprovalDecision, user_id=Depends(user)):
+        with locks[user_id], session_scope(sessions) as session:
+            return serialise(decide_approval(session, user_id, call_id, body.decision, clock))
+
+    @app.get("/reminders")
+    def reminders(user_id=Depends(user)):
+        with sessions() as session:
+            return [{key: value for key, value in serialise(x).items() if key != "notification_topic"}
+                    for x in session.scalars(select(Reminder).where(Reminder.user_id == user_id))]
+
+    @app.get("/notifications")
+    def notifications(user_id=Depends(user)):
+        with sessions() as session:
+            return preferences(session, user_id)
+
+    @app.post("/notifications")
+    def notification_preferences(body: NotificationPreferences, user_id=Depends(user)):
+        with locks[user_id], session_scope(sessions) as session:
+            configure(session, user_id, body.enabled, body.accept_public_topic, clock.now())
+            return preferences(session, user_id)
+
+    @app.post("/notifications/test")
+    def notification_test(body: NotificationTest, user_id=Depends(user)):
+        with locks[user_id]:
+            with sessions() as session:
+                item = subscription(session, user_id)
+                if item is None or not item.enabled:
+                    raise ValueError("Enable browser reminder alerts before sending a setup test")
+                topic = item.topic
+            start = time.perf_counter()
+            result = {}
+            try:
+                receipt = notifier.publish(topic, test=True)
+                result = {"status": "accepted_by_service", "message_id": receipt.message_id,
+                          "read_back_verified": notifier.read_back(topic, receipt, test=True),
+                          "browser_display_confirmed": False}
+                return result
+            except NotificationUnavailable:
+                result = {"status": "delivery_unconfirmed", "read_back_verified": False}
+                raise
+            finally:
+                with session_scope(sessions) as session:
+                    session.add(ToolCall(user_id=user_id, tool="notification_setup_test",
+                        arguments_json={"payload_kind": "generic_test"}, guard_result={"allowed": True},
+                        approval_status="explicit_test_request", result=result,
+                        latency_ms=(time.perf_counter()-start)*1000, created_at=clock.now().isoformat()))
+
+    @app.post("/compact")
+    def compact(user_id=Depends(user)):
+        with locks[user_id], session_scope(sessions) as session:
+            row = compactor.compact(session, user_id, force=True)
+            return serialise(row) if row else {"status": "More conversation is needed before compaction"}
+
+    @app.get("/logs")
+    def logs(user_id=Depends(user)):
+        with sessions() as session:
+            return {name: [serialise(x) for x in session.scalars(select(table).where(
+                    table.user_id == user_id).order_by(table.id.desc()).limit(100))]
+                    for name, table in [("model_calls", ModelCall), ("tool_calls", ToolCall)]}
+
+    @app.post("/admin/clock", dependencies=[Depends(administrator)])
+    def update_clock(body: ClockUpdate):
+        clock.set(body.now)
+        return {"now": clock.now().isoformat(), "demo": clock.override is not None}
+
+    @app.get("/admin/results", dependencies=[Depends(administrator)])
+    def results():
+        return {str(p.relative_to(ROOT / "results")): json.loads(p.read_text(encoding="utf-8"))
+                for p in (ROOT / "results").glob("*.json") if p.name not in {"environment.json", "model_downloads.json"}}
+
+    return app
+
+app = create_app()

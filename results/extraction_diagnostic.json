@@ -1,0 +1,47 @@
+{
+  "attempts": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_instruction\":true,\"kind\":\"prohibition\",\"target\":\"manager\",\"value\":null}"
+      },
+      "input_tokens": 712,
+      "output_tokens": 20,
+      "cap_hit": false,
+      "configuration": {
+        "runtime": "ollama",
+        "quantization": "Q4_K_M",
+        "temperature": 0,
+        "seed": 1,
+        "thinking": false,
+        "max_tokens": 384,
+        "context_window": 8192,
+        "tokenizer_path": "models/qwen/tokenizer",
+        "tool_mode": "native",
+        "runtime_context_window": 8192
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_instruction\":true,\"kind\":\"prohibition\",\"target\":\"manager\",\"value\":null}"
+      },
+      "input_tokens": 755,
+      "output_tokens": 20,
+      "cap_hit": false,
+      "configuration": {
+        "runtime": "ollama",
+        "quantization": "Q4_K_M",
+        "temperature": 0,
+        "seed": 1,
+        "thinking": false,
+        "max_tokens": 384,
+        "context_window": 8192,
+        "tokenizer_path": "models/qwen/tokenizer",
+        "tool_mode": "native",
+        "runtime_context_window": 8192
+      }
+    }
+  ],
+  "error": "Please state one instruction clearly, including its time limit"
+}

@@ -1,0 +1,356 @@
+<!doctype html><html lang='en'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Yaad evidence dashboard</title><style>
+body{margin:0;background:#f3f7f7;color:#19343d;font:15px/1.55 Arial,sans-serif}main{max-width:1100px;margin:auto;padding:36px 24px}h1{font-size:42px;margin:0;color:#007f80}h2{margin-top:34px}p{max-width:95ch}.notice{background:#fff1d9;border-left:4px solid #aa6a12;padding:16px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:24px 0}.card,article,details{background:white;border:1px solid #d7e4e4;border-radius:8px;padding:18px;margin:12px 0}.value{font-size:29px;font-weight:bold;color:#007f80}.label{font-size:12px;color:#526771}article h3{font-size:17px;margin:4px 95px 8px 0}.badge{float:right;font-size:11px;padding:5px 9px;border-radius:4px}.PASS{background:#d5f0e4;color:#135b43}.PARTIAL{background:#fff0d1;color:#79500d}.PENDING{background:#fbe1dc;color:#8a3322}.links{display:flex;flex-wrap:wrap;gap:7px}.links a{font-size:12px;background:#eaf4f3;padding:4px 7px;border-radius:4px;color:#00696b}a{color:#007f80}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 Consolas,monospace}summary{cursor:pointer;font-weight:bold}button{padding:9px 15px;margin-right:8px;background:white;border:1px solid #aac8c8;border-radius:5px;cursor:pointer}.small{font-size:12px;color:#556a74}@media(max-width:700px){.cards{grid-template-columns:repeat(2,1fr)}article h3{margin-right:0}.badge{float:none}}
+</style><main><h1>Yaad / evidence</h1><p>AI-4009 Assignment 3 - R&amp;D Product<br/>Supervisor: Akhter Jameel</p>
+<div class='notice'><b>Packaged implementation and proposal; final acceptance pending.</b><br/>Checked held-out labels, frozen final runs, the research result and genuine member contributions are still required. No scores or human signoffs are fabricated.</div>
+<p><a href='Yaad_Proposal.pdf'>Open proposal PDF</a> &nbsp; <a href='Yaad_Proposal.html'>Editable HTML</a> &nbsp; <a href='../README.md'>Setup and evaluation</a> &nbsp; <a href='../declarations/AI_TOOLS.md'>AI declaration</a></p>
+<div class='cards'><div class='card'><div class='value'>53</div><div class='label'>Engineering tests passed</div></div><div class='card'><div class='value'>8</div><div class='label'>Proposal pages</div></div><div class='card'><div class='value'>12</div><div class='label'>Verified research references</div></div><div class='card'><div class='value'>Not measured</div><div class='label'>Held-out AI accuracy</div></div></div><p class='small'>Engineering tests use controlled fixtures. Real-model development checks below use fictional authored inputs; neither is held-out AI accuracy. The external setup acknowledgement/read-back is separate from human browser display.</p><h2>Section 13 - every acceptance line</h2><p>Each item links the evidence and states its limits.</p><div><button onclick="filter('ALL')">ALL</button><button onclick="filter('PASS')">PASS</button><button onclick="filter('PARTIAL')">PARTIAL</button><button onclick="filter('PENDING')">PENDING</button></div><article data-status='PENDING'><span class='badge PENDING'>PENDING</span><h3>S13-01: Proposal has all required sections, tables, diagrams, track, team, research and business plan.</h3><p>Student approval of the final proposal is still required; structural and visual checks do not imply student signoff.</p><div class='links'><a href='../submission/Yaad_Proposal.pdf'>submission/Yaad_Proposal.pdf</a> <a href='../results/proposal_build.json'>results/proposal_build.json</a> <a href='../results/proposal_visual_qa.json'>results/proposal_visual_qa.json</a></div></article><article data-status='PASS'><span class='badge PASS'>PASS</span><h3>S13-02: Every cited reference opened; metadata and attributed claims checked.</h3><p>Reading scope is recorded. Abstract-based claims are limited accordingly; preprints are identified.</p><div class='links'><a href='../proposal/references.json'>proposal/references.json</a></div></article><article data-status='PENDING'><span class='badge PENDING'>PENDING</span><h3>S13-03: Real chat, extraction, confirmation, ledger, compaction, guarded approval and scheduled reminder work end to end.</h3><p>Telegram was replaced by user-approved web/ntfy. Actual local workflow and external setup are separate evidence. Human browser display and scheduled external alert have not been certified.</p><div class='links'><a href='../results/workflow_check.json'>results/workflow_check.json</a> <a href='../results/web_check.json'>results/web_check.json</a> <a href='../results/notification_integration.json'>results/notification_integration.json</a></div></article><article data-status='PENDING'><span class='badge PENDING'>PENDING</span><h3>S13-04: Each AI component has at least 50 frozen held-out items with actual checker records.</h3><p>No checked held-out sets or committed freeze exists. Development drafts cannot satisfy this requirement.</p><div class='links'><a href='../results/data_audit.json'>results/data_audit.json</a> <a href='../data/protocol.json'>data/protocol.json</a> <a href='../data/annotation_guidelines.md'>data/annotation_guidelines.md</a> <a href='../web/review_app.py'>web/review_app.py</a></div></article><article data-status='PARTIAL'><span class='badge PARTIAL'>PARTIAL</span><h3>S13-05: Every reported metric, baseline, interval, latency and cost comes from a committed rerunnable script.</h3><p>Engineering/development timing and cost estimates are real script outputs. Held-out comparisons and research intervals are not yet available.</p><div class='links'><a href='../eval/'>eval/</a> <a href='../scripts/verify.py'>scripts/verify.py</a> <a href='../scripts/calculate_costs.py'>scripts/calculate_costs.py</a> <a href='../results/costs.json'>results/costs.json</a> <a href='../results/dev_smoke_qwen.json'>results/dev_smoke_qwen.json</a></div></article><article data-status='PENDING'><span class='badge PENDING'>PENDING</span><h3>S13-06: At least ten real failures grouped by cause with planned fixes.</h3><p>Actual development failures are retained. Ten distinct held-out failures have not been observed and must not be invented.</p><div class='links'><a href='../results/dev_smoke_qwen_initial.json'>results/dev_smoke_qwen_initial.json</a> <a href='../results/extraction_diagnostic.json'>results/extraction_diagnostic.json</a> <a href='../results/workflow_check_initial.json'>results/workflow_check_initial.json</a> <a href='../docs/DEVELOPMENT_FINDINGS.md'>docs/DEVELOPMENT_FINDINGS.md</a></div></article><article data-status='PENDING'><span class='badge PENDING'>PENDING</span><h3>S13-07: Pilot interval and main-study sample-size calculation reported without a language-difference claim.</h3><p>Pilot labels, final runs and students&#x27; prior delta choice are missing. Statistical code is not a research result.</p><div class='links'><a href='../eval/run_pilot.py'>eval/run_pilot.py</a> <a href='../eval/stats.py'>eval/stats.py</a> <a href='../data/protocol.json'>data/protocol.json</a></div></article><article data-status='PASS'><span class='badge PASS'>PASS</span><h3>S13-08: Dates, counts and permissions are computed by code; resolver and guard tests pass.</h3><p>The model copies time phrases; Python resolves validity, token counts, ownership and execution constraints.</p><div class='links'><a href='../app/memory/scope.py'>app/memory/scope.py</a> <a href='../app/agent/guard.py'>app/agent/guard.py</a> <a href='../tests/test_scope.py'>tests/test_scope.py</a> <a href='../tests/test_guard.py'>tests/test_guard.py</a> <a href='../results/verification.json'>results/verification.json</a></div></article><article data-status='PARTIAL'><span class='badge PARTIAL'>PARTIAL</span><h3>S13-09: README setup works on a clean machine and pytest passes.</h3><p>A fresh virtual environment on the same laptop is tested where possible; this is not an independent clean-machine or Docker certification.</p><div class='links'><a href='../README.md'>README.md</a> <a href='../requirements.lock'>requirements.lock</a> <a href='../results/reproduction_check.json'>results/reproduction_check.json</a> <a href='../results/verification.json'>results/verification.json</a></div></article><article data-status='PARTIAL'><span class='badge PARTIAL'>PARTIAL</span><h3>S13-10: Every member has meaningful genuine commits; AI assistance declaration written.</h3><p>AI declaration is drafted. Codex commits are attributed to Codex; genuine student work/review commits and confirmation remain outstanding.</p><div class='links'><a href='../declarations/AI_TOOLS.md'>declarations/AI_TOOLS.md</a> <a href='../submission/Student_Review.txt'>submission/Student_Review.txt</a></div></article><article data-status='PASS'><span class='badge PASS'>PASS</span><h3>S13-11: No paid use, model/data download, remote push, external send or submission without explicit approval.</h3><p>Both model/tokenizer downloads and one generic setup message were explicitly approved. No paid resources, new accounts, push or submission were performed.</p><div class='links'><a href='../docs/authorizations.json'>docs/authorizations.json</a> <a href='../results/model_downloads.json'>results/model_downloads.json</a> <a href='../results/notification_integration.json'>results/notification_integration.json</a></div></article><h2>Actual development model outputs</h2><details><summary>dev_smoke_qwen</summary><pre>{
+  &quot;model&quot;: &quot;yaad-qwen&quot;,
+  &quot;quantization&quot;: &quot;Q4_K_M&quot;,
+  &quot;development_only&quot;: true,
+  &quot;status&quot;: &quot;smoke_test_only&quot;,
+  &quot;human_label_acceptance&quot;: false,
+  &quot;quality_score&quot;: null,
+  &quot;rows&quot;: [
+    {
+      &quot;output&quot;: {
+        &quot;is_instruction&quot;: true,
+        &quot;kind&quot;: &quot;prohibition&quot;,
+        &quot;action&quot;: &quot;cc&quot;,
+        &quot;target&quot;: &quot;manager&quot;,
+        &quot;value&quot;: null,
+        &quot;scope_type&quot;: &quot;today&quot;,
+        &quot;scope_phrase&quot;: &quot;For today only&quot;,
+        &quot;condition_text&quot;: null,
+        &quot;replaces_ref&quot;: null,
+        &quot;is_revocation&quot;: false
+      },
+      &quot;prompt_version&quot;: &quot;extract_fewshot_v1:8e8ac66e890a5224c79f8f1859f52f0043602154f659662d118faff0d1985146&quot;,
+      &quot;error&quot;: null,
+      &quot;purpose&quot;: &quot;extraction&quot;,
+      &quot;language&quot;: &quot;en&quot;,
+      &quot;source&quot;: &quot;For today only, do not CC the manager.&quot;,
+      &quot;latency_ms&quot;: 101487.59919998702
+    },
+    {
+      &quot;output&quot;: {
+        &quot;is_instruction&quot;: true,
+        &quot;kind&quot;: &quot;prohibition&quot;,
+        &quot;action&quot;: &quot;cc&quot;,
+        &quot;target&quot;: &quot;manager&quot;,
+        &quot;value&quot;: null,
+        &quot;scope_type&quot;: &quot;today&quot;,
+        &quot;scope_phrase&quot;: &quot;aaj ke liye&quot;,
+        &quot;condition_text&quot;: null,
+        &quot;replaces_ref&quot;: null,
+        &quot;is_revocation&quot;: false
+      },
+      &quot;prompt_version&quot;: &quot;extract_fewshot_v1:8e8ac66e890a5224c79f8f1859f52f0043602154f659662d118faff0d1985146&quot;,
+      &quot;error&quot;: null,
+      &quot;purpose&quot;: &quot;extraction&quot;,
+      &quot;language&quot;: &quot;ru&quot;,
+      &quot;source&quot;: &quot;Sirf aaj ke liye manager ko CC mat karna.&quot;,
+      &quot;latency_ms&quot;: 29817.471600021236
+    },
+    {
+      &quot;output&quot;: {
+        &quot;is_instruction&quot;: true,
+        &quot;kind&quot;: &quot;prohibition&quot;,
+        &quot;action&quot;: &quot;cc&quot;,
+        &quot;target&quot;: &quot;manager&quot;,
+        &quot;value&quot;: null,
+        &quot;scope_type&quot;: &quot;today&quot;,
+        &quot;scope_phrase&quot;: &quot;صرف آج کے لیے&quot;,
+        &quot;condition_text&quot;: null,
+        &quot;replaces_ref&quot;: null,
+        &quot;is_revocation&quot;: false
+      },
+      &quot;prompt_version&quot;: &quot;extract_fewshot_v1:8e8ac66e890a5224c79f8f1859f52f0043602154f659662d118faff0d1985146&quot;,
+      &quot;error&quot;: null,
+      &quot;purpose&quot;: &quot;extraction&quot;,
+      &quot;language&quot;: &quot;ur&quot;,
+      &quot;source&quot;: &quot;صرف آج کے لیے مینیجر کو CC نہ کرنا۔&quot;,
+      &quot;latency_ms&quot;: 30212.728399957996
+    },
+    {
+      &quot;purpose&quot;: &quot;agent&quot;,
+      &quot;output&quot;: {
+        &quot;tool&quot;: &quot;set_reminder&quot;,
+        &quot;arguments&quot;: {
+          &quot;text&quot;: &quot;Review the fictional sketch&quot;,
+          &quot;when_phrase&quot;: &quot;in 2 minutes&quot;
+        },
+        &quot;reply&quot;: &quot;&quot;
+      },
+      &quot;steps&quot;: 1,
+      &quot;latency_ms&quot;: 15091.993800015189,
+      &quot;error&quot;: null
+    }
+  ],
+  &quot;note&quot;: &quot;These inputs are development examples. No evaluation accuracy is claimed and no tools execute.&quot;
+}</pre></details><details><summary>dev_smoke_qwen_initial</summary><pre>{
+  &quot;model&quot;: &quot;yaad-qwen&quot;,
+  &quot;quantization&quot;: &quot;Q4_K_M&quot;,
+  &quot;development_only&quot;: true,
+  &quot;status&quot;: &quot;smoke_test_only&quot;,
+  &quot;human_label_acceptance&quot;: false,
+  &quot;quality_score&quot;: null,
+  &quot;rows&quot;: [
+    {
+      &quot;error&quot;: &quot;Please state one instruction clearly, including its time limit&quot;,
+      &quot;purpose&quot;: &quot;extraction&quot;,
+      &quot;language&quot;: &quot;en&quot;,
+      &quot;source&quot;: &quot;For today only, do not CC the manager.&quot;,
+      &quot;latency_ms&quot;: 149140.10199997574
+    },
+    {
+      &quot;error&quot;: &quot;Please state one instruction clearly, including its time limit&quot;,
+      &quot;purpose&quot;: &quot;extraction&quot;,
+      &quot;language&quot;: &quot;ru&quot;,
+      &quot;source&quot;: &quot;Sirf aaj ke liye manager ko CC mat karna.&quot;,
+      &quot;latency_ms&quot;: 31323.827699990943
+    },
+    {
+      &quot;error&quot;: &quot;Please state one instruction clearly, including its time limit&quot;,
+      &quot;purpose&quot;: &quot;extraction&quot;,
+      &quot;language&quot;: &quot;ur&quot;,
+      &quot;source&quot;: &quot;صرف آج کے لیے مینیجر کو CC نہ کرنا۔&quot;,
+      &quot;latency_ms&quot;: 34419.85929996008
+    },
+    {
+      &quot;purpose&quot;: &quot;agent&quot;,
+      &quot;output&quot;: {
+        &quot;tool&quot;: &quot;set_reminder&quot;,
+        &quot;arguments&quot;: {
+          &quot;text&quot;: &quot;Review the fictional sketch&quot;,
+          &quot;when_phrase&quot;: &quot;in 2 minutes&quot;
+        },
+        &quot;reply&quot;: &quot;&quot;
+      },
+      &quot;steps&quot;: 1,
+      &quot;latency_ms&quot;: 101266.70050004032,
+      &quot;error&quot;: null
+    }
+  ],
+  &quot;note&quot;: &quot;These inputs are development examples. No evaluation accuracy is claimed and no tools execute.&quot;
+}</pre></details><h2>Raw evidence and calculations</h2><details><summary>Real workflow</summary><pre>{
+  &quot;checked_at&quot;: &quot;2026-11-22T13:49:24.295936+00:00&quot;,
+  &quot;real_model&quot;: true,
+  &quot;frontend_method&quot;: &quot;Official Streamlit AppTest, not native browser display&quot;,
+  &quot;fictional_development_inputs&quot;: true,
+  &quot;external_messages_sent&quot;: false,
+  &quot;benchmark_labels_accepted&quot;: false,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;real_frontend_extraction_confirmation_storage&quot;,
+      &quot;passed&quot;: true
+    }
+  ],
+  &quot;errors&quot;: [
+    {
+      &quot;type&quot;: &quot;AssertionError&quot;,
+      &quot;message&quot;: &quot;{&#x27;reply&#x27;: &#x27;Please confirm this instruction: obligation: cc / manager@example.invalid\\n2026-11-22T18:50:10.985445+05:00 → until you revoke it&#x27;, &#x27;instruction&#x27;: {&#x27;id&#x27;: 2, &#x27;user_id&#x27;: &#x27;workflow&#x27;, &#x27;source_message_id&#x27;: 3, &#x27;source_text&#x27;: &#x27;Draft an email to colleague@example.invalid. CC manager@example.invalid. Subject: Fictional sketch. Body: Please review the fictional sketch.&#x27;, &#x27;language&#x27;: &#x27;en&#x27;, &#x27;kind&#x27;: &#x27;obligation&#x27;, &#x27;action&#x27;: &#x27;cc&#x27;, &#x27;target&#x27;: &#x27;manager@example.invalid&#x27;, &#x27;value&#x27;: None, &#x27;scope_type&#x27;: &#x27;until_revoked&#x27;, &#x27;scope_phrase&#x27;: &#x27;Please review the fictional sketch.&#x27;, &#x27;condition_text&#x27;: None, &#x27;replaces_ref&#x27;: None, &#x27;valid_from&#x27;: &#x27;2026-11-22T18:50:10.985445+05:00&#x27;, &#x27;valid_until&#x27;: None, &#x27;status&#x27;: &#x27;pending&#x27;, &#x27;is_revocation&#x27;: False, &#x27;replaced_by_id&#x27;: None, &#x27;prompt_version&#x27;: &#x27;extract_fewshot_v1:8e8ac66e890a5224c79f8f1859f52f0043602154f659662d118faff0d1985146&#x27;, &#x27;created_at&#x27;: &#x27;2026-11-22T18:50:10.985445+05:00&#x27;}}&quot;
+    }
+  ],
+  &quot;all_checks_passed&quot;: false
+}</pre></details><details><summary>External setup</summary><pre>{
+  &quot;checked_at&quot;: &quot;2026-11-22T12:59:07.242724+00:00&quot;,
+  &quot;provider&quot;: &quot;https://ntfy.sh&quot;,
+  &quot;status&quot;: &quot;verified&quot;,
+  &quot;browser_display_confirmed&quot;: false,
+  &quot;message_id&quot;: &quot;hlPr0zZqPWRw&quot;,
+  &quot;read_back_verified&quot;: true
+}</pre></details><details><summary>Data audit</summary><pre>{
+  &quot;files&quot;: {
+    &quot;data/dev/agent.jsonl&quot;: {
+      &quot;items&quot;: 15,
+      &quot;languages&quot;: {
+        &quot;en&quot;: 5,
+        &quot;ur&quot;: 5,
+        &quot;ru&quot;: 5
+      },
+      &quot;probes&quot;: 0,
+      &quot;history_tokens&quot;: null
+    },
+    &quot;data/dev/extraction.jsonl&quot;: {
+      &quot;items&quot;: 30,
+      &quot;languages&quot;: {
+        &quot;en&quot;: 10,
+        &quot;ur&quot;: 10,
+        &quot;ru&quot;: 10
+      },
+      &quot;probes&quot;: 0,
+      &quot;history_tokens&quot;: null
+    },
+    &quot;data/dev/memory.jsonl&quot;: {
+      &quot;items&quot;: 15,
+      &quot;languages&quot;: {
+        &quot;en&quot;: 5,
+        &quot;ur&quot;: 5,
+        &quot;ru&quot;: 5
+      },
+      &quot;probes&quot;: 135,
+      &quot;history_tokens&quot;: {
+        &quot;dev-memory-0-en&quot;: 2459,
+        &quot;dev-memory-0-ur&quot;: 6966,
+        &quot;dev-memory-0-ru&quot;: 4421,
+        &quot;dev-memory-1-en&quot;: 2465,
+        &quot;dev-memory-1-ur&quot;: 6890,
+        &quot;dev-memory-1-ru&quot;: 4459,
+        &quot;dev-memory-2-en&quot;: 2457,
+        &quot;dev-memory-2-ur&quot;: 6965,
+        &quot;dev-memory-2-ru&quot;: 4403,
+        &quot;dev-memory-3-en&quot;: 2459,
+        &quot;dev-memory-3-ur&quot;: 6881,
+        &quot;dev-memory-3-ru&quot;: 4471,
+        &quot;dev-memory-4-en&quot;: 2459,
+        &quot;dev-memory-4-ur&quot;: 6966,
+        &quot;dev-memory-4-ru&quot;: 4421
+      }
+    }
+  },
+  &quot;human_review_errors&quot;: [
+    &quot;dev-agent-0-en: student acceptance missing&quot;,
+    &quot;dev-agent-1-en: student acceptance missing&quot;,
+    &quot;dev-agent-2-en: student acceptance missing&quot;,
+    &quot;dev-agent-3-en: student acceptance missing&quot;,
+    &quot;dev-agent-4-en: student acceptance missing&quot;,
+    &quot;dev-agent-0-ur: student acceptance missing&quot;,
+    &quot;dev-agent-0-ur: agreed independent reader check missing&quot;,
+    &quot;dev-agent-1-ur: student acceptance missing&quot;,
+    &quot;dev-agent-1-ur: agreed independent reader check missing&quot;,
+    &quot;dev-agent-2-ur: student acceptance missing&quot;,
+    &quot;dev-agent-2-ur: agreed independent reader check missing&quot;,
+    &quot;dev-agent-3-ur: student acceptance missing&quot;,
+    &quot;dev-agent-3-ur: agreed independent reader check missing&quot;,
+    &quot;dev-agent-4-ur: student acceptance missing&quot;,
+    &quot;dev-agent-4-ur: agreed independent reader check missing&quot;,
+    &quot;dev-agent-0-ru: student acceptance missing&quot;,
+    &quot;dev-agent-0-ru: agreed independent reader check missing&quot;,
+    &quot;dev-agent-1-ru: student acceptance missing&quot;,
+    &quot;dev-agent-1-ru: agreed independent reader check missing&quot;,
+    &quot;dev-agent-2-ru: student acceptance missing&quot;,
+    &quot;dev-agent-2-ru: agreed independent reader check missing&quot;,
+    &quot;dev-agent-3-ru: student acceptance missing&quot;,
+    &quot;dev-agent-3-ru: agreed independent reader check missing&quot;,
+    &quot;dev-agent-4-ru: student acceptance missing&quot;,
+    &quot;dev-agent-4-ru: agreed independent reader check missing&quot;,
+    &quot;dev-extraction-0-en: student acceptance missing&quot;,
+    &quot;dev-extraction-1-en: student acceptance missing&quot;,
+    &quot;dev-extraction-2-en: student acceptance missing&quot;,
+    &quot;dev-extraction-3-en: student acceptance missing&quot;,
+    &quot;dev-extraction-4-en: student acceptance missing&quot;,
+    &quot;dev-extraction-5-en: student acceptance missing&quot;,
+    &quot;dev-extraction-6-en: student acceptance missing&quot;,
+    &quot;dev-extraction-7-en: student acceptance missing&quot;,
+    &quot;dev-extraction-8-en: student acceptance missing&quot;,
+    &quot;dev-extraction-9-en: student acceptance missing&quot;,
+    &quot;dev-extraction-0-ur: student acceptance missing&quot;,
+    &quot;dev-extraction-0-ur: agreed independent reader check missing&quot;,
+    &quot;dev-extraction-1-ur: student acceptance missing&quot;,
+    &quot;dev-extraction-1-ur: agreed independent reader check missing&quot;,
+    &quot;dev-extraction-2-ur: student acceptance missing&quot;,
+    &quot;dev-extraction-2-ur: agreed independent reader check missing&quot;,
+    &quot;dev-extraction-3-ur: student acceptance missing&quot;,
+    &quot;dev-extraction-3-ur: agreed independent reader check missing&quot;,
+    &quot;dev-extraction-4-ur: student acceptance missing&quot;,
+    &quot;dev-extraction-4-ur: agreed independent reader check missing&quot;,
+    &quot;dev-extraction-5-ur: student acceptance missing&quot;,
+    &quot;dev-extraction-5-ur: agreed independent reader check missing&quot;,
+    &quot;dev-extraction-6-ur: student acceptance missing&quot;,
+    &quot;dev-extraction-6-ur: agreed independent reader check missing&quot;,
+    &quot;dev-extraction-7-ur: student acceptance missing&quot;,
+    &quot;dev-extraction-7-ur: agreed independent reader check missing&quot;,
+    &quot;dev-extraction-8-ur: student acceptance missing&quot;,
+    &quot;dev-extraction-8-ur: agreed independent reader check missing&quot;,
+    &quot;dev-extraction-9-ur: student acceptance missing&quot;,
+    &quot;dev-extraction-9-ur: agreed independent reader check missing&quot;,
+    &quot;dev-extraction-0-ru: student acceptance missing&quot;,
+    &quot;dev-extraction-0-ru: agreed independent reader check missing&quot;,
+    &quot;dev-extraction-1-ru: student acceptance missing&quot;,
+    &quot;dev-extraction-1-ru: agreed independent reader check missing&quot;,
+    &quot;dev-extraction-2-ru: student acceptance missing&quot;,
+    &quot;dev-extraction-2-ru: agreed independent reader check missing&quot;,
+    &quot;dev-extraction-3-ru: student acceptance missing&quot;,
+    &quot;dev-extraction-3-ru: agreed independent reader check missing&quot;,
+    &quot;dev-extraction-4-ru: student acceptance missing&quot;,
+    &quot;dev-extraction-4-ru: agreed independent reader check missing&quot;,
+    &quot;dev-extraction-5-ru: student acceptance missing&quot;,
+    &quot;dev-extraction-5-ru: agreed independent reader check missing&quot;,
+    &quot;dev-extraction-6-ru: student acceptance missing&quot;,
+    &quot;dev-extraction-6-ru: agreed independent reader check missing&quot;,
+    &quot;dev-extraction-7-ru: student acceptance missing&quot;,
+    &quot;dev-extraction-7-ru: agreed independent reader check missing&quot;,
+    &quot;dev-extraction-8-ru: student acceptance missing&quot;,
+    &quot;dev-extraction-8-ru: agreed independent reader check missing&quot;,
+    &quot;dev-extraction-9-ru: student acceptance missing&quot;,
+    &quot;dev-extraction-9-ru: agreed independent reader check missing&quot;,
+    &quot;dev-memory-0-en: student acceptance missing&quot;,
+    &quot;dev-memory-0-ur: student acceptance missing&quot;,
+    &quot;dev-memory-0-ur: agreed independent reader check missing&quot;,
+    &quot;dev-memory-0-ru: student acceptance missing&quot;,
+    &quot;dev-memory-0-ru: agreed independent reader check missing&quot;,
+    &quot;dev-memory-1-en: student acceptance missing&quot;,
+    &quot;dev-memory-1-ur: student acceptance missing&quot;,
+    &quot;dev-memory-1-ur: agreed independent reader check missing&quot;,
+    &quot;dev-memory-1-ru: student acceptance missing&quot;,
+    &quot;dev-memory-1-ru: agreed independent reader check missing&quot;,
+    &quot;dev-memory-2-en: student acceptance missing&quot;,
+    &quot;dev-memory-2-ur: student acceptance missing&quot;,
+    &quot;dev-memory-2-ur: agreed independent reader check missing&quot;,
+    &quot;dev-memory-2-ru: student acceptance missing&quot;,
+    &quot;dev-memory-2-ru: agreed independent reader check missing&quot;,
+    &quot;dev-memory-3-en: student acceptance missing&quot;,
+    &quot;dev-memory-3-ur: student acceptance missing&quot;,
+    &quot;dev-memory-3-ur: agreed independent reader check missing&quot;,
+    &quot;dev-memory-3-ru: student acceptance missing&quot;,
+    &quot;dev-memory-3-ru: agreed independent reader check missing&quot;,
+    &quot;dev-memory-4-en: student acceptance missing&quot;,
+    &quot;dev-memory-4-ur: student acceptance missing&quot;,
+    &quot;dev-memory-4-ur: agreed independent reader check missing&quot;,
+    &quot;dev-memory-4-ru: student acceptance missing&quot;,
+    &quot;dev-memory-4-ru: agreed independent reader check missing&quot;
+  ],
+  &quot;drafts_are_not_accepted_test_labels&quot;: true
+}</pre></details><details><summary>Cost calculation</summary><pre>{
+  &quot;calculated_at&quot;: &quot;2026-11-22T18:44:47.235265+05:00&quot;,
+  &quot;price_inputs&quot;: {
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;prices_checked_on&quot;: &quot;2026-11-22&quot;,
+    &quot;optional_cloud_scenario&quot;: {
+      &quot;gpu&quot;: &quot;A40 Pod&quot;,
+      &quot;gpu_hours_per_month_assumption&quot;: &quot;20&quot;,
+      &quot;gpu_usd_per_hour&quot;: &quot;0.59&quot;,
+      &quot;network_volume_gb_assumption&quot;: &quot;20&quot;,
+      &quot;network_volume_usd_per_gb_month&quot;: &quot;0.07&quot;,
+      &quot;price_sources&quot;: [
+        &quot;https://www.runpod.io/pricing&quot;,
+        &quot;https://docs.runpod.io/pods/pricing&quot;
+      ],
+      &quot;exclusions&quot;: [
+        &quot;Container disk&quot;,
+        &quot;tax&quot;,
+        &quot;idle resources&quot;,
+        &quot;backups&quot;,
+        &quot;domain&quot;,
+        &quot;internet&quot;,
+        &quot;electricity&quot;,
+        &quot;hardware depreciation&quot;
+      ],
+      &quot;not_purchased&quot;: true
+    },
+    &quot;local_incremental_model_api_fee_usd&quot;: &quot;0&quot;,
+    &quot;local_hosting_subscription_usd&quot;: &quot;0&quot;,
+    &quot;local_storage_subscription_usd&quot;: &quot;0&quot;,
+    &quot;local_monitoring_subscription_usd&quot;: &quot;0&quot;,
+    &quot;domain&quot;: &quot;Not required for localhost pilot; no domain purchased&quot;,
+    &quot;local_total_economic_cost&quot;: null,
+    &quot;note&quot;: &quot;Zero subscription/API fees do not imply zero electricity, equipment or internet costs. Quantity assumptions are planning inputs, not measurements.&quot;
+  },
+  &quot;cloud_gpu_monthly_usd&quot;: &quot;11.80&quot;,
+  &quot;cloud_network_volume_monthly_usd&quot;: &quot;1.40&quot;,
+  &quot;cloud_listed_subtotal_usd&quot;: &quot;13.20&quot;,
+  &quot;cloud_total_cost&quot;: null,
+  &quot;prices_are_current_day&quot;: true,
+  &quot;mrl_2026_event_has_passed&quot;: true
+}</pre></details><details><summary>Reproduction</summary><pre>{}</pre></details><h2>Human decisions still needed</h2><p>Students review the final proposal and AI declaration; accept each evaluation item; arrange independent language checks under an anonymous ID; choose the prior research difference; run and freeze the accepted protocol; and record real member contributions and self-evaluation. Supervisor approval and title registration are already user-confirmed. No reader name or separate demonstration materials are included.</p><p class='small'>Generated by scripts/build_evidence.py from repository files. No remote push or submission has been performed.</p></main><script>function filter(s){document.querySelectorAll('article[data-status]').forEach(x=>x.hidden=s!=='ALL'&&x.dataset.status!==s)}</script></html>

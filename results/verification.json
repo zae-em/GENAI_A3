@@ -1,0 +1,40 @@
+{
+  "checked_at": "2026-11-22T13:55:19.576166+00:00",
+  "checks": [
+    {
+      "command": [
+        "python",
+        "-m",
+        "ruff",
+        "check",
+        "app",
+        "eval",
+        "scripts",
+        "tests",
+        "web",
+        "migrations"
+      ],
+      "exit_code": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "--junitxml=runtime/unit-tests.xml"
+      ],
+      "exit_code": 0,
+      "stdout": ".....................................................                    [100%]\n53 passed in 17.32s\n",
+      "stderr": ""
+    }
+  ],
+  "functional_test_cases": 53,
+  "passed": 53,
+  "failed": 0,
+  "skipped": 0,
+  "all_checks_passed": true,
+  "limitation": "Controlled test doubles validate software behavior; these are not real-model accuracy results."
+}

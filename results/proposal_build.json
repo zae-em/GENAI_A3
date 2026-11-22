@@ -1,0 +1,68 @@
+{
+  "built_at": "2026-11-22T13:44:49.900097+00:00",
+  "pages": 8,
+  "within_official_page_range": true,
+  "headings_present": {
+    "1. Title and Team": true,
+    "2. Problem and Motivation": true,
+    "3. Product Overview and Features": true,
+    "4. System Components and Architecture": true,
+    "5. Generative AI Techniques": true,
+    "6. Technical Alternatives": true,
+    "7. Data": true,
+    "8. Evaluation Plan": true,
+    "9. Deployment Plan": true,
+    "10. Funding and Business Model": true,
+    "11. Risks and Responsible AI": true,
+    "12. Work Plan and Team Roles": true,
+    "13. Track-Specific Plan": true
+  },
+  "numbered_sections": 13,
+  "research_references": 12,
+  "tables": 13,
+  "figures": 2,
+  "layout": [
+    {
+      "page": 1,
+      "content_height_pt": 589.1,
+      "scale": 1
+    },
+    {
+      "page": 2,
+      "content_height_pt": 738.8,
+      "scale": 1
+    },
+    {
+      "page": 3,
+      "content_height_pt": 754.8000000000001,
+      "scale": 0.9803921568627451
+    },
+    {
+      "page": 4,
+      "content_height_pt": 528.5999999999999,
+      "scale": 1
+    },
+    {
+      "page": 5,
+      "content_height_pt": 731.1,
+      "scale": 1
+    },
+    {
+      "page": 6,
+      "content_height_pt": 684.0,
+      "scale": 1
+    },
+    {
+      "page": 7,
+      "content_height_pt": 616.1,
+      "scale": 1
+    },
+    {
+      "page": 8,
+      "content_height_pt": 523.0,
+      "scale": 1
+    }
+  ],
+  "sha256": "b8b03ccccd9f2a3f8ad0a84e6c2cf0e7d721c1d425d994b43a08240dde09fc90",
+  "visual_qa": "Required separately after rendering; not certified by this script"
+}

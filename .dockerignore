@@ -1,0 +1,9 @@
+.git
+.venv
+.env
+models
+runtime
+private
+*.log
+__pycache__
+.pytest_cache

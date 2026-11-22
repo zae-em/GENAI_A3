@@ -1,0 +1,18 @@
+STUDENT REVIEW REQUIRED - DO NOT SIGN FOR ANOTHER PERSON
+
+Read the proposal, code, AI assistance declaration and evidence dashboard before submission.
+The ownership plan is a proposed split, not a completed contribution record.
+
+Each member should record the code/data they actually reviewed or implemented and commit
+that work using their own Git identity. Contribution percentages and rubric self-evaluation
+scores must reflect real work and assessment; they are intentionally not prefilled by AI.
+
+For evaluation, review every authored item and key. The independent fluent checker reviews
+Urdu-script and Roman Urdu. Use the review application and an agreed anonymous reviewer ID;
+do not click acceptance merely to unblock scripts. Choose the smallest worthwhile research
+difference before final runs. Freeze accepted data and prompts in Git, then run the commands
+in README. No final test items may be used to revise prompts.
+
+Supervisor approval and title registration were reported by the user. Retain any existing
+approval evidence if the instructor needs it. No invented email, signature or meeting note
+is supplied in this package.

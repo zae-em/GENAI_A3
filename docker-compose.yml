@@ -1,0 +1,35 @@
+x-common: &common
+  build: .
+  env_file: .env
+  environment: &environment
+    YAAD_DATABASE_URL: sqlite:////app/runtime/yaad.db
+    YAAD_MODEL_URL: http://host.docker.internal:11434
+    YAAD_TOKENIZER_PATH: /app/models/qwen/tokenizer
+    YAAD_API_URL: http://backend:8000
+  volumes:
+    - ./runtime:/app/runtime
+    - ./models:/app/models:ro
+    - ./results:/app/results:ro
+  extra_hosts:
+    - host.docker.internal:host-gateway
+services:
+  migrate:
+    <<: *common
+    command: python scripts/init_db.py
+  backend:
+    <<: *common
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports: ["127.0.0.1:8000:8000"]
+  web:
+    <<: *common
+    depends_on: [backend]
+    command: python -m streamlit run web/streamlit_app.py --server.headless true --server.address 0.0.0.0 --server.port 8501 --browser.gatherUsageStats false
+    ports: ["127.0.0.1:8501:8501"]
+  scheduler:
+    <<: *common
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    command: python -m app.scheduler.jobs

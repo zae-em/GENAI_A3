@@ -1,0 +1,149 @@
+{
+  "generated_at": "2026-11-22T13:59:01.104035+00:00",
+  "fully_submission_ready": false,
+  "reason": "Required human acceptance, held-out evaluations and genuine member contributions are incomplete.",
+  "supervisor": "Akhter Jameel",
+  "supervisor_approval": "user-confirmed, no document supplied",
+  "test_item_counts": {},
+  "freeze_file_present": false,
+  "all_final_results_present": false,
+  "protocol_approved_by_students": false,
+  "functional_tests": {
+    "functional_test_cases": 53,
+    "passed": 53,
+    "failed": 0,
+    "all_checks_passed": true
+  },
+  "checklist": [
+    {
+      "id": "S13-01",
+      "requirement": "Proposal has all required sections, tables, diagrams, track, team, research and business plan.",
+      "status": "PENDING",
+      "evidence": [
+        "submission/Yaad_Proposal.pdf",
+        "results/proposal_build.json",
+        "results/proposal_visual_qa.json"
+      ],
+      "limitation": "Student approval of the final proposal is still required; structural and visual checks do not imply student signoff."
+    },
+    {
+      "id": "S13-02",
+      "requirement": "Every cited reference opened; metadata and attributed claims checked.",
+      "status": "PASS",
+      "evidence": [
+        "proposal/references.json"
+      ],
+      "limitation": "Reading scope is recorded. Abstract-based claims are limited accordingly; preprints are identified."
+    },
+    {
+      "id": "S13-03",
+      "requirement": "Real chat, extraction, confirmation, ledger, compaction, guarded approval and scheduled reminder work end to end.",
+      "status": "PENDING",
+      "evidence": [
+        "results/workflow_check.json",
+        "results/web_check.json",
+        "results/notification_integration.json"
+      ],
+      "limitation": "Telegram was replaced by user-approved web/ntfy. Actual local workflow and external setup are separate evidence. Human browser display and scheduled external alert have not been certified."
+    },
+    {
+      "id": "S13-04",
+      "requirement": "Each AI component has at least 50 frozen held-out items with actual checker records.",
+      "status": "PENDING",
+      "evidence": [
+        "results/data_audit.json",
+        "data/protocol.json",
+        "data/annotation_guidelines.md",
+        "web/review_app.py"
+      ],
+      "limitation": "No checked held-out sets or committed freeze exists. Development drafts cannot satisfy this requirement."
+    },
+    {
+      "id": "S13-05",
+      "requirement": "Every reported metric, baseline, interval, latency and cost comes from a committed rerunnable script.",
+      "status": "PARTIAL",
+      "evidence": [
+        "eval/",
+        "scripts/verify.py",
+        "scripts/calculate_costs.py",
+        "results/costs.json",
+        "results/dev_smoke_qwen.json"
+      ],
+      "limitation": "Engineering/development timing and cost estimates are real script outputs. Held-out comparisons and research intervals are not yet available."
+    },
+    {
+      "id": "S13-06",
+      "requirement": "At least ten real failures grouped by cause with planned fixes.",
+      "status": "PENDING",
+      "evidence": [
+        "results/dev_smoke_qwen_initial.json",
+        "results/extraction_diagnostic.json",
+        "results/workflow_check_initial.json",
+        "docs/DEVELOPMENT_FINDINGS.md"
+      ],
+      "limitation": "Actual development failures are retained. Ten distinct held-out failures have not been observed and must not be invented."
+    },
+    {
+      "id": "S13-07",
+      "requirement": "Pilot interval and main-study sample-size calculation reported without a language-difference claim.",
+      "status": "PENDING",
+      "evidence": [
+        "eval/run_pilot.py",
+        "eval/stats.py",
+        "data/protocol.json"
+      ],
+      "limitation": "Pilot labels, final runs and students' prior delta choice are missing. Statistical code is not a research result."
+    },
+    {
+      "id": "S13-08",
+      "requirement": "Dates, counts and permissions are computed by code; resolver and guard tests pass.",
+      "status": "PASS",
+      "evidence": [
+        "app/memory/scope.py",
+        "app/agent/guard.py",
+        "tests/test_scope.py",
+        "tests/test_guard.py",
+        "results/verification.json"
+      ],
+      "limitation": "The model copies time phrases; Python resolves validity, token counts, ownership and execution constraints."
+    },
+    {
+      "id": "S13-09",
+      "requirement": "README setup works on a clean machine and pytest passes.",
+      "status": "PARTIAL",
+      "evidence": [
+        "README.md",
+        "requirements.lock",
+        "results/reproduction_check.json",
+        "results/verification.json"
+      ],
+      "limitation": "A fresh virtual environment on the same laptop is tested where possible; this is not an independent clean-machine or Docker certification."
+    },
+    {
+      "id": "S13-10",
+      "requirement": "Every member has meaningful genuine commits; AI assistance declaration written.",
+      "status": "PARTIAL",
+      "evidence": [
+        "declarations/AI_TOOLS.md",
+        "submission/Student_Review.txt"
+      ],
+      "limitation": "AI declaration is drafted. Codex commits are attributed to Codex; genuine student work/review commits and confirmation remain outstanding."
+    },
+    {
+      "id": "S13-11",
+      "requirement": "No paid use, model/data download, remote push, external send or submission without explicit approval.",
+      "status": "PASS",
+      "evidence": [
+        "docs/authorizations.json",
+        "results/model_downloads.json",
+        "results/notification_integration.json"
+      ],
+      "limitation": "Both model/tokenizer downloads and one generic setup message were explicitly approved. No paid resources, new accounts, push or submission were performed."
+    }
+  ],
+  "checklist_status_counts": {
+    "PASS": 3,
+    "PARTIAL": 3,
+    "PENDING": 5
+  }
+}

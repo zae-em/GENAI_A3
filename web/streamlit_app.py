@@ -1,0 +1,193 @@
+import os
+from pathlib import Path
+
+import httpx
+import pandas as pd
+import streamlit as st
+from dotenv import load_dotenv
+
+ROOT = Path(__file__).resolve().parents[1]
+load_dotenv(ROOT / ".env")
+st.set_page_config(page_title="Yaad · Your instructions, remembered", page_icon="✦", layout="wide")
+st.markdown("""<style>
+.stApp {background:#f7faf9;color:#162f2a} h1,h2,h3 {color:#163f36}
+[data-testid="stSidebar"] {background:#e9f1ed} .block-container {max-width:1140px;padding-top:2.5rem}
+[data-testid="stMetric"] {background:white;padding:1rem;border-radius:14px;border:1px solid #dbe6df}
+.eyebrow {font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#53766b}
+.brand {font-size:40px;font-weight:750;letter-spacing:-2px;color:#164d3e}
+</style>""", unsafe_allow_html=True)
+
+API = os.getenv("YAAD_API_URL", "http://127.0.0.1:8000")
+KEY = os.getenv("YAAD_API_KEY", "")
+user_id = os.getenv("YAAD_WEB_USER", "demo")
+
+def request(method, path, body=None, admin=False):
+    headers = {"X-API-Key": KEY, "X-User-ID": user_id}
+    if admin:
+        headers["X-Admin-Key"] = os.getenv("YAAD_ADMIN_KEY", "")
+    try:
+        response = httpx.request(method, API+path, json=body, headers=headers, timeout=1200)
+        if response.status_code >= 400:
+            st.error(response.json().get("detail", "The request could not be completed"))
+            return None
+        return response.json()
+    except httpx.HTTPError:
+        st.error("Yaad cannot reach its local service. Start the backend and try again.")
+        return None
+
+with st.sidebar:
+    st.markdown('<div class="brand">yaad<span style="color:#d79849">.</span></div>', unsafe_allow_html=True)
+    st.caption("Your instructions, remembered.")
+    st.divider()
+    page = st.radio("Workspace", ["Chat", "My instructions", "Draft approvals", "Reminders", "Evaluation", "Call log"],
+                    label_visibility="collapsed")
+    st.divider()
+    st.caption("English · اردو · Roman Urdu")
+    st.caption("Runs locally. Email drafts stay with you.")
+
+def instruction_card(item):
+    with st.container(border=True):
+        st.markdown(f"**{item['action']} · {item['target']}**")
+        st.write(item["source_text"])
+        st.caption(f"{item['status'].upper()} · {item['valid_from']} → {item['valid_until'] or 'until revoked'}")
+        if item["status"] == "pending":
+            left, right = st.columns(2)
+            if left.button("Confirm instruction", key=f"confirm-{item['id']}", use_container_width=True):
+                if request("POST", f"/instructions/{item['id']}/decision", {"decision": "confirm"}):
+                    st.rerun()
+            if right.button("Cancel", key=f"cancel-{item['id']}", use_container_width=True):
+                if request("POST", f"/instructions/{item['id']}/decision", {"decision": "cancel"}):
+                    st.rerun()
+            st.caption("To correct the wording, cancel and send the corrected instruction in chat.")
+        elif item["status"] != "deleted":
+            if st.button("Delete instruction", key=f"delete-{item['id']}"):
+                if request("DELETE", f"/instructions/{item['id']}"):
+                    st.rerun()
+
+if page == "Chat":
+    st.markdown('<div class="eyebrow">A little less repetition</div>', unsafe_allow_html=True)
+    st.title("What should I remember?")
+    st.write("Set a rule, plan a reminder, or prepare a draft. You can always see what Yaad remembers.")
+    language = st.selectbox("Conversation language", ["Roman Urdu", "English", "اردو"], label_visibility="collapsed")
+    health = request("GET", "/health")
+    if health and not health["model_assets_ready"]:
+        st.info("The local model is being prepared. Chat will be available after its approved download completes.")
+    messages = request("GET", "/messages") or []
+    if not messages:
+        st.caption('Try: “Sirf aaj ke liye manager ko CC mat karna.”')
+    for msg in messages:
+        with st.chat_message(msg["role"]):
+            st.write(msg["text"])
+    pending = [x for x in (request("GET", "/instructions") or []) if x["status"] == "pending"]
+    for item in pending:
+        instruction_card(item)
+    if text := st.chat_input("Write in English, Urdu or Roman Urdu…"):
+        with st.spinner("Yaad is reading your message…"):
+            result = request("POST", "/chat", {"text": text, "language": {"English": "en", "اردو": "ur", "Roman Urdu": "ru"}[language]})
+        if result:
+            st.rerun()
+elif page == "My instructions":
+    st.title("My instructions")
+    st.write("A visible record of your rules, their source and how long they apply.")
+    items = request("GET", "/instructions") or []
+    if not items:
+        st.info("Your confirmed instructions will appear here.")
+    else:
+        a, b, c = st.columns(3)
+        a.metric("Active", sum(x["status"] == "active" for x in items))
+        b.metric("Awaiting confirmation", sum(x["status"] == "pending" for x in items))
+        c.metric("Expired", sum(x["status"] == "expired" for x in items))
+        selected = st.multiselect("Show status", sorted({x["status"] for x in items}),
+                                 default=[x for x in ["active", "pending", "scheduled", "expired"] if any(i["status"] == x for i in items)])
+        for item in reversed(items):
+            if item["status"] in selected:
+                instruction_card(item)
+elif page == "Draft approvals":
+    st.title("A final look, then your decision")
+    st.write("Review recipients and wording. Approval stores the draft; email sending is future work.")
+    items = request("GET", "/approvals") or []
+    if not items:
+        st.info("Ask Yaad to draft an email and it will appear here.")
+    for item in items:
+        with st.container(border=True):
+            draft = item["arguments_json"]
+            st.subheader(draft["subject"])
+            st.caption(f"TO {', '.join(draft['to'])} · CC {', '.join(draft['cc']) or 'none'}")
+            st.write(draft["body"])
+            for reason in item["guard_result"].get("reasons", []):
+                st.info(reason)
+            st.caption(item["approval_status"].replace("_", " ").upper())
+            if item["approval_status"] == "pending":
+                a, b = st.columns(2)
+                for column, decision, label in [(a, "approve", "Approve draft"), (b, "reject", "Reject")]:
+                    if column.button(label, key=f"{decision}-{item['id']}", use_container_width=True):
+                        if request("POST", f"/approvals/{item['id']}", {"decision": decision}):
+                            st.rerun()
+elif page == "Reminders":
+    st.title("A nudge at the right time")
+    st.write("Create reminders through chat. Read their full text here and receive a gentle alert in your browser inbox.")
+    prefs = request("GET", "/notifications")
+    if prefs:
+        with st.container(border=True):
+            st.subheader("Browser reminder alerts")
+            if prefs["enabled"]:
+                st.success("Browser alerts are enabled for new reminders.")
+                st.link_button("Open reminder inbox", prefs["subscribe_url"], use_container_width=True)
+                st.caption("On the inbox page, click Subscribe if asked. Keep that tab open for the demo. Browser popup permission is optional; messages also appear in the inbox.")
+                left, right = st.columns(2)
+                if left.button("Send setup test", use_container_width=True):
+                    with st.spinner("Checking the external inbox…"):
+                        result = request("POST", "/notifications/test", {"send_generic_test": True})
+                    if result:
+                        if result["read_back_verified"]:
+                            st.success("The setup message reached your external inbox. Open it to see the message.")
+                        else:
+                            st.warning("The service accepted the message, but inbox read-back is not confirmed.")
+                if right.button("Turn off browser alerts", use_container_width=True):
+                    if request("POST", "/notifications", {"enabled": False}):
+                        st.rerun()
+            else:
+                st.write("No signup, bot or API key needed. ntfy will show a generic alert; the reminder text stays in Yaad.")
+                consent = st.checkbox("Allow generic alerts through ntfy. I understand that anyone with the inbox address can read or post there.")
+                if st.button("Enable browser alerts", disabled=not consent, use_container_width=True):
+                    if request("POST", "/notifications", {"enabled": True, "accept_public_topic": True}):
+                        st.rerun()
+    items = request("GET", "/reminders") or []
+    if items:
+        st.dataframe(pd.DataFrame(items)[["text", "due_at", "status", "notification_status"]], hide_index=True, use_container_width=True)
+    else:
+        st.info("No reminders yet. Try asking for one in a few minutes.")
+elif page == "Evaluation":
+    st.title("Evidence, not guesses")
+    st.write("Results appear only after their scripts run. Final evaluation requires checked, frozen test sets.")
+    results = request("GET", "/admin/results", admin=True) or {}
+    if not results:
+        st.info("No evaluation results have been generated yet.")
+    for name, result in results.items():
+        with st.expander(name, expanded=True):
+            if isinstance(result, dict) and result.get("status") == "blocked":
+                st.warning(result.get("reason", "Human review is pending"))
+            st.json(result)
+else:
+    st.title("Call log")
+    st.caption("Model and tool calls for this user, with measured latency and validation outcomes.")
+    logs = request("GET", "/logs") or {}
+    for name, items in logs.items():
+        st.subheader(name.replace("_", " ").title())
+        if items:
+            st.dataframe(pd.DataFrame(items), hide_index=True, use_container_width=True)
+        else:
+            st.caption("No calls recorded.")
+
+with st.sidebar.expander("Demo controls"):
+    st.caption("For rehearsals only. The demo clock is disabled unless explicitly enabled in local configuration.")
+    moment = st.text_input("Clock override (ISO date/time with offset)", placeholder="YYYY-MM-DDTHH:MM:SS+05:00")
+    if st.button("Set demo clock"):
+        request("POST", "/admin/clock", {"now": moment}, admin=True)
+    if st.button("Restore real clock"):
+        request("POST", "/admin/clock", {"now": None}, admin=True)
+    if st.button("Compact older chat"):
+        with st.spinner("Compacting…"):
+            result = request("POST", "/compact")
+        if result:
+            st.success("Compaction checked. Active instructions remain in the ledger.")
