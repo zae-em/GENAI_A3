@@ -15,7 +15,7 @@ def main():
     parser.add_argument("--model", choices=["qwen", "alif"], default="qwen")
     args = parser.parse_args()
     settings, sessions, clock, client = runtime()
-    settings.model = f"yaad-{args.model}"
+    settings.model = f"anchor-{args.model}"
     settings.tokenizer_path = str(ROOT / "models" / args.model / "tokenizer")
     if args.model == "alif":
         settings.prompt_format, settings.tool_mode = "plain_roles", "json"

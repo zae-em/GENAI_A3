@@ -1,0 +1,10 @@
+{
+  "source": "Pakistan Bureau of Statistics, Economic Census 2023, Table 1",
+  "url": "https://www.pbs.gov.pk/sites/default/files/ec/tables/Table_1.pdf",
+  "source_checked_on": "2026-11-28",
+  "category": "Professional, scientific and technical activities",
+  "psic_codes": "69-75",
+  "establishments": 31641,
+  "unit": "establishments, not individual people",
+  "interpretation": "Contextual upper-bound proxy for a professional-team segment; includes firms outside the initial target. Language use, team size, software adoption and willingness to pay are not measured. This is not a paying-customer estimate."
+}

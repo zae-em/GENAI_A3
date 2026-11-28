@@ -6,11 +6,11 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 ROOT = Path(__file__).resolve().parents[2]
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=ROOT / ".env", extra="ignore", env_prefix="YAAD_")
-    database_url: str = f"sqlite:///{(ROOT / 'runtime' / 'yaad.db').as_posix()}"
+    model_config = SettingsConfigDict(env_file=ROOT / ".env", extra="ignore", env_prefix="ANCHOR_")
+    database_url: str = f"sqlite:///{(ROOT / 'runtime' / 'anchor.db').as_posix()}"
     runtime: str = "ollama"
     model_url: str = "http://127.0.0.1:11434"
-    model: str = "yaad-qwen"
+    model: str = "anchor-qwen"
     tokenizer_path: str = str(ROOT / "models" / "qwen" / "tokenizer")
     quantization: str = "Q4_K_M"
     context_window: int = 8192

@@ -4,6 +4,7 @@ import json
 import math
 from collections import defaultdict
 
+from app.review.records import same_source
 from eval.common import ROOT, check_reviews, git, read_jsonl, sha
 
 
@@ -45,11 +46,16 @@ def main():
             labelled = [r for r in independent if r.get("item_id") == item["id"] and r.get("reader") == protocol["independent_reader"]]
             if not labelled:
                 errors.append(f"{item['id']}: original independent double labels missing")
+            elif labelled[-1].get("item_sha256") and not same_source(labelled[-1], item):
+                errors.append(f"{item['id']}: original double labels refer to a changed item")
             elif labelled[-1].get("student_labels") != labelled[-1].get("reader_labels") and not labelled[-1].get("resolution"):
                 errors.append(f"{item['id']}: original label disagreement must be resolved and logged")
     if errors:
         raise SystemExit("Freeze refused:\n" + "\n".join(errors))
     protected = files + [protocol_path, record_path, double_path] + list((ROOT / "app" / "llm" / "prompts").glob("*.md"))
+    blind_path = ROOT / "data/blind_labels.jsonl"
+    if blind_path.exists():
+        protected.append(blind_path)
     # Match .gitattributes before hashing; canonical review hashes concern item content,
     # while freeze hashes must match the exact committed UTF-8/LF bytes on Windows too.
     for path in protected:

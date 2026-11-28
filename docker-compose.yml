@@ -2,10 +2,10 @@ x-common: &common
   build: .
   env_file: .env
   environment: &environment
-    YAAD_DATABASE_URL: sqlite:////app/runtime/yaad.db
-    YAAD_MODEL_URL: http://host.docker.internal:11434
-    YAAD_TOKENIZER_PATH: /app/models/qwen/tokenizer
-    YAAD_API_URL: http://backend:8000
+    ANCHOR_DATABASE_URL: sqlite:////app/runtime/anchor.db
+    ANCHOR_MODEL_URL: http://host.docker.internal:11434
+    ANCHOR_TOKENIZER_PATH: /app/models/qwen/tokenizer
+    ANCHOR_API_URL: http://backend:8000
   volumes:
     - ./runtime:/app/runtime
     - ./models:/app/models:ro

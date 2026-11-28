@@ -20,3 +20,17 @@ and rubric take precedence over the custom implementation specification.
 
 These decisions do not replace labelled test sets, actual results, genuine member work or the
 official assessment requirements. The evidence checklist states the remaining gaps.
+
+## Re-supplied PDFs and English rename
+
+The three copies supplied on 28 November were read and compared with the earlier files.
+Each has the same SHA-256 as its earlier copy: there are no additions or changes in those files.
+The rerunnable comparison and full source hashes are in results/revised_pdf_audit.json.
+The R&D sample still has a contradictory Pure Product sentence in its first section; the
+official brief and the chosen R&D Product declaration govern this project.
+
+The user requested an English name. Anchor replaces the previous branding in the product,
+proposal and package. Historical measured outputs are retained truthfully rather than rewritten.
+Existing notification routes remain compatible; private data and keys stay outside the archive.
+No review records existed when the user was asked. The three human review forms were prepared
+so students and an independent fluent checker can provide actual judgments.

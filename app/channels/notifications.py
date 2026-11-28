@@ -12,10 +12,11 @@ from sqlalchemy import select
 from app.models.tables import NotificationSubscription
 
 BASE_URL = "https://ntfy.sh"
-REMINDER_MESSAGE = "Your Yaad reminder is due. Open your local Yaad app to read it."
-TEST_MESSAGE = "Yaad setup test: browser reminder integration is connected."
+REMINDER_MESSAGE = "Your Anchor reminder is due. Open your local Anchor app to read it."
+TEST_MESSAGE = "Anchor setup test: browser reminder integration is connected."
 CONSENT_VERSION = "generic_public_notifications_v1"
-TOPIC_PATTERN = re.compile(r"yaad-[A-Za-z0-9_-]{32}\Z")
+# Previously consented inboxes keep their opaque routing address after the product rename.
+TOPIC_PATTERN = re.compile(r"(?:anchor|yaad)-[A-Za-z0-9_-]{32}\Z")
 
 class NotificationUnavailable(RuntimeError):
     pass
@@ -27,7 +28,7 @@ class Receipt:
 
 def new_topic():
     # A local random routing identifier, not a registered account, reserved topic or API token.
-    return "yaad-" + secrets.token_urlsafe(24)
+    return "anchor-" + secrets.token_urlsafe(24)
 
 def subscription(session, user_id):
     return session.scalar(select(NotificationSubscription).where(NotificationSubscription.user_id == user_id))
@@ -73,7 +74,7 @@ class NtfyClient:
             # No retries: an uncertain network outcome must not cause duplicate external alerts.
             with httpx.Client(timeout=20, transport=self.transport, follow_redirects=False) as client:
                 response = client.post(f"{BASE_URL}/{topic}", content=message.encode("utf-8"), headers={
-                    "Content-Type": "text/plain; charset=utf-8", "Title": "Yaad reminder",
+                    "Content-Type": "text/plain; charset=utf-8", "Title": "Anchor reminder",
                     "Tags": "alarm_clock"})
                 response.raise_for_status()
                 body = response.json()

@@ -3,9 +3,9 @@
 
 def pages(costs, references):
     cloud = costs["price_inputs"]["optional_cloud_scenario"]
-    return [
+    result = [
         [
-            ("title", "Yaad", "A visible instruction ledger for multilingual assistants"),
+            ("title", "Anchor", "A visible instruction ledger for multilingual assistants"),
             ("p", "<b>Track: R&amp;D Product</b><br/>AI-4009 Generative AI - Assignment 3<br/>National University of Computer and Emerging Sciences (FAST-NUCES)"),
             ("h", "1. Title and Team"),
             ("table", "Project summary", ["Item", "Details"], [
@@ -19,9 +19,9 @@ def pages(costs, references):
             ("p", "A long assistant conversation is often shortened into a summary. A temporary rule can disappear or become permanent. For example, 'Sirf aaj ke liye manager ko CC mat karna' means not to CC the manager today; carrying it into tomorrow is also wrong. Users need to see what the assistant remembers, correct it and know when it expires."),
             ("p", "The target users are freelancers and small teams coordinating work in English, Urdu or Roman Urdu. They can repeat instructions manually, but this adds effort and hides inconsistent memory. AI is useful for understanding varied natural-language rules and drafting text. Exact time boundaries and permission decisions belong in code."),
             ("table", "Existing approaches and the proposed distinction", ["Approach", "What it contributes / remaining question"], [
-                ["ChatGPT memory [P1]", "Documented preference memory and review/correction/removal controls. Yaad studies explicit time scope and post-compaction actions in matched languages; no claim is made about undocumented internals."],
+                ["ChatGPT memory [P1]", "Documented preference memory and review/correction/removal controls. Anchor studies explicit time scope and post-compaction actions in matched languages; no claim is made about undocumented internals."],
                 ["Compaction research [1-4,8]", "Constraint retention, inspectability and false authority motivate a separate ledger with source text and confirmation."],
-                ["Multilingual / memory work [5,9,10]", "Provides relevant evaluation ideas. Their existence does not establish Yaad's performance in Urdu or Roman Urdu."],
+                ["Multilingual / memory work [5,9,10]", "Provides relevant evaluation ideas. Their existence does not establish Anchor's performance in Urdu or Roman Urdu."],
             ], [130, 375]),
             ("h", "3. Product Overview and Features"),
             ("p", "An end user chats, checks instructions and approves email drafts. A local administrator reviews evaluation evidence and call logs. Table 3 defines the full product scope so that Assignment 3 implementation is judged against a concrete boundary."),
@@ -73,23 +73,25 @@ def pages(costs, references):
             ("p", "Planned held-out sets: 90 extractor examples, 60 agent requests and 20 matched memory scenarios in three languages, with nine probes per version. Each implemented AI component must have at least 50 checked examples. Current development drafts are not accepted test labels. Hashes, prompts and protocol are committed before final runs; no test item is used for prompt revision."),
             ("h", "8. Evaluation Plan"),
             ("p", "Extraction: instruction F1, exact fields and date-scope accuracy against E0/E1. Agent: tool/argument accuracy, pre-guard and post-guard correctness against A0. Memory: action probes before/after expiry, correction and revocation against M0/M1. Secondary measures cover omission, scope inflation, stale values and unsafe actions. Report all parse/runtime failures, grouped error examples, per-language latency and token use; scripts compute every result. Section 13 specifies the pilot statistics."),
+            ("p", "System measures include median and 95th-percentile latency, cost per request, tool success, request failure and clarification/fallback rates. To measure user benefit, compare the same fictional coordination tasks completed manually and with Anchor: elapsed time, repeated instructions, corrections and correctly completed actions. Retain task-level logs and human ratings; no time saving or usability benefit is claimed before that study."),
             ("h", "9. Deployment Plan"),
             ("p", "Start locally from README with a Python virtual environment, migrations, Ollama and separate backend/web/scheduler processes. Model files and private keys are excluded from Git and the ZIP; approved download scripts record official revisions and hashes. Docker Compose is an alternative deployment path, pending a successful Docker run. A later hosted pilot would add TLS, managed secrets, PostgreSQL, authentication and backups before real user data."),
         ],
         [
             ("h", "10. Funding and Business Model"),
-            ("p", "Yaad's initial customer is a small team or freelancer who needs language-flexible task coordination and visible temporary rules. This is a proposed customer segment, not a measured user count or market-share claim. Discovery should test whether avoiding repeated instructions and reviewing actions saves enough effort to justify paying."),
+            ("p", "Anchor targets freelancers and small professional teams needing language-flexible coordination and visible temporary rules. As a contextual market proxy, Pakistan's Economic Census 2023 reports " + costs["market_establishments_formatted"] + " professional, scientific and technical establishments [M1]. This includes firms outside the initial target; it is not a count of individual users or paying customers. Language use, team size and willingness to pay still require discovery."),
             ("p", "The MVP is local chat, visible confirmed instructions, timed reminders and guarded email drafts. A future paid team subscription could support shared administration and managed private hosting; a free local edition could support adoption. No selling price, conversion rate or revenue forecast is asserted without customer evidence. Interviews and a consented pilot should test usefulness, retention and willingness to pay before setting a price."),
             ("table", "Operating cost: local pilot and optional cloud scenario", ["Item", "Planning input", "Monthly amount (USD)"], [
                 ["Local model API / hosting", "Owned laptop; no paid model API", "0 incremental subscription fees"],
                 ["Local SQLite / logs", "Existing disk and local monitoring", "0 incremental subscription fees"],
+                ["External notifications [C3]", "ntfy public free tier; no paid plan", costs["price_inputs"]["ntfy_public_tier_monthly_usd"]],
                 ["Domain", "Localhost pilot; no purchase", "Not applicable"],
                 ["Optional A40 compute [C1]", f"{cloud['gpu_hours_per_month_assumption']} GPU hours x ${cloud['gpu_usd_per_hour']}/hour", costs["cloud_gpu_monthly_usd"]],
                 ["Optional network volume [C2]", f"{cloud['network_volume_gb_assumption']} GB x ${cloud['network_volume_usd_per_gb_month']}/GB/month", costs["cloud_network_volume_monthly_usd"]],
                 ["Cloud listed subtotal", "Compute plus network volume only", costs["cloud_listed_subtotal_usd"]],
             ], [153, 221, 131]),
             ("p", "The optional cloud quantities are explicit assumptions, not usage measurements. Prices were checked on " + costs["price_inputs"]["prices_checked_on"] + ". This subtotal excludes container disk, tax, backups, idle resources, domain, internet, electricity and hardware depreciation. Total economic cost is therefore unknown. No cloud resources have been purchased. The repository script calculate_costs.py reproduces Table 7."),
-            ("table", "Researched support options and application fit", ["Programme", "Eligibility / process", "Yaad's current position"], [
+            ("table", "Researched support options and application fit", ["Programme", "Eligibility / process", "Anchor's current position"], [
                 ["Google for Startups Cloud Program [F1]", "Start tier expects a recent startup, working MVP, business model and venture plans. Apply with a billing ID, matching business email and active website. Education institutions are excluded.", "Potential future cloud credits, not a cash award. Student-group eligibility is not established; no application or billing account created."],
                 ["Microsoft for Startups [F2]", "Private for-profit software-product company; eligible geography, funding stage and prior-credit limits apply. Application needs account/identity, business and payment details; investor route needs a referral.", "Potential future Azure credits. Institutional coursework alone does not establish eligibility. Card-backed usage can incur charges; enrollment requires permission."],
             ], [133, 211, 161]),
@@ -139,7 +141,7 @@ def pages(costs, references):
         ],
         [
             ("kicker", "13. TRACK-SPECIFIC PLAN / CONTINUED"),
-            ("p", "<b>Related work and gap.</b> Separate side-constraint extraction [1], controlled compaction comparisons [2], transparent memory [3] and unsupported summary policy [4] motivate a ledger with inspectable provenance. Role-aware memory [5] motivates distinct instruction and episodic stores. Cross-lingual compression controls [6] motivate matched content and token budgets. Compaction-friendly benchmarks [7] motivate explicit rule probes beyond task success; authorization laundering [8] motivates code-owned permissions. Multi-IF [9] supports multi-turn multilingual testing, LongMemEval [10] supports update/temporal probes, and position effects [11] require fixed placement. Alif [12] supplies a relevant Urdu-English alternative. These sources do not establish equivalence in Yaad's three language conditions; that is the proposed empirical question."),
+            ("p", "<b>Related work and gap.</b> Separate side-constraint extraction [1], controlled compaction comparisons [2], transparent memory [3] and unsupported summary policy [4] motivate a ledger with inspectable provenance. Role-aware memory [5] motivates distinct instruction and episodic stores. Cross-lingual compression controls [6] motivate matched content and token budgets. Compaction-friendly benchmarks [7] motivate explicit rule probes beyond task success; authorization laundering [8] motivates code-owned permissions. Multi-IF [9] supports multi-turn multilingual testing, LongMemEval [10] supports update/temporal probes, and position effects [11] require fixed placement. Alif [12] supplies a relevant Urdu-English alternative. These sources do not establish equivalence in Anchor's three language conditions; that is the proposed empirical question."),
             ("p", "<b>Design.</b> First compare both candidate models on five authored development scenarios, each in all three languages, with full history. The protocol uses an 85% per-language development gate (a project choice, not a standard). If neither passes, inspect comprehension/probe failures and consult students/supervisor before authoring remaining scenarios. Select the higher mean among models passing every language. No winner is claimed from a smoke test."),
             ("p", "Qwen uses its official chat template and native tools. The inspected Alif artifacts provide completion only and no chat template, so its candidate configuration uses explicit project-authored role labels, raw completion and JSON planning. The official tokenizer still counts tokens. This formatting difference is reported as a comparison limitation, not hidden as equivalent native chat support."),
             ("p", "The planned pilot uses 20 independent scenarios, six logical instruction items and nine action probes per language version. Corrected utterances can refer to the same logical item. M0 retains full history; M1 uses only summary; M2 shares the memory budget between summary and active ledger. Compaction point, recent four turns, memory position and total budget are matched. Tune the initial 1,024-token budget only on development data so M1 is not merely truncated; report caps and context overflow."),
@@ -162,3 +164,9 @@ def pages(costs, references):
             ("p", "<b>Reproducibility.</b> scripts/build_proposal.py creates this PDF and the editable HTML from proposal/content.py, the bibliography and script-generated costs. Evaluation runners, model revisions, raw development smoke output, test reports and the honest readiness checklist accompany the source. No held-out accuracy, research interval, human signoff, funding award or individual contribution is asserted without evidence."),
         ],
     ]
+    # Continue the evaluation/deployment discussion on the business page to keep body text legible.
+    continuation = next(i for i, b in enumerate(result[2]) if b[0] == "p" and b[1].startswith("System measures"))
+    tail = result[2][continuation:]
+    result[2] = result[2][:continuation]
+    result[3] = [("kicker", "8. EVALUATION PLAN / CONTINUED"), *tail, *result[3]]
+    return result

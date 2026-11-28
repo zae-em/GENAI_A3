@@ -23,7 +23,10 @@ def main():
     files = [name for name in files if name]
     prohibited = {".env", ".git", ".venv", ".verify-venv", "models", "runtime", "private", "dist", "output"}
     secrets = [v for k, v in dotenv_values(ROOT / ".env").items() if k.endswith("KEY") and v and len(v) >= 12]
-    database = ROOT / "runtime/yaad.db"
+    review_links = ROOT / "private/review_links.json"
+    if review_links.exists():
+        secrets.append(json.loads(review_links.read_text(encoding="utf-8"))["access_key"])
+    database = ROOT / "runtime/anchor.db"
     if database.is_file():
         with sqlite3.connect(f"file:{database.as_posix()}?mode=ro", uri=True) as con:
             secrets.extend(row[0] for row in con.execute("select topic from notification_subscriptions"))
@@ -46,8 +49,8 @@ def main():
                 "repository": git("remote", "get-url", "origin"), "readiness": "See results/readiness.json; human acceptance remains required",
                 "tracked_files": entries, "bundle_sha256": hashlib.sha256(bundle.read_bytes()).hexdigest(),
                 "excluded": sorted(prohibited), "remote_push_performed": False}
-    archive = dist / "Yaad_Assignment3_Submission.zip"
-    prefix = "Yaad_Assignment3/"
+    archive = dist / "Anchor_Assignment3_Submission.zip"
+    prefix = "Anchor_Assignment3/"
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
         for entry in entries:
             z.write(ROOT / entry["path"], prefix+entry["path"])
@@ -59,7 +62,7 @@ def main():
             assert hashlib.sha256(z.read(prefix+entry["path"])).hexdigest() == entry["sha256"]
         assert hashlib.sha256(z.read(prefix+"repository.bundle")).hexdigest() == manifest["bundle_sha256"]
     checksum = hashlib.sha256(archive.read_bytes()).hexdigest()
-    (dist / "Yaad_Assignment3_Submission.sha256").write_text(checksum+"  "+archive.name+"\n", encoding="ascii")
+    (dist / "Anchor_Assignment3_Submission.sha256").write_text(checksum+"  "+archive.name+"\n", encoding="ascii")
     result = {"archive": str(archive), "bytes": archive.stat().st_size, "sha256": checksum,
               "tracked_file_count": len(entries), "git_head": manifest["git_head"], "zip_crc_and_all_hashes_verified": True,
               "local_secret_scan_passed": True, "git_bundle_verified": True, "fully_submission_ready": False}

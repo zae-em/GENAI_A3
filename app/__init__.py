@@ -1,1 +1,1 @@
-"""Yaad product implementation."""
+"""Anchor product implementation."""

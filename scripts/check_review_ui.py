@@ -1,0 +1,42 @@
+"""Render all review modes without pressing any label, correction or acceptance button."""
+import hashlib
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+from streamlit.testing.v1 import AppTest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def main():
+    paths = [ROOT / "data" / name for name in ["reviews.jsonl", "blind_labels.jsonl", "double_labels.jsonl"]]
+    before = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None for p in paths}
+    access = ROOT / "private/review_links.json"
+    key = json.loads(access.read_text())["access_key"] if access.exists() else None
+    modes = []
+    for mode in ["student", "language", "blind"]:
+        app = AppTest.from_file(str(ROOT / "web/review_app.py"))
+        app.query_params["review"] = mode
+        if key:
+            app.query_params["key"] = key
+        app.run()
+        assert not app.exception, [entry.message for entry in app.exception]
+        expected = {"student": "Student Data Review", "language": "Urdu / Roman Urdu Review", "blind": "Independent Labels"}[mode]
+        assert any(t.value == expected for t in app.title)
+        modes.append({"mode": mode, "renders": True, "acceptance_buttons_clicked": False})
+    after = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None for p in paths}
+    if key:
+        locked = AppTest.from_file(str(ROOT / "web/review_app.py")).run()
+        assert any(t.value == "Anchor review access" for t in locked.title)
+        assert not locked.selectbox and not locked.text_area
+    # A human can legitimately save reviews concurrently. This check itself never mutates them.
+    report = {"checked_at": datetime.now(timezone.utc).isoformat(), "modes": modes,
+              "human_records_unchanged_during_check": before == after,
+              "review_records_written_by_this_check": False, "method": "Streamlit AppTest, render only"}
+    (ROOT / "results/review_ui_check.json").write_text(json.dumps(report, indent=2)+"\n", encoding="utf-8", newline="\n")
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    main()

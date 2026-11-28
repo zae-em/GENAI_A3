@@ -41,7 +41,7 @@ def demo_clock():
 def test_publisher_uses_fixed_host_and_generic_payload_only():
     calls = []
     notifier = NtfyClient(transport_with_log(calls))
-    topic = "yaad-" + "a"*32
+    topic = "anchor-" + "a"*32
     receipt = notifier.publish(topic, test=True)
     assert notifier.read_back(topic, receipt, test=True)
     assert str(calls[0].url) == BASE_URL + "/" + topic
@@ -57,8 +57,8 @@ def test_network_failure_is_sanitized_and_never_automatically_retried():
         calls.append(request)
         raise httpx.ReadTimeout("Uncertain network outcome", request=request)
     with pytest.raises(NotificationUnavailable) as exc:
-        NtfyClient(httpx.MockTransport(fail)).publish("yaad-" + "b"*32)
-    assert "yaad-" not in str(exc.value)
+        NtfyClient(httpx.MockTransport(fail)).publish("anchor-" + "b"*32)
+    assert "anchor-" not in str(exc.value)
     assert len(calls) == 1
 
 def test_preferences_require_consent_and_isolate_user_inboxes(tmp_path):

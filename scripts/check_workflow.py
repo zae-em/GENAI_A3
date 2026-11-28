@@ -29,9 +29,9 @@ def main():
     port = 8011
     key, admin = secrets.token_urlsafe(32), secrets.token_urlsafe(32)
     env = os.environ.copy()
-    env.update(YAAD_DATABASE_URL=url, YAAD_API_KEY=key, YAAD_ADMIN_KEY=admin,
-               YAAD_ALLOWED_WEB_USERS="workflow", YAAD_WEB_USER="workflow",
-               YAAD_API_URL=f"http://127.0.0.1:{port}", YAAD_COMPACT_THRESHOLD="100000")
+    env.update(ANCHOR_DATABASE_URL=url, ANCHOR_API_KEY=key, ANCHOR_ADMIN_KEY=admin,
+               ANCHOR_ALLOWED_WEB_USERS="workflow", ANCHOR_WEB_USER="workflow",
+               ANCHOR_API_URL=f"http://127.0.0.1:{port}", ANCHOR_COMPACT_THRESHOLD="100000")
     checks, errors = [], []
     report = {"checked_at": datetime.now(timezone.utc).isoformat(), "real_model": True,
               "frontend_method": "Official Streamlit AppTest, not native browser display",
@@ -42,9 +42,9 @@ def main():
     child = subprocess.Popen([sys.executable, "-m", "uvicorn", "app.api.main:app", "--host", "127.0.0.1", "--port", str(port)],
                              env=env, stdout=log, stderr=log, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     scheduler = None
-    previous = {name: os.environ.get(name) for name in env if name.startswith("YAAD_")}
+    previous = {name: os.environ.get(name) for name in env if name.startswith("ANCHOR_")}
     try:
-        with httpx.Client(base_url=env["YAAD_API_URL"], headers={"X-API-Key": key, "X-User-ID": "workflow"}, timeout=1000) as api:
+        with httpx.Client(base_url=env["ANCHOR_API_URL"], headers={"X-API-Key": key, "X-User-ID": "workflow"}, timeout=1000) as api:
             for _ in range(60):
                 try:
                     if api.get("/health").status_code == 200:
@@ -54,7 +54,7 @@ def main():
                 time.sleep(.25)
             else:
                 raise RuntimeError("Isolated backend did not start")
-            os.environ.update({k: v for k, v in env.items() if k.startswith("YAAD_")})
+            os.environ.update({k: v for k, v in env.items() if k.startswith("ANCHOR_")})
             ui = AppTest.from_file(str(ROOT / "web/streamlit_app.py"), default_timeout=1000).run()
             assert not ui.exception
             ui.chat_input[0].set_value("Sirf aaj ke liye manager ko CC mat karna.").run()

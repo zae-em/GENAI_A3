@@ -26,9 +26,9 @@ def main():
         modelfile = ROOT / "runtime" / f"{key}.Modelfile"
         modelfile.write_text(f'FROM "{weight.as_posix()}"\nPARAMETER num_ctx 8192\nPARAMETER temperature 0\n', encoding="utf-8")
         with (ROOT / "runtime" / f"register_{key}.log").open("w", encoding="utf-8") as log:
-            subprocess.run([args.ollama, "create", f"yaad-{key}", "-f", str(modelfile)],
+            subprocess.run([args.ollama, "create", f"anchor-{key}", "-f", str(modelfile)],
                            stdout=log, stderr=log, check=True)
-        print(f"Registered yaad-{key} from verified local weights", flush=True)
+        print(f"Registered anchor-{key} from verified local weights", flush=True)
 
 if __name__ == "__main__":
     main()

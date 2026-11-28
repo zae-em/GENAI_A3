@@ -28,4 +28,4 @@ foreach ($service in $services) {
     $record += @{name=$service.Name; pid=$process.Id; executable=$pythonExe; started=$process.StartTime.ToUniversalTime().ToString('o')}
 }
 $record | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $projectRoot 'runtime\services.json')
-Write-Output 'Yaad: http://127.0.0.1:8501 | API: http://127.0.0.1:8000/docs'
+Write-Output 'Anchor: http://127.0.0.1:8501 | API: http://127.0.0.1:8000/docs'

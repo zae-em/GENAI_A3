@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-11-22T14:41:16.965819+00:00",
+  "built_at": "2026-11-28T10:25:50.278559+00:00",
   "pages": 8,
   "within_official_page_range": true,
   "headings_present": {
@@ -34,12 +34,12 @@
     },
     {
       "page": 3,
-      "content_height_pt": 754.8000000000001,
-      "scale": 0.9803921568627451
+      "content_height_pt": 680.0,
+      "scale": 1
     },
     {
       "page": 4,
-      "content_height_pt": 528.5999999999999,
+      "content_height_pt": 713.3000000000001,
       "scale": 1
     },
     {
@@ -59,10 +59,10 @@
     },
     {
       "page": 8,
-      "content_height_pt": 523.0,
+      "content_height_pt": 550.4,
       "scale": 1
     }
   ],
-  "sha256": "83247d3a6fdb9a8cfce1aab460643c1cf6209b5a34a50e2d8445067e16d776b5",
+  "sha256": "5fdc111cf333def292a6b13eca7acb4ad29af5bd649f2cc5f6c24957378cbd11",
   "visual_qa": "Required separately after rendering; not certified by this script"
 }

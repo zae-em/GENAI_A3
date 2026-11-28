@@ -59,7 +59,7 @@ def create_app(settings=None, model_client=None, clock=None, notification_client
         yield
         engine.dispose()
 
-    app = FastAPI(title="Yaad", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(title="Anchor", version="0.1.0", lifespan=lifespan)
     app.state.sessions, app.state.clock, app.state.client = sessions, clock, client
 
     def user(x_api_key: str = Header(default=""), x_user_id: str = Header(default="demo")):

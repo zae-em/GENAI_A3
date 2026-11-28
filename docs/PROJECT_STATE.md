@@ -1,11 +1,14 @@
 # Project state
 
 ## Confirmed by the user
-- Track: R&D Product. Product: Yaad.
+- Track: R&D Product. Product: Anchor.
 - Muhammad Zaeem, 23i-0684.
 - Muhammad Abdullah Masood, 23i-0756.
 - Muhammad Musa Khan, 23i-0526.
-- Supervisor approval and unique title registration: user-confirmed; formal evidence not supplied.
+- Supervisor approval and earlier title registration: user-confirmed; formal evidence not supplied.
+- The user requested an English rename; Anchor replaces the earlier product name. The underlying
+  product and research scope are unchanged. Update the recorded course title before submission;
+  no remote registration change or new supervisor confirmation has been performed by the agent.
 - Supervisor: Akhter Jameel. The user requested no separate demonstration materials or
   invented dates and no publication of an independent reader's personal name.
 - Repository: https://github.com/zae-em/GENAI_A3.git (empty on first inspection).
@@ -37,7 +40,7 @@
 The official brief and rubric override the implementation spec. The proposal will target the
 brief's length. The supplied spec has no Appendix C; no missing phases or approvals are invented.
 The FACET samples supply structure only. Their figures, references, costs, targets and claims
-are not evidence for Yaad. The R&D sample's erroneous Pure Product label is not adopted.
+are not evidence for Anchor. The R&D sample's erroneous Pure Product label is not adopted.
 The user-authorized integration change is recorded in docs/INTEGRATION_CHANGE.md. The course
 brief and rubric require a real integration, not a particular messaging platform.
 

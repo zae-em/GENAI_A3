@@ -91,9 +91,9 @@ def main():
     costs = json.loads((ROOT / "results/costs.json").read_text())
     refs = json.loads((ROOT / "proposal/references.json").read_text(encoding="utf-8"))
     pages = content.pages(costs, refs)
-    pdf = OUT / "Yaad_Proposal.pdf"
+    pdf = OUT / "Anchor_Proposal.pdf"
     c = canvas.Canvas(str(pdf), pagesize=(WIDTH, HEIGHT))
-    c.setTitle("Yaad - AI-4009 Assignment 3 - R&D Product")
+    c.setTitle("Anchor - AI-4009 Assignment 3 - R&D Product")
     c.setAuthor("Muhammad Zaeem; Muhammad Abdullah Masood; Muhammad Musa Khan (AI assistance declared)")
     table_number = figure_number = 0
     html_pages, layout = [], []
@@ -142,7 +142,7 @@ def main():
                 hparts.append(f"<div class='diagram'><b>Figure {figure_number}.</b> {text}</div>")
             elif kind == "canvas":
                 table_number += 1
-                flow += [Paragraph(f"Table {table_number}. Lean Canvas - Yaad", style("canvascaption", 16, 20)), Spacer(1, 16)]
+                flow += [Paragraph(f"Table {table_number}. Lean Canvas - Anchor", style("canvascaption", 16, 20)), Spacer(1, 16)]
                 cards = [Paragraph(f"<font color='#007F80'><b>{name}</b></font><br/><br/>{text}", style("canvas", 10, 14)) for name, text in block[1]]
                 grid = Table([cards[i:i+3] for i in range(0, len(cards), 3)], colWidths=[CONTENT/3]*3, rowHeights=[205]*3)
                 grid.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"),
@@ -174,7 +174,7 @@ def main():
         c.rect(LEFT, HEIGHT-30, 23, 3, stroke=0, fill=1)
         c.setFillColor(MUTED)
         c.setFont("Body", 7.5)
-        c.drawString(LEFT+31, HEIGHT-30, "YAAD / GENERATIVE AI PRODUCT PROPOSAL")
+        c.drawString(LEFT+31, HEIGHT-30, "ANCHOR / GENERATIVE AI PRODUCT PROPOSAL")
         c.drawRightString(WIDTH-45, 26, f"R&D PRODUCT  |  {page_index:02d}")
         c.setStrokeColor(colors.HexColor("#D8E3E5"))
         c.line(LEFT, 40, WIDTH-45, 40)
@@ -191,7 +191,7 @@ def main():
         html_pages.append("<section>"+"\n".join(hparts)+"</section>")
     c.save()
     css = """body{margin:0;background:#e8eef0;color:#18333e;font:15px/1.5 Arial,sans-serif}main{max-width:900px;margin:auto}section{background:white;margin:20px 0;padding:44px}h1{font-size:52px;margin:0;color:#007f80}h2,h3{color:#007f80}h2{font-size:21px}.subtitle{font-size:23px}table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0 22px}th{background:#007f80;color:white;text-align:left}td,th{padding:9px;vertical-align:top}tr:nth-child(even){background:#eaf4f3}.caption{font-size:12px;color:#556a74}.diagram{padding:20px;background:#eaf4f3}.canvas{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#b9d5d4}.canvas article{padding:18px;background:#eaf4f3}.reference{font-size:12px}a{color:#007f80;overflow-wrap:anywhere}@media print{body{background:white}section{page-break-after:always;margin:0;padding:0}main{max-width:none}}"""
-    (OUT / "Yaad_Proposal.html").write_text("<!doctype html><html lang='en'><meta charset='utf-8'><title>Yaad proposal</title><style>"+css+"</style><main>"+"\n".join(html_pages)+"</main></html>", encoding="utf-8", newline="\n")
+    (OUT / "Anchor_Proposal.html").write_text("<!doctype html><html lang='en'><meta charset='utf-8'><title>Anchor proposal</title><style>"+css+"</style><main>"+"\n".join(html_pages)+"</main></html>", encoding="utf-8", newline="\n")
     reader = PdfReader(pdf)
     text = "\n".join(p.extract_text() for p in reader.pages)
     headings = [b[1] for page in pages for b in page if b[0] == "h"]

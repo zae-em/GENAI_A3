@@ -1,4 +1,4 @@
-# Yaad
+# Anchor
 
 An English, Urdu-script and Roman Urdu assistant with a visible instruction ledger.
 AI-4009 Assignment 3 · **R&D Product** · packaged implementation; research acceptance pending.
@@ -88,7 +88,7 @@ The inspected Alif distribution has no official chat template and its imported G
 completion only. Its smoke check therefore explicitly uses the model-card-compatible completion
 endpoint, with project-authored plain role labels and JSON planning. This adapter is not an
 official Alif chat template or native tool calling. To evaluate that candidate, set
-`YAAD_PROMPT_FORMAT=plain_roles` and `YAAD_TOOL_MODE=json` as well as its model/tokenizer paths.
+`ANCHOR_PROMPT_FORMAT=plain_roles` and `ANCHOR_TOOL_MODE=json` as well as its model/tokenizer paths.
 Record this formatting difference when interpreting the eventual development comparison.
 
 ### Launch
@@ -118,16 +118,16 @@ Use `scripts/restart.ps1` to restart only the services recorded by this project'
 ### Browser reminder alerts (ntfy; replaces Telegram)
 
 The user requested this replacement because Telegram is not applicable. Chat, confirmations,
-the ledger and approvals use Yaad's web app. Reminders integrate with the real ntfy HTTP API.
+the ledger and approvals use Anchor's web app. Reminders integrate with the real ntfy HTTP API.
 No Telegram app, account, bot token, signup, API key or additional software is required.
 
-1. Open Yaad at <http://127.0.0.1:8501> and choose **Reminders**.
+1. Open Anchor at <http://127.0.0.1:8501> and choose **Reminders**.
 2. Read the public-topic notice, tick the consent box, and click **Enable browser alerts**.
 3. Click **Open reminder inbox**. On the ntfy page, subscribe if prompted and keep that tab open.
-4. Click **Send setup test** in Yaad. This sends the displayed generic test message to ntfy and
+4. Click **Send setup test** in Anchor. This sends the displayed generic test message to ntfy and
    checks that the same message can be read back from the external inbox.
-5. Create a reminder in Yaad chat. At its scheduled time, the full text appears locally and the
-   external inbox receives only: `Your Yaad reminder is due. Open your local Yaad app to read it.`
+5. Create a reminder in Anchor chat. At its scheduled time, the full text appears locally and the
+   external inbox receives only: `Your Anchor reminder is due. Open your local Anchor app to read it.`
 
 Browser popups are optional: the inbox page itself displays messages. Allowing browser
 notifications is a user action. Do not claim that a popup was seen from an HTTP acknowledgement.
@@ -172,9 +172,37 @@ deployment check; merely having the compose file does not demonstrate a successf
 
 ## Reproducible checks and evaluation
 
+### Human review forms
+
+Start the local forms with `python scripts/start_review.py`. The three modes are:
+`http://127.0.0.1:8502/?review=student`, `?review=language` and `?review=blind`.
+Students choose their actual name; the independent fluent checker uses an agreed anonymous ID.
+Source messages and English/language versions are displayed together. Each item and answer must
+be substantively checked. On the deterministic agreement sample, original independent labels
+are collected before proposed keys are revealed. No model grants acceptance.
+
+The app writes `data/reviews.jsonl` for accepted item checks, `data/blind_labels.jsonl` for
+original judgments and `data/double_labels.jsonl` when two distinct reviewers have labelled
+the same item version. Development and held-out agreement are kept separate. Corrections
+invalidate earlier acceptance, and concurrent corrections cannot overwrite another item.
+
+The user authorized protected temporary internet sharing. `scripts/share_review.py` requires
+explicit approval flags for the official connector download, private key and sharing. It
+verifies the connector's published SHA-256 before executing it. Private form URLs stay in
+`private/Review_Links.txt`; they are never put in this repository or the submission archive.
+The laptop and connector must remain running for those temporary links to work. Review forms
+expose fictional evaluation material only; the product API and private database are not tunneled.
+
+The team must also retain genuine individual contribution records and complete its own rubric
+self-evaluation. The data forms do not manufacture member code reviews or Git commits.
+
+### Automated checks and final evaluation
+
 ```powershell
 .\.venv\Scripts\python.exe scripts/verify.py
 .\.venv\Scripts\python.exe scripts/check_web.py
+.\.venv\Scripts\python.exe scripts/check_review_ui.py
+.\.venv\Scripts\python.exe scripts/summarize_development.py
 .\.venv\Scripts\python.exe scripts/check_data.py
 .\.venv\Scripts\python.exe scripts/smoke_model.py --model qwen
 .\.venv\Scripts\python.exe scripts/smoke_model.py --model alif
@@ -200,8 +228,8 @@ The spec's first model check uses the development scenarios with full history:
 
 ```powershell
 .\.venv\Scripts\python.exe -m eval.run_pilot --data data/dev/memory.jsonl --development --full-history-only --out results/dev_qwen_full_history.json
-# For Alif, also set YAAD_PROMPT_FORMAT=plain_roles and YAAD_TOOL_MODE=json,
-# with YAAD_MODEL=yaad-alif and YAAD_TOKENIZER_PATH=models/alif/tokenizer, then repeat.
+# For Alif, also set ANCHOR_PROMPT_FORMAT=plain_roles and ANCHOR_TOOL_MODE=json,
+# with ANCHOR_MODEL=anchor-alif and ANCHOR_TOKENIZER_PATH=models/alif/tokenizer, then repeat.
 ```
 
 Only after the development check and required human decisions should remaining held-out data
@@ -238,6 +266,7 @@ need these packages. Build the estimates, proposal and evidence dashboard with:
 python -m pip install -r requirements-artifacts.txt
 python scripts/calculate_costs.py
 python scripts/build_proposal.py
+python scripts/build_submission.py
 python scripts/build_evidence.py
 ```
 

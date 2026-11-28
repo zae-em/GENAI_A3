@@ -1,4 +1,4 @@
-"""Initial Yaad schema"""
+"""Initial Anchor schema"""
 import sqlalchemy as sa
 from alembic import op
 

@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT / ".env")
-st.set_page_config(page_title="Yaad · Your instructions, remembered", page_icon="✦", layout="wide")
+st.set_page_config(page_title="Anchor · Your instructions, remembered", page_icon="✦", layout="wide")
 st.markdown("""<style>
 .stApp {background:#f7faf9;color:#162f2a} h1,h2,h3 {color:#163f36}
 [data-testid="stSidebar"] {background:#e9f1ed} .block-container {max-width:1140px;padding-top:2.5rem}
@@ -17,14 +17,14 @@ st.markdown("""<style>
 .brand {font-size:40px;font-weight:750;letter-spacing:-2px;color:#164d3e}
 </style>""", unsafe_allow_html=True)
 
-API = os.getenv("YAAD_API_URL", "http://127.0.0.1:8000")
-KEY = os.getenv("YAAD_API_KEY", "")
-user_id = os.getenv("YAAD_WEB_USER", "demo")
+API = os.getenv("ANCHOR_API_URL", "http://127.0.0.1:8000")
+KEY = os.getenv("ANCHOR_API_KEY", "")
+user_id = os.getenv("ANCHOR_WEB_USER", "demo")
 
 def request(method, path, body=None, admin=False):
     headers = {"X-API-Key": KEY, "X-User-ID": user_id}
     if admin:
-        headers["X-Admin-Key"] = os.getenv("YAAD_ADMIN_KEY", "")
+        headers["X-Admin-Key"] = os.getenv("ANCHOR_ADMIN_KEY", "")
     try:
         response = httpx.request(method, API+path, json=body, headers=headers, timeout=1200)
         if response.status_code >= 400:
@@ -32,11 +32,11 @@ def request(method, path, body=None, admin=False):
             return None
         return response.json()
     except httpx.HTTPError:
-        st.error("Yaad cannot reach its local service. Start the backend and try again.")
+        st.error("Anchor cannot reach its local service. Start the backend and try again.")
         return None
 
 with st.sidebar:
-    st.markdown('<div class="brand">yaad<span style="color:#d79849">.</span></div>', unsafe_allow_html=True)
+    st.markdown('<div class="brand">anchor<span style="color:#d79849">.</span></div>', unsafe_allow_html=True)
     st.caption("Your instructions, remembered.")
     st.divider()
     page = st.radio("Workspace", ["Chat", "My instructions", "Draft approvals", "Reminders", "Evaluation", "Call log"],
@@ -67,7 +67,7 @@ def instruction_card(item):
 if page == "Chat":
     st.markdown('<div class="eyebrow">A little less repetition</div>', unsafe_allow_html=True)
     st.title("What should I remember?")
-    st.write("Set a rule, plan a reminder, or prepare a draft. You can always see what Yaad remembers.")
+    st.write("Set a rule, plan a reminder, or prepare a draft. You can always see what Anchor remembers.")
     language = st.selectbox("Conversation language", ["Roman Urdu", "English", "اردو"], label_visibility="collapsed")
     health = request("GET", "/health")
     if health and not health["model_assets_ready"]:
@@ -82,7 +82,7 @@ if page == "Chat":
     for item in pending:
         instruction_card(item)
     if text := st.chat_input("Write in English, Urdu or Roman Urdu…"):
-        with st.spinner("Yaad is reading your message…"):
+        with st.spinner("Anchor is reading your message…"):
             result = request("POST", "/chat", {"text": text, "language": {"English": "en", "اردو": "ur", "Roman Urdu": "ru"}[language]})
         if result:
             st.rerun()
@@ -107,7 +107,7 @@ elif page == "Draft approvals":
     st.write("Review recipients and wording. Approval stores the draft; email sending is future work.")
     items = request("GET", "/approvals") or []
     if not items:
-        st.info("Ask Yaad to draft an email and it will appear here.")
+        st.info("Ask Anchor to draft an email and it will appear here.")
     for item in items:
         with st.container(border=True):
             draft = item["arguments_json"]
@@ -147,7 +147,7 @@ elif page == "Reminders":
                     if request("POST", "/notifications", {"enabled": False}):
                         st.rerun()
             else:
-                st.write("No signup, bot or API key needed. ntfy will show a generic alert; the reminder text stays in Yaad.")
+                st.write("No signup, bot or API key needed. ntfy will show a generic alert; the reminder text stays in Anchor.")
                 consent = st.checkbox("Allow generic alerts through ntfy. I understand that anyone with the inbox address can read or post there.")
                 if st.button("Enable browser alerts", disabled=not consent, use_container_width=True):
                     if request("POST", "/notifications", {"enabled": True, "accept_public_topic": True}):

@@ -1,4 +1,4 @@
-# Explaining Yaad
+# Explaining Anchor
 
 The model understands a sentence; the application decides whether it may act. These are
 different jobs. For “do not CC the manager today”, AI proposes the action `cc`, target

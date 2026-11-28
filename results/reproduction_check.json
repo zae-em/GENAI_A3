@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-22T14:53:40.489322+00:00",
+  "checked_at": "2026-11-28T10:43:28.517144+00:00",
   "fresh_virtual_environment": true,
   "independent_clean_machine": false,
   "model_assets_reused": true,
@@ -28,7 +28,7 @@
         "--no-deps"
       ],
       "exit_code": 0,
-      "stdout_tail": "Obtaining file:///D:/Sem7/GENAI%20A3\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Checking if build backend supports build_editable: started\n  Checking if build backend supports build_editable: finished with status 'done'\n  Getting requirements to build editable: started\n  Getting requirements to build editable: finished with status 'done'\n  Preparing editable metadata (pyproject.toml): started\n  Preparing editable metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: yaad\n  Building editable for yaad (pyproject.toml): started\n  Building editable for yaad (pyproject.toml): finished with status 'done'\n  Created wheel for yaad: filename=yaad-0.1.0-0.editable-py3-none-any.whl size=2898 sha256=e76392325cacfafdd24e72f160cc43bdd2259bceb96375fa505182789383eb0a\n  Stored in directory: C:\\Users\\Hp\\AppData\\Local\\Temp\\pip-ephem-wheel-cache-1yn7cmzi\\wheels\\cc\\f7\\e5\\1b37816086418055583c0bb1cd4514444ef9dd867b75ae0e65\nSuccessfully built yaad\nInstalling collected packages: yaad\n  Attempting uninstall: yaad\n    Found existing installation: yaad 0.1.0\n    Uninstalling yaad-0.1.0:\n      Successfully uninstalled yaad-0.1.0\nSuccessfully installed yaad-0.1.0\n",
+      "stdout_tail": "Obtaining file:///D:/Sem7/GENAI%20A3\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Checking if build backend supports build_editable: started\n  Checking if build backend supports build_editable: finished with status 'done'\n  Getting requirements to build editable: started\n  Getting requirements to build editable: finished with status 'done'\n  Preparing editable metadata (pyproject.toml): started\n  Preparing editable metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: anchor-assistant\n  Building editable for anchor-assistant (pyproject.toml): started\n  Building editable for anchor-assistant (pyproject.toml): finished with status 'done'\n  Created wheel for anchor-assistant: filename=anchor_assistant-0.1.0-0.editable-py3-none-any.whl size=3079 sha256=ba0453545d05a0a88c8e319c5919e7ab97d7bad0466401046c7b8e38e8af52d7\n  Stored in directory: C:\\Users\\Hp\\AppData\\Local\\Temp\\pip-ephem-wheel-cache-oax7onuc\\wheels\\cc\\f7\\e5\\1b37816086418055583c0bb1cd4514444ef9dd867b75ae0e65\nSuccessfully built anchor-assistant\nInstalling collected packages: anchor-assistant\n  Attempting uninstall: anchor-assistant\n    Found existing installation: anchor-assistant 0.1.0\n    Uninstalling anchor-assistant-0.1.0:\n      Successfully uninstalled anchor-assistant-0.1.0\nSuccessfully installed anchor-assistant-0.1.0\n",
       "stderr_tail": "\n[notice] A new release of pip is available: 25.0.1 -> 26.3\n[notice] To update, run: D:\\Sem7\\GENAI A3\\.verify-venv\\Scripts\\python.exe -m pip install --upgrade pip\n"
     },
     {
@@ -59,7 +59,7 @@
         "-q"
       ],
       "exit_code": 0,
-      "stdout_tail": ".........................................................                [100%]\n57 passed in 8.04s\n",
+      "stdout_tail": ".............................................................            [100%]\n61 passed in 10.18s\n",
       "stderr_tail": ""
     }
   ],

@@ -1,0 +1,27 @@
+{
+  "checked_at": "2026-11-28T10:40:29.485677+00:00",
+  "transport": "Public HTTPS/WSS tunnel to the actual review process",
+  "forms": [
+    {
+      "mode": "student",
+      "rendered_title": true,
+      "server_errors": [],
+      "script_finished": true
+    },
+    {
+      "mode": "language",
+      "rendered_title": true,
+      "server_errors": [],
+      "script_finished": true
+    },
+    {
+      "mode": "blind",
+      "rendered_title": true,
+      "server_errors": [],
+      "script_finished": true
+    }
+  ],
+  "all_forms_rendered": true,
+  "reviewer_actions_submitted": false,
+  "human_acceptance_generated": false
+}

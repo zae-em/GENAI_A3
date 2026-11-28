@@ -1,0 +1,23 @@
+Anchor / Submission declarations
+
+Track declaration
+The project follows the R&D Product track. Anchor is a multilingual coordination assistant with a visible, scope-aware instruction ledger. The research compares full history, summary only, and summary plus ledger on matched English, Urdu-script and Roman Urdu conversations.
+
+Team and supervisor
+Muhammad Zaeem (23i-0684)
+Muhammad Abdullah Masood (23i-0756)
+Muhammad Musa Khan (23i-0526)
+Supervisor: Akhter Jameel
+
+Approval evidence
+The team reported approval of the underlying product and the earlier title registration. The team subsequently requested the English product name Anchor. The original approval email or an actual meeting note, including track confirmation, has not been supplied. Attach that existing evidence before submission; this declaration does not impersonate the supervisor or replace it.
+
+Repository and running application
+https://github.com/zae-em/GENAI_A3
+The source, setup instructions and local commit history are included. Instructor access has not been verified. The application runs locally at http://127.0.0.1:8501; no public deployment is claimed. No remote push or GCR submission was performed.
+
+AI-tools declaration
+OpenAI Codex assisted with reading the assignment, implementation, tests, fictional development examples and draft labels, debugging, source review, proposal drafting, cost calculations and packaging. Qwen3-8B and Alif-1.0-8B-Instruct are local candidate models used in the product/development checks. No paid inference or model fine-tuning was used. AI-authored labels remain drafts until real human acceptance. Student contributions and signatures are not invented. The detailed declaration is in declarations/AI_TOOLS.md.
+
+Evaluation evidence
+The accompanying dashboard contains measured engineering and development evidence and the complete acceptance checklist. Frozen held-out evaluations and the research pilot remain pending human checks. Engineering test passes are not AI accuracy. Negative development results are retained.

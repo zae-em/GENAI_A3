@@ -1,6 +1,6 @@
 {
   "currency": "USD",
-  "prices_checked_on": "2026-11-22",
+  "prices_checked_on": "2026-11-28",
   "optional_cloud_scenario": {
     "gpu": "A40 Pod",
     "gpu_hours_per_month_assumption": "20",
@@ -15,6 +15,8 @@
   "local_hosting_subscription_usd": "0",
   "local_storage_subscription_usd": "0",
   "local_monitoring_subscription_usd": "0",
+  "ntfy_public_tier_monthly_usd": "0",
+  "ntfy_price_source": "https://ntfy.sh/",
   "domain": "Not required for localhost pilot; no domain purchased",
   "local_total_economic_cost": null,
   "note": "Zero subscription/API fees do not imply zero electricity, equipment or internet costs. Quantity assumptions are planning inputs, not measurements."

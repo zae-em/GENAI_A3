@@ -24,6 +24,8 @@ def main():
     costs = read("results/costs.json")
     authorizations = read("docs/authorizations.json")
     references = read("proposal/references.json", [])
+    brief_audit = read("results/revised_pdf_audit.json")
+    submission = read("results/submission_build.json")
     reference_review = read("results/reference_review.json")
     references_checked = bool(references) and len(reference_review.get("references", [])) == len(references) and all(
         x.get("claim_checked") for x in reference_review.get("references", []))
@@ -35,7 +37,7 @@ def main():
     checklist = [
         ("S13-01", "Proposal has all required sections, tables, diagrams, track, team, research and business plan.",
          "PASS" if proposal.get("numbered_sections") == 13 and proposal.get("within_official_page_range") and visual.get("all_pages_visually_checked") and visual.get("pdf_sha256") == proposal.get("sha256") else "PENDING",
-         ["submission/Yaad_Proposal.pdf", "results/proposal_build.json", "results/proposal_visual_qa.json"],
+         ["submission/Anchor_Proposal.pdf", "results/proposal_build.json", "results/proposal_visual_qa.json"],
          "Student approval of the final proposal is still required; structural and visual checks do not imply student signoff."),
         ("S13-02", "Every cited reference opened; metadata and attributed claims checked.", "PASS" if references_checked else "PENDING",
          ["proposal/references.json", "results/reference_review.json"], "Reading scope is recorded. Abstract-based claims are limited accordingly; preprints are identified."),
@@ -49,9 +51,9 @@ def main():
         ("S13-05", "Every reported metric, baseline, interval, latency and cost comes from a committed rerunnable script.",
          "PARTIAL", ["eval/", "scripts/verify.py", "scripts/calculate_costs.py", "results/costs.json", "results/dev_smoke_qwen.json"],
          "Engineering/development timing and cost estimates are real script outputs. Held-out comparisons and research intervals are not yet available."),
-        ("S13-06", "At least ten real failures grouped by cause with planned fixes.", "PENDING",
-         ["results/dev_smoke_qwen_initial.json", "results/extraction_diagnostic.json", "results/workflow_check_initial.json", "docs/DEVELOPMENT_FINDINGS.md"],
-         "Actual development failures are retained. Ten distinct held-out failures have not been observed and must not be invented."),
+        ("S13-06", "At least ten real failures grouped by cause with planned fixes.", "PARTIAL",
+         ["results/development_analysis.json", "results/dev_smoke_qwen_initial.json", "results/extraction_diagnostic.json", "docs/DEVELOPMENT_FINDINGS.md"],
+         "The script groups actual setup and development observations with fixes. Repeated inputs across setup states are not distinct held-out quality examples; final quality error analysis remains pending."),
         ("S13-07", "Pilot interval and main-study sample-size calculation reported without a language-difference claim.", "PENDING",
          ["eval/run_pilot.py", "eval/stats.py", "data/protocol.json"],
          "Pilot labels, final runs and students' prior delta choice are missing. Statistical code is not a research result."),
@@ -74,6 +76,8 @@ def main():
               "supervisor": authorizations["supervisor"], "supervisor_approval": "user-confirmed, no document supplied",
               "test_item_counts": counts, "freeze_file_present": frozen, "all_final_results_present": final_results_present,
               "protocol_approved_by_students": protocol.get("approved_by_students", False),
+              "official_submission_items": submission.get("submission_items", []),
+              "revised_pdfs_identical": all(s["old_sha256"] == s["new_sha256"] for s in brief_audit.get("sources", [])) if brief_audit else None,
               "functional_tests": {k: verification.get(k) for k in ["functional_test_cases", "passed", "failed", "all_checks_passed"]},
               "checklist": [{"id": i, "requirement": req, "status": status, "evidence": files, "limitation": note}
                             for i, req, status, files, note in checklist]}
@@ -91,20 +95,23 @@ def main():
                     ("Held-out AI accuracy", "Not measured")]
     smoke_reports = {p.stem: read(p.relative_to(ROOT).as_posix()) for p in sorted((ROOT / "results").glob("dev_smoke_*.json"))}
     smoke = "".join(f"<details><summary>{html.escape(name)}</summary><pre>{html.escape(json.dumps(value,indent=2,ensure_ascii=False))}</pre></details>" for name, value in smoke_reports.items())
-    source_reports = {"Real workflow": workflow, "External setup": integration, "Data audit": audit,
+    source_reports = {"PDF comparison": brief_audit, "Official submission items": submission,
+                      "Development failures and measured timings": read("results/development_analysis.json"),
+                      "Public review form check": read("results/live_review_check.json"),
+                      "Real workflow": workflow, "External setup": integration, "Data audit": audit,
                       "Cost calculation": costs, "Reproduction": reproduction}
     details = "".join(f"<details><summary>{html.escape(name)}</summary><pre>{html.escape(json.dumps(value, indent=2, ensure_ascii=False))}</pre></details>" for name, value in source_reports.items())
     page = """<!doctype html><html lang='en'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
-<title>Yaad evidence dashboard</title><style>
+<title>Anchor evidence dashboard</title><style>
 body{margin:0;background:#f3f7f7;color:#19343d;font:15px/1.55 Arial,sans-serif}main{max-width:1100px;margin:auto;padding:36px 24px}h1{font-size:42px;margin:0;color:#007f80}h2{margin-top:34px}p{max-width:95ch}.notice{background:#fff1d9;border-left:4px solid #aa6a12;padding:16px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:24px 0}.card,article,details{background:white;border:1px solid #d7e4e4;border-radius:8px;padding:18px;margin:12px 0}.value{font-size:29px;font-weight:bold;color:#007f80}.label{font-size:12px;color:#526771}article h3{font-size:17px;margin:4px 95px 8px 0}.badge{float:right;font-size:11px;padding:5px 9px;border-radius:4px}.PASS{background:#d5f0e4;color:#135b43}.PARTIAL{background:#fff0d1;color:#79500d}.PENDING{background:#fbe1dc;color:#8a3322}.links{display:flex;flex-wrap:wrap;gap:7px}.links a{font-size:12px;background:#eaf4f3;padding:4px 7px;border-radius:4px;color:#00696b}a{color:#007f80}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 Consolas,monospace}summary{cursor:pointer;font-weight:bold}button{padding:9px 15px;margin-right:8px;background:white;border:1px solid #aac8c8;border-radius:5px;cursor:pointer}.small{font-size:12px;color:#556a74}@media(max-width:700px){.cards{grid-template-columns:repeat(2,1fr)}article h3{margin-right:0}.badge{float:none}}
-</style><main><h1>Yaad / evidence</h1><p>AI-4009 Assignment 3 - R&amp;D Product<br/>Supervisor: Akhter Jameel</p>
+</style><main><h1>Anchor / evidence</h1><p>AI-4009 Assignment 3 - R&amp;D Product<br/>Supervisor: Akhter Jameel</p>
 <div class='notice'><b>Packaged implementation and proposal; final acceptance pending.</b><br/>Checked held-out labels, frozen final runs, the research result and genuine member contributions are still required. No scores or human signoffs are fabricated.</div>
-<p><a href='Yaad_Proposal.pdf'>Open proposal PDF</a> &nbsp; <a href='Yaad_Proposal.html'>Editable HTML</a> &nbsp; <a href='../README.md'>Setup and evaluation</a> &nbsp; <a href='../declarations/AI_TOOLS.md'>AI declaration</a></p>
+<p><a href='Submission_Index.html'>Submission index</a> &nbsp; <a href='Anchor_Proposal.pdf'>Open proposal PDF</a> &nbsp; <a href='Anchor_Proposal.html'>Editable HTML</a> &nbsp; <a href='../README.md'>Setup and evaluation</a> &nbsp; <a href='../declarations/AI_TOOLS.md'>AI declaration</a></p>
 """
     page += "<div class='cards'>" + "".join(f"<div class='card'><div class='value'>{html.escape(v)}</div><div class='label'>{html.escape(k)}</div></div>" for k, v in metric_cards) + "</div>"
     page += "<p class='small'>Engineering tests use controlled fixtures. Real-model development checks below use fictional authored inputs; neither is held-out AI accuracy. The external setup acknowledgement/read-back is separate from human browser display.</p>"
     page += "<h2>Section 13 - every acceptance line</h2><p>Each item links the evidence and states its limits.</p><div>" + "".join(f"<button onclick=\"filter('{status}')\">{status}</button>" for status in ["ALL", "PASS", "PARTIAL", "PENDING"]) + "</div>" + "".join(rows)
-    page += "<h2>Actual development model outputs</h2>" + smoke
+    page += "<h2>Actual development model outputs</h2><p class='small'>Older measured outputs retain the former product/model names. Historical evidence is not rewritten as a new run. The current workflow report identifies its actual model and configuration.</p>" + smoke
     page += "<h2>Raw evidence and calculations</h2>" + details
     page += "<h2>Human decisions still needed</h2><p>Students review the final proposal and AI declaration; accept each evaluation item; arrange independent language checks under an anonymous ID; choose the prior research difference; run and freeze the accepted protocol; and record real member contributions and self-evaluation. Supervisor approval and title registration are already user-confirmed. No reader name or separate demonstration materials are included.</p>"
     page += "<p class='small'>Generated by scripts/build_evidence.py from repository files. No remote push or submission has been performed.</p></main><script>function filter(s){document.querySelectorAll('article[data-status]').forEach(x=>x.hidden=s!=='ALL'&&x.dataset.status!==s)}</script></html>"

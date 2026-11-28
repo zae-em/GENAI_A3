@@ -1,14 +1,15 @@
-# Yaad - Assignment 3 package
+# Anchor - Assignment 3 package
 
 Track: **R&D Product**. Supervisor: **Akhter Jameel**.
 
 Team: Muhammad Zaeem (23i-0684), Muhammad Abdullah Masood (23i-0756),
 Muhammad Musa Khan (23i-0526).
 
-Open `Yaad_Proposal.pdf` for the proposal and `Yaad_Proposal.html` for its browser-readable
+Open `Submission_Index.html` for the official submission-item checklist. Open
+`Anchor_Proposal.pdf` for the proposal and `Anchor_Proposal.html` for its browser-readable
 editable rendering. `Evidence_Dashboard.html` shows actual evidence and every Section 13
 acceptance item. The repository root README contains setup and evaluation commands.
-`../docs/HOW_YAAD_WORKS.md` explains the system in plain words.
+`../docs/HOW_ANCHOR_WORKS.md` explains the system in plain words.
 
 This is a packaged implementation and proposal, **not a certificate of completed assessment**.
 Checked held-out labels, frozen test runs, research results and genuine member contributions
@@ -21,6 +22,11 @@ The source ZIP excludes local keys, personal databases, virtual environments, mo
 and notification topic addresses. Model download/registration scripts and verified manifests
 are included. The local working laptop keeps its approved model assets outside the archive.
 An offline Git bundle preserves the actual local commit history without pushing anything.
+
+The track and AI-tools statement is in `Anchor_Submission_Declaration.pdf`. Put the original
+supervisor approval email or actual meeting note in `Approval_Evidence/` before submission;
+the team's reported approval is not misrepresented as a document. The new English title
+must also be kept consistent with the course title registration.
 
 No separate demonstration materials or dates have been added, as requested. No named
 independent language reviewer is published. Actual Urdu/Roman Urdu checks can be recorded

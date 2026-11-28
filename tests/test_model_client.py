@@ -14,7 +14,7 @@ def test_explicit_completion_adapter_uses_counted_raw_prompt_and_checks_context(
     def response(request):
         seen.append(request)
         if request.url.path == "/api/ps":
-            return httpx.Response(200, json={"models": [{"name": "yaad-alif:latest", "context_length": 8192}]})
+            return httpx.Response(200, json={"models": [{"name": "anchor-alif:latest", "context_length": 8192}]})
         payload = json.loads(request.content)
         assert request.url.path == "/api/generate" and payload["raw"] is True
         assert payload["prompt"] == "SYSTEM:\nA fictional fixture\n\nUSER:\nA question\n\nASSISTANT:\n"
@@ -22,7 +22,7 @@ def test_explicit_completion_adapter_uses_counted_raw_prompt_and_checks_context(
         return httpx.Response(200, json={"response": '{"answer":"A"}', "prompt_eval_count": 10,
                                         "eval_count": 5, "done_reason": "stop"})
 
-    settings = Settings(model="yaad-alif", prompt_format="plain_roles", tool_mode="json", tokenizer_path=str(tmp_path))
+    settings = Settings(model="anchor-alif", prompt_format="plain_roles", tool_mode="json", tokenizer_path=str(tmp_path))
     client = ModelClient(settings, database, Clock(), transport=httpx.MockTransport(response))
     # Engineering fixture counter only; no model accuracy or real token counts are inferred.
     client.tokenizer.count = lambda text: len(text.split())

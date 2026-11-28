@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-11-28T10:32:20.810565+00:00",
+  "connector_release": "2026.11.2",
+  "connector_sha256": "555b46c85582461d189cac30d14ad05480d612613801be9f110b8ce08c5b2113",
+  "official_hash_verified": true,
+  "external_health_responds": true,
+  "access_key_required": true,
+  "accounts_created": false,
+  "paid_service_enabled": false,
+  "private_links_excluded_from_submission": true,
+  "rechecked_at": "2026-11-28T10:33:59.203938+00:00",
+  "public_websocket_handshake_passed": true
+}

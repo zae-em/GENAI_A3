@@ -1,0 +1,43 @@
+{
+  "built_at": "2026-11-28T10:25:50.794991+00:00",
+  "brief_section": "9. Submission and Demonstration",
+  "product": "Anchor",
+  "track": "R&D Product",
+  "submission_items": [
+    {
+      "item": "Proposal with required sections and diagrams",
+      "path": "submission/Anchor_Proposal.pdf",
+      "status": "prepared"
+    },
+    {
+      "item": "Supervisor approval email / actual meeting note",
+      "path": "submission/Approval_Evidence/ATTACH_EXISTING_APPROVAL.txt",
+      "status": "original evidence required"
+    },
+    {
+      "item": "Track declaration, confirmed in supervisor approval",
+      "path": "submission/Anchor_Submission_Declaration.pdf",
+      "status": "declaration prepared; approval attachment required"
+    },
+    {
+      "item": "GitHub link and deployment information",
+      "path": "submission/Anchor_Submission_Declaration.pdf",
+      "status": "link supplied; instructor access unverified"
+    },
+    {
+      "item": "AI evaluation slides or dashboard",
+      "path": "submission/Evidence_Dashboard.html",
+      "status": "dashboard prepared; final held-out results pending"
+    },
+    {
+      "item": "AI tools and purpose declaration",
+      "path": "declarations/AI_TOOLS.md",
+      "status": "prepared; team review required"
+    }
+  ],
+  "required_item_count": 6,
+  "fully_submission_ready": false,
+  "supervisor_approval_user_confirmed": true,
+  "declaration_pages": 1,
+  "declaration_sha256": "13d799e0eb88b59d59cb2b9417a2c31205fede613f6fb9a267af40f574c7f27c"
+}

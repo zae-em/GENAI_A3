@@ -4,6 +4,12 @@ These are engineering observations on authored development messages, not final t
 No failure examples are invented to meet a quota. Ten distinct held-out failures are still
 required for the assignment's error analysis.
 
+`scripts/summarize_development.py` produces `results/development_analysis.json` from the
+actual stored setup/development failures and call timings. It distinguishes setup observations
+from semantic/structured-generation failures, includes grouped fixes, and calculates median
+and tail latency without inventing held-out labels. Repeated inputs across setup states are
+not presented as distinct held-out quality examples.
+
 ## Missing structured fields
 
 Evidence: `results/dev_smoke_qwen_initial.json` and `results/extraction_diagnostic.json`.

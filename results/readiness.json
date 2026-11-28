@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-22T15:12:43.006790+00:00",
+  "generated_at": "2026-11-28T10:45:31.147499+00:00",
   "fully_submission_ready": false,
   "reason": "Required human acceptance, held-out evaluations and genuine member contributions are incomplete.",
   "supervisor": "Akhter Jameel",
@@ -8,9 +8,42 @@
   "freeze_file_present": false,
   "all_final_results_present": false,
   "protocol_approved_by_students": false,
+  "official_submission_items": [
+    {
+      "item": "Proposal with required sections and diagrams",
+      "path": "submission/Anchor_Proposal.pdf",
+      "status": "prepared"
+    },
+    {
+      "item": "Supervisor approval email / actual meeting note",
+      "path": "submission/Approval_Evidence/ATTACH_EXISTING_APPROVAL.txt",
+      "status": "original evidence required"
+    },
+    {
+      "item": "Track declaration, confirmed in supervisor approval",
+      "path": "submission/Anchor_Submission_Declaration.pdf",
+      "status": "declaration prepared; approval attachment required"
+    },
+    {
+      "item": "GitHub link and deployment information",
+      "path": "submission/Anchor_Submission_Declaration.pdf",
+      "status": "link supplied; instructor access unverified"
+    },
+    {
+      "item": "AI evaluation slides or dashboard",
+      "path": "submission/Evidence_Dashboard.html",
+      "status": "dashboard prepared; final held-out results pending"
+    },
+    {
+      "item": "AI tools and purpose declaration",
+      "path": "declarations/AI_TOOLS.md",
+      "status": "prepared; team review required"
+    }
+  ],
+  "revised_pdfs_identical": true,
   "functional_tests": {
-    "functional_test_cases": 57,
-    "passed": 57,
+    "functional_test_cases": 61,
+    "passed": 61,
     "failed": 0,
     "all_checks_passed": true
   },
@@ -20,7 +53,7 @@
       "requirement": "Proposal has all required sections, tables, diagrams, track, team, research and business plan.",
       "status": "PASS",
       "evidence": [
-        "submission/Yaad_Proposal.pdf",
+        "submission/Anchor_Proposal.pdf",
         "results/proposal_build.json",
         "results/proposal_visual_qa.json"
       ],
@@ -75,14 +108,14 @@
     {
       "id": "S13-06",
       "requirement": "At least ten real failures grouped by cause with planned fixes.",
-      "status": "PENDING",
+      "status": "PARTIAL",
       "evidence": [
+        "results/development_analysis.json",
         "results/dev_smoke_qwen_initial.json",
         "results/extraction_diagnostic.json",
-        "results/workflow_check_initial.json",
         "docs/DEVELOPMENT_FINDINGS.md"
       ],
-      "limitation": "Actual development failures are retained. Ten distinct held-out failures have not been observed and must not be invented."
+      "limitation": "The script groups actual setup and development observations with fixes. Repeated inputs across setup states are not distinct held-out quality examples; final quality error analysis remains pending."
     },
     {
       "id": "S13-07",
@@ -144,7 +177,7 @@
   ],
   "checklist_status_counts": {
     "PASS": 4,
-    "PARTIAL": 4,
-    "PENDING": 3
+    "PARTIAL": 5,
+    "PENDING": 2
   }
 }

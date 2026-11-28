@@ -38,7 +38,7 @@ topic reservation, paid plan or API token is created.
 
 Open the web app, enable alerts, open the separate ntfy inbox, and show a setup message. Create
 a reminder through chat, show its persisted due time, and wait for the worker to publish the
-generic alert. Show the full reminder in Yaad and the alert in the external inbox. Record the
+generic alert. Show the full reminder in Anchor and the alert in the external inbox. Record the
 HTTP acknowledgement and same-message read-back; browser display requires an actual observer.
 
 The proposal must use this revised architecture and feature scope rather than promise Telegram.

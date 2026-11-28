@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-11-28T10:37:51.073719+00:00",
+  "modes": [
+    {
+      "mode": "student",
+      "renders": true,
+      "acceptance_buttons_clicked": false
+    },
+    {
+      "mode": "language",
+      "renders": true,
+      "acceptance_buttons_clicked": false
+    },
+    {
+      "mode": "blind",
+      "renders": true,
+      "acceptance_buttons_clicked": false
+    }
+  ],
+  "human_records_unchanged_during_check": true,
+  "review_records_written_by_this_check": false,
+  "method": "Streamlit AppTest, render only"
+}

@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-22T14:08:17.869509+00:00",
+  "checked_at": "2026-11-28T10:27:06.950753+00:00",
   "real_model": true,
   "frontend_method": "Official Streamlit AppTest, not native browser display",
   "fictional_development_inputs": true,
@@ -13,7 +13,7 @@
     {
       "name": "real_agent_guard_draft_approval",
       "passed": true,
-      "latency_ms": 45454.56059998833,
+      "latency_ms": 182121.30350002553,
       "output": {
         "reply": "Your draft is ready for review. Approving it stores it; no email will be sent.\nRemoved manager from cc: active instruction 1",
         "steps": 1,
@@ -44,12 +44,12 @@
         "id": 1,
         "user_id": "workflow",
         "covers_until_message_id": 6,
-        "text": "User instructed to exclude manager from CC for the day. The draft email was prepared with CC to manager and subject \"Fictional sketch\", requesting review. User later removed manager from CC as per active instruction. A fictional note was added stating the invented project uses blue paper.",
-        "tokens": 150,
+        "text": "Removed manager from cc: active instruction 1",
+        "tokens": 104,
         "budget": 1024,
         "cap_hit": false,
         "prompt_version": "summarise_v1:a44b3761240af660fa9cb7b475cb15f25983a28390212959c0673b7e454c9e88",
-        "created_at": "2026-11-22T19:10:51.446991+05:00"
+        "created_at": "2026-11-28T15:34:12.861404+05:00"
       }
     },
     {
@@ -66,8 +66,8 @@
   "model_calls": [
     {
       "purpose": "extraction",
-      "model": "yaad-qwen",
-      "latency_ms": 71702.4174000253,
+      "model": "anchor-qwen",
+      "latency_ms": 184518.984299968,
       "input_tokens": 971,
       "output_tokens": 57,
       "ok": true,
@@ -81,15 +81,16 @@
         "context_window": 8192,
         "tokenizer_path": "models/qwen/tokenizer",
         "tool_mode": "native",
+        "prompt_format": "official_chat",
         "runtime_context_window": 8192
       }
     },
     {
       "purpose": "extraction",
-      "model": "yaad-qwen",
-      "latency_ms": 21185.359900002368,
+      "model": "anchor-qwen",
+      "latency_ms": 35618.346699979156,
       "input_tokens": 984,
-      "output_tokens": 53,
+      "output_tokens": 66,
       "ok": true,
       "configuration": {
         "runtime": "ollama",
@@ -101,14 +102,15 @@
         "context_window": 8192,
         "tokenizer_path": "models/qwen/tokenizer",
         "tool_mode": "native",
+        "prompt_format": "official_chat",
         "runtime_context_window": 8192
       }
     },
     {
       "purpose": "agent",
-      "model": "yaad-qwen",
-      "latency_ms": 24219.45209999103,
-      "input_tokens": 802,
+      "model": "anchor-qwen",
+      "latency_ms": 146422.40989999846,
+      "input_tokens": 967,
       "output_tokens": 51,
       "ok": true,
       "configuration": {
@@ -121,15 +123,16 @@
         "context_window": 8192,
         "tokenizer_path": "models/qwen/tokenizer",
         "tool_mode": "native",
+        "prompt_format": "official_chat",
         "runtime_context_window": 8192
       }
     },
     {
       "purpose": "compaction",
-      "model": "yaad-qwen",
-      "latency_ms": 27837.953600042965,
+      "model": "anchor-qwen",
+      "latency_ms": 38227.74170001503,
       "input_tokens": 275,
-      "output_tokens": 56,
+      "output_tokens": 10,
       "ok": true,
       "configuration": {
         "runtime": "ollama",
@@ -141,13 +144,14 @@
         "context_window": 8192,
         "tokenizer_path": "models/qwen/tokenizer",
         "tool_mode": "native",
+        "prompt_format": "official_chat",
         "runtime_context_window": 8192
       }
     },
     {
       "purpose": "extraction",
-      "model": "yaad-qwen",
-      "latency_ms": 18460.386599996127,
+      "model": "anchor-qwen",
+      "latency_ms": 25626.840400043875,
       "input_tokens": 970,
       "output_tokens": 50,
       "ok": true,
@@ -161,14 +165,15 @@
         "context_window": 8192,
         "tokenizer_path": "models/qwen/tokenizer",
         "tool_mode": "native",
+        "prompt_format": "official_chat",
         "runtime_context_window": 8192
       }
     },
     {
       "purpose": "agent",
-      "model": "yaad-qwen",
-      "latency_ms": 62632.086400000844,
-      "input_tokens": 875,
+      "model": "anchor-qwen",
+      "latency_ms": 99271.72489999793,
+      "input_tokens": 995,
       "output_tokens": 34,
       "ok": true,
       "configuration": {
@@ -181,6 +186,7 @@
         "context_window": 8192,
         "tokenizer_path": "models/qwen/tokenizer",
         "tool_mode": "native",
+        "prompt_format": "official_chat",
         "runtime_context_window": 8192
       }
     }

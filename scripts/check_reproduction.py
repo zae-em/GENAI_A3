@@ -18,7 +18,7 @@ def main():
     target = ROOT / "runtime" / ("reproduction-"+secrets.token_hex(5))
     target.mkdir(parents=True)
     env = os.environ.copy()
-    env["YAAD_DATABASE_URL"] = "sqlite:///" + (target / "clean.db").as_posix()
+    env["ANCHOR_DATABASE_URL"] = "sqlite:///" + (target / "clean.db").as_posix()
     for command in [["-m", "pip", "install", "-r", "requirements.lock"],
                     ["-m", "pip", "install", "-e", ".", "--no-deps"],
                     ["-m", "pip", "check"], ["scripts/init_db.py"], ["-m", "pytest", "-q"]]:

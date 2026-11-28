@@ -1,0 +1,38 @@
+{
+  "sources": [
+    {
+      "original_filename": "AI-4009_Assignment#3.pdf",
+      "revised_filename": "AI-4009_Assignment#3 (1).pdf",
+      "old_pages": 6,
+      "new_pages": 6,
+      "old_sha256": "2bfb1befa3a4b2cc79b1d43254103b902330f214999369501c352b5b43b00952",
+      "new_sha256": "2bfb1befa3a4b2cc79b1d43254103b902330f214999369501c352b5b43b00952",
+      "old_words": 2909,
+      "new_words": 2909,
+      "changes": []
+    },
+    {
+      "original_filename": "FACET_Sample_Proposal_RD_Product.pdf",
+      "revised_filename": "FACET_Sample_Proposal_RD_Product (1).pdf",
+      "old_pages": 16,
+      "new_pages": 16,
+      "old_sha256": "dfbcb11ed7d10c716185446dd5453719a6f92a597f27f38185aabfaabe8c5cc3",
+      "new_sha256": "dfbcb11ed7d10c716185446dd5453719a6f92a597f27f38185aabfaabe8c5cc3",
+      "old_words": 5890,
+      "new_words": 5890,
+      "changes": []
+    },
+    {
+      "original_filename": "FACET_Sample_Proposal_Pure_Product.pdf",
+      "revised_filename": "FACET_Sample_Proposal_Pure_Product (1).pdf",
+      "old_pages": 15,
+      "new_pages": 15,
+      "old_sha256": "ae3fcea95ba8af7cda46498b3f516081d5604e79e197e94c06d4d48ac88876f4",
+      "new_sha256": "ae3fcea95ba8af7cda46498b3f516081d5604e79e197e94c06d4d48ac88876f4",
+      "old_words": 5350,
+      "new_words": 5350,
+      "changes": []
+    }
+  ],
+  "authority": "Official brief/rubric requirements outrank sample content; samples supply structure, not project facts."
+}

@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-11-22T14:51:51.091592+00:00",
-  "pdf_sha256": "83247d3a6fdb9a8cfce1aab460643c1cf6209b5a34a50e2d8445067e16d776b5",
+  "checked_at": "2026-11-28T10:27:15.059778+00:00",
+  "pdf_sha256": "5fdc111cf333def292a6b13eca7acb4ad29af5bd649f2cc5f6c24957378cbd11",
   "page_count": 8,
   "all_pages_visually_checked": true,
-  "method": "Codex inspected every Poppler-rendered page; changed pages were re-rendered and inspected",
+  "method": "Inspected all Poppler-rendered proposal pages and the separate declaration page",
   "review_type": "AI visual layout QA, not student acceptance",
   "issues_remaining": []
 }
