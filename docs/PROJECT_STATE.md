@@ -11,6 +11,8 @@
   no remote registration change or new supervisor confirmation has been performed by the agent.
 - Supervisor: Akhter Jameel. The user requested no separate demonstration materials or
   invented dates and no publication of an independent reader's personal name.
+- The team will complete the rubric manually on demo day. Final evaluations are deferred
+  at the user's request. Retain actual reviews without inventing further human checks.
 - Repository: https://github.com/zae-em/GENAI_A3.git (empty on first inspection).
 - Proceed from official assignment/rubric despite absent Appendix C; defer proposal until the end.
 - Inspect local hardware/runtime and choose a fitting model. Do not create scheduled Codex automations.
@@ -29,7 +31,8 @@
   stored under results/. The proposal and package are prepared; final assessment remains pending.
 
 ## Outstanding human inputs
-- Documentary supervisor approval evidence, if required by the instructor.
+- Documentary supervisor approval evidence required by Section 9 of the official brief:
+  an approval email OR an actual meeting note, with R&D Product track confirmation.
 - Actual independent language-check records using an agreed anonymous reviewer ID.
 - Student acceptance of every evaluation item and independent Urdu/Roman Urdu checks.
 - Human browser-inbox display confirmation.

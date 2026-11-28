@@ -8,7 +8,8 @@
 - Students review authored development items; an agreed independent fluent reader checks
   Urdu and Roman Urdu. Compare both models on the full-history development scenarios before
   authoring the remaining research scenarios.
-- Supervisor Akhter Jameel is recorded. Retain approval evidence if available, anonymous
+- Supervisor Akhter Jameel is recorded. Attach the required approval email or actual meeting
+  note, including R&D Product track confirmation. Retain anonymous
   independent language-check records, the students' prior choice of smallest worthwhile
   research difference, and meaningful member reviews.
 - Author and human-check held-out data, double-label the prescribed sample, freeze committed
@@ -17,9 +18,13 @@
   and cost calculation from repository scripts and researched inputs.
 - The proposal PDF and editable HTML are in submission/; source text, researched references
   and cost inputs are in proposal/. Research results remain pending.
-- Confirm the AI declaration and student self-evaluation; review final acceptance evidence
+- Final evaluations are deferred at the user's request. Keep actual submitted reviews intact;
+  do not add acceptance, independent-reader checks or contribution reviews for work not done.
+- Confirm the AI declaration; review final acceptance evidence
   and the submission package. Separate demonstration material is omitted at the user's
   request. The prepared GitHub update was authorized; ask before any further unapproved
   external action or GCR submission.
+- The team will complete the rubric manually on demo day. It is not prefilled by AI or
+  treated as a requirement to complete before preparing the ZIP.
 
 Telegram setup is no longer required. No Codex scheduled automation was created.

@@ -199,8 +199,10 @@ reuses the existing access key, leaves review records intact and writes replacem
 `private/Review_Links.txt`. Send those replacements to reviewers. If the current connection is
 already healthy, the command keeps its links. Temporary hosting has no guaranteed availability.
 
-The team must also retain genuine individual contribution records and complete its own rubric
-self-evaluation. The data forms do not manufacture member code reviews or Git commits.
+The team must also retain genuine individual contribution records. The team will complete
+the rubric manually on demo day; no scores are prefilled by AI. Final evaluations are
+deferred at the user's request. Existing submitted reviews are retained; the data forms
+do not manufacture member code reviews or Git commits.
 
 ### Automated checks and final evaluation
 

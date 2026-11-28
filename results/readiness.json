@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T10:49:31.207866+00:00",
+  "generated_at": "2026-11-28T14:11:22.179008+00:00",
   "fully_submission_ready": false,
   "reason": "Required human acceptance, held-out evaluations and genuine member contributions are incomplete.",
   "supervisor": "Akhter Jameel",
@@ -8,6 +8,11 @@
   "freeze_file_present": false,
   "all_final_results_present": false,
   "protocol_approved_by_students": false,
+  "user_requested_handling": {
+    "rubric_completion": "Manual student completion on demo day, as stated by the user; no AI-filled scores",
+    "final_evaluations": "Deferred at the user's request; not completed or waived",
+    "review_records": "Retain actual submitted reviews; administrative decisions may be recorded from user statements, but unperformed human checks must not be recorded as complete"
+  },
   "official_submission_items": [
     {
       "item": "Proposal with required sections and diagrams",
