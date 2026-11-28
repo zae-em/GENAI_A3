@@ -18,8 +18,9 @@ precise missing evidence. No student signoff, self-evaluation score or contribut
 has been invented. Supervisor approval and title registration are recorded as user-confirmed;
 no approval email or signature is fabricated.
 
-The team will complete the rubric manually on demo day. Final evaluations are deferred at
-the user's request, not marked complete. Actual submitted reviews are retained; no additional
+The team will complete the rubric manually on demo day. Final evaluations are deferred to
+the next phase; the most recent gate response and remaining reviews are in `REVIEW_STATUS.txt`.
+They are not marked complete. Actual submitted reviews are retained; no additional
 human acceptance or independent checking is manufactured on the team's behalf.
 
 The source ZIP excludes local keys, personal databases, virtual environments, model weights

@@ -1,0 +1,22 @@
+FINAL EVALUATION READINESS - SCRIPT-GENERATED
+
+Status: blocked_by_incomplete_prerequisites
+No final model scores were produced by this audit.
+The review forms save ONE item acceptance at a time, not a whole dataset.
+
+dev/extraction: 0 current student-accepted / 30 authored items
+dev/agent: 1 current student-accepted / 15 authored items
+dev/memory: 0 current student-accepted / 15 authored items
+test/extraction: 0 current student-accepted / 90 authored items
+test/agent: 0 current student-accepted / 60 authored items
+test/memory: 0 current student-accepted / 0 authored items
+
+Use Student Data Review for each item; Urdu/Roman Urdu also need the agreed independent reader.
+Keep original blind labels for the selected sample and resolve actual disagreements.
+An internet dataset cannot replace these project-specific human records.
+Research memory test scenarios remain subject to the two-model development gate.
+The student-selected difference and reader ID do not approve other protocol fields or item labels.
+
+Actual freeze gate response:
+
+Freeze refused: students must approve the protocol and choose delta before the pilot

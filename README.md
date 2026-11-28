@@ -200,11 +200,23 @@ reuses the existing access key, leaves review records intact and writes replacem
 already healthy, the command keeps its links. Temporary hosting has no guaranteed availability.
 
 The team must also retain genuine individual contribution records. The team will complete
-the rubric manually on demo day; no scores are prefilled by AI. Final evaluations are
-deferred at the user's request. Existing submitted reviews are retained; the data forms
+the rubric manually on demo day; no scores are prefilled by AI. Final evaluations are deferred
+to the next phase and remain subject to actual review and freeze gates. Existing reviews are retained; the data forms
 do not manufacture member code reviews or Git commits.
 
 ### Automated checks and final evaluation
+
+`data/test/extraction.jsonl` and `data/test/agent.jsonl` are authored drafts awaiting human
+checks. They appear in the review forms automatically. One form submission accepts one item.
+Run `python scripts/check_final_evaluation.py` to regenerate `submission/REVIEW_STATUS.txt`
+and the actual freeze-gate report. A blocked gate is not a completed AI evaluation.
+
+Personal queues use `scripts/prepare_member_reviews.py`. It preserves saved ownership,
+keeps translations together and distributes each component across the three members.
+Private links are in `private/Member_Review_Links.txt`. Inputs use dropdowns and checkboxes;
+no JSON editing or typing is required. Wrong/uncertain examples are flagged separately from
+acceptance. See `docs/DATA_REVIEW_GUIDE.md`. If a temporary link expires, the hosting student
+can run `scripts/open_member_reviews.ps1` to check the existing service and refresh the links.
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/verify.py

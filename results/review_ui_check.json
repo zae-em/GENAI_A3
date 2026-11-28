@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-28T10:37:51.073719+00:00",
+  "checked_at": "2026-11-28T14:47:53.056837+00:00",
   "modes": [
     {
       "mode": "student",
@@ -14,6 +14,27 @@
     {
       "mode": "blind",
       "renders": true,
+      "acceptance_buttons_clicked": false
+    },
+    {
+      "mode": "member:23i-0684",
+      "renders": true,
+      "own_name_preselected": true,
+      "typing_required": false,
+      "acceptance_buttons_clicked": false
+    },
+    {
+      "mode": "member:23i-0756",
+      "renders": true,
+      "own_name_preselected": true,
+      "typing_required": false,
+      "acceptance_buttons_clicked": false
+    },
+    {
+      "mode": "member:23i-0526",
+      "renders": true,
+      "own_name_preselected": true,
+      "typing_required": false,
       "acceptance_buttons_clicked": false
     }
   ],

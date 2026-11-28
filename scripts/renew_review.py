@@ -10,6 +10,8 @@ from pathlib import Path
 
 import httpx
 
+from app.review.workflow import save_private_member_links
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -36,6 +38,7 @@ def main():
     old = json.loads(record_path.read_text(encoding="utf-8"))
     try:
         if httpx.get(old["hostname"]+"/_stcore/health", timeout=8).status_code == 200:
+            save_private_member_links(ROOT, old)
             print("The existing form connection is healthy; private links were left unchanged.")
             return
     except httpx.HTTPError:
@@ -75,9 +78,7 @@ def main():
     updated = old | {"hostname": hostname, "links": links, "pid": process.pid,
                      "started": started.isoformat(), "log": str(log_path)}
     (private / "previous_review_links.json").write_text(json.dumps(old, indent=2), encoding="utf-8")
-    temporary = record_path.with_suffix(".tmp")
-    temporary.write_text(json.dumps(updated, indent=2), encoding="utf-8")
-    temporary.replace(record_path)
+    save_private_member_links(ROOT, updated)
     (private / "Review_Links.txt").write_text("Anchor private review forms - replacement links\n\n"+
         "\n\n".join(f"{mode}:\n{url}" for mode, url in links.items())+
         "\n\nKeep the laptop awake and connected. Temporary tunnel links can be invalidated.\n", encoding="utf-8")

@@ -1,24 +1,69 @@
 {
-  "checked_at": "2026-11-28T13:55:45.179637+00:00",
+  "checked_at": "2026-11-28T14:48:26.360286+00:00",
   "transport": "Public HTTPS/WSS tunnel to the actual review process",
   "forms": [
     {
       "mode": "student",
       "rendered_title": true,
       "server_errors": [],
-      "script_finished": true
+      "script_finished": true,
+      "member_preselected": null,
+      "example_dropdown_visible": false,
+      "text_entry_fields": 0
     },
     {
       "mode": "language",
       "rendered_title": true,
       "server_errors": [],
-      "script_finished": true
+      "script_finished": true,
+      "member_preselected": null,
+      "example_dropdown_visible": false,
+      "text_entry_fields": 0
     },
     {
       "mode": "blind",
       "rendered_title": true,
       "server_errors": [],
-      "script_finished": true
+      "script_finished": true,
+      "member_preselected": null,
+      "example_dropdown_visible": false,
+      "text_entry_fields": 0
+    },
+    {
+      "mode": "member:23i-0684",
+      "rendered_title": true,
+      "server_errors": [],
+      "script_finished": true,
+      "member_preselected": true,
+      "example_dropdown_visible": true,
+      "text_entry_fields": 0
+    },
+    {
+      "mode": "member:23i-0756",
+      "rendered_title": true,
+      "server_errors": [],
+      "script_finished": true,
+      "member_preselected": true,
+      "example_dropdown_visible": true,
+      "text_entry_fields": 0
+    },
+    {
+      "mode": "member:23i-0526",
+      "rendered_title": true,
+      "server_errors": [],
+      "script_finished": true,
+      "member_preselected": true,
+      "example_dropdown_visible": true,
+      "text_entry_fields": 0
+    },
+    {
+      "mode": "unauthorized",
+      "rendered_title": true,
+      "server_errors": [],
+      "script_finished": true,
+      "member_preselected": null,
+      "example_dropdown_visible": false,
+      "text_entry_fields": 0
     }
   ],
   "all_forms_rendered": true,

@@ -18,8 +18,16 @@
   and cost calculation from repository scripts and researched inputs.
 - The proposal PDF and editable HTML are in submission/; source text, researched references
   and cost inputs are in proposal/. Research results remain pending.
-- Final evaluations are deferred at the user's request. Keep actual submitted reviews intact;
+- The user has deferred final evaluations to the next phase. Keep actual submitted reviews intact;
   do not add acceptance, independent-reader checks or contribution reviews for work not done.
+- Extraction and agent test drafts are available in data/test/. Complete substantive review
+  through the forms; one acceptance covers one item. The student-selected research difference
+  and agreed reader ID are recorded in data/protocol.json, without fabricating protocol approval.
+- Run scripts/check_final_evaluation.py for actual counts and the freeze gate response.
+  Final model runs still require genuine reviews, the model-selection gate, approved protocol,
+  completed memory test scenarios and a committed freeze.
+- Personal member queues and dropdown forms are prepared and verified for data collection/review.
+  Leave the previously delivered ZIP unchanged, as explicitly requested.
 - Confirm the AI declaration; review final acceptance evidence
   and the submission package. Separate demonstration material is omitted at the user's
   request. The prepared GitHub update was authorized; ask before any further unapproved

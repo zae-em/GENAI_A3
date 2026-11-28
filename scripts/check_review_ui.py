@@ -6,6 +6,8 @@ from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
 
+from app.review.workflow import MEMBERS
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -25,6 +27,19 @@ def main():
         expected = {"student": "Student Data Review", "language": "Urdu / Roman Urdu Review", "blind": "Independent Labels"}[mode]
         assert any(t.value == expected for t in app.title)
         modes.append({"mode": mode, "renders": True, "acceptance_buttons_clicked": False})
+    for member in MEMBERS:
+        app = AppTest.from_file(str(ROOT / "web/review_app.py"))
+        app.query_params["review"] = "student"
+        app.query_params["member"] = member
+        if key:
+            app.query_params["key"] = key
+        app.run()
+        assert not app.exception, [entry.message for entry in app.exception]
+        assert next(x for x in app.selectbox if x.label == "My name").value == member
+        assert any(x.label == "Example" for x in app.selectbox)
+        assert not app.text_input and not app.text_area
+        modes.append({"mode": "member:"+member, "renders": True, "own_name_preselected": True,
+                      "typing_required": False, "acceptance_buttons_clicked": False})
     after = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None for p in paths}
     if key:
         locked = AppTest.from_file(str(ROOT / "web/review_app.py")).run()

@@ -14,6 +14,8 @@ from pathlib import Path
 
 import httpx
 
+from app.review.workflow import save_private_member_links
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -102,7 +104,7 @@ def main():
     links = {mode: hostname+"/?"+urllib.parse.urlencode({"review": mode, "key": key}) for mode in ["student", "language", "blind"]}
     record = {"hostname": hostname, "links": links, "access_key": key, "pid": process.pid,
               "started": datetime.now(timezone.utc).isoformat(), "binary": str(binary)}
-    (private / "review_links.json").write_text(json.dumps(record, indent=2), encoding="utf-8")
+    save_private_member_links(ROOT, record)
     (private / "Review_Links.txt").write_text("Anchor private review forms - share with your reviewers only\n\n"+
         "\n\n".join(f"{mode}:\n{url}" for mode, url in links.items())+
         "\n\nKeep this laptop awake and connected. Links stop when the tunnel closes.\n", encoding="utf-8")

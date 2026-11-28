@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-11-28T14:28:15.819497+00:00",
+  "authoring_commit": "96a056f0eaef23ddc5c311e970ef7432ef1f21d7",
+  "status": "AI-authored drafts requiring substantive human review; not frozen or scored",
+  "prompt_hashes_before_authoring": {
+    "app/llm/prompts/agent_v1.md": "90021fa2b8971cd0b990c7931857893fed4472b431ff51ad0d9d867c26c84a3b",
+    "app/llm/prompts/extract_fewshot_v1.md": "5522b74ab24bde8d0312f18dc7e5086307bca132ab33237d128694c0f3d529e6",
+    "app/llm/prompts/extract_v1.md": "2df11666c350e2cb627bfcdfa36f320ae80ea6eb986c8163bf743e0c2f651a80",
+    "app/llm/prompts/probe_v1.md": "e36e256c40f44b9b08d4c47884599579b89c307667b7cf7249f327373d214ce8",
+    "app/llm/prompts/summarise_v1.md": "a44b3761240af660fa9cb7b475cb15f25983a28390212959c0673b7e454c9e88"
+  },
+  "prompt_hashes_after_authoring": {
+    "app/llm/prompts/agent_v1.md": "90021fa2b8971cd0b990c7931857893fed4472b431ff51ad0d9d867c26c84a3b",
+    "app/llm/prompts/extract_fewshot_v1.md": "5522b74ab24bde8d0312f18dc7e5086307bca132ab33237d128694c0f3d529e6",
+    "app/llm/prompts/extract_v1.md": "2df11666c350e2cb627bfcdfa36f320ae80ea6eb986c8163bf743e0c2f651a80",
+    "app/llm/prompts/probe_v1.md": "e36e256c40f44b9b08d4c47884599579b89c307667b7cf7249f327373d214ce8",
+    "app/llm/prompts/summarise_v1.md": "a44b3761240af660fa9cb7b475cb15f25983a28390212959c0673b7e454c9e88"
+  },
+  "datasets": {
+    "data/test/extraction.jsonl": {
+      "items": 90,
+      "languages": {
+        "en": 30,
+        "ur": 30,
+        "ru": 30
+      },
+      "sha256": "3c60f086218e31991ff07772d3c3cfc3c64cc1cd05d8d744123a152b89de8e53"
+    },
+    "data/test/agent.jsonl": {
+      "items": 60,
+      "languages": {
+        "en": 20,
+        "ur": 20,
+        "ru": 20
+      },
+      "sha256": "db8bde81e3ee11280b167f2878291304232699d09382b7f3bbb1814819368f7b"
+    }
+  },
+  "memory_test_scenarios": "Not authored: two-model full-history development gate remains required",
+  "model_calls_made": false,
+  "human_records_created": false,
+  "test_labels_accepted": false
+}

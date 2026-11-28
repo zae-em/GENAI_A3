@@ -14,7 +14,8 @@ Urdu-script and Roman Urdu. Use the review application and an agreed anonymous r
 do not click acceptance merely to unblock scripts. Choose the smallest worthwhile research
 difference before final runs. Freeze accepted data and prompts in Git, then run the commands
 in README. No final test items may be used to revise prompts.
-Final evaluations are deferred at the user's request. Existing submitted reviews are retained.
+Final evaluations are deferred to the next phase. See REVIEW_STATUS.txt for actual readiness and
+the freeze gate response. Existing submitted reviews are retained.
 Administrative decisions can be recorded from actual user statements; no additional item
 acceptance, independent check or contribution review is invented on anyone's behalf.
 

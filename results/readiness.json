@@ -1,16 +1,19 @@
 {
-  "generated_at": "2026-11-28T14:11:22.179008+00:00",
+  "generated_at": "2026-11-28T14:50:41.308885+00:00",
   "fully_submission_ready": false,
   "reason": "Required human acceptance, held-out evaluations and genuine member contributions are incomplete.",
   "supervisor": "Akhter Jameel",
   "supervisor_approval": "user-confirmed, no document supplied",
-  "test_item_counts": {},
+  "test_item_counts": {
+    "agent.jsonl": 60,
+    "extraction.jsonl": 90
+  },
   "freeze_file_present": false,
   "all_final_results_present": false,
   "protocol_approved_by_students": false,
   "user_requested_handling": {
     "rubric_completion": "Manual student completion on demo day, as stated by the user; no AI-filled scores",
-    "final_evaluations": "Deferred at the user's request; not completed or waived",
+    "final_evaluations": "Deferred to the next phase by the user's latest instruction; prepare member data-review links now and leave the previous ZIP unchanged",
     "review_records": "Retain actual submitted reviews; administrative decisions may be recorded from user statements, but unperformed human checks must not be recorded as complete"
   },
   "official_submission_items": [
@@ -47,8 +50,8 @@
   ],
   "revised_pdfs_identical": true,
   "functional_tests": {
-    "functional_test_cases": 61,
-    "passed": 61,
+    "functional_test_cases": 66,
+    "passed": 66,
     "failed": 0,
     "all_checks_passed": true
   },
@@ -131,7 +134,7 @@
         "eval/stats.py",
         "data/protocol.json"
       ],
-      "limitation": "Pilot labels, final runs and students' prior delta choice are missing. Statistical code is not a research result."
+      "limitation": "The student-selected delta and agreed reader ID are recorded. Checked pilot labels and final runs are still missing. Statistical code is not a research result."
     },
     {
       "id": "S13-08",
