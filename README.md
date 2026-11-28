@@ -193,6 +193,12 @@ verifies the connector's published SHA-256 before executing it. Private form URL
 The laptop and connector must remain running for those temporary links to work. Review forms
 expose fictional evaluation material only; the product API and private database are not tunneled.
 
+If the temporary hostname stops resolving or the connector reports `Tunnel not found`, run
+`python scripts/renew_review.py`. It verifies and stops only the recorded project connector,
+reuses the existing access key, leaves review records intact and writes replacement links to
+`private/Review_Links.txt`. Send those replacements to reviewers. If the current connection is
+already healthy, the command keeps its links. Temporary hosting has no guaranteed availability.
+
 The team must also retain genuine individual contribution records and complete its own rubric
 self-evaluation. The data forms do not manufacture member code reviews or Git commits.
 

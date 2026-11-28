@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-11-28T13:55:22.716714+00:00",
+  "reason": "Previous tunnel no longer recognized; old hostname stopped resolving",
+  "existing_access_key_retained": true,
+  "review_data_modified": false,
+  "new_account_or_token_created": false,
+  "connector_hash_verified": true,
+  "external_health_responds": true
+}
