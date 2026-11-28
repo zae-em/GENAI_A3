@@ -24,6 +24,6 @@
   "official_connector_download_approved": true,
   "private_review_access_key_approved": true,
   "rubric_completion": "Manual student completion on demo day, as stated by the user; no AI-filled scores",
-  "final_evaluations": "Deferred at the user's request; not completed or waived",
+  "final_evaluations": "Requested now by the user; run only after genuine review and freeze gates pass, without inventing labels or approvals",
   "review_records": "Retain actual submitted reviews; administrative decisions may be recorded from user statements, but unperformed human checks must not be recorded as complete"
 }

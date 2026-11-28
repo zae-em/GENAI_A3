@@ -5,18 +5,35 @@
   "primary_measure": "correct_action_rate",
   "primary_contrast": "mean over paired scenarios of (M2-M1 in ru) minus (M2-M1 in en)",
   "hypothesis": "Ledger gain is positive in each language, and Roman Urdu gain differs from English; the pilot only estimates this difference.",
-  "smallest_worthwhile_difference": null,
-  "delta_chosen_by": null,
-  "languages": ["en", "ur", "ru"],
-  "conditions": ["M0", "M1", "M2"],
-  "summary_seeds": [1, 2, 3],
+  "smallest_worthwhile_difference": 0.1,
+  "delta_chosen_by": "Student group, explicitly communicated by the user in this chat before pilot results",
+  "languages": [
+    "en",
+    "ur",
+    "ru"
+  ],
+  "conditions": [
+    "M0",
+    "M1",
+    "M2"
+  ],
+  "summary_seeds": [
+    1,
+    2,
+    3
+  ],
   "summary_temperature": 0.7,
   "extraction_and_probe_temperature": 0,
   "bootstrap_resamples": 10000,
   "memory_budget_tokens": 1024,
   "keep_last_turns": 4,
   "pilot_scenarios": 20,
-  "independent_reader": null,
+  "independent_reader": "R01",
   "approved_by_students": false,
-  "fallback_requires_documented_decision": true
+  "fallback_requires_documented_decision": true,
+  "choice_provenance": {
+    "difference_as_stated": "10 percentage points",
+    "reader_id_as_stated": "R01",
+    "protocol_approval_and_item_acceptance_are_separate": true
+  }
 }
