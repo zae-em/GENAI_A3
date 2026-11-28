@@ -19,6 +19,7 @@
   and cost inputs are in proposal/. Research results remain pending.
 - Confirm the AI declaration and student self-evaluation; review final acceptance evidence
   and the submission package. Separate demonstration material is omitted at the user's
-  request. Ask before any push or submission.
+  request. The prepared GitHub update was authorized; ask before any further unapproved
+  external action or GCR submission.
 
 Telegram setup is no longer required. No Codex scheduled automation was created.

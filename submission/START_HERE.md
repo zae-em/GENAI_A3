@@ -33,4 +33,5 @@ independent language reviewer is published. Actual Urdu/Roman Urdu checks can be
 with an agreed anonymous reviewer ID.
 
 Repository: https://github.com/zae-em/GENAI_A3
-Remote push and submission have not been performed.
+GitHub publishing was explicitly approved. The final package manifest records the verified
+remote commit. GCR submission has not been performed.

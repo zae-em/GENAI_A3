@@ -14,7 +14,7 @@ The team reported approval of the underlying product and the earlier title regis
 
 Repository and running application
 https://github.com/zae-em/GENAI_A3
-The source, setup instructions and local commit history are included. Instructor access has not been verified. The application runs locally at http://127.0.0.1:8501; no public deployment is claimed. No remote push or GCR submission was performed.
+The source, setup instructions and local commit history are included. GitHub publishing was explicitly approved; the final package manifest records the verified remote commit. Instructor access has not been verified. The application runs locally at http://127.0.0.1:8501; no public product deployment is claimed. GCR submission has not been performed.
 
 AI-tools declaration
 OpenAI Codex assisted with reading the assignment, implementation, tests, fictional development examples and draft labels, debugging, source review, proposal drafting, cost calculations and packaging. Qwen3-8B and Alif-1.0-8B-Instruct are local candidate models used in the product/development checks. No paid inference or model fine-tuning was used. AI-authored labels remain drafts until real human acceptance. Student contributions and signatures are not invented. The detailed declaration is in declarations/AI_TOOLS.md.

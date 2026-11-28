@@ -15,8 +15,8 @@ and rubric take precedence over the custom implementation specification.
 - The user requested no separate demonstration materials or invented dates, and no reader
   name. The public package uses no reader personal name. Actual independent language checks
   remain necessary; an agreed anonymous reviewer ID can be used in private review records.
-- The user authorized local commits and packaging. Remote pushes and submission remain
-  separate permissions and have not been performed.
+- The user authorized local commits and packaging, then explicitly approved publishing the
+  prepared commits to GitHub. GCR submission remains a separate action and has not been performed.
 
 These decisions do not replace labelled test sets, actual results, genuine member work or the
 official assessment requirements. The evidence checklist states the remaining gaps.

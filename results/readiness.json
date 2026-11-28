@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T10:45:31.147499+00:00",
+  "generated_at": "2026-11-28T10:49:31.207866+00:00",
   "fully_submission_ready": false,
   "reason": "Required human acceptance, held-out evaluations and genuine member contributions are incomplete.",
   "supervisor": "Akhter Jameel",
@@ -172,7 +172,7 @@
         "results/model_downloads.json",
         "results/notification_integration.json"
       ],
-      "limitation": "Both model/tokenizer downloads and one generic setup message were explicitly approved. No paid resources, new accounts, push or submission were performed."
+      "limitation": "Both model/tokenizer downloads, one generic setup message, protected review sharing and GitHub publishing were explicitly approved. No paid resources, new accounts or GCR submission were used."
     }
   ],
   "checklist_status_counts": {

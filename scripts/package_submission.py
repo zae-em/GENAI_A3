@@ -45,10 +45,14 @@ def main():
     bundle = dist / "repository.bundle"
     subprocess.run(["git", "bundle", "create", str(bundle), "--all"], cwd=ROOT, check=True, capture_output=True)
     subprocess.run(["git", "bundle", "verify", str(bundle)], cwd=ROOT, check=True, capture_output=True)
-    manifest = {"created_at": datetime.now(timezone.utc).isoformat(), "git_head": git("rev-parse", "HEAD"),
+    local_head = git("rev-parse", "HEAD")
+    remote_refs = git("ls-remote", "--heads", "origin", "main").split()
+    remote_head = remote_refs[0] if remote_refs else None
+    manifest = {"created_at": datetime.now(timezone.utc).isoformat(), "git_head": local_head,
                 "repository": git("remote", "get-url", "origin"), "readiness": "See results/readiness.json; human acceptance remains required",
                 "tracked_files": entries, "bundle_sha256": hashlib.sha256(bundle.read_bytes()).hexdigest(),
-                "excluded": sorted(prohibited), "remote_push_performed": False}
+                "excluded": sorted(prohibited), "verified_remote_head": remote_head,
+                "packaged_commit_is_published": remote_head == local_head, "gcr_submission_performed": False}
     archive = dist / "Anchor_Assignment3_Submission.zip"
     prefix = "Anchor_Assignment3/"
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
@@ -65,7 +69,8 @@ def main():
     (dist / "Anchor_Assignment3_Submission.sha256").write_text(checksum+"  "+archive.name+"\n", encoding="ascii")
     result = {"archive": str(archive), "bytes": archive.stat().st_size, "sha256": checksum,
               "tracked_file_count": len(entries), "git_head": manifest["git_head"], "zip_crc_and_all_hashes_verified": True,
-              "local_secret_scan_passed": True, "git_bundle_verified": True, "fully_submission_ready": False}
+              "local_secret_scan_passed": True, "git_bundle_verified": True, "fully_submission_ready": False,
+              "packaged_commit_is_published": manifest["packaged_commit_is_published"]}
     (dist / "package_verification.json").write_text(json.dumps(result, indent=2)+"\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
 

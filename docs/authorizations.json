@@ -13,7 +13,7 @@
   },
   "local_commit": true,
   "create_submission_zip": true,
-  "remote_push": false,
+  "remote_push": true,
   "external_submission": false,
   "paid_services": false,
   "new_accounts_or_tokens": false,
