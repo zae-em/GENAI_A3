@@ -28,5 +28,14 @@
   "review_records": "Retain actual submitted reviews; administrative decisions may be recorded from user statements, but unperformed human checks must not be recorded as complete",
   "personal_member_review_links_requested": true,
   "dropdown_review_controls_requested": true,
-  "keep_previous_submission_zip_unchanged": true
+  "keep_previous_submission_zip_unchanged": true,
+  "cloud_review_publication": {
+    "approved": true,
+    "service": "Sites",
+    "scope": "Hosted source repository, publishing credentials, private review-link keys, public entry page with authenticated example/review API, and cloud storage for fictional cases, the three names and actual reviews",
+    "approval_text": "Approve cloud publishing and private links",
+    "paid_services_enabled": false,
+    "absa_reference_is_read_only": true
+  },
+  "named_external_language_reader_confirmed": false
 }

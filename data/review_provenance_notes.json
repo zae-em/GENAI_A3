@@ -1,0 +1,19 @@
+{
+  "recorded_at": "2026-12-04T10:59:07.345032+00:00",
+  "reason": "User stated the earlier reader ID was randomly filled; no external language reviewer is confirmed.",
+  "new_round": "a4-team-batch-01",
+  "original_records_preserved": true,
+  "prior_round_records_count_as_current_round": false,
+  "legacy_reader_rows": [
+    {
+      "item_id": "dev-agent-0-ur",
+      "record_sha256": "465772232415fd8954f9f9b7ccbd0b34ab23279b2a87b5d632779a994207a0c6",
+      "status": "unverified historical entry; not evidence of an independent reader"
+    },
+    {
+      "item_id": "dev-agent-1-en",
+      "record_sha256": "dd9f3d55f06ad7f40b9025c9bccdfbc0f75662ac9b04f013ee865e6abd849c7c",
+      "status": "unverified historical entry; not evidence of an independent reader"
+    }
+  ]
+}

@@ -40,6 +40,22 @@ def read_records(path):
         return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()] if path.exists() else []
 
 
+def effective_verdicts(records, round_id=None):
+    """A later actual verdict may withdraw acceptance; retain all original rows on disk."""
+    from datetime import datetime, timezone
+    latest = {}
+    for row in records:
+        if round_id is not None and row.get("round_id") != round_id:
+            continue
+        key = (row.get("item_id"), row.get("item_sha256"), row.get("role"), row.get("reviewer"))
+        stamp = datetime.fromisoformat(row["checked_at"]) if row.get("checked_at") else datetime.min.replace(tzinfo=timezone.utc)
+        if stamp.tzinfo is None:
+            stamp = stamp.replace(tzinfo=timezone.utc)
+        if key not in latest or stamp >= latest[key][0]:
+            latest[key] = (stamp, row)
+    return [value[1] for value in latest.values()]
+
+
 def append_record(path, record):
     with IO_LOCK, path.open("a", encoding="utf-8", newline="\n") as handle:
         handle.write(json.dumps(record, ensure_ascii=False)+"\n")
@@ -69,9 +85,9 @@ def record_blind(path, record, paired_path):
     with IO_LOCK:
         append_record(path, record)
         existing = read_records(paired_path)
-        keys = {(r["item_id"], r.get("source_sha256", r.get("item_sha256"))) for r in existing}
+        keys = {(r["item_id"], r.get("source_sha256", r.get("item_sha256")), r.get("round_id")) for r in existing}
         for pair in pair_labels(read_records(path)):
-            if (pair["item_id"], pair.get("source_sha256", pair["item_sha256"])) not in keys:
+            if (pair["item_id"], pair.get("source_sha256", pair["item_sha256"]), pair.get("round_id")) not in keys:
                 append_record(paired_path, pair)
 
 
@@ -91,18 +107,23 @@ def pair_labels(records):
     """Only pair labels actually recorded by distinct humans for the same item version."""
     grouped = {}
     for row in records:
-        grouped.setdefault((row["item_id"], row.get("source_sha256", row["item_sha256"])), []).append(row)
+        grouped.setdefault((row["item_id"], row.get("source_sha256", row["item_sha256"]), row.get("round_id")), []).append(row)
     result = []
-    for (identifier, digest), rows in grouped.items():
+    for (identifier, digest, round_id), rows in grouped.items():
         students = [r for r in rows if r["role"] == "student"]
-        readers = [r for r in rows if r["role"] == "independent_reader"]
+        readers = [r for r in rows if r["role"] in {"independent_reader", "peer_checker"}]
         if not students or not readers:
             continue
-        student, reader = students[0], readers[0]
+        student = students[0]
+        reader = next((r for r in readers if r.get("reviewer") and r["reviewer"] != student["reviewer"]), None)
+        if reader is None:
+            continue
         if not student["reviewer"] or not reader["reviewer"] or student["reviewer"] == reader["reviewer"]:
             continue
         result.append({"item_id": identifier, "item_sha256": student["item_sha256"], "language": student["language"],
                        **({"source_sha256": digest} if student.get("source_sha256") else {}),
+                       **({"round_id": round_id} if round_id else {}),
+                       "reviewer_group": "student_team" if reader["role"] == "peer_checker" else "legacy_independent_reader",
                        "split": student.get("split", "test"),
                        "component": student["component"], "student": student["reviewer"], "reader": reader["reviewer"],
                        "student_labels": student["labels"], "reader_labels": reader["labels"], "resolution": None})

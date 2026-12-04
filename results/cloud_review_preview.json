@@ -1,0 +1,32 @@
+{
+  "preview_http_checks": [
+    {
+      "member": "musa",
+      "http": 200,
+      "assigned": 20,
+      "saved": 0,
+      "proposed_keys_hidden": true
+    },
+    {
+      "member": "abdullah",
+      "http": 200,
+      "assigned": 20,
+      "saved": 0,
+      "proposed_keys_hidden": true
+    },
+    {
+      "member": "zaeem",
+      "http": 200,
+      "assigned": 20,
+      "saved": 0,
+      "proposed_keys_hidden": true
+    }
+  ],
+  "local_cloud_database_has_no_human_events": true,
+  "browser_phone_layout_checked": true,
+  "browser_submissions_made": false,
+  "real_cloud_publication_performed": false,
+  "approval_pending_for_cloud_repository_and_credentials": false,
+  "snapshot_scope": "Pre-publication local QA; deployment metadata is kept separately",
+  "cloud_publication_explicitly_approved": true
+}

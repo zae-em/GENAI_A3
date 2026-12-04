@@ -9,6 +9,7 @@ from app.core.clock import Clock
 from app.core.config import ROOT, get_settings
 from app.llm.client import ModelClient
 from app.models.db import factory, make_engine
+from app.review.records import effective_verdicts
 
 
 def read_jsonl(path):
@@ -22,12 +23,16 @@ def git(*arguments):
 
 def check_reviews(items, records, protocol):
     errors = []
+    records = effective_verdicts(records, protocol.get("review_round"))
+    team_mode = protocol.get("label_review_mode") == "student_team"
+    team_members = set(protocol.get("label_review_members", []))
     reader = protocol.get("independent_reader")
     for item in items:
         item_hash = hashlib.sha256(json.dumps(item, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
         accepted = [r for r in records if r.get("item_id") == item["id"] and r.get("accepted")
                     and r.get("item_sha256") == item_hash]
-        student = [r for r in accepted if r.get("role") == "student" and r.get("reviewer")]
+        student = [r for r in accepted if r.get("role") == "student" and r.get("reviewer")
+                   and (not team_mode or r["reviewer"] in team_members)]
         if not student:
             errors.append(f"{item['id']}: student acceptance missing")
         if not item.get("fictional"):
@@ -36,10 +41,10 @@ def check_reviews(items, records, protocol):
         if student and not units.issubset(set(student[-1].get("checked_units", []))):
             errors.append(f"{item['id']}: not every instruction/probe was checked")
         if item["language"] in {"ur", "ru"}:
-            independent = [r for r in accepted if r.get("role") == "independent_reader" and r.get("reviewer") == reader
+            independent = student if team_mode else [r for r in accepted if r.get("role") == "independent_reader" and r.get("reviewer") == reader
                            and reader and r.get("reviewer") not in {s.get("reviewer") for s in student}]
             if not independent:
-                errors.append(f"{item['id']}: agreed independent reader check missing")
+                errors.append(f"{item['id']}: " + ("student language check missing" if team_mode else "agreed independent reader check missing"))
             else:
                 record = independent[-1]
                 checks = record.get("language_checks", {})

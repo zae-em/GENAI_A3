@@ -28,12 +28,22 @@
   "memory_budget_tokens": 1024,
   "keep_last_turns": 4,
   "pilot_scenarios": 20,
-  "independent_reader": "R01",
+  "independent_reader": null,
   "approved_by_students": false,
   "fallback_requires_documented_decision": true,
   "choice_provenance": {
     "difference_as_stated": "10 percentage points",
-    "reader_id_as_stated": "R01",
-    "protocol_approval_and_item_acceptance_are_separate": true
-  }
+    "protocol_approval_and_item_acceptance_are_separate": true,
+    "reader_correction": "User withdrew the earlier anonymous reader ID as randomly filled and requested the three named students only."
+  },
+  "label_review_mode": "student_team",
+  "label_review_members": [
+    "Muhammad Zaeem",
+    "Muhammad Abdullah Masood",
+    "Muhammad Musa Khan"
+  ],
+  "review_round": "a4-team-batch-01",
+  "external_language_validation": false,
+  "assignment": 4,
+  "minimum_test_examples_per_component": 100
 }

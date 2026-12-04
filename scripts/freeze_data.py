@@ -23,9 +23,10 @@ def main():
     counts = {"extraction": 0, "agent": 0, "memory": 0}
     for item in items:
         counts[item["component"]] += len(item.get("probes", [])) if item["component"] == "memory" else 1
+    minimum = protocol.get("minimum_test_examples_per_component", 50)
     for key, count in counts.items():
-        if count < 50:
-            errors.append(f"{key}: fewer than 50 labelled examples")
+        if count < minimum:
+            errors.append(f"{key}: fewer than {minimum} labelled examples")
     groups = defaultdict(list)
     for item in items:
         groups[(item["component"], item["language"])].append(item)
@@ -43,7 +44,13 @@ def main():
             continue
         selected = sorted(group, key=lambda x: hashlib.sha256(x["id"].encode()).hexdigest())[:math.ceil(len(group)/4)]
         for item in selected:
-            labelled = [r for r in independent if r.get("item_id") == item["id"] and r.get("reader") == protocol["independent_reader"]]
+            if protocol.get("label_review_mode") == "student_team":
+                members = set(protocol.get("label_review_members", []))
+                labelled = [r for r in independent if r.get("item_id") == item["id"]
+                            and r.get("round_id") == protocol.get("review_round") and r.get("reviewer_group") == "student_team"
+                            and r.get("student") in members and r.get("reader") in members and r["student"] != r["reader"]]
+            else:
+                labelled = [r for r in independent if r.get("item_id") == item["id"] and r.get("reader") == protocol["independent_reader"]]
             if not labelled:
                 errors.append(f"{item['id']}: original independent double labels missing")
             elif labelled[-1].get("item_sha256") and not same_source(labelled[-1], item):

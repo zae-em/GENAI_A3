@@ -16,4 +16,5 @@ private/
 results/runs/
 output/
 dist/
+cloud-review/
 !results/.gitkeep

@@ -51,7 +51,7 @@ def allocate(items, existing=None):
 
 
 def member_links(hostname, access_key):
-    return {member: hostname + "/?" + urlencode({"review": "student", "member": member, "key": access_key}) for member in MEMBERS}
+    return {member: hostname + "/?" + urlencode({"review": "team", "member": member, "key": access_key}) for member in MEMBERS}
 
 
 def save_private_member_links(root, sharing):
@@ -66,7 +66,7 @@ def save_private_member_links(root, sharing):
         "\n\n".join(f"{MEMBERS[member]} ({member})\n{url}" for member, url in sharing["member_links"].items())+
         "\n\nKeep the hosting laptop awake and online. Confirm your own identity.\n"
         "Choose dropdown answers after reading, tick checked units, save, and repeat.\n"
-        "R01 performs independent language checking using the separate Language Review mode.\n", encoding="utf-8")
+        "This round uses the three students only. Old anonymous reader entries are not current-round checks.\n", encoding="utf-8")
     return sharing
 
 

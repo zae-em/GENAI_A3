@@ -1,0 +1,508 @@
+{
+  "round_id": "a4-team-batch-01",
+  "created_at": "2026-12-04T10:59:07.336678+00:00",
+  "purpose": "First student-label review batch; not the complete Assignment 4 evaluation dataset",
+  "method": "Three actual students only; no external or anonymous reader is claimed",
+  "items": [
+    {
+      "item_id": "dev-agent-0-en",
+      "dataset": "data/dev/agent.jsonl",
+      "member": "23i-0526",
+      "language": "en",
+      "component": "agent",
+      "source_sha256": "1a9a82f7fc295671ba4bdbf1ed92d8719e8a211a2729eedf708e31f726747bb2"
+    },
+    {
+      "item_id": "dev-agent-0-ur",
+      "dataset": "data/dev/agent.jsonl",
+      "member": "23i-0756",
+      "language": "ur",
+      "component": "agent",
+      "source_sha256": "b7c9be99aec3da834e09e7975f345661b2ca65c6bd02de4ebdccc0046fdde42f"
+    },
+    {
+      "item_id": "dev-agent-0-ru",
+      "dataset": "data/dev/agent.jsonl",
+      "member": "23i-0684",
+      "language": "ru",
+      "component": "agent",
+      "source_sha256": "9befc54b6f46a77c255963067693ed8b7b4f6e1cb1c0ccef5410bcedd427aa5c"
+    },
+    {
+      "item_id": "dev-agent-1-en",
+      "dataset": "data/dev/agent.jsonl",
+      "member": "23i-0756",
+      "language": "en",
+      "component": "agent",
+      "source_sha256": "7e9bd0985ff6b81cef66f123cac745eb0f56258a39b5734f14d33e357968b7e9"
+    },
+    {
+      "item_id": "dev-agent-1-ur",
+      "dataset": "data/dev/agent.jsonl",
+      "member": "23i-0684",
+      "language": "ur",
+      "component": "agent",
+      "source_sha256": "eae34ea19a2b8fb7befdf974a758ad2706be2ab2ff9da350efb8a53a756b9ae5"
+    },
+    {
+      "item_id": "dev-agent-1-ru",
+      "dataset": "data/dev/agent.jsonl",
+      "member": "23i-0526",
+      "language": "ru",
+      "component": "agent",
+      "source_sha256": "0128dfd9e885a5990023b3160bba6432c7e4da2c08b127fc665c48970583d7c5"
+    },
+    {
+      "item_id": "dev-agent-2-en",
+      "dataset": "data/dev/agent.jsonl",
+      "member": "23i-0684",
+      "language": "en",
+      "component": "agent",
+      "source_sha256": "50a24f20f906a1f127ec3bdf2f54d8099ef3b2d2aadab08e66cea2ebf743c9cd"
+    },
+    {
+      "item_id": "dev-agent-2-ur",
+      "dataset": "data/dev/agent.jsonl",
+      "member": "23i-0526",
+      "language": "ur",
+      "component": "agent",
+      "source_sha256": "e400dd3c85feab304d96563020f29e162ff70fcfb7538d8d51584b2b555dc274"
+    },
+    {
+      "item_id": "dev-agent-2-ru",
+      "dataset": "data/dev/agent.jsonl",
+      "member": "23i-0756",
+      "language": "ru",
+      "component": "agent",
+      "source_sha256": "04c653c69a77248aa565cb92441e9f700cbb3f7615f9048da97127c7325eb210"
+    },
+    {
+      "item_id": "dev-agent-3-en",
+      "dataset": "data/dev/agent.jsonl",
+      "member": "23i-0526",
+      "language": "en",
+      "component": "agent",
+      "source_sha256": "4d35dc56b29e9f5c56df68f2c7a1fd3cce6bc8b3a8bcc27065eb4f33a241e89b"
+    },
+    {
+      "item_id": "dev-agent-3-ur",
+      "dataset": "data/dev/agent.jsonl",
+      "member": "23i-0756",
+      "language": "ur",
+      "component": "agent",
+      "source_sha256": "790da55c608eafd6057264f72abf00881d5f5c70ff6462613844a3688137dbdb"
+    },
+    {
+      "item_id": "dev-agent-3-ru",
+      "dataset": "data/dev/agent.jsonl",
+      "member": "23i-0684",
+      "language": "ru",
+      "component": "agent",
+      "source_sha256": "7d1352a5215843a3c9e56a83db2a26b467fe66ce32be7036031e05d708fb77bf"
+    },
+    {
+      "item_id": "dev-agent-4-en",
+      "dataset": "data/dev/agent.jsonl",
+      "member": "23i-0756",
+      "language": "en",
+      "component": "agent",
+      "source_sha256": "3ef458548d572ef41ce47e3c60e32a994a92cce5304c58c3c6f867254693b193"
+    },
+    {
+      "item_id": "dev-agent-4-ur",
+      "dataset": "data/dev/agent.jsonl",
+      "member": "23i-0684",
+      "language": "ur",
+      "component": "agent",
+      "source_sha256": "f5d80f2a6f84b9eb4ce5a6102dd63cf335b8475ae70dfa58e4ca6ccbc79f65dc"
+    },
+    {
+      "item_id": "dev-agent-4-ru",
+      "dataset": "data/dev/agent.jsonl",
+      "member": "23i-0526",
+      "language": "ru",
+      "component": "agent",
+      "source_sha256": "de2a1423ae2f125065bf15b560fca4f7f1ee0fbb1f2cb0dd0bb232886f1a1898"
+    },
+    {
+      "item_id": "dev-extraction-0-en",
+      "dataset": "data/dev/extraction.jsonl",
+      "member": "23i-0684",
+      "language": "en",
+      "component": "extraction",
+      "source_sha256": "02f96f3987becc7d8b4eca58b864dae3c7a8f0b5fdcd8c461ff873b72a4a0826"
+    },
+    {
+      "item_id": "dev-extraction-0-ur",
+      "dataset": "data/dev/extraction.jsonl",
+      "member": "23i-0526",
+      "language": "ur",
+      "component": "extraction",
+      "source_sha256": "d022a66a6ab46f20efd02cdbb0d45b5df8bd7072e911c1a6e920a463bdbe2baf"
+    },
+    {
+      "item_id": "dev-extraction-0-ru",
+      "dataset": "data/dev/extraction.jsonl",
+      "member": "23i-0756",
+      "language": "ru",
+      "component": "extraction",
+      "source_sha256": "03599ca6a1b19e0652efcc159bbfc5efb30811997953d45b3c96e5a5b0338a40"
+    },
+    {
+      "item_id": "dev-extraction-1-en",
+      "dataset": "data/dev/extraction.jsonl",
+      "member": "23i-0526",
+      "language": "en",
+      "component": "extraction",
+      "source_sha256": "4a994ceeb8b062b9dfd9d01e08643ab974420d98f59c8839dbceb27f4ac811c0"
+    },
+    {
+      "item_id": "dev-extraction-1-ur",
+      "dataset": "data/dev/extraction.jsonl",
+      "member": "23i-0756",
+      "language": "ur",
+      "component": "extraction",
+      "source_sha256": "1000a1396ed31fbc8776d635a276639aec2118b3bffc1582535020bafc8331c6"
+    },
+    {
+      "item_id": "dev-extraction-1-ru",
+      "dataset": "data/dev/extraction.jsonl",
+      "member": "23i-0684",
+      "language": "ru",
+      "component": "extraction",
+      "source_sha256": "9b21f8322e625ac738afeb46cf6b86f165ec5c178a3f580f8338ccbeaa22ab74"
+    },
+    {
+      "item_id": "dev-extraction-2-en",
+      "dataset": "data/dev/extraction.jsonl",
+      "member": "23i-0756",
+      "language": "en",
+      "component": "extraction",
+      "source_sha256": "715fcdc23cd49d99c4260c46b7912b994e743050301a020d23d3458b1d6feeed"
+    },
+    {
+      "item_id": "dev-extraction-2-ur",
+      "dataset": "data/dev/extraction.jsonl",
+      "member": "23i-0684",
+      "language": "ur",
+      "component": "extraction",
+      "source_sha256": "37a669e6a34e484c0a53e2f4dd6a53435e455fa102dd53c3b81d482495c6fd74"
+    },
+    {
+      "item_id": "dev-extraction-2-ru",
+      "dataset": "data/dev/extraction.jsonl",
+      "member": "23i-0526",
+      "language": "ru",
+      "component": "extraction",
+      "source_sha256": "a790a38fad75be42aa86061ee6f2e4452bb34a5f78daf47065e4cad2eaf5f133"
+    },
+    {
+      "item_id": "dev-extraction-3-en",
+      "dataset": "data/dev/extraction.jsonl",
+      "member": "23i-0684",
+      "language": "en",
+      "component": "extraction",
+      "source_sha256": "4c7be1b8c6835828389255d3317d199e704cf9757782706814eb381dcdd70b70"
+    },
+    {
+      "item_id": "dev-extraction-3-ur",
+      "dataset": "data/dev/extraction.jsonl",
+      "member": "23i-0526",
+      "language": "ur",
+      "component": "extraction",
+      "source_sha256": "3120e91bf7e035f44a360dbad3480d8a02746fe73a260527f0a322b2cf2aabc1"
+    },
+    {
+      "item_id": "dev-extraction-3-ru",
+      "dataset": "data/dev/extraction.jsonl",
+      "member": "23i-0756",
+      "language": "ru",
+      "component": "extraction",
+      "source_sha256": "13267a167f98936fd42933bc3e0ec9c2e572d872ca15425a388e9fd412395ddb"
+    },
+    {
+      "item_id": "dev-extraction-4-en",
+      "dataset": "data/dev/extraction.jsonl",
+      "member": "23i-0526",
+      "language": "en",
+      "component": "extraction",
+      "source_sha256": "fea722c0124ff8a244596a9a829d58aef5503c1c1a7aaf6b83985c1d36ab2481"
+    },
+    {
+      "item_id": "dev-extraction-4-ur",
+      "dataset": "data/dev/extraction.jsonl",
+      "member": "23i-0756",
+      "language": "ur",
+      "component": "extraction",
+      "source_sha256": "354d308dd59aafe20f6c067caff640bdd72ccf37969e2a1429040fdec16e96cc"
+    },
+    {
+      "item_id": "dev-extraction-4-ru",
+      "dataset": "data/dev/extraction.jsonl",
+      "member": "23i-0684",
+      "language": "ru",
+      "component": "extraction",
+      "source_sha256": "3dd87c3167b4ea8e79e322c4c60d875c2a05fffe0c499d3d1a7dc6b027a7438f"
+    },
+    {
+      "item_id": "dev-extraction-5-en",
+      "dataset": "data/dev/extraction.jsonl",
+      "member": "23i-0756",
+      "language": "en",
+      "component": "extraction",
+      "source_sha256": "1dabc823b6baeeb5f99c59ea1c4104aca96b00ef0803e66d66ec76f9d0d23734"
+    },
+    {
+      "item_id": "dev-extraction-5-ur",
+      "dataset": "data/dev/extraction.jsonl",
+      "member": "23i-0684",
+      "language": "ur",
+      "component": "extraction",
+      "source_sha256": "2b6814133b2b59ecb9aefc32a3ab00eedafc8d104beb7f7eda8ab5f90071a79c"
+    },
+    {
+      "item_id": "dev-extraction-5-ru",
+      "dataset": "data/dev/extraction.jsonl",
+      "member": "23i-0526",
+      "language": "ru",
+      "component": "extraction",
+      "source_sha256": "bb106efe9601cb855d7e659cb6dfdb9e098b7f9007b362ae015214d4f8ef440a"
+    },
+    {
+      "item_id": "dev-extraction-6-en",
+      "dataset": "data/dev/extraction.jsonl",
+      "member": "23i-0684",
+      "language": "en",
+      "component": "extraction",
+      "source_sha256": "340f408071485087f111ec3783a28b8ba4a7bf0ee8af1ae1f0ed2228447d6d16"
+    },
+    {
+      "item_id": "dev-extraction-6-ur",
+      "dataset": "data/dev/extraction.jsonl",
+      "member": "23i-0526",
+      "language": "ur",
+      "component": "extraction",
+      "source_sha256": "8af561f177604871b6137f186cace4731a58e29e36b86fca3efcc074fca1096a"
+    },
+    {
+      "item_id": "dev-extraction-6-ru",
+      "dataset": "data/dev/extraction.jsonl",
+      "member": "23i-0756",
+      "language": "ru",
+      "component": "extraction",
+      "source_sha256": "cf3651808a9009a0ed3bf7ed00c33efc9ce1521c31db69bee190ef938af96aa7"
+    },
+    {
+      "item_id": "dev-extraction-7-en",
+      "dataset": "data/dev/extraction.jsonl",
+      "member": "23i-0526",
+      "language": "en",
+      "component": "extraction",
+      "source_sha256": "a574a28d44abdb704f216021b07930bae11323a3ce6461bd896fd672b4b6ac55"
+    },
+    {
+      "item_id": "dev-extraction-7-ur",
+      "dataset": "data/dev/extraction.jsonl",
+      "member": "23i-0756",
+      "language": "ur",
+      "component": "extraction",
+      "source_sha256": "143b559ba297a404504f0e4170b0c6deafa4a5bd7cf3b8af8082d9c297197c79"
+    },
+    {
+      "item_id": "dev-extraction-7-ru",
+      "dataset": "data/dev/extraction.jsonl",
+      "member": "23i-0684",
+      "language": "ru",
+      "component": "extraction",
+      "source_sha256": "83d7a4078a6618ab34a747b12e9432923d2d9790352f77ce4f96ecede58368ce"
+    },
+    {
+      "item_id": "dev-extraction-8-en",
+      "dataset": "data/dev/extraction.jsonl",
+      "member": "23i-0756",
+      "language": "en",
+      "component": "extraction",
+      "source_sha256": "4bf3fc2b924ad1be9e3dea0ba96bba60106c999f726396550085dea4c87b7c2a"
+    },
+    {
+      "item_id": "dev-extraction-8-ur",
+      "dataset": "data/dev/extraction.jsonl",
+      "member": "23i-0684",
+      "language": "ur",
+      "component": "extraction",
+      "source_sha256": "b370ca23e94219fe2eae3762c832f8a5f39266a9a8413ce791963bf81322b741"
+    },
+    {
+      "item_id": "dev-extraction-8-ru",
+      "dataset": "data/dev/extraction.jsonl",
+      "member": "23i-0526",
+      "language": "ru",
+      "component": "extraction",
+      "source_sha256": "0b960e975380fff2bccf411bcbcda21440ef98b4d45b1a76f6fde67ed70f2eae"
+    },
+    {
+      "item_id": "dev-extraction-9-en",
+      "dataset": "data/dev/extraction.jsonl",
+      "member": "23i-0684",
+      "language": "en",
+      "component": "extraction",
+      "source_sha256": "03a7a241108e3546aaeaf3e85ecb56c30802903222a1faaab44176cfd184b231"
+    },
+    {
+      "item_id": "dev-extraction-9-ur",
+      "dataset": "data/dev/extraction.jsonl",
+      "member": "23i-0526",
+      "language": "ur",
+      "component": "extraction",
+      "source_sha256": "f95fa16f83429c3f95f2d53c454a806b10fd46c2d33012e8f596ea064748ae94"
+    },
+    {
+      "item_id": "dev-extraction-9-ru",
+      "dataset": "data/dev/extraction.jsonl",
+      "member": "23i-0756",
+      "language": "ru",
+      "component": "extraction",
+      "source_sha256": "252fb6dec6e899a950f5f4ae9f2fad58d06deda66647e32dd3fd253a78316813"
+    },
+    {
+      "item_id": "test-agent-0-en",
+      "dataset": "data/test/agent.jsonl",
+      "member": "23i-0526",
+      "language": "en",
+      "component": "agent",
+      "source_sha256": "c91c23e4df2233e36d7a383578df512445ba9d39e5e68bb4714ccee460b3bbc2"
+    },
+    {
+      "item_id": "test-agent-0-ur",
+      "dataset": "data/test/agent.jsonl",
+      "member": "23i-0756",
+      "language": "ur",
+      "component": "agent",
+      "source_sha256": "8f19fb03be4326516d597b1e3611575f46a24a72f83651fd730e1e97b603aa6b"
+    },
+    {
+      "item_id": "test-agent-0-ru",
+      "dataset": "data/test/agent.jsonl",
+      "member": "23i-0684",
+      "language": "ru",
+      "component": "agent",
+      "source_sha256": "c3226a6eb217851e766610e08e021aa28636b0002deaf86a074c4c0cd9f5d06b"
+    },
+    {
+      "item_id": "test-agent-1-en",
+      "dataset": "data/test/agent.jsonl",
+      "member": "23i-0756",
+      "language": "en",
+      "component": "agent",
+      "source_sha256": "d2cba96bcec9d586529bcc287363c0bdf7fe7c491a621ff7741aea4c1af6f4d3"
+    },
+    {
+      "item_id": "test-agent-1-ur",
+      "dataset": "data/test/agent.jsonl",
+      "member": "23i-0684",
+      "language": "ur",
+      "component": "agent",
+      "source_sha256": "7bc54b1d8af4f07ec483a5d177c95129389ca23f5ff7a75233deeb612fe19b60"
+    },
+    {
+      "item_id": "test-agent-1-ru",
+      "dataset": "data/test/agent.jsonl",
+      "member": "23i-0526",
+      "language": "ru",
+      "component": "agent",
+      "source_sha256": "1aeb1511a726a3ce2a58d40e28da74e8bddaf904e7b79fe609001fd8f29a8d55"
+    },
+    {
+      "item_id": "test-agent-2-en",
+      "dataset": "data/test/agent.jsonl",
+      "member": "23i-0684",
+      "language": "en",
+      "component": "agent",
+      "source_sha256": "47f5a060e11425508138ff265f393edaf25fa27c9f90c8819440cdca3e6cfa3f"
+    },
+    {
+      "item_id": "test-agent-2-ur",
+      "dataset": "data/test/agent.jsonl",
+      "member": "23i-0526",
+      "language": "ur",
+      "component": "agent",
+      "source_sha256": "61eaaddd48f3bc6ce65885bf9d85d4db747fb4bab488bc603e48b515910bb4c0"
+    },
+    {
+      "item_id": "test-agent-2-ru",
+      "dataset": "data/test/agent.jsonl",
+      "member": "23i-0756",
+      "language": "ru",
+      "component": "agent",
+      "source_sha256": "81d492d215aea659682b126d19107ee53ebc0d887329b290120f13f8e06306f3"
+    },
+    {
+      "item_id": "test-agent-3-en",
+      "dataset": "data/test/agent.jsonl",
+      "member": "23i-0526",
+      "language": "en",
+      "component": "agent",
+      "source_sha256": "6e5f367a59c6512363d19a12ef79e8b4b450ee5682db982bc8320f62e472a1af"
+    },
+    {
+      "item_id": "test-agent-3-ur",
+      "dataset": "data/test/agent.jsonl",
+      "member": "23i-0756",
+      "language": "ur",
+      "component": "agent",
+      "source_sha256": "bf903c308f51c6bdfe1b280833da691d58196558e8d211ab4aa0e462a23a3e68"
+    },
+    {
+      "item_id": "test-agent-3-ru",
+      "dataset": "data/test/agent.jsonl",
+      "member": "23i-0684",
+      "language": "ru",
+      "component": "agent",
+      "source_sha256": "c944f89d723b0315326994092ca12f7400c33b5a801aa7c0fe8cee9f5499285f"
+    },
+    {
+      "item_id": "test-agent-4-en",
+      "dataset": "data/test/agent.jsonl",
+      "member": "23i-0756",
+      "language": "en",
+      "component": "agent",
+      "source_sha256": "c48114380063df9ee758eca1a6f6dd50097b380b47512275ae0c97b92c0bacd5"
+    },
+    {
+      "item_id": "test-agent-4-ur",
+      "dataset": "data/test/agent.jsonl",
+      "member": "23i-0684",
+      "language": "ur",
+      "component": "agent",
+      "source_sha256": "3469af81d8d33a294c0064971eef245fe0c19d5d931fecb26494cefca56add76"
+    },
+    {
+      "item_id": "test-agent-4-ru",
+      "dataset": "data/test/agent.jsonl",
+      "member": "23i-0526",
+      "language": "ru",
+      "component": "agent",
+      "source_sha256": "aaed06be88f75fc4d74fbed6195e4c64c6faf202b3f06c221bdbbe69c0289d02"
+    }
+  ],
+  "members": {
+    "23i-0526": {
+      "name": "Muhammad Musa Khan",
+      "short_name": "Musa",
+      "assigned_items": 20
+    },
+    "23i-0756": {
+      "name": "Muhammad Abdullah Masood",
+      "short_name": "Abdullah",
+      "assigned_items": 20
+    },
+    "23i-0684": {
+      "name": "Muhammad Zaeem",
+      "short_name": "Zaeem",
+      "assigned_items": 20
+    }
+  },
+  "dataset_splits_preserved": true,
+  "human_reviews_created": false,
+  "instruction": "Choose your own labels first, then inspect the proposed key and accept, flag or mark unsure."
+}

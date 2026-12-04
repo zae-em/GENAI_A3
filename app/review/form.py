@@ -119,10 +119,15 @@ def main(root=ROOT):
                     "5. Choose **Correct as written**, **Needs correction**, or **I cannot judge**.\n"
                     "6. Tick only units you checked, confirm the statement, and save. The next example appears automatically.")
         st.caption("No typing, account or file upload is required. Flag wrong or unclear items using dropdowns. "
-                   "A group member's review does not replace the separate independent language check by R01.")
-    role_label = st.selectbox("My role", ["Student", "Independent reader"], index=1 if mode == "language" else 0)
-    role = "student" if role_label == "Student" else "independent_reader"
+                   "Current review assignments and language checks are recorded in the research protocol.")
     protocol = read_json(root / "data/protocol.json", {})
+    team_only = protocol.get("label_review_mode") == "student_team"
+    if team_only and mode in {"language", "blind"}:
+        st.info("This project now uses the three named student review links. Open your personal link to answer and check language wording.")
+        st.stop()
+    role_label = st.selectbox("My role", ["Student"] if team_only else ["Student", "Independent reader"],
+                              index=1 if mode == "language" and not team_only else 0)
+    role = "student" if role_label == "Student" else "independent_reader"
     if role == "student":
         options = [CHOOSE, *MEMBERS]
         hint = st.query_params.get("member", CHOOSE)
@@ -135,7 +140,7 @@ def main(root=ROOT):
         reviewer = st.selectbox("My agreed anonymous reader ID", [CHOOSE]+([agreed] if agreed else []))
         if reviewer == CHOOSE:
             reviewer = None
-        st.caption("Choose R01 only if you are the agreed independent fluent reader. Students must not submit on the reader's behalf.")
+        st.caption("Choose an agreed reader ID only if you are that actual reviewer. Do not submit on another person's behalf.")
     identity = st.checkbox("I am the selected person and will submit only checks I perform myself.", key=f"identity-{role}-{reviewer}")
     if not reviewer:
         st.info("Choose your actual identity to see the review queue.")
