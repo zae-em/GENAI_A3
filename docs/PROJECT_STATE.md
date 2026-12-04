@@ -36,8 +36,7 @@
 ## Outstanding human inputs
 - Documentary supervisor approval evidence required by Section 9 of the official brief:
   an approval email OR an actual meeting note, with R&D Product track confirmation.
-- Actual independent language-check records using an agreed anonymous reviewer ID.
-- Student acceptance of every evaluation item and independent Urdu/Roman Urdu checks.
+- Student acceptance of every evaluation item and genuine Urdu/Roman Urdu checks by the three-member team, as explicitly requested by the user. No external reader is claimed.
 - Human browser-inbox display confirmation.
 - Permission before any push, real message, account/token creation, paid service or submission.
 - Genuine member review/contribution records and instructor repository access.
@@ -63,3 +62,12 @@ silently replaced by a rules-based model. A deterministic baseline is explicitly
 - The separate cloud app source is in cloud-review/, with its own hosted source repository. Its site identity is in cloud-review/.openai/hosting.json; private keys and links stay under private/.
 - The ABSA application was viewed only for layout reference; no answers or settings were changed.
 - Cloud backend tests and targeted review/import tests pass. The full Python suite currently has a Windows Application Control import failure in SciPy; it was not reported as passing.
+
+## Expanded Assignment 4 review queue
+- The first cloud responses were imported with scripts/sync_cloud_reviews.py. Actual events and revisions are retained; the agent has not accepted any item or answered for a student.
+- scripts/audit_team_batch.py recorded the first-batch concerns and original-choice disagreements. A disagreement with an AI-proposed key is not proof the student was wrong.
+- scripts/prepare_a4_next_batch.py archives original draft versions before corrections, completes development action keys and proposes consistent scope/replacement keys. Changed versions need actual human reapproval, including any that were previously accepted.
+- The same round and private member links are retained. Unchanged accepted cases retain their status. A gold-only change may reuse the original answer only when an exact source comparison permits it; the old acceptance never transfers.
+- The expanded queue includes the short held-out test drafts and development memory stories. Its counts and integrity checks are in results/a4_next_batch_preparation.json and results/a4_review_queue_audit.json.
+- Held-out memory scenarios have not been authored: acceptance of the development stories and the actual two-model full-history development comparison remain prerequisites. No product prompts were adjusted from test drafts, no test set was frozen and no final evaluation was run.
+- Protocol approval, real overlapping annotations/agreement checks and later multi-rater output evaluation still remain. This queue is preparation, not completion of Assignment 4.

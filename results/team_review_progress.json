@@ -1,0 +1,28 @@
+{
+  "updated_at": "2026-12-04T14:24:24.321381+00:00",
+  "round_id": "a4-team-batch-01",
+  "members": {
+    "23i-0526": {
+      "name": "Musa",
+      "assigned": 88,
+      "accepted": 11,
+      "flagged": 0,
+      "awaiting_review": 77
+    },
+    "23i-0756": {
+      "name": "Abdullah",
+      "assigned": 88,
+      "accepted": 11,
+      "flagged": 0,
+      "awaiting_review": 77
+    },
+    "23i-0684": {
+      "name": "Zaeem",
+      "assigned": 88,
+      "accepted": 10,
+      "flagged": 1,
+      "awaiting_review": 77
+    }
+  },
+  "meaning": "Actual recorded answers and verdicts; no automatic acceptance or chat notification"
+}

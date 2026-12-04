@@ -1,0 +1,41 @@
+{
+  "checked_at": "2026-12-04T14:24:24.647669+00:00",
+  "round_id": "a4-team-batch-01",
+  "cards_by_component": {
+    "agent": 117,
+    "extraction": 132,
+    "memory": 15
+  },
+  "members": {
+    "23i-0526": {
+      "name": "Musa",
+      "assigned": 88,
+      "accepted": 11,
+      "flagged": 0,
+      "awaiting_review": 77
+    },
+    "23i-0756": {
+      "name": "Abdullah",
+      "assigned": 88,
+      "accepted": 11,
+      "flagged": 0,
+      "awaiting_review": 77
+    },
+    "23i-0684": {
+      "name": "Zaeem",
+      "assigned": 88,
+      "accepted": 10,
+      "flagged": 1,
+      "awaiting_review": 77
+    }
+  },
+  "test_counts": {
+    "extraction": 102,
+    "agent": 102
+  },
+  "memory_test_present": false,
+  "test_frozen": false,
+  "errors": [],
+  "human_history_unchanged_since_preparation": true,
+  "meaning": "Structural and code checks only; these do not grant human acceptance or independent language validation"
+}

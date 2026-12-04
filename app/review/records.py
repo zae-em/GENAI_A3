@@ -17,7 +17,9 @@ def item_hash(item):
 
 def source_hash(item):
     # Adjudicating a proposed key must not erase the original independent source labels.
-    source = {k: v for k, v in item.items() if k not in {"gold", "resolved_gold", "label_status"}}
+    source = {k: v for k, v in item.items() if k not in {"gold", "gold_items", "resolved_gold", "label_status"}}
+    if "probes" in source:
+        source["probes"] = [{k: v for k, v in probe.items() if k not in {"answer", "failure_type"}} for probe in source["probes"]]
     return item_hash(source)
 
 
@@ -107,6 +109,8 @@ def pair_labels(records):
     """Only pair labels actually recorded by distinct humans for the same item version."""
     grouped = {}
     for row in records:
+        if row.get("eligible_for_independent_agreement") is False:
+            continue
         grouped.setdefault((row["item_id"], row.get("source_sha256", row["item_sha256"]), row.get("round_id")), []).append(row)
     result = []
     for (identifier, digest, round_id), rows in grouped.items():

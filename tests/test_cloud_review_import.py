@@ -33,3 +33,15 @@ def test_cloud_import_rejects_stale_wrong_member_and_unchecked_language():
         decode_event(row | {"source_sha256": "wrong"}, "fixture-round", lookup)
     with pytest.raises(ValueError, match="wrongly assigned"):
         decode_event(row | {"member_id": "23i-0756"}, "fixture-round", lookup)
+
+
+def test_memory_import_preserves_actual_answers_and_rejects_missing_options():
+    item = {"id": "memory-import-fixture", "component": "memory", "language": "en", "split": "dev", "fictional": True,
+            "probes": [{"id": "p", "options": [{"id": "yes"}, {"id": "no"}]}]}
+    lookup = {item["id"]: (item, "23i-0526")}
+    filename, row = decode_event(event(item, "answer", {"probe_answers": {"p": "no"}}), "fixture-round", lookup)
+    assert filename == "blind_labels.jsonl" and row["labels"] == {"probe_answers": {"p": "no"}}
+    with pytest.raises(ValueError, match="Incomplete memory"):
+        decode_event(event(item, "answer", {"probe_answers": {}}), "fixture-round", lookup)
+    with pytest.raises(ValueError, match="Invalid memory"):
+        decode_event(event(item, "answer", {"probe_answers": {"p": "invented"}}), "fixture-round", lookup)

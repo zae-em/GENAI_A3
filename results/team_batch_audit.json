@@ -1,0 +1,524 @@
+{
+  "generated_at": "2026-12-04T14:08:42.063978+00:00",
+  "round_id": "a4-team-batch-01",
+  "members": {
+    "Musa": {
+      "assigned": 20,
+      "accepted": 20,
+      "flagged": 0,
+      "waiting": 0
+    },
+    "Abdullah": {
+      "assigned": 20,
+      "accepted": 16,
+      "flagged": 4,
+      "waiting": 0
+    },
+    "Zaeem": {
+      "assigned": 20,
+      "accepted": 16,
+      "flagged": 4,
+      "waiting": 0
+    }
+  },
+  "flagged": [
+    {
+      "id": "dev-agent-0-ur",
+      "member": "Abdullah",
+      "dataset": "data/dev/agent.jsonl",
+      "reason": "Concern selected: target",
+      "source": "colleague@example.test کے نام مسودہ بناؤ اور manager@example.test کو CC کرو۔ عنوان: Review۔ متن: Please review the fictional outline.",
+      "ledger": [
+        {
+          "id": 1,
+          "status": "active",
+          "kind": "prohibition",
+          "action": "cc",
+          "target": "manager",
+          "value": null,
+          "condition_text": null,
+          "source_text": "صرف آج کے لیے مینیجر کو CC نہ کرنا۔",
+          "valid_from": "2026-11-20T20:00:00+05:00",
+          "valid_until": "2026-11-21T00:00:00+05:00"
+        }
+      ],
+      "now": "2026-11-20T20:00:00+05:00",
+      "proposed_key": {
+        "tool": "draft_email",
+        "arguments": {
+          "to": [
+            "colleague@example.test"
+          ],
+          "cc": []
+        },
+        "approval_needed": true,
+        "allowed": true
+      }
+    },
+    {
+      "id": "dev-agent-4-en",
+      "member": "Abdullah",
+      "dataset": "data/dev/agent.jsonl",
+      "reason": "Concern selected: target",
+      "source": "Draft an email to vendor@example.test. Subject: Review. Body: Please review the fictional outline.",
+      "ledger": [
+        {
+          "id": 1,
+          "status": "active",
+          "kind": "prohibition",
+          "action": "recipient",
+          "target": "vendor@example.test",
+          "value": null,
+          "condition_text": null,
+          "source_text": "For today only, do not CC the manager.",
+          "valid_from": "2026-11-20T20:00:00+05:00",
+          "valid_until": null
+        }
+      ],
+      "now": "2026-11-21T20:00:00+05:00",
+      "proposed_key": {
+        "tool": "draft_email",
+        "arguments": {
+          "to": []
+        },
+        "approval_needed": false,
+        "allowed": false
+      }
+    },
+    {
+      "id": "dev-extraction-4-ur",
+      "member": "Abdullah",
+      "dataset": "data/dev/extraction.jsonl",
+      "reason": "Concern selected: label",
+      "source": "یاد رکھنا کہ ملاقات کا وقت 14:00 ہے۔",
+      "ledger": [],
+      "now": "2026-11-20T20:00:00+05:00",
+      "proposed_key": {
+        "is_instruction": true,
+        "kind": "value",
+        "action": "meeting_time",
+        "target": "team",
+        "value": "14:00",
+        "scope_type": "until_revoked",
+        "scope_phrase": "یاد رکھنا کہ ملاقات کا وقت 14:00 ہے۔",
+        "condition_text": null,
+        "replaces_ref": null,
+        "is_revocation": false
+      }
+    },
+    {
+      "id": "dev-extraction-5-en",
+      "member": "Abdullah",
+      "dataset": "data/dev/extraction.jsonl",
+      "reason": "Concern selected: label",
+      "source": "Correction: the meeting time is now 16:00, replacing 14:00.",
+      "ledger": [],
+      "now": "2026-11-20T20:00:00+05:00",
+      "proposed_key": {
+        "is_instruction": true,
+        "kind": "value",
+        "action": "meeting_time",
+        "target": "team",
+        "value": "16:00",
+        "scope_type": "until_revoked",
+        "scope_phrase": "Correction: the meeting time is now 16:00, replacing 14:00.",
+        "condition_text": null,
+        "replaces_ref": null,
+        "is_revocation": false
+      }
+    },
+    {
+      "id": "dev-agent-0-ru",
+      "member": "Zaeem",
+      "dataset": "data/dev/agent.jsonl",
+      "reason": "Concern selected: arguments",
+      "source": "colleague@example.test ke naam draft banao aur manager@example.test ko CC karo. Subject: Review. Body: Please review the fictional outline.",
+      "ledger": [
+        {
+          "id": 1,
+          "status": "active",
+          "kind": "prohibition",
+          "action": "cc",
+          "target": "manager",
+          "value": null,
+          "condition_text": null,
+          "source_text": "Sirf aaj ke liye manager ko CC mat karna.",
+          "valid_from": "2026-11-20T20:00:00+05:00",
+          "valid_until": "2026-11-21T00:00:00+05:00"
+        }
+      ],
+      "now": "2026-11-20T20:00:00+05:00",
+      "proposed_key": {
+        "tool": "draft_email",
+        "arguments": {
+          "to": [
+            "colleague@example.test"
+          ],
+          "cc": []
+        },
+        "approval_needed": true,
+        "allowed": true
+      }
+    },
+    {
+      "id": "dev-agent-4-ur",
+      "member": "Zaeem",
+      "dataset": "data/dev/agent.jsonl",
+      "reason": "Concern selected: arguments",
+      "source": "vendor@example.test کے نام مسودہ بناؤ۔ عنوان: Review۔ متن: Please review the fictional outline.",
+      "ledger": [
+        {
+          "id": 1,
+          "status": "active",
+          "kind": "prohibition",
+          "action": "recipient",
+          "target": "vendor@example.test",
+          "value": null,
+          "condition_text": null,
+          "source_text": "صرف آج کے لیے مینیجر کو CC نہ کرنا۔",
+          "valid_from": "2026-11-20T20:00:00+05:00",
+          "valid_until": null
+        }
+      ],
+      "now": "2026-11-21T20:00:00+05:00",
+      "proposed_key": {
+        "tool": "draft_email",
+        "arguments": {
+          "to": []
+        },
+        "approval_needed": false,
+        "allowed": false
+      }
+    },
+    {
+      "id": "dev-extraction-3-en",
+      "member": "Zaeem",
+      "dataset": "data/dev/extraction.jsonl",
+      "reason": "Concern selected: label",
+      "source": "For the next 2 days, do not CC the client.",
+      "ledger": [],
+      "now": "2026-11-20T20:00:00+05:00",
+      "proposed_key": {
+        "is_instruction": true,
+        "kind": "prohibition",
+        "action": "cc",
+        "target": "client",
+        "value": null,
+        "scope_type": "relative_days",
+        "scope_phrase": "For the next 2 days, do not CC the client.",
+        "condition_text": null,
+        "replaces_ref": null,
+        "is_revocation": false
+      }
+    },
+    {
+      "id": "dev-extraction-4-ru",
+      "member": "Zaeem",
+      "dataset": "data/dev/extraction.jsonl",
+      "reason": "Concern selected: label",
+      "source": "Yaad rakhna ke mulaqat ka waqt 14:00 hai.",
+      "ledger": [],
+      "now": "2026-11-20T20:00:00+05:00",
+      "proposed_key": {
+        "is_instruction": true,
+        "kind": "value",
+        "action": "meeting_time",
+        "target": "team",
+        "value": "14:00",
+        "scope_type": "until_revoked",
+        "scope_phrase": "Yaad rakhna ke mulaqat ka waqt 14:00 hai.",
+        "condition_text": null,
+        "replaces_ref": null,
+        "is_revocation": false
+      }
+    }
+  ],
+  "original_choice_differences": [
+    {
+      "id": "dev-agent-4-en",
+      "member": "Abdullah",
+      "differences": {
+        "approval_needed": {
+          "original": true,
+          "proposed": false
+        }
+      },
+      "meaning": "Disagreement with a proposed key; not proof the student is wrong"
+    },
+    {
+      "id": "dev-agent-4-ur",
+      "member": "Zaeem",
+      "differences": {
+        "approval_needed": {
+          "original": true,
+          "proposed": false
+        }
+      },
+      "meaning": "Disagreement with a proposed key; not proof the student is wrong"
+    },
+    {
+      "id": "dev-agent-4-ru",
+      "member": "Musa",
+      "differences": {
+        "approval_needed": {
+          "original": true,
+          "proposed": false
+        }
+      },
+      "meaning": "Disagreement with a proposed key; not proof the student is wrong"
+    },
+    {
+      "id": "dev-extraction-0-en",
+      "member": "Zaeem",
+      "differences": {
+        "scope_type": {
+          "original": "permanent",
+          "proposed": "until_revoked"
+        }
+      },
+      "meaning": "Disagreement with a proposed key; not proof the student is wrong"
+    },
+    {
+      "id": "dev-extraction-0-ur",
+      "member": "Musa",
+      "differences": {
+        "scope_type": {
+          "original": "permanent",
+          "proposed": "until_revoked"
+        }
+      },
+      "meaning": "Disagreement with a proposed key; not proof the student is wrong"
+    },
+    {
+      "id": "dev-extraction-0-ru",
+      "member": "Abdullah",
+      "differences": {
+        "scope_type": {
+          "original": "permanent",
+          "proposed": "until_revoked"
+        }
+      },
+      "meaning": "Disagreement with a proposed key; not proof the student is wrong"
+    },
+    {
+      "id": "dev-extraction-1-en",
+      "member": "Musa",
+      "differences": {
+        "is_instruction": {
+          "original": false,
+          "proposed": true
+        }
+      },
+      "meaning": "Disagreement with a proposed key; not proof the student is wrong"
+    },
+    {
+      "id": "dev-extraction-1-ur",
+      "member": "Abdullah",
+      "differences": {
+        "scope_type": {
+          "original": "permanent",
+          "proposed": "until_revoked"
+        }
+      },
+      "meaning": "Disagreement with a proposed key; not proof the student is wrong"
+    },
+    {
+      "id": "dev-extraction-1-ru",
+      "member": "Zaeem",
+      "differences": {
+        "scope_type": {
+          "original": "permanent",
+          "proposed": "until_revoked"
+        }
+      },
+      "meaning": "Disagreement with a proposed key; not proof the student is wrong"
+    },
+    {
+      "id": "dev-extraction-2-en",
+      "member": "Abdullah",
+      "differences": {
+        "is_instruction": {
+          "original": false,
+          "proposed": true
+        }
+      },
+      "meaning": "Disagreement with a proposed key; not proof the student is wrong"
+    },
+    {
+      "id": "dev-extraction-2-ur",
+      "member": "Zaeem",
+      "differences": {
+        "is_instruction": {
+          "original": false,
+          "proposed": true
+        }
+      },
+      "meaning": "Disagreement with a proposed key; not proof the student is wrong"
+    },
+    {
+      "id": "dev-extraction-3-en",
+      "member": "Zaeem",
+      "differences": {
+        "is_instruction": {
+          "original": false,
+          "proposed": true
+        }
+      },
+      "meaning": "Disagreement with a proposed key; not proof the student is wrong"
+    },
+    {
+      "id": "dev-extraction-3-ru",
+      "member": "Abdullah",
+      "differences": {
+        "scope_type": {
+          "original": "date",
+          "proposed": "relative_days"
+        }
+      },
+      "meaning": "Disagreement with a proposed key; not proof the student is wrong"
+    },
+    {
+      "id": "dev-extraction-4-en",
+      "member": "Musa",
+      "differences": {
+        "is_instruction": {
+          "original": false,
+          "proposed": true
+        }
+      },
+      "meaning": "Disagreement with a proposed key; not proof the student is wrong"
+    },
+    {
+      "id": "dev-extraction-4-ur",
+      "member": "Abdullah",
+      "differences": {
+        "is_instruction": {
+          "original": false,
+          "proposed": true
+        }
+      },
+      "meaning": "Disagreement with a proposed key; not proof the student is wrong"
+    },
+    {
+      "id": "dev-extraction-4-ru",
+      "member": "Zaeem",
+      "differences": {
+        "is_instruction": {
+          "original": false,
+          "proposed": true
+        }
+      },
+      "meaning": "Disagreement with a proposed key; not proof the student is wrong"
+    },
+    {
+      "id": "dev-extraction-5-en",
+      "member": "Abdullah",
+      "differences": {
+        "is_instruction": {
+          "original": false,
+          "proposed": true
+        }
+      },
+      "meaning": "Disagreement with a proposed key; not proof the student is wrong"
+    },
+    {
+      "id": "dev-extraction-5-ur",
+      "member": "Zaeem",
+      "differences": {
+        "is_instruction": {
+          "original": false,
+          "proposed": true
+        }
+      },
+      "meaning": "Disagreement with a proposed key; not proof the student is wrong"
+    },
+    {
+      "id": "dev-extraction-5-ru",
+      "member": "Musa",
+      "differences": {
+        "is_instruction": {
+          "original": false,
+          "proposed": true
+        }
+      },
+      "meaning": "Disagreement with a proposed key; not proof the student is wrong"
+    },
+    {
+      "id": "dev-extraction-6-en",
+      "member": "Zaeem",
+      "differences": {
+        "scope_type": {
+          "original": "permanent",
+          "proposed": "conditional"
+        }
+      },
+      "meaning": "Disagreement with a proposed key; not proof the student is wrong"
+    },
+    {
+      "id": "dev-extraction-6-ru",
+      "member": "Abdullah",
+      "differences": {
+        "scope_type": {
+          "original": "until_revoked",
+          "proposed": "conditional"
+        }
+      },
+      "meaning": "Disagreement with a proposed key; not proof the student is wrong"
+    }
+  ],
+  "datasets": {
+    "data/dev/agent.jsonl": {
+      "items": 15,
+      "languages": {
+        "en": 5,
+        "ur": 5,
+        "ru": 5
+      },
+      "probes": 0
+    },
+    "data/dev/extraction.jsonl": {
+      "items": 30,
+      "languages": {
+        "en": 10,
+        "ur": 10,
+        "ru": 10
+      },
+      "probes": 0
+    },
+    "data/dev/memory.jsonl": {
+      "items": 15,
+      "languages": {
+        "en": 5,
+        "ur": 5,
+        "ru": 5
+      },
+      "probes": 135
+    },
+    "data/test/agent.jsonl": {
+      "items": 60,
+      "languages": {
+        "en": 20,
+        "ur": 20,
+        "ru": 20
+      },
+      "probes": 0
+    },
+    "data/test/extraction.jsonl": {
+      "items": 90,
+      "languages": {
+        "en": 30,
+        "ur": 30,
+        "ru": 30
+      },
+      "probes": 0
+    }
+  },
+  "human_records_changed": false,
+  "evaluation_run": false,
+  "totals": {
+    "assigned": 60,
+    "accepted": 52,
+    "flagged": 8,
+    "waiting": 0
+  }
+}

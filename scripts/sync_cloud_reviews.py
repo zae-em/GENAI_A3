@@ -37,7 +37,14 @@ def decode_event(event, round_id, lookup):
             "split": item["split"], "checked_at": event["created_at"], "cloud_event_id": event["event_id"],
             "review_method": "student_team_cloud_options", "confirmed_self": True, "checked_source": True}
     if event.get("phase") == "answer":
-        if item["component"] == "extraction":
+        if item["component"] == "memory":
+            answers = payload.get("probe_answers")
+            if not isinstance(answers, dict) or set(answers) != {p["id"] for p in item["probes"]}:
+                raise ValueError("Incomplete memory question answers")
+            if any(answers[p["id"]] not in {o["id"] for o in p["options"]} for p in item["probes"]):
+                raise ValueError("Invalid memory question option")
+            labels = {"probe_answers": answers}
+        elif item["component"] == "extraction":
             if not isinstance(payload.get("is_instruction"), bool) or payload.get("scope_type") not in SCOPES:
                 raise ValueError("Invalid original instruction labels")
             labels = {key: payload[key] for key in ("is_instruction", "scope_type")}
@@ -88,6 +95,12 @@ def main():
             except (ValueError, KeyError, TypeError) as exc:
                 report["excluded_historical_or_invalid"].append({"event_id": event.get("event_id"), "reason": str(exc)})
                 continue
+            if filename == "blind_labels.jsonl":
+                earlier = [r for r in read_records(ROOT / "data/blind_labels.jsonl")
+                           if r.get("item_id") == row["item_id"] and r.get("reviewer") == row["reviewer"]]
+                row["eligible_for_independent_agreement"] = not earlier
+                row["independence_note"] = ("First recorded answer before the proposed key" if not earlier else
+                                             "Revised source after a prior review; preserve answer but do not count it as a fresh blind rating")
             append_record(ROOT / "data" / filename, row)
             known.add(event["event_id"])
             report["new_original_label_records" if filename == "blind_labels.jsonl" else "new_review_verdicts"] += 1

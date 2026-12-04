@@ -1,0 +1,87 @@
+{
+  "generated_at": "2026-12-04T14:24:24.698806+00:00",
+  "checks": [
+    {
+      "name": "Python review checks",
+      "command": [
+        "D:\\Sem7\\GENAI A3\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_next_review_batch.py",
+        "tests/test_cloud_review_import.py",
+        "tests/test_team_mobile.py",
+        "tests/test_review_records.py",
+        "-q"
+      ],
+      "exit_code": 0,
+      "stdout": "..................                                                       [100%]\n18 passed in 4.42s\n",
+      "stderr": ""
+    },
+    {
+      "name": "Python lint",
+      "command": [
+        "D:\\Sem7\\GENAI A3\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "scripts/audit_team_batch.py",
+        "scripts/audit_a4_review_queue.py",
+        "scripts/prepare_a4_next_batch.py",
+        "scripts/export_cloud_review_batch.py",
+        "scripts/sync_cloud_reviews.py",
+        "scripts/verify_a4_review_phase.py",
+        "app/review/records.py",
+        "tests/test_next_review_batch.py",
+        "tests/test_cloud_review_import.py"
+      ],
+      "exit_code": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    {
+      "name": "Cloud service checks",
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "--test",
+        "tests/review-service.test.ts"
+      ],
+      "exit_code": 0,
+      "stdout": "\u2714 private links enforce member ownership; unknown credentials are denied (33.4546ms)\n\u2714 proposed keys are hidden until the actual member records an original answer (4.036ms)\n\u2714 missing affirmation, forged assignment, stale source and extra reviewer fields are rejected (1.0429ms)\n\u2714 retrying a save is idempotent and cannot replace an original answer (1.2978ms)\n\u2714 acceptance requires an original answer; unsure is a concern rather than acceptance (1.4163ms)\n\u2714 language checks cannot be bypassed and later corrections withdraw acceptance without deleting history (1.6472ms)\n\u2714 a changed source cannot inherit old approvals or disclose an old key (0.863ms)\n\u2714 a revised key preserves an original answer only through an approved same-source hash, never its old acceptance (1.4254ms)\n\u2714 memory question keys remain hidden; incomplete or invented options cannot be saved (1.7123ms)\n\u2139 tests 9\n\u2139 suites 0\n\u2139 pass 9\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 205.6575\n",
+      "stderr": ""
+    },
+    {
+      "name": "Cloud TypeScript",
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "Queue data and versions",
+      "command": [
+        "D:\\Sem7\\GENAI A3\\.venv\\Scripts\\python.exe",
+        "-m",
+        "scripts.audit_a4_review_queue"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"checked_at\": \"2026-12-04T14:24:24.647669+00:00\",\n  \"round_id\": \"a4-team-batch-01\",\n  \"cards_by_component\": {\n    \"agent\": 117,\n    \"extraction\": 132,\n    \"memory\": 15\n  },\n  \"members\": {\n    \"23i-0526\": {\n      \"name\": \"Musa\",\n      \"assigned\": 88,\n      \"accepted\": 11,\n      \"flagged\": 0,\n      \"awaiting_review\": 77\n    },\n    \"23i-0756\": {\n      \"name\": \"Abdullah\",\n      \"assigned\": 88,\n      \"accepted\": 11,\n      \"flagged\": 0,\n      \"awaiting_review\": 77\n    },\n    \"23i-0684\": {\n      \"name\": \"Zaeem\",\n      \"assigned\": 88,\n      \"accepted\": 10,\n      \"flagged\": 1,\n      \"awaiting_review\": 77\n    }\n  },\n  \"test_counts\": {\n    \"extraction\": 102,\n    \"agent\": 102\n  },\n  \"memory_test_present\": false,\n  \"test_frozen\": false,\n  \"errors\": [],\n  \"human_history_unchanged_since_preparation\": true,\n  \"meaning\": \"Structural and code checks only; these do not grant human acceptance or independent language validation\"\n}\n",
+      "stderr": ""
+    }
+  ],
+  "all_focused_checks_passed": true,
+  "browser_qa": {
+    "mode": "Recorded observations from this session's read-only local browser QA; this command does not rerun browser actions",
+    "memory_questions_visible": true,
+    "english_roman_urdu_and_urdu_script_checked": true,
+    "phone_overflow_observed": false,
+    "typing_fields_or_checkbox_inputs": false,
+    "actual_review_submissions_by_agent": false
+  },
+  "full_python_suite": "Not rerun; previous Windows Application Control SciPy import failure remains recorded in results/verification.json",
+  "final_model_evaluations_run": false
+}

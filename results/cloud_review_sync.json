@@ -1,0 +1,11 @@
+{
+  "synced_at": "2026-12-04T14:11:33.895746+00:00",
+  "round_id": "a4-team-batch-01",
+  "downloaded_events": 124,
+  "new_original_label_records": 0,
+  "new_review_verdicts": 0,
+  "already_imported": 124,
+  "excluded_historical_or_invalid": [],
+  "raw_cloud_history_preserved_privately": true,
+  "human_records_generated_by_agent": false
+}

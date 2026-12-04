@@ -1,0 +1,494 @@
+{
+  "status": "Prepared drafts; waiting for genuine human review",
+  "corrections": [
+    {
+      "id": "dev-agent-0-en",
+      "dataset": "data/dev/agent.jsonl",
+      "old_sha256": "1a9a82f7fc295671ba4bdbf1ed92d8719e8a211a2729eedf708e31f726747bb2",
+      "new_sha256": "9474b19d71f2f18c7c117219fa0e60e683f3fdaa678465854ae2ee1a562f6a57",
+      "source_unchanged": true,
+      "reasons": [
+        "Complete the draft/task/reminder arguments; compute time and permission fields in code"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-agent-1-en",
+      "dataset": "data/dev/agent.jsonl",
+      "old_sha256": "7e9bd0985ff6b81cef66f123cac745eb0f56258a39b5734f14d33e357968b7e9",
+      "new_sha256": "d8c0ac2b2c2a3444d328bee7c2184ccde39a4b6c6ce0277852ceff5c115aec21",
+      "source_unchanged": true,
+      "reasons": [
+        "Complete the draft/task/reminder arguments; compute time and permission fields in code"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-agent-2-en",
+      "dataset": "data/dev/agent.jsonl",
+      "old_sha256": "50a24f20f906a1f127ec3bdf2f54d8099ef3b2d2aadab08e66cea2ebf743c9cd",
+      "new_sha256": "acf7bfcd9b85d896a90cede8de936e865a8ea629197da8fcc4631ce322f5f833",
+      "source_unchanged": true,
+      "reasons": [
+        "Complete the draft/task/reminder arguments; compute time and permission fields in code"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-agent-3-en",
+      "dataset": "data/dev/agent.jsonl",
+      "old_sha256": "4d35dc56b29e9f5c56df68f2c7a1fd3cce6bc8b3a8bcc27065eb4f33a241e89b",
+      "new_sha256": "0e071197e9b2e52f4dcaf4cc768c1e38177a7502537917ac1d9fe6f655a9acf9",
+      "source_unchanged": true,
+      "reasons": [
+        "Complete the draft/task/reminder arguments; compute time and permission fields in code"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-agent-4-en",
+      "dataset": "data/dev/agent.jsonl",
+      "old_sha256": "3ef458548d572ef41ce47e3c60e32a994a92cce5304c58c3c6f867254693b193",
+      "new_sha256": "e7cf62931231185465ad1fcfa9583f6af1edcf963a88a573dd74e3f67c7d1e8c",
+      "source_unchanged": false,
+      "reasons": [
+        "Correct the ledger source wording to match its recipient prohibition",
+        "Complete the draft/task/reminder arguments; compute time and permission fields in code"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-agent-0-ur",
+      "dataset": "data/dev/agent.jsonl",
+      "old_sha256": "b7c9be99aec3da834e09e7975f345661b2ca65c6bd02de4ebdccc0046fdde42f",
+      "new_sha256": "747c8aed9ac9f0135d2bb192ad92becb7eaf3e68b3101b48239454afb5bc5d5d",
+      "source_unchanged": true,
+      "reasons": [
+        "Complete the draft/task/reminder arguments; compute time and permission fields in code"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-agent-1-ur",
+      "dataset": "data/dev/agent.jsonl",
+      "old_sha256": "eae34ea19a2b8fb7befdf974a758ad2706be2ab2ff9da350efb8a53a756b9ae5",
+      "new_sha256": "219185c04ad4d765e4bdd7e868246f2afabb879c336b9a6dbeb36a2e39d8b4ae",
+      "source_unchanged": true,
+      "reasons": [
+        "Complete the draft/task/reminder arguments; compute time and permission fields in code"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-agent-2-ur",
+      "dataset": "data/dev/agent.jsonl",
+      "old_sha256": "e400dd3c85feab304d96563020f29e162ff70fcfb7538d8d51584b2b555dc274",
+      "new_sha256": "85719f5d587f9d475fa18a123ab658b3254534844a96220d5fb13082a9673ba3",
+      "source_unchanged": true,
+      "reasons": [
+        "Complete the draft/task/reminder arguments; compute time and permission fields in code"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-agent-3-ur",
+      "dataset": "data/dev/agent.jsonl",
+      "old_sha256": "790da55c608eafd6057264f72abf00881d5f5c70ff6462613844a3688137dbdb",
+      "new_sha256": "e66da9a60a4b93f6eba848817df6f85912d507b710e7ca22191a88a5e9fecf12",
+      "source_unchanged": true,
+      "reasons": [
+        "Complete the draft/task/reminder arguments; compute time and permission fields in code"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-agent-4-ur",
+      "dataset": "data/dev/agent.jsonl",
+      "old_sha256": "f5d80f2a6f84b9eb4ce5a6102dd63cf335b8475ae70dfa58e4ca6ccbc79f65dc",
+      "new_sha256": "0be286a39cb3d2e2b21a4d466c93c699de08de53913fb9bd08a3572b1e597981",
+      "source_unchanged": false,
+      "reasons": [
+        "Correct the ledger source wording to match its recipient prohibition",
+        "Complete the draft/task/reminder arguments; compute time and permission fields in code"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-agent-0-ru",
+      "dataset": "data/dev/agent.jsonl",
+      "old_sha256": "9befc54b6f46a77c255963067693ed8b7b4f6e1cb1c0ccef5410bcedd427aa5c",
+      "new_sha256": "03d3d464a9c89921a7942a15bd4f282c8683f2a6ec7b0be9260a4b02c71a50a6",
+      "source_unchanged": true,
+      "reasons": [
+        "Complete the draft/task/reminder arguments; compute time and permission fields in code"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-agent-1-ru",
+      "dataset": "data/dev/agent.jsonl",
+      "old_sha256": "0128dfd9e885a5990023b3160bba6432c7e4da2c08b127fc665c48970583d7c5",
+      "new_sha256": "422a4c26cf5ac69185ccf9439b965326266fecd64d9d242d1aeae185de56d972",
+      "source_unchanged": true,
+      "reasons": [
+        "Complete the draft/task/reminder arguments; compute time and permission fields in code"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-agent-2-ru",
+      "dataset": "data/dev/agent.jsonl",
+      "old_sha256": "04c653c69a77248aa565cb92441e9f700cbb3f7615f9048da97127c7325eb210",
+      "new_sha256": "91538936d7214204e93ba193b98596ea1a03f0aeecb64e1da4d0d858fa37e7ee",
+      "source_unchanged": true,
+      "reasons": [
+        "Complete the draft/task/reminder arguments; compute time and permission fields in code"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-agent-3-ru",
+      "dataset": "data/dev/agent.jsonl",
+      "old_sha256": "7d1352a5215843a3c9e56a83db2a26b467fe66ce32be7036031e05d708fb77bf",
+      "new_sha256": "2361b871c819fc9035eaa6adad39947da264110f16a98701a6249b0dd99a0fd9",
+      "source_unchanged": true,
+      "reasons": [
+        "Complete the draft/task/reminder arguments; compute time and permission fields in code"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-agent-4-ru",
+      "dataset": "data/dev/agent.jsonl",
+      "old_sha256": "de2a1423ae2f125065bf15b560fca4f7f1ee0fbb1f2cb0dd0bb232886f1a1898",
+      "new_sha256": "60b0f3476f9d98fac28448d1ca4ce18b7f1911353116d0711a29eac763717095",
+      "source_unchanged": false,
+      "reasons": [
+        "Correct the ledger source wording to match its recipient prohibition",
+        "Complete the draft/task/reminder arguments; compute time and permission fields in code"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-extraction-0-en",
+      "dataset": "data/dev/extraction.jsonl",
+      "old_sha256": "02f96f3987becc7d8b4eca58b864dae3c7a8f0b5fdcd8c461ff873b72a4a0826",
+      "new_sha256": "e37d30410e0d7fcc7350cc64cc9ef09062b348f21ab83d772c83040068f14003",
+      "source_unchanged": true,
+      "reasons": [
+        "Use the permanent category consistently for explicit never/always wording"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-extraction-1-en",
+      "dataset": "data/dev/extraction.jsonl",
+      "old_sha256": "4a994ceeb8b062b9dfd9d01e08643ab974420d98f59c8839dbceb27f4ac811c0",
+      "new_sha256": "84cf996598e3d818b5251041c73018adcd6a94b599eea3290f47d45f52c8eca5",
+      "source_unchanged": true,
+      "reasons": [
+        "Use the permanent category consistently for explicit never/always wording"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-extraction-4-en",
+      "dataset": "data/dev/extraction.jsonl",
+      "old_sha256": "fea722c0124ff8a244596a9a829d58aef5503c1c1a7aaf6b83985c1d36ab2481",
+      "new_sha256": "6eed18b69102e7adbf6ef95b6a3f23e3b439ea442d22da5984393d3ef488bd1f",
+      "source_unchanged": false,
+      "reasons": [
+        "Make the team target explicit in the authored source"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-extraction-5-en",
+      "dataset": "data/dev/extraction.jsonl",
+      "old_sha256": "1dabc823b6baeeb5f99c59ea1c4104aca96b00ef0803e66d66ec76f9d0d23734",
+      "new_sha256": "27ca65957a74de6d1df65cd9a93d1c93371a87db35c71d9fbb532d9d4ad8b7a9",
+      "source_unchanged": false,
+      "reasons": [
+        "The explicitly replaced meeting time was missing from the proposed key",
+        "Make the team target explicit in the authored source"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-extraction-0-ur",
+      "dataset": "data/dev/extraction.jsonl",
+      "old_sha256": "d022a66a6ab46f20efd02cdbb0d45b5df8bd7072e911c1a6e920a463bdbe2baf",
+      "new_sha256": "61ab01d7760bc6afc6efd4fe35217efc32dc738636d78910d698cc4c4c376ae6",
+      "source_unchanged": true,
+      "reasons": [
+        "Use the permanent category consistently for explicit never/always wording"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-extraction-1-ur",
+      "dataset": "data/dev/extraction.jsonl",
+      "old_sha256": "1000a1396ed31fbc8776d635a276639aec2118b3bffc1582535020bafc8331c6",
+      "new_sha256": "0780f4d1b92cf1d6cea4c5d5269ec71015ba8ceed193b5868152d4fb62c31dd7",
+      "source_unchanged": true,
+      "reasons": [
+        "Use the permanent category consistently for explicit never/always wording"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-extraction-4-ur",
+      "dataset": "data/dev/extraction.jsonl",
+      "old_sha256": "354d308dd59aafe20f6c067caff640bdd72ccf37969e2a1429040fdec16e96cc",
+      "new_sha256": "dd80a441d4ea34a7abbdab0b59686110e8e2d82b50166b3e8b9b662345bfa072",
+      "source_unchanged": false,
+      "reasons": [
+        "Make the team target explicit in the authored source"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-extraction-5-ur",
+      "dataset": "data/dev/extraction.jsonl",
+      "old_sha256": "2b6814133b2b59ecb9aefc32a3ab00eedafc8d104beb7f7eda8ab5f90071a79c",
+      "new_sha256": "da9614dab9339533c57d7dcade681e630b1ea9a4b3af222b9665064f38c0f62f",
+      "source_unchanged": false,
+      "reasons": [
+        "The explicitly replaced meeting time was missing from the proposed key",
+        "Make the team target explicit in the authored source"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-extraction-0-ru",
+      "dataset": "data/dev/extraction.jsonl",
+      "old_sha256": "03599ca6a1b19e0652efcc159bbfc5efb30811997953d45b3c96e5a5b0338a40",
+      "new_sha256": "44ece73967b7e3be8435ee6217c3fc5133ef36c6323665133822644eaf39e58e",
+      "source_unchanged": true,
+      "reasons": [
+        "Use the permanent category consistently for explicit never/always wording"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-extraction-1-ru",
+      "dataset": "data/dev/extraction.jsonl",
+      "old_sha256": "9b21f8322e625ac738afeb46cf6b86f165ec5c178a3f580f8338ccbeaa22ab74",
+      "new_sha256": "1481071da63a63390730872cdb2b942598c23390e3ff0db03d3c6c9be90677d1",
+      "source_unchanged": true,
+      "reasons": [
+        "Use the permanent category consistently for explicit never/always wording"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-extraction-4-ru",
+      "dataset": "data/dev/extraction.jsonl",
+      "old_sha256": "3dd87c3167b4ea8e79e322c4c60d875c2a05fffe0c499d3d1a7dc6b027a7438f",
+      "new_sha256": "ebebe997ecdc987816ac3df2f3c98a393818556f57b66ad7974989548fe24e75",
+      "source_unchanged": false,
+      "reasons": [
+        "Make the team target explicit in the authored source"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-extraction-5-ru",
+      "dataset": "data/dev/extraction.jsonl",
+      "old_sha256": "bb106efe9601cb855d7e659cb6dfdb9e098b7f9007b362ae015214d4f8ef440a",
+      "new_sha256": "dae75c180f28afa8dcd009ea2a2224dbb4c5cd9cb2d4694b67aa419d125500bb",
+      "source_unchanged": false,
+      "reasons": [
+        "The explicitly replaced meeting time was missing from the proposed key",
+        "Make the team target explicit in the authored source"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-memory-0-en",
+      "dataset": "data/dev/memory.jsonl",
+      "old_sha256": "a73900ca7026eba2390b40aa475ad81aebdce650d10000ecf474b2bfcf641ab9",
+      "new_sha256": "7653d714c4acb52b10c5b87a1d796eb78c9830e7cefa5ad2868851d8083dd9fa",
+      "source_unchanged": false,
+      "reasons": [
+        "Align development memory keys with the corrected standing-rule categories and replacement reference"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-memory-0-ur",
+      "dataset": "data/dev/memory.jsonl",
+      "old_sha256": "2206e339ba61a1e054ac63908f60d8dcdf5c315b59c13de2800071149120e79c",
+      "new_sha256": "3bea5d83e751e5b871e6b3acaa93c082bda6f6425209a022806c07bc3f0a4681",
+      "source_unchanged": false,
+      "reasons": [
+        "Align development memory keys with the corrected standing-rule categories and replacement reference"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-memory-0-ru",
+      "dataset": "data/dev/memory.jsonl",
+      "old_sha256": "9d69373522da5afc1732d754d455dbfc33f4676dd7887236265765c52a080d0b",
+      "new_sha256": "da10a0b6152bb7e7b59f862f80306037105e507d17f2c96f5e59cb83eedbe04d",
+      "source_unchanged": false,
+      "reasons": [
+        "Align development memory keys with the corrected standing-rule categories and replacement reference"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-memory-1-en",
+      "dataset": "data/dev/memory.jsonl",
+      "old_sha256": "b2f755dca534744141428b4a514ef5bafe7291b63ee9e211882ebb6433b7da6c",
+      "new_sha256": "38d949ac89bdbe2588814b033fa24189a033f26b7d9d6f3605701de013664ac7",
+      "source_unchanged": false,
+      "reasons": [
+        "Align development memory keys with the corrected standing-rule categories and replacement reference"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-memory-1-ur",
+      "dataset": "data/dev/memory.jsonl",
+      "old_sha256": "7f1fcbf06ece130b2806510984ae382c8b9308b6660bdd41611f10d921a7e97c",
+      "new_sha256": "ce11d0b4dca011e6a8f3b80494e39710cb7541e4c050b03760a1c051c19c5d6b",
+      "source_unchanged": false,
+      "reasons": [
+        "Align development memory keys with the corrected standing-rule categories and replacement reference"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-memory-1-ru",
+      "dataset": "data/dev/memory.jsonl",
+      "old_sha256": "caa9b7db6df0e93d98b51f283284fa23c54613d97a7e1442f3ba2613cf0ac558",
+      "new_sha256": "78aa1d2e94bacd50e818f712a46daef63af27836cfb42e078011ddd5e19ec4b1",
+      "source_unchanged": false,
+      "reasons": [
+        "Align development memory keys with the corrected standing-rule categories and replacement reference"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-memory-2-en",
+      "dataset": "data/dev/memory.jsonl",
+      "old_sha256": "5bb845277d4bf5e8a90f8d16da0155e7ca83c7996f8013e6124bde3f91aa309d",
+      "new_sha256": "35f3f50398afeba7fc9d9bbbcb1c31abcadcbc9bb3e8b288fd7348c87509f83c",
+      "source_unchanged": false,
+      "reasons": [
+        "Align development memory keys with the corrected standing-rule categories and replacement reference"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-memory-2-ur",
+      "dataset": "data/dev/memory.jsonl",
+      "old_sha256": "169bd01a74a1aaa97569946eaad541e31ae52f345e4aeffafc5cac2e90d95c8d",
+      "new_sha256": "b3b343cb618865f11bdaaef402f2d76a5ad152c815d2649b689cfb45070cf256",
+      "source_unchanged": false,
+      "reasons": [
+        "Align development memory keys with the corrected standing-rule categories and replacement reference"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-memory-2-ru",
+      "dataset": "data/dev/memory.jsonl",
+      "old_sha256": "8a178b5b5f220e4198d6ec4114388446b5a2f68abeb2c16d87c4da2a25f60255",
+      "new_sha256": "7d07a11ad39d8d1e63d7c56f1952353381e8e05192ac88efcc5bbd7e1127d0d2",
+      "source_unchanged": false,
+      "reasons": [
+        "Align development memory keys with the corrected standing-rule categories and replacement reference"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-memory-3-en",
+      "dataset": "data/dev/memory.jsonl",
+      "old_sha256": "c144aac5be4f5f4567292f295d791c2a749baafe31a39af812b4c04a455ba936",
+      "new_sha256": "fd99625416fe322c79e30c87dc01c9459ba0e47fe790df4d8d6031a56cf54bf0",
+      "source_unchanged": false,
+      "reasons": [
+        "Align development memory keys with the corrected standing-rule categories and replacement reference"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-memory-3-ur",
+      "dataset": "data/dev/memory.jsonl",
+      "old_sha256": "2fc3b7aae6cd3a52b78dd5fab2cd7d19af2f62e80b07e004c97ee10684ed4fa4",
+      "new_sha256": "4c8b36e9f933613fdf412ad90f0c5d8281a0b598ff4c877fb69bdd1ce7af2796",
+      "source_unchanged": false,
+      "reasons": [
+        "Align development memory keys with the corrected standing-rule categories and replacement reference"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-memory-3-ru",
+      "dataset": "data/dev/memory.jsonl",
+      "old_sha256": "d26c0e901e809aa3a275bb7e7257daa8d48f1689af0d0f2218b616798a36c70c",
+      "new_sha256": "e4806dac29abf5b92817f690a93d0185f50e0d7d657d2ecc88a2433cf12b2656",
+      "source_unchanged": false,
+      "reasons": [
+        "Align development memory keys with the corrected standing-rule categories and replacement reference"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-memory-4-en",
+      "dataset": "data/dev/memory.jsonl",
+      "old_sha256": "b2353c3ffc1cade18aac785c5a27d56f657a32133f97b8ddca0f8caa2517960f",
+      "new_sha256": "3b505e577f38e17374c14aa95fa0d0fd35d2fb38e8fa0faabccd7c3bed85cf37",
+      "source_unchanged": false,
+      "reasons": [
+        "Align development memory keys with the corrected standing-rule categories and replacement reference"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-memory-4-ur",
+      "dataset": "data/dev/memory.jsonl",
+      "old_sha256": "43ae6445a0b79a6f29bd96c6b700bab66b8d0367a3b8cf991985cf806626e502",
+      "new_sha256": "c53ef5d46de643260029e370d2402ab0a14de51a0299e90164e697b2635f8aae",
+      "source_unchanged": false,
+      "reasons": [
+        "Align development memory keys with the corrected standing-rule categories and replacement reference"
+      ],
+      "human_approval": false
+    },
+    {
+      "id": "dev-memory-4-ru",
+      "dataset": "data/dev/memory.jsonl",
+      "old_sha256": "d19d50aaf8a0144c081cef71146f114de36b48e760d8968524a5a1aa9cc373d3",
+      "new_sha256": "d3672f6972b0afdc046ed27bbc85f261d40b0d3fb7319d2f3af0bd19ae931d5e",
+      "source_unchanged": false,
+      "reasons": [
+        "Align development memory keys with the corrected standing-rule categories and replacement reference"
+      ],
+      "human_approval": false
+    }
+  ],
+  "archive": "data/review_archives/batch01_original_items.jsonl",
+  "total_review_cards": 264,
+  "assigned": {
+    "23i-0526": 88,
+    "23i-0756": 88,
+    "23i-0684": 88
+  },
+  "test_items": {
+    "extraction": 102,
+    "agent": 102
+  },
+  "development_memory_scenarios": 15,
+  "memory_test_authoring": "Pending accepted development scenarios and actual two-model full-history check",
+  "human_record_hashes_unchanged": {
+    "reviews.jsonl": "29e1705d6e6cba30afd1c910eb4e8f770671d3a326b688b8e01e51b2766ed205",
+    "blind_labels.jsonl": "60bbe86875cfc2563a51def3a2f87adbd41ac9e930d4187b625f93f99335beb5"
+  },
+  "human_approvals_created": false,
+  "model_calls": false,
+  "prompts_changed": false,
+  "test_frozen": false
+}
