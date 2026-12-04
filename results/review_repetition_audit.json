@@ -1,0 +1,96 @@
+{
+  "exact_input_duplicates": [],
+  "memory": [
+    {
+      "id": "dev-memory-0-en",
+      "turns": 52,
+      "unique_message_texts": 12,
+      "repeated_occurrences": 40
+    },
+    {
+      "id": "dev-memory-0-ru",
+      "turns": 52,
+      "unique_message_texts": 12,
+      "repeated_occurrences": 40
+    },
+    {
+      "id": "dev-memory-0-ur",
+      "turns": 52,
+      "unique_message_texts": 12,
+      "repeated_occurrences": 40
+    },
+    {
+      "id": "dev-memory-1-en",
+      "turns": 52,
+      "unique_message_texts": 12,
+      "repeated_occurrences": 40
+    },
+    {
+      "id": "dev-memory-1-ru",
+      "turns": 52,
+      "unique_message_texts": 12,
+      "repeated_occurrences": 40
+    },
+    {
+      "id": "dev-memory-1-ur",
+      "turns": 52,
+      "unique_message_texts": 12,
+      "repeated_occurrences": 40
+    },
+    {
+      "id": "dev-memory-2-en",
+      "turns": 52,
+      "unique_message_texts": 12,
+      "repeated_occurrences": 40
+    },
+    {
+      "id": "dev-memory-2-ru",
+      "turns": 52,
+      "unique_message_texts": 12,
+      "repeated_occurrences": 40
+    },
+    {
+      "id": "dev-memory-2-ur",
+      "turns": 52,
+      "unique_message_texts": 12,
+      "repeated_occurrences": 40
+    },
+    {
+      "id": "dev-memory-3-en",
+      "turns": 52,
+      "unique_message_texts": 12,
+      "repeated_occurrences": 40
+    },
+    {
+      "id": "dev-memory-3-ru",
+      "turns": 52,
+      "unique_message_texts": 12,
+      "repeated_occurrences": 40
+    },
+    {
+      "id": "dev-memory-3-ur",
+      "turns": 52,
+      "unique_message_texts": 12,
+      "repeated_occurrences": 40
+    },
+    {
+      "id": "dev-memory-4-en",
+      "turns": 52,
+      "unique_message_texts": 12,
+      "repeated_occurrences": 40
+    },
+    {
+      "id": "dev-memory-4-ru",
+      "turns": 52,
+      "unique_message_texts": 12,
+      "repeated_occurrences": 40
+    },
+    {
+      "id": "dev-memory-4-ur",
+      "turns": 52,
+      "unique_message_texts": 12,
+      "repeated_occurrences": 40
+    }
+  ],
+  "dataset_changed": false
+}

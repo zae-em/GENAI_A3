@@ -1,0 +1,44 @@
+{
+  "generated_at": "2026-12-04T19:13:55.847Z",
+  "checks": [
+    {
+      "name": "Review service and navigation tests",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--experimental-strip-types",
+        "--test",
+        "tests/review-service.test.ts",
+        "tests/review-ui-state.test.ts"
+      ],
+      "exit_code": 0,
+      "stdout": "✔ private links enforce member ownership; unknown credentials are denied (79.1847ms)\n✔ proposed keys are hidden until the actual member records an original answer (24.5666ms)\n✔ missing affirmation, forged assignment, stale source and extra reviewer fields are rejected (3.6462ms)\n✔ retrying a save is idempotent and cannot replace an original answer (4.3528ms)\n✔ acceptance requires an original answer; unsure is a concern rather than acceptance (4.2133ms)\n✔ language checks cannot be bypassed and later corrections withdraw acceptance without deleting history (4.2117ms)\n✔ a changed source cannot inherit old approvals or disclose an old key (2.346ms)\n✔ a revised key preserves an original answer only through an approved same-source hash, never its old acceptance (3.5833ms)\n✔ memory question keys remain hidden; incomplete or invented options cannot be saved (6.0529ms)\n✔ returning to a submitted card restores the actual answer and verdict without reopening submission (4.5656ms)\n✔ draft selections survive navigation but cannot cross source versions, people or later server reviews (1.1294ms)\n✔ next navigation skips saved and flagged submissions, then wraps to unfinished work (0.7587ms)\n✔ folding repeated messages retains every original text, timestamp and chronological position (0.6883ms)\nℹ tests 13\nℹ suites 0\nℹ pass 13\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 547.4512\n",
+      "stderr": ""
+    },
+    {
+      "name": "TypeScript",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "dataset_unchanged": true,
+  "dataset_sha256": "1961389064c6a56c2300f3d519d3e83e5a9e08f1cdbac75cbdbdeb1293f37828",
+  "browser_observations_from_this_session": {
+    "mode": "Read-only local preview using a copy of actual existing submissions; not rerun by this command",
+    "back_and_refresh_kept_submitted_status": true,
+    "saved_answer_and_verdict_visible": true,
+    "repeat_submit_controls_hidden_until_explicit_edit": true,
+    "phone_panels_fit_together": true,
+    "next_question_time_visible": true,
+    "question_panel_returns_to_top": true,
+    "horizontal_overflow_observed": false,
+    "checkboxes_or_typing_fields_added": false
+  },
+  "actual_review_answers_written_by_agent": false,
+  "production_database_changed_by_agent": false
+}
