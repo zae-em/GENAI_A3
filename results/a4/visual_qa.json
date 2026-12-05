@@ -1,0 +1,60 @@
+{
+  "checked_at": "2026-12-05T21:52:40.932802+00:00",
+  "reviewer": "Codex agent",
+  "human_acceptance_or_contribution_signoff": false,
+  "documents": [
+    {
+      "file": "submission/a4/Anchor_Research_Paper.pdf",
+      "pages": 6,
+      "sha256": "522c8b0e7276dd0bbd0410f064a2a035741d3df97e0ec1396cfa1f2a52207ff5",
+      "pages_visually_inspected_by_agent": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "render_sha256": [
+        "05bd6a398198c4423c6059f176db4d81010ea0943b94dd103f74046263832f4e",
+        "9985ad970cdc40ce64372192d3aec8c83de70d09d0d20158b9681dc8decefae1",
+        "9c74c062bf63987d2b25674090583e003d33fdcf08d75190f8cf30792d83b0fc",
+        "9c2c7f14e9c2f5939ec60be62dc07e3985f5cfca1cabc3310929e9ca2307dcbc",
+        "1e1584aad52910427f6efe3bbac1c8c6d60cc687acc0664d3e57c6bcd1e14982",
+        "7dae21d3cb765c677c848fafb02ac584eb5ec7260b738db96edacdd3574e3f0e"
+      ],
+      "finding": "Readable complete pages; no visible clipping or overlaps. Pitch screenshot embedded and chart/Canvas checked."
+    },
+    {
+      "file": "submission/a4/Anchor_Investor_Pitch.pdf",
+      "pages": 10,
+      "sha256": "65487b094f8d449d9af7727b20428dba95983acd6c38e28747c8fd9f9260f152",
+      "pages_visually_inspected_by_agent": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "render_sha256": [
+        "c4599bac9c4ca55d4de20943a4d9d9340628be11b3068296389b728be6d85241",
+        "831dfd5865c40e87fadd1cf7be9c0a0b06162ee8eace5ac9659dca8a16c62ba8",
+        "d6b77b50c075e4ea2a05286076d11eec8cbbfc5539cdbdf0596adc53ebaa2951",
+        "0aec51c6104b28c320b11637f0d3e6b6aa26fe9e0f91df900c3ee16cf6350e40",
+        "9ee5d754852e0d7482a66697c3a399ec3f4042402ecde2660e0a345c5bcee5b4",
+        "715be4e7ebcd9e3aaa09760a13c2093b85fb78eb1548913edaa2a6231b7ed30e",
+        "74caf30b5b2eb689f9e712356d35e622a9504e2a3a5ea1f744671da1ee5bd8d2",
+        "7b7d58aa4bbf9f8faeacac95d3f96e3516a581bffa39ebf3634b9d22666d7f52",
+        "8e3aab60a3838c149835a0c92907ea02eeb94ea60a31bc95b9b7576911610499",
+        "3eff62733eab9c6e853e474f8e75852f6c95999fba4940d2f6640eee8b999f23"
+      ],
+      "finding": "Readable complete pages; no visible clipping or overlaps. Pitch screenshot embedded and chart/Canvas checked."
+    }
+  ],
+  "pptx_finalizer": "results/a4/pitch_validation.json"
+}

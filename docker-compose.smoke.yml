@@ -1,0 +1,15 @@
+# Isolated verification database. Never dispatch old reminders from the real DB.
+x-smoke-environment: &smoke-environment
+  ANCHOR_DATABASE_URL: sqlite:////app/runtime/a4-compose-smoke.db
+  ANCHOR_SCHEDULER_DATABASE_URL: sqlite:////app/runtime/a4-compose-smoke-scheduler.db
+  ANCHOR_DEMO_CLOCK_ENABLED: 'false'
+  ANCHOR_ALLOWED_WEB_USERS: demo
+services:
+  migrate:
+    environment: *smoke-environment
+  backend:
+    environment: *smoke-environment
+  web:
+    environment: *smoke-environment
+  scheduler:
+    environment: *smoke-environment

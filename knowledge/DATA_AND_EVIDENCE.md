@@ -1,5 +1,8 @@
 # Data and results: what a teammate must preserve
 
+Repository language labels are `en` = English, `ur` = Urdu script and `ru` =
+Roman Urdu. Here `ru` is a project shorthand, not a claim that the text is Russian.
+
 `data/dev/` and `data/test/` contain the authored source material. Draft metadata
 is retained. Actual decisions live in `data/reviews.jsonl` and
 `data/blind_labels.jsonl`; do not edit them to make a result look better.

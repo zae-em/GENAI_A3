@@ -1,6 +1,6 @@
 # Anchor AI card
 
-Evidence status: **INFERENCE IN PROGRESS**. This is not certification of full rubric readiness.
+Evidence status: **COMPLETE LIMITED COMPARISON**. This is not certification of full rubric readiness.
 
 ## Common model and data
 
@@ -22,10 +22,10 @@ Explicit Action request bypasses standing-rule classification, while keeping sch
 
 | Component | Alternative | Evaluated cases | Pooled exact (%) | Split mean (%) | Split SD (pp) | Failure rate (%) |
 |---|---|---:|---:|---:|---:|---:|
-| extraction | E0 | 43 | 27.91 | 24.93 | 21.74 | 0.00 |
-| extraction | E2 | 50 | 2.00 | 3.33 | 5.77 | 0.00 |
-| agent | A0 | 36 | 80.56 | 80.44 | 9.95 | 8.33 |
-| agent | A1 | 34 | 79.41 | 78.89 | 7.70 | 5.88 |
+| extraction | E0 | 64 | 21.88 | 22.98 | 21.16 | 0.00 |
+| extraction | E2 | 64 | 6.25 | 7.58 | 8.44 | 0.00 |
+| agent | A0 | 50 | 80.00 | 79.63 | 8.02 | 6.00 |
+| agent | A1 | 50 | 78.00 | 77.78 | 4.81 | 6.00 |
 
 The split SD describes different case composition, not repeated generation-seed variation. Translations stay in one scenario group; paired intervals resample groups. Invalid outputs and failures remain in denominators. The authoritative scorer corrects an omitted derived reminder timestamp from recorded predictions without changing keys or raw observations.
 

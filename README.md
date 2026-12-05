@@ -6,9 +6,12 @@ AI-4009 Assignments 3 and 4 · **R&D Product** · auditable local product and li
 Assignment 4 material is under `submission/a4/` and `results/a4/`. The authoritative
 two-reviewer subset is `data/available_eval/`: only actual accepted checks by
 Zaeem and Musa are used; Abdullah's records are excluded from this analysis.
-Flagged items are not automatically accepted. The original long-memory study,
-two-person ratings of generated outputs and verified public product deployment
-remain separate requirements. See the current `docs/A4_CHECKLIST.md` and
+Flagged items are not automatically accepted. The limited component run is complete;
+its results include weak and negative findings. The original long-memory study,
+two-person ratings of generated outputs and durable evaluation-period availability
+remain incomplete. The protected temporary product link has been verified.
+Start with [teammate access](docs/TEAM_ACCESS.md) and the
+[knowledge base](knowledge/README.md). See `docs/A4_CHECKLIST.md` and
 `docs/A4_REPRODUCIBILITY.md`; older Assignment 3 status files are historical.
 
 The model reads language and proposes typed actions. Python computes dates, expiry,

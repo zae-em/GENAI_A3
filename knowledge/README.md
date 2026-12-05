@@ -6,6 +6,8 @@ Start here on another laptop or with another coding agent.
 2. Read [data and evidence rules](DATA_AND_EVIDENCE.md).
 3. Read [the handoff](HANDOFF.md) and the generated [current state](STATE.json).
 4. Use [teammate setup](TEAM_SETUP.md), then the [reproduction guide](../docs/A4_REPRODUCIBILITY.md).
+5. Try the [simple demo walkthrough](DEMO_QUICKSTART.md) and read the
+   [original-scope audit](../docs/A4_SCOPE_AUDIT.md).
 
 The full architecture is in `docs/A4_ARCHITECTURE.md`; the plain-language viva
 guide is in `docs/A4_VIVA_GUIDE.md`. The AI card and requirement checklist are

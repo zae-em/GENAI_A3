@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-05T21:21:03.575587+00:00",
-  "experiment_status": "INFERENCE IN PROGRESS",
+  "generated_at": "2026-12-05T21:54:27.909718+00:00",
+  "experiment_status": "COMPLETE LIMITED COMPARISON",
   "fully_submission_ready": false,
   "reason": "Original memory-study, generated-output human ratings and genuine member/live-evaluation evidence remain incomplete",
   "official_checkpoints": [
@@ -14,7 +14,7 @@
     {
       "id": "A2",
       "requirement": "Submission material",
-      "status": "IN PROGRESS",
+      "status": "PRESENT",
       "finding": "Paper/source, code/evidence, documentation, pitch and declaration; final packaging follows completed observations",
       "evidence": "submission/a4/; results/a4/"
     },
@@ -36,8 +36,8 @@
       "id": "B1",
       "requirement": "Core product features",
       "status": "PARTIAL",
-      "finding": "Local and protected public product; visible rules, confirmation, task list, reminder/draft flows; model interpretation remains fallible",
-      "evidence": "app/; web/; results/workflow_check.json; results/a4/product_check.json"
+      "finding": "Rules, confirmation, task list, reminder/draft flows work; original Gmail sending, Google Calendar, task completion and general editing remain unimplemented",
+      "evidence": "docs/A4_SCOPE_AUDIT.md; app/; web/; product_check.json"
     },
     {
       "id": "B2",
@@ -70,9 +70,9 @@
     {
       "id": "C2",
       "requirement": "Containers and startup",
-      "status": "PARTIAL",
-      "finding": "Shared application Dockerfile, Compose migration/backend/web/scheduler, healthcheck; host Ollama is an explicit prerequisite",
-      "evidence": "Dockerfile; docker-compose.yml; deployment runbook"
+      "status": "PRESENT",
+      "finding": "Pinned application dependencies; actual isolated Compose migration/backend/web/scheduler startup and inference-asset reachability checked; host Ollama is an explicit prerequisite",
+      "evidence": "Dockerfile; docker-compose.yml; docker-compose.smoke.yml; results/a4/compose_verification.json"
     },
     {
       "id": "C3",
@@ -112,7 +112,7 @@
     {
       "id": "D2",
       "requirement": "Metrics",
-      "status": "IN PROGRESS",
+      "status": "PRESENT",
       "finding": "Code-computed exact fields, F1, validity, tool/argument/approval/permission, failure, latency and clustered comparisons",
       "evidence": "scripts/analyze_a4.py; main_results.csv; analysis.json"
     },
@@ -127,7 +127,7 @@
       "id": "D4",
       "requirement": "Error analysis",
       "status": "PRESENT",
-      "finding": "Actual failures grouped by code-derived cause, with 63 distinct failed items currently recorded; future fixes do not tune this frozen test",
+      "finding": "Actual failures grouped by code-derived cause, with 71 distinct failed items currently recorded; future fixes do not tune this frozen test",
       "evidence": "results/a4/errors.json; analysis.json"
     },
     {
@@ -168,21 +168,21 @@
     {
       "id": "E3",
       "requirement": "Results and interpretation",
-      "status": "IN PROGRESS",
+      "status": "PRESENT",
       "finding": "Split mean/SD and clustered paired intervals/sign randomization; explicit selected-sample and negative-result limits",
       "evidence": "analysis.json; paper generated tables"
     },
     {
       "id": "E4",
       "requirement": "Paper format",
-      "status": "IN PROGRESS",
+      "status": "PRESENT",
       "finding": "Genuine IEEEtran conference template; final page count and visual evidence recorded separately",
       "evidence": "results/a4/paper_build.json; paper source/PDF"
     },
     {
       "id": "E5",
       "requirement": "Reproducibility",
-      "status": "IN PROGRESS",
+      "status": "PRESENT",
       "finding": "Source, hashes, accepted data, raw observations, configs and table regeneration; model weights require separate approved access",
       "evidence": "docs/A4_REPRODUCIBILITY.md; repository and package manifest"
     },
@@ -210,7 +210,7 @@
     {
       "id": "F4",
       "requirement": "Pitch and Lean Canvas",
-      "status": "IN PROGRESS",
+      "status": "PRESENT",
       "finding": "Editable pitch with planned speaking time, costs/funding assumptions, competition/team and updated Canvas appendix",
       "evidence": "scripts/build_a4_pitch.mjs; results/a4/pitch_build.json"
     },
@@ -261,7 +261,7 @@
     {
       "id": "S13.5",
       "requirement": "All reported numbers from reproducible code",
-      "status": "IN PROGRESS",
+      "status": "PRESENT",
       "finding": "Scoring, intervals, latency and cost arithmetic are scripts; planning inputs explicitly distinguished",
       "evidence": "scripts/analyze_a4.py; capture_a4_environment.py"
     },
@@ -269,7 +269,7 @@
       "id": "S13.6",
       "requirement": "Actual failures grouped with next fixes",
       "status": "PRESENT",
-      "finding": "63 distinct failed items grouped; frozen-test prompt tuning prohibited",
+      "finding": "71 distinct failed items grouped; frozen-test prompt tuning prohibited",
       "evidence": "results/a4/errors.json"
     },
     {
@@ -290,8 +290,8 @@
       "id": "S13.9",
       "requirement": "Clean setup and passing tests",
       "status": "PARTIAL",
-      "finding": "Actual local test result recorded; remote/clean-checkout success recorded only when performed",
-      "evidence": "results/verification.json; CI; package verification"
+      "finding": "Actual local tests, hosted CI, isolated container startup and separate-clone rescoring are distinguished; clone reuses the checked Python environment",
+      "evidence": "results/verification.json; github_status.json; compose_verification.json; reproduction_check.json"
     },
     {
       "id": "S13.10",

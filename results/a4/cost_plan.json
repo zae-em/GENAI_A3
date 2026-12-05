@@ -1,8 +1,9 @@
 {
   "currency": "USD",
-  "checked_at": "2026-12-05T20:11:42.267013+00:00",
+  "checked_at": "2026-12-05T21:26:34.219082+00:00",
   "source": "https://www.runpod.io/pricing",
-  "source_sha256_note": "Source rates verified on the official pricing page; no account, payment or deployment created",
+  "source_sha256": "ce8611b985f181aad49af5be81b3fbc8da65b91979a2026f309a64bc7b2aa956",
+  "source_note": "Source rates verified on the official pricing page; no account, payment or deployment created",
   "assumptions": {
     "months": 3,
     "gpu_hours_per_month": 20,

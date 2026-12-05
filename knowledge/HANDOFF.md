@@ -11,10 +11,10 @@ student's data review is not a student-authored code commit or an independent
 rating by another person.
 
 The limited run uses the committed `data/available_eval/freeze.json`. Do not
-change its pinned prompts or inference files while it runs. The checkpoint log
-must reach the expected coverage before the final analysis, paper, pitch and ZIP
-are built. The original full memory study remains unsupported even when this
-component comparison finishes.
+change its pinned prompts or inference files. The limited checkpoint is complete;
+the authoritative analysis and final artifacts use the full available coverage.
+The original full memory study remains unsupported. Consult the current
+evidence checklist and package manifest before making readiness claims.
 
 Key scripts: `eval/run_reviewed.py` (resumable inference),
 `scripts/analyze_a4.py` (authoritative rescoring),

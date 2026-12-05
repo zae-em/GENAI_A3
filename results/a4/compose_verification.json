@@ -1,0 +1,133 @@
+{
+  "checked_at": "2026-12-05T21:53:26.188351+00:00",
+  "status": "passed",
+  "checks": {
+    "migration_completed": true,
+    "backend_running": true,
+    "web_running": true,
+    "scheduler_running": true,
+    "backend_healthy": true,
+    "isolated_tasks_empty": true,
+    "frontend_reachable": true,
+    "host_model_and_tokenizer_available": true
+  },
+  "services": [
+    {
+      "Command": "\"python -m uvicorn a\u00e2\u20ac\u00a6\"",
+      "CreatedAt": "2026-12-06 02:52:26 +0500 PKT",
+      "ExitCode": 0,
+      "Health": "healthy",
+      "ID": "3e49b3dfe124",
+      "Image": "anchor-a4-smoke-backend",
+      "Labels": "com.docker.compose.oneoff=False,com.docker.compose.project.config_files=D:\\Sem7\\GENAI A3\\docker-compose.yml,D:\\Sem7\\GENAI A3\\docker-compose.smoke.yml,desktop.docker.io/binds/0/SourceKind=hostFile,desktop.docker.io/binds/2/Source=D:\\Sem7\\GENAI A3\\results,desktop.docker.io/binds/0/Source=D:\\Sem7\\GENAI A3\\runtime,com.docker.compose.config-hash=5a07d6bb76ddb0eb32430b0dccfb69c9961aa1e8e0e11af266a44bc4714997fe,com.docker.compose.container-number=1,com.docker.compose.image=sha256:8594498e2517ece727f434fdfb7dc456843b1ddb73b0b9319667f94768b2410c,com.docker.compose.replace=backend-1,com.docker.compose.service=backend,com.docker.compose.version=5.3.1,desktop.docker.io/binds/1/SourceKind=hostFile,com.docker.compose.project.working_dir=D:\\Sem7\\GENAI A3,desktop.docker.io/binds/0/Target=/app/runtime,desktop.docker.io/binds/1/Target=/app/models,desktop.docker.io/binds/2/SourceKind=hostFile,desktop.docker.io/ports.scheme=v2,com.docker.compose.depends_on=migrate:service_completed_successfully:false,com.docker.compose.project=anchor-a4-smoke,desktop.docker.io/binds/1/Source=D:\\Sem7\\GENAI A3\\models,desktop.docker.io/binds/2/Target=/app/results,desktop.docker.io/ports/8000/tcp=127.0.0.1:8000",
+      "LocalVolumes": "0",
+      "Mounts": "/run/desktop/m\u00e2\u20ac\u00a6,/run/desktop/m\u00e2\u20ac\u00a6,/run/desktop/m\u00e2\u20ac\u00a6",
+      "Name": "anchor-a4-smoke-backend-1",
+      "Names": "anchor-a4-smoke-backend-1",
+      "Networks": "anchor-a4-smoke_default",
+      "Ports": "127.0.0.1:8000->8000/tcp",
+      "Project": "anchor-a4-smoke",
+      "Publishers": [
+        {
+          "URL": "127.0.0.1",
+          "TargetPort": 8000,
+          "PublishedPort": 8000,
+          "Protocol": "tcp"
+        }
+      ],
+      "RunningFor": "55 seconds ago",
+      "Service": "backend",
+      "Size": "0B",
+      "State": "running",
+      "Status": "Up 41 seconds (healthy)"
+    },
+    {
+      "Command": "\"python scripts/init\u00e2\u20ac\u00a6\"",
+      "CreatedAt": "2026-12-06 02:52:20 +0500 PKT",
+      "ExitCode": 0,
+      "Health": "",
+      "ID": "3c1c1c90deb5",
+      "Image": "anchor-a4-smoke-migrate",
+      "Labels": "com.docker.compose.image=sha256:365d0ffacf2b622625c77fb66a97d4557f7024967596ea4ec0e8a784af4e65a7,com.docker.compose.oneoff=False,com.docker.compose.service=migrate,desktop.docker.io/binds/1/SourceKind=hostFile,desktop.docker.io/binds/2/Source=D:\\Sem7\\GENAI A3\\results,desktop.docker.io/ports.scheme=v2,desktop.docker.io/binds/0/Target=/app/runtime,com.docker.compose.container-number=1,com.docker.compose.project=anchor-a4-smoke,com.docker.compose.project.config_files=D:\\Sem7\\GENAI A3\\docker-compose.yml,D:\\Sem7\\GENAI A3\\docker-compose.smoke.yml,com.docker.compose.project.working_dir=D:\\Sem7\\GENAI A3,com.docker.compose.version=5.3.1,desktop.docker.io/binds/2/SourceKind=hostFile,desktop.docker.io/binds/2/Target=/app/results,com.docker.compose.config-hash=c4094a6413decbd271b698dc6dbef0d088b3c989b0743d1c705a9b8f25f63166,desktop.docker.io/binds/1/Source=D:\\Sem7\\GENAI A3\\models,desktop.docker.io/binds/1/Target=/app/models,desktop.docker.io/binds/0/SourceKind=hostFile,com.docker.compose.depends_on=,com.docker.compose.replace=migrate-1,desktop.docker.io/binds/0/Source=D:\\Sem7\\GENAI A3\\runtime",
+      "LocalVolumes": "0",
+      "Mounts": "/run/desktop/m\u00e2\u20ac\u00a6,/run/desktop/m\u00e2\u20ac\u00a6,/run/desktop/m\u00e2\u20ac\u00a6",
+      "Name": "anchor-a4-smoke-migrate-1",
+      "Names": "anchor-a4-smoke-migrate-1",
+      "Networks": "anchor-a4-smoke_default",
+      "Ports": "",
+      "Project": "anchor-a4-smoke",
+      "Publishers": [],
+      "RunningFor": "About a minute ago",
+      "Service": "migrate",
+      "Size": "0B",
+      "State": "exited",
+      "Status": "Exited (0) 41 seconds ago"
+    },
+    {
+      "Command": "\"python -m app.sched\u00e2\u20ac\u00a6\"",
+      "CreatedAt": "2026-12-06 02:52:25 +0500 PKT",
+      "ExitCode": 0,
+      "Health": "",
+      "ID": "df48960e58a6",
+      "Image": "anchor-a4-smoke-scheduler",
+      "Labels": "desktop.docker.io/binds/0/SourceKind=hostFile,desktop.docker.io/binds/0/Target=/app/runtime,com.docker.compose.image=sha256:dfcb55589ac37e69db04af338088532f5a2927a7f4cf139577f0c900cfc31e6a,com.docker.compose.project=anchor-a4-smoke,com.docker.compose.project.config_files=D:\\Sem7\\GENAI A3\\docker-compose.yml,D:\\Sem7\\GENAI A3\\docker-compose.smoke.yml,com.docker.compose.service=scheduler,desktop.docker.io/binds/1/SourceKind=hostFile,desktop.docker.io/binds/2/Source=D:\\Sem7\\GENAI A3\\results,com.docker.compose.depends_on=migrate:service_completed_successfully:false,com.docker.compose.project.working_dir=D:\\Sem7\\GENAI A3,com.docker.compose.replace=scheduler-1,desktop.docker.io/binds/1/Target=/app/models,desktop.docker.io/ports.scheme=v2,com.docker.compose.config-hash=e7b8e4f6eac2be42bb637ec829d2ea071432f0142598840f29c4b9eb8979fc5e,com.docker.compose.container-number=1,com.docker.compose.oneoff=False,com.docker.compose.version=5.3.1,desktop.docker.io/binds/1/Source=D:\\Sem7\\GENAI A3\\models,desktop.docker.io/binds/2/SourceKind=hostFile,desktop.docker.io/binds/0/Source=D:\\Sem7\\GENAI A3\\runtime,desktop.docker.io/binds/2/Target=/app/results",
+      "LocalVolumes": "0",
+      "Mounts": "/run/desktop/m\u00e2\u20ac\u00a6,/run/desktop/m\u00e2\u20ac\u00a6,/run/desktop/m\u00e2\u20ac\u00a6",
+      "Name": "anchor-a4-smoke-scheduler-1",
+      "Names": "anchor-a4-smoke-scheduler-1",
+      "Networks": "anchor-a4-smoke_default",
+      "Ports": "",
+      "Project": "anchor-a4-smoke",
+      "Publishers": [],
+      "RunningFor": "56 seconds ago",
+      "Service": "scheduler",
+      "Size": "0B",
+      "State": "running",
+      "Status": "Up 41 seconds"
+    },
+    {
+      "Command": "\"python -m streamlit\u00e2\u20ac\u00a6\"",
+      "CreatedAt": "2026-12-06 02:52:28 +0500 PKT",
+      "ExitCode": 0,
+      "Health": "",
+      "ID": "fc4be3eb11e8",
+      "Image": "anchor-a4-smoke-web",
+      "Labels": "com.docker.compose.service=web,desktop.docker.io/binds/0/SourceKind=hostFile,com.docker.compose.config-hash=f887518ab4992c021981d4b01818ea589fe6b3b4a3c306391c22a7a1ad75ba43,com.docker.compose.container-number=1,com.docker.compose.project=anchor-a4-smoke,com.docker.compose.project.config_files=D:\\Sem7\\GENAI A3\\docker-compose.yml,D:\\Sem7\\GENAI A3\\docker-compose.smoke.yml,desktop.docker.io/binds/1/Source=D:\\Sem7\\GENAI A3\\models,desktop.docker.io/binds/1/SourceKind=hostFile,com.docker.compose.image=sha256:f80f94e39c08222ca30865984c2a5adf84f06b56d78d7a6014ea482f3a99d808,desktop.docker.io/binds/1/Target=/app/models,desktop.docker.io/binds/2/Source=D:\\Sem7\\GENAI A3\\results,desktop.docker.io/binds/2/Target=/app/results,desktop.docker.io/ports/8501/tcp=127.0.0.1:8501,com.docker.compose.version=5.3.1,desktop.docker.io/binds/0/Source=D:\\Sem7\\GENAI A3\\runtime,desktop.docker.io/binds/0/Target=/app/runtime,com.docker.compose.depends_on=backend:service_healthy:false,com.docker.compose.oneoff=False,com.docker.compose.project.working_dir=D:\\Sem7\\GENAI A3,com.docker.compose.replace=web-1,desktop.docker.io/ports.scheme=v2,desktop.docker.io/binds/2/SourceKind=hostFile",
+      "LocalVolumes": "0",
+      "Mounts": "/run/desktop/m\u00e2\u20ac\u00a6,/run/desktop/m\u00e2\u20ac\u00a6,/run/desktop/m\u00e2\u20ac\u00a6",
+      "Name": "anchor-a4-smoke-web-1",
+      "Names": "anchor-a4-smoke-web-1",
+      "Networks": "anchor-a4-smoke_default",
+      "Ports": "127.0.0.1:8501->8501/tcp",
+      "Project": "anchor-a4-smoke",
+      "Publishers": [
+        {
+          "URL": "127.0.0.1",
+          "TargetPort": 8501,
+          "PublishedPort": 8501,
+          "Protocol": "tcp"
+        }
+      ],
+      "RunningFor": "53 seconds ago",
+      "Service": "web",
+      "Size": "0B",
+      "State": "running",
+      "Status": "Up 9 seconds"
+    }
+  ],
+  "health": {
+    "status": "ok",
+    "model": "anchor-qwen",
+    "timezone": "Asia/Karachi",
+    "model_assets_ready": true,
+    "external_integration": "ntfy browser reminders",
+    "demo_clock_enabled": false
+  },
+  "scope": "Application containers with separate smoke DBs; existing host Ollama remains an explicit prerequisite",
+  "inference_prerequisite": {
+    "host_model_visible": true,
+    "tokenizer_loaded": true
+  },
+  "model_or_dataset_downloaded": false,
+  "external_messages_sent": false
+}

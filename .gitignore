@@ -24,3 +24,4 @@ cloud-review/
 /submission/a4/paper/*.out
 /submission/a4/paper/main.pdf
 !results/.gitkeep
+/.chart-data-*/

@@ -1,10 +1,10 @@
 {
   "template": "IEEEtran conference",
   "pages": 6,
-  "preview": true,
-  "analysis_status": "in_progress",
-  "file": "submission/a4/Anchor_Paper_PREVIEW.pdf",
-  "sha256": "99a261a5576ea0798bd48736857e1a96b13e94f4afdf25187cd2c13abc06b597",
+  "preview": false,
+  "analysis_status": "complete_limited_comparison",
+  "file": "submission/a4/Anchor_Research_Paper.pdf",
+  "sha256": "522c8b0e7276dd0bbd0410f064a2a035741d3df97e0ec1396cfa1f2a52207ff5",
   "within_official_page_range": true,
-  "visual_inspection": "Pending separate rendered-page inspection"
+  "visual_inspection": "Agent inspected every final rendered page; see results/a4/visual_qa.json"
 }

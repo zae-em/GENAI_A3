@@ -32,6 +32,8 @@ jobs:
         run: python -m scripts.verify
       - name: Verify accepted data freeze
         run: python -c "from eval.run_reviewed import verify_freeze; verify_freeze()"
+      - name: Recalculate the completed limited comparison without model access
+        run: python -m scripts.analyze_a4
       - name: Build application image
         run: docker build --tag anchor-ci .
       - name: Archive engineering evidence

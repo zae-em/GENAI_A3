@@ -1,10 +1,12 @@
 {
   "slide_count": 10,
   "planned_speaking_seconds": 300,
-  "analysis_status": "in_progress",
-  "final": false,
+  "analysis_status": "complete_limited_comparison",
+  "final": true,
   "delivery_route": "Local PPTX fallback: Spaces presentation creation/connect tools were unavailable",
   "screenshot_is_actual_ui": true,
   "canvas_slide": 10,
-  "source": "scripts/build_a4_pitch.mjs"
+  "source": "scripts/build_a4_pitch.mjs",
+  "pdf_format": "Raster snapshots of first-party rendered slides; editable native objects remain in PPTX",
+  "pdf_fallback_reason": "Bundled vector exporter required an unavailable browser Worker when embedding the screenshot"
 }

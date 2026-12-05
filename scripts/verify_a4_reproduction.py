@@ -1,0 +1,51 @@
+"""Rescore committed evidence in a separate clone with no private assets."""
+import hashlib
+import json
+import subprocess
+import sys
+import uuid
+from datetime import datetime, timezone
+
+from app.core.config import ROOT
+
+
+def main():
+    head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    branch = subprocess.check_output(["git", "branch", "--show-current"], cwd=ROOT, text=True).strip()
+    target = ROOT / "runtime" / ("a4-clean-reproduction-" + uuid.uuid4().hex[:12])
+    subprocess.run(["git", "clone", "--no-hardlinks", "--single-branch", "--branch", branch,
+                    str(ROOT), str(target)], check=True, capture_output=True)
+    private_absent = all(not (target / name).exists() for name in (".env", "private", "runtime", "models"))
+    commands = [[sys.executable, "-c", "from eval.run_reviewed import verify_freeze; verify_freeze()"],
+                [sys.executable, "-m", "scripts.analyze_a4"]]
+    checks = []
+    for args in commands:
+        result = subprocess.run(args, cwd=target, capture_output=True, text=True)
+        checks.append({"command": ["python", *args[1:]], "exit_code": result.returncode,
+                       "stdout": result.stdout, "stderr": result.stderr})
+        if result.returncode:
+            raise RuntimeError(result.stdout + result.stderr)
+    compared = []
+    paths = ["results/a4/main_results.csv", "submission/a4/paper/generated/numbers.tex",
+             "submission/a4/paper/generated/main_results.tex", "submission/a4/paper/generated/result_discussion.tex"]
+    for name in paths:
+        # Git normalizes text on Windows; compare canonical newline bytes.
+        before = (ROOT / name).read_bytes().replace(b"\r\n", b"\n")
+        after = (target / name).read_bytes().replace(b"\r\n", b"\n")
+        compared.append({"path": name, "matches": before == after,
+                         "sha256": hashlib.sha256(after).hexdigest()})
+    report = {"checked_at": datetime.now(timezone.utc).isoformat(), "source_commit": head,
+              "method": "Separate Git clone, existing checked Python environment; no install or model request",
+              "private_assets_absent_before_run": private_absent,
+              "commands": checks, "compared": compared,
+              "passed": private_absent and all(row["matches"] for row in compared),
+              "model_or_dataset_downloads": False, "external_messages_sent": False,
+              "limitation": "Confirms source/output portability in a clean clone on this laptop, not a second physical machine"}
+    (ROOT / "results/a4/reproduction_check.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({k: v for k, v in report.items() if k != "commands"}, indent=2))
+    if not report["passed"]:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

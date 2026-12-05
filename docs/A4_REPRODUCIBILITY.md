@@ -78,3 +78,13 @@ The first command uses controlled software fixtures, not real-model benchmarks.
 The latter command needs Docker Engine, the local `.env`, and an already running
 Ollama service with approved assets. It does not pull a new model. See the
 deployment runbook for the inference prerequisite and public availability gap.
+
+`python -m scripts.verify_a4_reproduction` creates a separate committed-source
+clone and checks the freeze, model-free CSV and paper tables against the included
+outputs. It reuses the current Python environment; it is a clean-source check on
+this laptop, rather than a claim of verification on a second physical machine.
+
+The pitch PDF contains snapshots of Artifact Tool's rendered slides. The PPTX
+retains editable text, tables and a chart with an embedded data workbook. This
+viewing-PDF fallback avoids the local vector exporter's missing browser Worker;
+it does not replace the editable presentation.

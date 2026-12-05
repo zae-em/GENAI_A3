@@ -1,4 +1,5 @@
 """Record non-secret runtime metadata and explicitly assumed pilot costs."""
+import hashlib
 import importlib.metadata
 import json
 import platform
@@ -48,7 +49,8 @@ def main():
     # Conservative full-month container-disk allowance, not a statement of actual billing.
     disk = Decimal(assumptions["container_gb_month_usd"])*assumptions["container_disk_gb"]*assumptions["months"]
     costs = {"currency": "USD", "checked_at": metadata["captured_at"], "source": "https://www.runpod.io/pricing",
-             "source_sha256_note": "Source rates verified on the official pricing page; no account, payment or deployment created",
+             "source_sha256": hashlib.sha256(pricing.content).hexdigest(),
+             "source_note": "Source rates verified on the official pricing page; no account, payment or deployment created",
              "assumptions": assumptions, "gpu_budget": str(gpu), "network_budget": str(network), "container_budget": str(disk),
              "funding_request": str(gpu+network+disk), "purpose": "Proposed limited compute/storage pilot; not money spent or funding awarded",
              "excludes": ["tax", "domain", "backup", "support", "internet", "other paid services"],

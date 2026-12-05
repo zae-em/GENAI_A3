@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T21:20:59.105016+00:00",
+  "generated_at": "2026-12-05T21:47:22.548204+00:00",
   "project": "Anchor",
   "assignment": "AI-4009 Assignment 4",
   "track": "R&D Product",
@@ -29,18 +29,18 @@
     "extraction/test/ur": 23,
     "memory/dev/en": 5
   },
-  "checkpoint_observations": 179,
+  "checkpoint_observations": 228,
   "expected_observations": 228,
-  "inference_complete": false,
-  "analysis_status": "in_progress",
-  "analysis_observations": 163,
+  "inference_complete": true,
+  "analysis_status": "complete_limited_comparison",
+  "analysis_observations": 228,
   "local_product_url": "http://127.0.0.1:8502",
   "public_product_url": "https://louis-long-essential-position.trycloudflare.com",
   "public_link_is_temporary": true,
   "public_access_code_in_repository": false,
   "public_access_instruction": "Ask Zaeem privately for the demo access code",
   "local_engineering_test_result": {
-    "checked_at": "2026-12-05T21:20:00.069859+00:00",
+    "checked_at": "2026-12-05T21:46:39.721053+00:00",
     "passed": 93,
     "failed": 0,
     "all_checks_passed": true

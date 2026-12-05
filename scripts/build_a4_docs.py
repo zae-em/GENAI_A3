@@ -25,6 +25,8 @@ def main():
     pitch = read("results/a4/pitch_build.json", {})
     public = read("results/a4/public_demo.json", {})
     github = read("results/a4/github_status.json", {})
+    compose = read("results/a4/compose_verification.json", {})
+    reproduction = read("results/a4/reproduction_check.json", {})
     errors = read("results/a4/errors.json", [])
     full = analysis.get("status") == "complete_limited_comparison"
     distinct_failures = len({e["id"] for e in errors})
@@ -78,12 +80,12 @@ def main():
         ("A2", "Submission material", "PRESENT" if full and not paper.get("preview", True) and pitch.get("final") else "IN PROGRESS", "Paper/source, code/evidence, documentation, pitch and declaration; final packaging follows completed observations", "submission/a4/; results/a4/"),
         ("A3", "Repository and deployment access", "PRESENT" if public.get("browser_authentication_verified") and github.get("pushed") else "PARTIAL", "Private-code public product verified; instructor access and availability during the evaluation period still require verification", "docs/TEAM_ACCESS.md; results/a4/public_demo.json; results/a4/github_status.json"),
         ("A4", "Team attendance", "UNVERIFIED", "Original registered group retained; attendance/viva are live human events", "Original group declaration; no attendance fabricated"),
-        ("B1", "Core product features", "PARTIAL", "Local and protected public product; visible rules, confirmation, task list, reminder/draft flows; model interpretation remains fallible", "app/; web/; results/workflow_check.json; results/a4/product_check.json"),
+        ("B1", "Core product features", "PARTIAL", "Rules, confirmation, task list, reminder/draft flows work; original Gmail sending, Google Calendar, task completion and general editing remain unimplemented", "docs/A4_SCOPE_AUDIT.md; app/; web/; product_check.json"),
         ("B2", "End-to-end integration", "PARTIAL", "Real-model frontend/backend/database smoke; earlier full draft/reminder/compaction workflow and consented generic external setup test; no new external send invented", "results/workflow_check.json; results/notification_integration.json; results/a4/product_check.json"),
         ("B3", "Feedback and scope", "PARTIAL", "User-approved rename/integration changes; no additional supervisor feedback supplied; narrower evidence disclosed without claiming original study success", "docs/INTEGRATION_CHANGE.md; paper limitations"),
         ("B4", "Error handling", "PRESENT", "Schema/source checks, clarification, guarded actions, approval recheck, auth and outage tests; explicit one-off action path", "tests/; results/verification.json; product_check.json"),
         ("C1", "Git history and collaboration", "PARTIAL", "Honest agent commits and shared branch/PR; meaningful actual student-authored code history is not manufactured", "Git history; AI declaration; GitHub status"),
-        ("C2", "Containers and startup", "PARTIAL", "Shared application Dockerfile, Compose migration/backend/web/scheduler, healthcheck; host Ollama is an explicit prerequisite", "Dockerfile; docker-compose.yml; deployment runbook"),
+        ("C2", "Containers and startup", "PRESENT" if compose.get("status") == "passed" else "PARTIAL", "Pinned application dependencies; actual isolated Compose migration/backend/web/scheduler startup and inference-asset reachability checked; host Ollama is an explicit prerequisite", "Dockerfile; docker-compose.yml; docker-compose.smoke.yml; results/a4/compose_verification.json"),
         ("C3", "Configuration and secrets", "PRESENT", "Environment settings, ignored credentials and private routing; staged/history scan covers known project secrets", "results/a4/secret_scan.json; .gitignore; .env.example"),
         ("C4", "Automated testing and build", "PRESENT" if github.get("ci_conclusion") == "success" else "PARTIAL", "Pipeline defined; local lint/tests passed; only an actual remote success can certify the hosted pipeline", ".github/workflows/ci.yml; results/verification.json; github_status.json"),
         ("C5", "Public product", "PARTIAL", "Protected public UI and saved-task access verified; temporary hostname and host-awake requirement limit availability", "results/a4/public_demo.json; docs/TEAM_ACCESS.md"),
@@ -116,7 +118,7 @@ def main():
         ("S13.6", "Actual failures grouped with next fixes", "PRESENT" if distinct_failures >= 10 else "PARTIAL", f"{distinct_failures} distinct failed items grouped; frozen-test prompt tuning prohibited", "results/a4/errors.json"),
         ("S13.7", "Memory pilot interval and main-study size", "MISSING", "No held-out conversation pilot or language-effect/sample-size claim manufactured", "data/protocol.json; paper limitations"),
         ("S13.8", "Dates/counts/permissions computed in code", "PRESENT", "Scope, guard, statistical and scoring code with independent fixture checks", "app/memory/scope.py; app/agent/guard.py; tests/"),
-        ("S13.9", "Clean setup and passing tests", "PARTIAL", "Actual local test result recorded; remote/clean-checkout success recorded only when performed", "results/verification.json; CI; package verification"),
+        ("S13.9", "Clean setup and passing tests", "PRESENT" if reproduction.get("passed") and compose.get("status") == "passed" and github.get("ci_conclusion") == "success" else "PARTIAL", "Actual local tests, hosted CI, isolated container startup and separate-clone rescoring are distinguished; clone reuses the checked Python environment", "results/verification.json; github_status.json; compose_verification.json; reproduction_check.json"),
         ("S13.10", "Every member's genuine commits and AI declaration", "PARTIAL", "AI declaration present; actual member-authored code history is not invented", "declarations/AI_TOOLS.md; Git history"),
         ("S13.11", "Required owner authorizations respected", "PRESENT", "Approved assets, local commits, temporary demo and shared GitHub push; no paid account or portal submission", "docs/authorizations.json; download and public preparation evidence"),
     ]

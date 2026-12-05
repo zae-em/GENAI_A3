@@ -1,6 +1,7 @@
 // Editable presentation source. Requires the bundled @oai/artifact-tool runtime.
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import {spawnSync} from 'node:child_process';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
 const args = process.argv.slice(2);
@@ -11,7 +12,12 @@ const skill=option('--skill');
 const runtimePython=option('--python');
 const final=args.includes('--final');
 if(!modules || !skill || !runtimePython) throw new Error('Supply --modules, --skill and --python from the configured artifact runtime');
-const {Presentation,PresentationFile}=await import(pathToFileURL(path.join(modules,'@oai/artifact-tool/dist/artifact_tool.mjs')).href);
+process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES=modules;
+const {Presentation,PresentationFile,registerPdfFontFace}=await import(pathToFileURL(path.join(modules,'@oai/artifact-tool/dist/artifact_tool.mjs')).href);
+const fontDir=option('--font-dir')??'C:/Windows/Fonts';
+for (const [file,weight,style] of [['arial.ttf',400,'normal'],['arialbd.ttf',700,'normal'],['ariali.ttf',400,'italic'],['arialbi.ttf',700,'italic']]) {
+ registerPdfFontFace({family:'Arial',weight,style,source:new Uint8Array(await fs.readFile(path.join(fontDir,file)))});
+}
 const analysis=JSON.parse(await fs.readFile(path.join(root,'results/a4/analysis.json'),'utf8'));
 const costs=JSON.parse(await fs.readFile(path.join(root,'results/a4/cost_plan.json'),'utf8'));
 if(final && analysis.status!=='complete_limited_comparison') throw new Error('Final deck requires complete observations');
@@ -66,7 +72,7 @@ const durations=[15,35,35,40,40,35,25,45,30,0];
 {
  const s=page('A visible workflow','Use the live app to show a confirmed rule, guarded draft, saved task and reminder. Also show an ambiguous time or forwarded command. A prior model routing error prompted an explicit Action request option; the frozen prompts were not tuned. Screenshot is an actual local UI, not a mockup.',durations[3]);
  const screenshot=path.join(root,'submission/a4/assets/product.jpg');
- try { await fs.access(screenshot); s.images.add({path:screenshot,alt:'Actual local Anchor application',fit:'contain',position:{left:650,top:163,width:558,height:445}}); }
+ try { const bytes=new Uint8Array(await fs.readFile(screenshot)); s.images.add({blob:bytes,contentType:'image/jpeg',alt:'Actual local Anchor application',fit:'contain',position:{left:650,top:163,width:558,height:445}}); }
  catch(error) { if(final) throw new Error('Final deck needs the actual verified product screenshot'); text(s,'Local product preview\nhttp://127.0.0.1:8502',665,250,520,150,'24pt'); }
  paras(s,['Read the saved source and expiry.','Request an action explicitly.','Review recipients before approval.','Inspect the actual call log.'],{x:72,y:185,w:520,gap:105,size:'22pt'});
 }
@@ -130,13 +136,17 @@ if(final) {
   explicitTotalSlideCount:10,pythonExecutable:runtimePython,
   integrityValidatorPath:path.join(skill,'container_tools/inspect_presentation_package_integrity.py'),
   layoutValidatorPath:path.join(skill,'container_tools/inspect_presentation_layout_geometry.py'),
-  layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-heading-fit'],
+  layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-heading-fit',
+   '--require-native-table-slide','3','--require-native-table-slide','7','--require-native-table-slide','10'],
   requiredNativeTableOwnerSlides:[3,7,10],requiredNativeChartOwnerSlides:[5],materializeLiteralChartWorkbooks:true,
   fontPolicy:{basis:'design',families:['Arial']},verifyArtifactToolImport:true,receiptPath:path.join(tmp,'validation.json')});
- const pdf=await deck.export({format:'pdf'});
- await fs.writeFile(path.join(out,'Anchor_Investor_Pitch.pdf'),new Uint8Array(await pdf.arrayBuffer()));
+ const pdf=spawnSync(runtimePython,[path.join(root,'scripts/export_a4_pitch_pdf.py'),
+  '--input-dir',tmp,'--output',path.join(out,'Anchor_Investor_Pitch.pdf')],{encoding:'utf8'});
+ if(pdf.status!==0) throw new Error(`PDF snapshot export failed: ${pdf.stdout}\n${pdf.stderr}`);
 }
 await fs.writeFile(path.join(root,'results/a4/pitch_build.json'),JSON.stringify({slide_count:deck.slides.items.length,
  planned_speaking_seconds:expectedSeconds,analysis_status:analysis.status,final,delivery_route:'Local PPTX fallback: Spaces presentation creation/connect tools were unavailable',
- screenshot_is_actual_ui:true,canvas_slide:10,source:'scripts/build_a4_pitch.mjs'},null,2)+'\n');
+ screenshot_is_actual_ui:true,canvas_slide:10,source:'scripts/build_a4_pitch.mjs',
+ pdf_format:'Raster snapshots of first-party rendered slides; editable native objects remain in PPTX',
+ pdf_fallback_reason:'Bundled vector exporter required an unavailable browser Worker when embedding the screenshot'},null,2)+'\n');
 console.log(JSON.stringify({slides:deck.slides.items.length,planned_speaking_seconds:expectedSeconds,final,preview_directory:tmp}));

@@ -6,11 +6,12 @@ knowledge base for teammates and their agents.
 
 The limited experiment uses only actual accepted Zaeem/Musa checks under a
 committed freeze. Other reviews and flagged cases are excluded without erasing
-history. The inference checkpoint is currently in progress and is not presented
-as a complete result. The research-paper source and editable pitch builder keep
+history. The inference checkpoint now covers every frozen condition/item pair;
+the authoritative scorer regenerates the recorded results. The paper and pitch keep
 the missing original memory study and two-person generated-output ratings clear.
 
-Validation: local lint and engineering suite passed; the real frontend/model/
+Validation: local lint and engineering suite passed; frozen outputs rescore without
+model access. The real frontend/model/
 database task flow, public private-code gate, saved-task page and phone viewport
 were checked. The pipeline builds the application image. No model weights,
 private code, API credentials or runtime databases are published.
