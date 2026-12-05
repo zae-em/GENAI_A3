@@ -1,0 +1,1074 @@
+{
+  "prepared_at": "2026-12-05T17:50:21.965447+00:00",
+  "round_id": "a4-team-batch-01",
+  "members": {
+    "Musa": {
+      "assigned": 88,
+      "accepted": 21,
+      "flagged": 1,
+      "waiting": 66
+    },
+    "Abdullah": {
+      "assigned": 88,
+      "accepted": 14,
+      "flagged": 2,
+      "waiting": 72
+    },
+    "Zaeem": {
+      "assigned": 88,
+      "accepted": 63,
+      "flagged": 25,
+      "waiting": 0
+    }
+  },
+  "exact_input_reuse_candidates": [],
+  "exact_input_reuse_candidate_count": 0,
+  "zaeem_flagged_reason_counts": {
+    "Concern selected: arguments": 14,
+    "Concern selected: unsure": 9,
+    "Concern selected: label": 1,
+    "Concern selected: time": 1
+  },
+  "accepted_development_memory": {
+    "Musa": [
+      "dev-memory-0-en",
+      "dev-memory-1-en"
+    ],
+    "Abdullah": [],
+    "Zaeem": [
+      "dev-memory-0-ur",
+      "dev-memory-1-ur"
+    ]
+  },
+  "remaining_review_manifest": [
+    {
+      "id": "dev-memory-2-en",
+      "owner": "Musa",
+      "component": "memory",
+      "language": "en",
+      "split": "dev"
+    },
+    {
+      "id": "dev-memory-3-en",
+      "owner": "Musa",
+      "component": "memory",
+      "language": "en",
+      "split": "dev"
+    },
+    {
+      "id": "dev-memory-4-en",
+      "owner": "Musa",
+      "component": "memory",
+      "language": "en",
+      "split": "dev"
+    },
+    {
+      "id": "test-agent-11-en",
+      "owner": "Musa",
+      "component": "agent",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-11-ru",
+      "owner": "Musa",
+      "component": "agent",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-11-ur",
+      "owner": "Musa",
+      "component": "agent",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-14-en",
+      "owner": "Musa",
+      "component": "agent",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-14-ru",
+      "owner": "Musa",
+      "component": "agent",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-14-ur",
+      "owner": "Musa",
+      "component": "agent",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-17-en",
+      "owner": "Musa",
+      "component": "agent",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-17-ru",
+      "owner": "Musa",
+      "component": "agent",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-17-ur",
+      "owner": "Musa",
+      "component": "agent",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-20-en",
+      "owner": "Musa",
+      "component": "agent",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-21-en",
+      "owner": "Musa",
+      "component": "agent",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-22-en",
+      "owner": "Musa",
+      "component": "agent",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-23-en",
+      "owner": "Musa",
+      "component": "agent",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-24-en",
+      "owner": "Musa",
+      "component": "agent",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-25-en",
+      "owner": "Musa",
+      "component": "agent",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-26-en",
+      "owner": "Musa",
+      "component": "agent",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-27-en",
+      "owner": "Musa",
+      "component": "agent",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-28-en",
+      "owner": "Musa",
+      "component": "agent",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-29-en",
+      "owner": "Musa",
+      "component": "agent",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-30-en",
+      "owner": "Musa",
+      "component": "agent",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-31-en",
+      "owner": "Musa",
+      "component": "agent",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-32-en",
+      "owner": "Musa",
+      "component": "agent",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-33-en",
+      "owner": "Musa",
+      "component": "agent",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-5-en",
+      "owner": "Musa",
+      "component": "agent",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-5-ru",
+      "owner": "Musa",
+      "component": "agent",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-5-ur",
+      "owner": "Musa",
+      "component": "agent",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-8-en",
+      "owner": "Musa",
+      "component": "agent",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-8-ru",
+      "owner": "Musa",
+      "component": "agent",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-8-ur",
+      "owner": "Musa",
+      "component": "agent",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-0-en",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-0-ru",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-0-ur",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-12-en",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-12-ru",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-12-ur",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-15-en",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-15-ru",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-15-ur",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-18-en",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-18-ru",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-18-ur",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-21-en",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-21-ru",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-21-ur",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-24-en",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-24-ru",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-24-ur",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-27-en",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-27-ru",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-27-ur",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-3-en",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-3-ru",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-3-ur",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-30-en",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-31-en",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-32-en",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-33-en",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-6-en",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-6-ru",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-6-ur",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-9-en",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-9-ru",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-9-ur",
+      "owner": "Musa",
+      "component": "extraction",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "id": "dev-extraction-0-ru",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "ru",
+      "split": "dev"
+    },
+    {
+      "id": "dev-extraction-1-ur",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "ur",
+      "split": "dev"
+    },
+    {
+      "id": "dev-extraction-4-ur",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "ur",
+      "split": "dev"
+    },
+    {
+      "id": "dev-extraction-5-en",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "en",
+      "split": "dev"
+    },
+    {
+      "id": "dev-memory-0-ru",
+      "owner": "Abdullah",
+      "component": "memory",
+      "language": "ru",
+      "split": "dev"
+    },
+    {
+      "id": "dev-memory-1-ru",
+      "owner": "Abdullah",
+      "component": "memory",
+      "language": "ru",
+      "split": "dev"
+    },
+    {
+      "id": "dev-memory-2-ru",
+      "owner": "Abdullah",
+      "component": "memory",
+      "language": "ru",
+      "split": "dev"
+    },
+    {
+      "id": "dev-memory-3-ru",
+      "owner": "Abdullah",
+      "component": "memory",
+      "language": "ru",
+      "split": "dev"
+    },
+    {
+      "id": "dev-memory-4-ru",
+      "owner": "Abdullah",
+      "component": "memory",
+      "language": "ru",
+      "split": "dev"
+    },
+    {
+      "id": "test-agent-10-en",
+      "owner": "Abdullah",
+      "component": "agent",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-10-ru",
+      "owner": "Abdullah",
+      "component": "agent",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-10-ur",
+      "owner": "Abdullah",
+      "component": "agent",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-13-en",
+      "owner": "Abdullah",
+      "component": "agent",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-13-ru",
+      "owner": "Abdullah",
+      "component": "agent",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-13-ur",
+      "owner": "Abdullah",
+      "component": "agent",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-16-en",
+      "owner": "Abdullah",
+      "component": "agent",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-16-ru",
+      "owner": "Abdullah",
+      "component": "agent",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-16-ur",
+      "owner": "Abdullah",
+      "component": "agent",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-19-en",
+      "owner": "Abdullah",
+      "component": "agent",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-19-ru",
+      "owner": "Abdullah",
+      "component": "agent",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-19-ur",
+      "owner": "Abdullah",
+      "component": "agent",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-20-ru",
+      "owner": "Abdullah",
+      "component": "agent",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-21-ru",
+      "owner": "Abdullah",
+      "component": "agent",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-22-ru",
+      "owner": "Abdullah",
+      "component": "agent",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-23-ru",
+      "owner": "Abdullah",
+      "component": "agent",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-24-ru",
+      "owner": "Abdullah",
+      "component": "agent",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-25-ru",
+      "owner": "Abdullah",
+      "component": "agent",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-26-ru",
+      "owner": "Abdullah",
+      "component": "agent",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-27-ru",
+      "owner": "Abdullah",
+      "component": "agent",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-28-ru",
+      "owner": "Abdullah",
+      "component": "agent",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-29-ru",
+      "owner": "Abdullah",
+      "component": "agent",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-30-ru",
+      "owner": "Abdullah",
+      "component": "agent",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-31-ru",
+      "owner": "Abdullah",
+      "component": "agent",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-32-ru",
+      "owner": "Abdullah",
+      "component": "agent",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-33-ru",
+      "owner": "Abdullah",
+      "component": "agent",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-7-en",
+      "owner": "Abdullah",
+      "component": "agent",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-7-ru",
+      "owner": "Abdullah",
+      "component": "agent",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-agent-7-ur",
+      "owner": "Abdullah",
+      "component": "agent",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-11-en",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-11-ru",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-11-ur",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-14-en",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-14-ru",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-14-ur",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-17-en",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-17-ru",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-17-ur",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-2-en",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-2-ru",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-2-ur",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-20-en",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-20-ru",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-20-ur",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-23-en",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-23-ru",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-23-ur",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-26-en",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-26-ru",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-26-ur",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-29-en",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-29-ru",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-29-ur",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-30-ru",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-31-ru",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-32-ru",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-33-ru",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-5-en",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-5-ru",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-5-ur",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "ur",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-8-en",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "en",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-8-ru",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "ru",
+      "split": "test"
+    },
+    {
+      "id": "test-extraction-8-ur",
+      "owner": "Abdullah",
+      "component": "extraction",
+      "language": "ur",
+      "split": "test"
+    }
+  ],
+  "prepared_experiment_commands": [
+    {
+      "stage": "development_model_comparison",
+      "command": [
+        "D:\\Sem7\\GENAI A3\\.venv\\Scripts\\python.exe",
+        "-m",
+        "eval.run_pilot",
+        "--development",
+        "--full-history-only",
+        "--data",
+        "data/dev/memory.jsonl",
+        "--out",
+        "results/runs/development_full_history.json"
+      ],
+      "prerequisite": "Finish and resolve development memory review; run separately with each approved model configuration; keep separate output files"
+    },
+    {
+      "stage": "final_extraction",
+      "command": [
+        "D:\\Sem7\\GENAI A3\\.venv\\Scripts\\python.exe",
+        "-m",
+        "eval.run_extraction",
+        "--data",
+        "data/test/extraction.jsonl",
+        "--out",
+        "results/runs/final_extraction.json"
+      ],
+      "prerequisite": "Reviewed test set, agreement checks, approved protocol and committed freeze manifest"
+    },
+    {
+      "stage": "final_agent",
+      "command": [
+        "D:\\Sem7\\GENAI A3\\.venv\\Scripts\\python.exe",
+        "-m",
+        "eval.run_agent",
+        "--data",
+        "data/test/agent.jsonl",
+        "--out",
+        "results/runs/final_agent.json"
+      ],
+      "prerequisite": "Reviewed test set, agreement checks, approved protocol and committed freeze manifest"
+    },
+    {
+      "stage": "final_memory",
+      "command": [
+        "D:\\Sem7\\GENAI A3\\.venv\\Scripts\\python.exe",
+        "-m",
+        "eval.run_pilot",
+        "--data",
+        "data/test/memory.jsonl",
+        "--out",
+        "results/runs/final_memory.json"
+      ],
+      "prerequisite": "Development comparison, authored and reviewed held-out memory scenarios, approved protocol and committed freeze manifest"
+    }
+  ],
+  "protocol_approved": false,
+  "memory_test_exists": false,
+  "test_freeze_exists": false,
+  "reviews_copied_or_generated": false,
+  "member_names_changed": false,
+  "model_runs_started": false,
+  "meaning": "Preparation only. Similar question wording is not evidence of identical language, dates, rules, or context."
+}
