@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-12-05T13:07:33.191Z",
+  "checks": [
+    {
+      "name": "Review service and navigation tests",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--experimental-strip-types",
+        "--test",
+        "tests/review-service.test.ts",
+        "tests/review-ui-state.test.ts"
+      ],
+      "exit_code": 0,
+      "stdout": "✔ private links enforce member ownership; unknown credentials are denied (77.3235ms)\n✔ proposed keys are hidden until the actual member records an original answer (9.7957ms)\n✔ missing affirmation, forged assignment, stale source and extra reviewer fields are rejected (2.668ms)\n✔ retrying a save is idempotent and cannot replace an original answer (3.7415ms)\n✔ acceptance requires an original answer; unsure is a concern rather than acceptance (3.9147ms)\n✔ language checks cannot be bypassed and later corrections withdraw acceptance without deleting history (3.9253ms)\n✔ a changed source cannot inherit old approvals or disclose an old key (2.8296ms)\n✔ a revised key preserves an original answer only through an approved same-source hash, never its old acceptance (5.7502ms)\n✔ memory question keys remain hidden; incomplete or invented options cannot be saved (7.1847ms)\n✔ new view provenance stays with the actual response and legacy retry payloads still work (4.5312ms)\n✔ returning to a submitted card restores the actual answer and verdict without reopening submission (2.6139ms)\n✔ draft selections survive navigation but cannot cross source versions, people or later server reviews (0.7769ms)\n✔ next navigation skips saved and flagged submissions, then wraps to unfinished work (0.3931ms)\n✔ folding repeated messages retains every original text, timestamp and chronological position (0.5042ms)\n✔ simple dates and same-day/next-day labels use Karachi calendar days, including an exact midnight boundary (70.0374ms)\nℹ tests 15\nℹ suites 0\nℹ pass 15\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 509.9028\n",
+      "stderr": ""
+    },
+    {
+      "name": "TypeScript",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "dataset_unchanged": true,
+  "dataset_sha256": "c5126fc98d715f73ad527ad62d3c2820420f57c8f4edbc50d7ad7ccb703895f8",
+  "comparison_scope": "Evaluation inputs, proposed keys, assignments, item hashes and review-unit IDs; display-only source excerpts, English aids and notices are excluded",
+  "browser_observations_from_this_session": {
+    "mode": "Read-only local preview using a copy of actual existing submissions; not rerun by this command",
+    "saved_status_preserved": true,
+    "short_original_source_facts_visible": true,
+    "plain_dates_visible": true,
+    "full_story_collapsed_by_default": true,
+    "large_unselected_yes_no_choices_visible": true,
+    "proposed_answers_hidden_before_own_answer": true,
+    "horizontal_overflow_observed": false,
+    "checkboxes_or_typing_fields_added": false
+  },
+  "actual_review_answers_written_by_agent": false,
+  "production_database_changed_by_agent": false
+}

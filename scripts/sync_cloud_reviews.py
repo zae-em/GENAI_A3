@@ -36,6 +36,7 @@ def decode_event(event, round_id, lookup):
             "role": "student", "round_id": round_id, "component": item["component"], "language": item["language"],
             "split": item["split"], "checked_at": event["created_at"], "cloud_event_id": event["event_id"],
             "review_method": "student_team_cloud_options", "confirmed_self": True, "checked_source": True}
+    base["review_context_mode"] = payload.get("review_context_mode", "full_source_or_legacy")
     if event.get("phase") == "answer":
         if item["component"] == "memory":
             answers = payload.get("probe_answers")

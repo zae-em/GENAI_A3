@@ -14,13 +14,36 @@ from app.review.workflow import MEMBERS
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def memory_review_probes(item, english):
+    """Exact authored source excerpts; never a generated summary or an answer hint.
+
+    The development authoring script defines these probe-to-source dependencies.
+    Unknown templates keep every candidate source rule rather than guessing.
+    """
+    dependencies = ((0,), (1,), (2,), (2,), (3,), (3,), (4, 5), (6,), (6,))
+    known = item["id"].startswith("dev-memory-") and len(item["gold_items"]) == 7 and len(item["probes"]) == len(dependencies)
+    output = []
+    for index, (probe, master) in enumerate(zip(item["probes"], english["probes"], strict=True)):
+        chosen = dependencies[index] if known else range(len(item["gold_items"]))
+        facts = []
+        for rule_index in chosen:
+            position = item["gold_items"][rule_index]["source_turn"]
+            turn, english_turn = item["history"][position], english["history"][position]
+            facts.append({"id": turn["id"], "content": turn["content"], "english": english_turn["content"], "timestamp": turn["timestamp"]})
+        row = {k: v for k, v in probe.items() if k not in {"answer", "failure_type"}}
+        row.update(facts=facts, english_question=master["question"],
+                   options=[option | {"english_text": next(o["text"] for o in master["options"] if o["id"] == option["id"])} for option in probe["options"]])
+        output.append(row)
+    return output
+
+
 def main():
     batch, items, groups = entries(ROOT)
     archive = read_records(ROOT / "data/review_archives/batch01_original_items.jsonl")
     originals = {row["item"]["id"]: row["item"] for row in archive}
     preparation_path = ROOT / "results/a4_next_batch_preparation.json"
     preparation = json.loads(preparation_path.read_text(encoding="utf-8")) if preparation_path.exists() else {}
-    notes = {row["id"]: "Updated draft: " + "; ".join(row["reasons"]) + ". Please check it again."
+    notes = {row["id"]: "Updated example. Please check this version."
              for row in preparation.get("corrections", [])}
     cases = []
     for path, item, ref in items:
@@ -33,7 +56,7 @@ def main():
                         and source_hash(original) == source_hash(item) else [])
         case = {"id": item["id"], "member": ref["member"], "component": item["component"],
                       "language": item["language"], "split": item["split"], "source_sha256": item_hash(item),
-                      "source": item.get("text", item.get("request", "Read the fictional conversation, then answer each question below.")),
+                      "source": item.get("text", item.get("request", "Read the short facts with each question. The full story is available below if needed.")),
                       "english": english.get("text", english.get("request", "\n\n".join(x["role"]+": "+x["content"] for x in english.get("history", [])))),
                       "now": item.get("timestamp", item.get("now", item.get("compaction_timestamp"))),
                       "ledger": [rule | {"effective_status": instruction_status(rule, item["now"])} for rule in item.get("ledger", [])],
@@ -41,7 +64,7 @@ def main():
                       "resolved_gold": item.get("resolved_gold"), "prior_answer_hashes": prior_hashes,
                       "review_note": notes.get(item["id"], ""), "review_units": item.get("review_units", [item["id"]])}
         if memory:
-            case.update(history=item["history"], probes=[{k: v for k, v in probe.items() if k not in {"answer", "failure_type"}} for probe in item["probes"]])
+            case.update(history=item["history"], probes=memory_review_probes(item, english))
             case["english"] += "\n\nQuestions\n" + "\n\n".join(p["question"] + "\n" + ", ".join(o["text"] for o in p["options"]) for p in english["probes"])
         cases.append(case)
     output = ROOT / "cloud-review/app/data/review-batch.json"

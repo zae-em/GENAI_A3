@@ -8,9 +8,9 @@ For instruction cards, a lasting instruction can be a rule, a preference or a va
 
 For action cards, read the saved rules as well as the new request. An active prohibition may remove a CC address or block a recipient. The status and time boundaries shown by the app are calculated in code. Inspect the entire proposed action, including subject, body, text and approval status.
 
-For memory stories, read the full fictional conversation, then choose an answer for every timed question. Save your own answers before opening the proposed rule and question keys. Check all source turns, keys and questions before accepting the story. Urdu and Roman Urdu cases also require comparison with the matching English version and a wording rating.
+For memory stories, read the short original source facts shown with each timed question and tap an answer. The next question opens automatically; nothing is submitted until Save my answers. Proposed answers remain hidden until your own answers are saved. Compare the proposed answers and rules with the original evidence before accepting. Urdu and Roman Urdu cases also require comparison with the matching English version and a wording rating. Expand the full conversation whenever the excerpt is unclear or more context is needed.
 
-The conversation now stays in a compact scrollable pane with repeated identical text folded. Each folded occurrence retains its order and timestamp and can be expanded. Use **Previous question / Next question** or the question buttons; the current question's time is shown prominently. Similar question wording at different times remains a separate check. No dataset case or original message was deleted.
+The long conversation is now behind Full conversation, if you need more context. The quick view shows only verbatim source messages relevant to the current question, with easier date wording. Similar question wording at different times remains a separate check. No dataset case, original message or AI test input was deleted or shortened.
 
 Use **Needs correction** or **I'm not sure** whenever appropriate. Do not select acceptance just to finish. You can stop and resume on another device. Saving is the confirmation of your own review; there are no repeated checkboxes and no writing fields.
 
