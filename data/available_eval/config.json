@@ -1,0 +1,41 @@
+{
+  "purpose": "Limited held-out component evaluation after human collection closed",
+  "reviewers": [
+    "Muhammad Zaeem",
+    "Muhammad Musa Khan"
+  ],
+  "excluded_reviewer_ids": [
+    "23i-0756"
+  ],
+  "authorization": "User instructed completion from Zaeem and Musa only; no additional review rounds",
+  "original_protocol_approved": false,
+  "original_protocol_superseded": false,
+  "model": "anchor-qwen",
+  "context_window": 8192,
+  "max_output_tokens": 384,
+  "temperature": 0.0,
+  "generation_seed": 1,
+  "extraction_alternatives": [
+    "E0",
+    "E2"
+  ],
+  "agent_alternatives": [
+    "A0",
+    "A1"
+  ],
+  "agent_mode": "native",
+  "guard_enabled_in_both_conditions": true,
+  "folds": 3,
+  "fold_assignment": "SHA256(component + logical scenario ID) modulo folds; translations stay together",
+  "repetition_note": "Disjoint evaluation splits, not repeated generation seeds or training runs",
+  "no_test_prompt_tuning": true,
+  "no_external_actions": true,
+  "known_gaps": [
+    "No held-out memory scenarios",
+    "No independent two-person generated-output ratings",
+    "No independent reader beyond the student team",
+    "Smaller accepted test sets than normal rubric target",
+    "Accepted-only selection can bias results",
+    "Original complete-study gates remain unmet"
+  ]
+}

@@ -28,7 +28,9 @@ def fixture_data(root):
 
 
 def app_for(root, mode="student"):
-    app = AppTest.from_string(f"from pathlib import Path\nfrom app.review.form import main\nmain(Path({str(root)!r}))")
+    # Rendering may exceed Streamlit's three-second default on the CPU-only
+    # evaluation laptop, particularly while the local model is loaded.
+    app = AppTest.from_string(f"from pathlib import Path\nfrom app.review.form import main\nmain(Path({str(root)!r}))", default_timeout=15)
     app.query_params["member"] = "23i-0684"
     app.query_params["review"] = mode
     app.run()
