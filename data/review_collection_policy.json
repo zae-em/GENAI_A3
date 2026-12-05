@@ -1,0 +1,11 @@
+{
+  "authority": "User explicitly instructed that the group will finish only the existing review forms, with no further review round",
+  "current_round": "a4-team-batch-01",
+  "additional_review_rounds_allowed": false,
+  "use_only_actual_human_submissions": true,
+  "copy_reviews_into_other_members_names": false,
+  "automatically_accept_flagged_or_unreviewed_items": false,
+  "remaining_work": "Complete software, analysis, writing and packaging using valid available evidence",
+  "evidence_gaps": "Report unmet rubric requirements and limitations honestly; do not invent missing checks, ratings, labels or results",
+  "protocol_approval": "This collection limit is not a fabricated protocol approval or acceptance of any individual item"
+}
