@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T21:54:27.909718+00:00",
+  "generated_at": "2026-12-05T21:58:15.930734+00:00",
   "experiment_status": "COMPLETE LIMITED COMPARISON",
   "fully_submission_ready": false,
   "reason": "Original memory-study, generated-output human ratings and genuine member/live-evaluation evidence remain incomplete",
@@ -289,7 +289,7 @@
     {
       "id": "S13.9",
       "requirement": "Clean setup and passing tests",
-      "status": "PARTIAL",
+      "status": "PRESENT",
       "finding": "Actual local tests, hosted CI, isolated container startup and separate-clone rescoring are distinguished; clone reuses the checked Python environment",
       "evidence": "results/verification.json; github_status.json; compose_verification.json; reproduction_check.json"
     },

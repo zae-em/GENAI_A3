@@ -1,0 +1,54 @@
+{
+  "checked_at": "2026-12-05T21:55:16.202625+00:00",
+  "source_commit": "521ad9c12ab042829d272f774235fae13681a932",
+  "method": "Separate Git clone, existing checked Python environment; no install or model request",
+  "private_assets_absent_before_run": true,
+  "commands": [
+    {
+      "command": [
+        "python",
+        "-c",
+        "from eval.run_reviewed import verify_freeze; verify_freeze()"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "scripts.analyze_a4"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"complete_limited_comparison\",\n  \"observations\": 228,\n  \"expected_observations\": 228,\n  \"error_counts\": {\n    \"field_is_instruction\": 54,\n    \"field_kind\": 58,\n    \"field_action\": 72,\n    \"field_target\": 79,\n    \"field_value\": 29,\n    \"field_scope_type\": 67,\n    \"field_scope_phrase\": 99,\n    \"arguments_correct\": 15,\n    \"runtime_or_validation_failure\": 6,\n    \"field_replaces_ref\": 5,\n    \"field_condition_text\": 6\n  },\n  \"model_calls\": {\n    \"n\": 165,\n    \"latency\": {\n      \"requests\": 165,\n      \"median_ms\": 29089.364200001,\n      \"p95_ms\": 96024.754120002\n    },\n    \"failures\": 0,\n    \"input_tokens\": 144284,\n    \"output_tokens\": 8475,\n    \"incremental_model_api_fee_usd\": 0,\n    \"total_economic_cost_usd\": null\n  }\n}\n",
+      "stderr": ""
+    }
+  ],
+  "compared": [
+    {
+      "path": "results/a4/main_results.csv",
+      "matches": true,
+      "sha256": "88e1ae13b7909c8e34ed4bba77737aad216a2c11ad8f13435d7eeeec3c193867"
+    },
+    {
+      "path": "submission/a4/paper/generated/numbers.tex",
+      "matches": true,
+      "sha256": "4b28bbd205f1e549e0978a42c07d08a1b517a411485ccf1ba1dfccc4d860b3c7"
+    },
+    {
+      "path": "submission/a4/paper/generated/main_results.tex",
+      "matches": true,
+      "sha256": "6ccc5ad435dc9352111a1ce0d8b1f994e5a78a1d742025b54303fb29cf477bdf"
+    },
+    {
+      "path": "submission/a4/paper/generated/result_discussion.tex",
+      "matches": true,
+      "sha256": "5dc2f28fab30fb9b12896eec93143bb14d05c916d1bb3546893749c734c7ca74"
+    }
+  ],
+  "passed": true,
+  "model_or_dataset_downloads": false,
+  "external_messages_sent": false,
+  "limitation": "Confirms source/output portability in a clean clone on this laptop, not a second physical machine"
+}

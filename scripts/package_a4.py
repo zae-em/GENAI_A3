@@ -29,6 +29,15 @@ def main():
         raise SystemExit("Final packaging refused: comparison/paper/pitch is not final")
     if not paper["within_official_page_range"]:
         raise SystemExit("Paper page range is not met")
+    visual = json.loads((ROOT / "results/a4/visual_qa.json").read_text(encoding="utf-8"))
+    reproduction = json.loads((ROOT / "results/a4/reproduction_check.json").read_text(encoding="utf-8"))
+    if not reproduction.get("passed"):
+        raise SystemExit("Clean-source rescoring is not verified")
+    for document in visual["documents"]:
+        if digest((ROOT / document["file"]).read_bytes()) != document["sha256"]:
+            raise SystemExit("Visually inspected document changed: " + document["file"])
+        if len(document["pages_visually_inspected_by_agent"]) != document["pages"]:
+            raise SystemExit("Incomplete visual inspection")
     security = check(history=True)
     if not security["passed"]:
         raise SystemExit("Known project secret detected; no release archive created")
@@ -73,7 +82,8 @@ def main():
         "For Git-backed reproduction: git clone repository.bundle restored-repository\n"
         "Use the documented branch and asset permissions; no weights, private codes, API keys or local databases are included.\n\n"
         "The limited component comparison is complete. The original held-out long-memory study and separate\n"
-        "two-person generated-output ratings are missing. Genuine contribution/live-evaluation requirements\n"
+        "two-person generated-output ratings are missing. Original sending/Calendar/task-completion and\n"
+        "general editing scope is also incomplete; see source/docs/A4_SCOPE_AUDIT.md. Genuine contribution/live-evaluation requirements\n"
         "remain human matters; the checklist does not invent their completion.\n\n"
         "The protected public demo link requires the host laptop and connector to stay on. Ask Zaeem\n"
         "privately for its access code; it is not in this archive or GitHub. The review forms are a separate service.\n").encode()

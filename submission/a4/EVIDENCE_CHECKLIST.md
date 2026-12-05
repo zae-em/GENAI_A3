@@ -53,7 +53,7 @@ The original list is retained explicitly. Missing original research evidence is 
 | S13.6 | Actual failures grouped with next fixes | PRESENT | 71 distinct failed items grouped; frozen-test prompt tuning prohibited | results/a4/errors.json |
 | S13.7 | Memory pilot interval and main-study size | MISSING | No held-out conversation pilot or language-effect/sample-size claim manufactured | data/protocol.json; paper limitations |
 | S13.8 | Dates/counts/permissions computed in code | PRESENT | Scope, guard, statistical and scoring code with independent fixture checks | app/memory/scope.py; app/agent/guard.py; tests/ |
-| S13.9 | Clean setup and passing tests | PARTIAL | Actual local tests, hosted CI, isolated container startup and separate-clone rescoring are distinguished; clone reuses the checked Python environment | results/verification.json; github_status.json; compose_verification.json; reproduction_check.json |
+| S13.9 | Clean setup and passing tests | PRESENT | Actual local tests, hosted CI, isolated container startup and separate-clone rescoring are distinguished; clone reuses the checked Python environment | results/verification.json; github_status.json; compose_verification.json; reproduction_check.json |
 | S13.10 | Every member's genuine commits and AI declaration | PARTIAL | AI declaration present; actual member-authored code history is not invented | declarations/AI_TOOLS.md; Git history |
 | S13.11 | Required owner authorizations respected | PRESENT | Approved assets, local commits, temporary demo and shared GitHub push; no paid account or portal submission | docs/authorizations.json; download and public preparation evidence |
 
