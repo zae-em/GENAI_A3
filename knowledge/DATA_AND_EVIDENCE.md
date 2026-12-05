@@ -1,0 +1,37 @@
+# Data and results: what a teammate must preserve
+
+`data/dev/` and `data/test/` contain the authored source material. Draft metadata
+is retained. Actual decisions live in `data/reviews.jsonl` and
+`data/blind_labels.jsonl`; do not edit them to make a result look better.
+
+`data/available_eval/` is the separate accepted subset. It contains only
+hash-matching accepted items checked by Zaeem or Musa, their review evidence,
+the limited analysis configuration and a committed freeze. Abdullah's records,
+flagged cases and unreviewed cases are excluded. The historical records are not
+erased. The original full-study freeze has not been manufactured.
+
+The model run appends observations to `results/a4/reviewed_rows.jsonl`. Resuming
+skips completed item/condition pairs. Never delete failures or replace an output
+with a better rerun. `scripts/analyze_a4.py` checks observation coverage and
+regenerates the main CSV/LaTeX tables, error analysis and clustered comparisons.
+An in-progress snapshot is not a final result. The final analysis refuses
+missing observations unless `--allow-partial` is explicitly used for progress.
+
+The scorer resolves reminder times from recorded phrases and the frozen clock.
+This corrects an omitted derived timestamp in the capture runner's cached
+success field; it never changes a gold answer or model proposal. Keep that
+correction disclosed when explaining the scores.
+
+Translation versions of a scenario stay in the same evaluation split. The split
+SD measures case composition, not different training or generation runs.
+Confidence intervals resample whole scenario groups. Smaller accepted sets,
+project-member checks and candidate-key exposure limit the conclusions.
+
+Missing evidence must remain missing: held-out long-memory scenarios, independent
+ratings of generated outputs and genuine member contribution claims. The user
+closed further review rounds. Do not quietly author and auto-accept new data to
+fill these gaps. There is no calibrated model judge replacing human ratings.
+
+All reported numbers come from scripts. Open original sources before citing
+them. The new paper's narrow cited claims are audited in
+`results/a4/references.json`; older Assignment 3 artifacts are historical.

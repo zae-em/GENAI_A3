@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-04T11:36:42.319312+00:00",
+  "checked_at": "2026-12-05T20:43:35.542804+00:00",
   "checks": [
     {
       "command": [
@@ -26,15 +26,15 @@
         "-q",
         "--junitxml=runtime/unit-tests.xml"
       ],
-      "exit_code": 2,
-      "stdout": "\n=================================== ERRORS ====================================\n___________________ ERROR collecting tests/test_metrics.py ____________________\nImportError while importing test module 'D:\\Sem7\\GENAI A3\\tests\\test_metrics.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nC:\\Users\\Hp\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\importlib\\__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests\\test_metrics.py:4: in <module>\n    from eval.stats import bootstrap, main_study_size, mcnemar, paired_difference\neval\\stats.py:4: in <module>\n    from scipy.stats import binomtest, chi2\n.venv\\Lib\\site-packages\\scipy\\stats\\__init__.py:604: in <module>\n    from ._multicomp import *\n.venv\\Lib\\site-packages\\scipy\\stats\\_multicomp.py:11: in <module>\n    from scipy.stats._qmc import check_random_state\n.venv\\Lib\\site-packages\\scipy\\stats\\_qmc.py:26: in <module>\n    from scipy.sparse.csgraph import minimum_spanning_tree\n.venv\\Lib\\site-packages\\scipy\\sparse\\csgraph\\__init__.py:196: in <module>\n    from ._min_spanning_tree import minimum_spanning_tree\nE   ImportError: DLL load failed while importing _min_spanning_tree: An Application Control policy has blocked this file.\n=========================== short test summary info ===========================\nERROR tests/test_metrics.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 82.84s (0:01:22)\n",
+      "exit_code": 0,
+      "stdout": "........................................................................ [ 78%]\n....................                                                     [100%]\n92 passed in 38.47s\n",
       "stderr": ""
     }
   ],
-  "functional_test_cases": 1,
-  "passed": 0,
-  "failed": 1,
+  "functional_test_cases": 92,
+  "passed": 92,
+  "failed": 0,
   "skipped": 0,
-  "all_checks_passed": false,
+  "all_checks_passed": true,
   "limitation": "Controlled test doubles validate software behavior; these are not real-model accuracy results."
 }

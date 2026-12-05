@@ -1,6 +1,8 @@
-from sqlalchemy import JSON, Boolean, ForeignKey, Integer, String, Text
+from sqlalchemy import JSON, Boolean, ForeignKey, Integer, Text
 from sqlalchemy.orm import Mapped, mapped_column
+
 from app.models.db import Base
+
 
 class Message(Base):
     __tablename__ = "messages"

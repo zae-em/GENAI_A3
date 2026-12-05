@@ -1,0 +1,10 @@
+{
+  "slide_count": 10,
+  "planned_speaking_seconds": 300,
+  "analysis_status": "in_progress",
+  "final": false,
+  "delivery_route": "Local PPTX fallback: Spaces presentation creation/connect tools were unavailable",
+  "screenshot_is_actual_ui": true,
+  "canvas_slide": 10,
+  "source": "scripts/build_a4_pitch.mjs"
+}

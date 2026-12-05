@@ -1,0 +1,31 @@
+{
+  "currency": "USD",
+  "checked_at": "2026-12-05T20:11:42.267013+00:00",
+  "source": "https://www.runpod.io/pricing",
+  "source_sha256_note": "Source rates verified on the official pricing page; no account, payment or deployment created",
+  "assumptions": {
+    "months": 3,
+    "gpu_hours_per_month": 20,
+    "network_storage_gb": 20,
+    "container_disk_gb": 20,
+    "gpu_hour_usd": "0.59",
+    "network_gb_month_usd": "0.07",
+    "container_gb_month_usd": "0.10"
+  },
+  "gpu_budget": "35.40",
+  "network_budget": "4.20",
+  "container_budget": "6.00",
+  "funding_request": "45.60",
+  "purpose": "Proposed limited compute/storage pilot; not money spent or funding awarded",
+  "excludes": [
+    "tax",
+    "domain",
+    "backup",
+    "support",
+    "internet",
+    "other paid services"
+  ],
+  "local_metered_model_api_fee_usd": "0",
+  "local_total_economic_cost_usd": null,
+  "purchased": false
+}

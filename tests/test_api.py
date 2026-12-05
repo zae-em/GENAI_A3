@@ -89,3 +89,25 @@ def test_model_outage_is_not_silently_replaced_with_baseline(api):
     response = client.post("/chat", json={"text": "A test message"})
     assert response.status_code == 503
     assert client.get("/instructions").json() == []
+
+
+def test_explicit_action_route_skips_rule_classifier_but_keeps_guard(api):
+    client, model = api
+    item = client.post("/chat", json={"text": "Sirf aaj manager ko CC mat karna"}).json()["instruction"]
+    client.post(f"/instructions/{item['id']}/decision", json={"decision": "confirm"})
+    before = len(model.calls)
+    result = client.post("/actions", json={"text": "Draft a fictional update"})
+    assert result.status_code == 200
+    assert [purpose for purpose, _ in model.calls[before:]] == ["agent"]
+    assert result.json()["tool_result"]["draft"]["cc"] == []
+    assert result.json()["approval_id"]
+    assert len(client.get("/instructions").json()) == 1
+
+
+def test_tasks_and_summary_are_authenticated_and_user_scoped(api):
+    client, _ = api
+    assert client.get("/tasks", headers={"X-API-Key": "wrong"}).status_code == 401
+    assert client.get("/observability", headers={"X-User-ID": "not-allowed"}).status_code == 403
+    assert client.get("/tasks", headers={"X-User-ID": "other"}).json() == []
+    summary = client.get("/observability", headers={"X-User-ID": "other"}).json()
+    assert summary["model_requests"] == 0 and summary["total_economic_cost_usd"] is None

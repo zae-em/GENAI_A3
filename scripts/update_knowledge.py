@@ -1,0 +1,55 @@
+"""Refresh the portable teammate/agent state from actual local evidence."""
+import json
+import subprocess
+from datetime import datetime, timezone
+
+from app.core.config import ROOT
+from eval.common import read_jsonl
+
+
+def read(path, default=None):
+    file = ROOT / path
+    return json.loads(file.read_text(encoding="utf-8")) if file.exists() else default
+
+
+def main():
+    freeze = read("data/available_eval/freeze.json")
+    analysis = read("results/a4/analysis.json", {})
+    public = read("results/a4/public_demo.json", {})
+    verification = read("results/verification.json", {})
+    rows_path = ROOT / "results/a4/reviewed_rows.jsonl"
+    rows = read_jsonl(rows_path) if rows_path.exists() else []
+    branch = subprocess.check_output(["git", "branch", "--show-current"], cwd=ROOT, text=True).strip()
+    expected = sum(value*len(freeze["config"][f"{key.split('/')[0]}_alternatives"])
+                   for key, value in freeze["counts"].items() if "/test/" in key)
+    state = {"generated_at": datetime.now(timezone.utc).isoformat(), "project": "Anchor", "assignment": "AI-4009 Assignment 4",
+             "track": "R&D Product", "branch": branch, "repository": "https://github.com/zae-em/GENAI_A3",
+             "actual_reviewers_used": freeze["config"]["reviewers"], "excluded_reviewer_ids": freeze["config"]["excluded_reviewer_ids"],
+             "review_collection_closed": True, "accepted_item_counts": freeze["counts"],
+             "checkpoint_observations": len(rows), "expected_observations": expected,
+             "inference_complete": len(rows) == expected, "analysis_status": analysis.get("status", "not_generated"),
+             "analysis_observations": analysis.get("observations"), "local_product_url": "http://127.0.0.1:8502",
+             "public_product_url": public.get("url"), "public_link_is_temporary": True,
+             "public_access_code_in_repository": False, "public_access_instruction": "Ask Zaeem privately for the demo access code",
+             "local_engineering_test_result": {k: verification.get(k) for k in ("checked_at", "passed", "failed", "all_checks_passed")},
+             "known_gaps": freeze["config"]["known_gaps"], "full_original_study_complete": False,
+             "next_agent_reads": ["AGENTS.md", "knowledge/README.md", "knowledge/HANDOFF.md", "docs/A4_REPRODUCIBILITY.md"],
+             "private_local_state_excluded": [".env", "private/", "runtime/", "models/"],
+             "warning": "A snapshot is not a standing monitor. Verify current files and live deployment before making claims."}
+    (ROOT / "knowledge/STATE.json").write_text(json.dumps(state, indent=2)+"\n", encoding="utf-8")
+    access = "# Team access\n\nRepository: https://github.com/zae-em/GENAI_A3\n\nLatest work branch: `"+branch+"`.\n\nLocal product: http://127.0.0.1:8502\n\n"
+    if public.get("url"):
+        access += "Published product: "+public["url"]+"\n\nEnter the private demo access code supplied by Zaeem. The code is not in GitHub.\n\n"
+    else:
+        access += "Published product link is being prepared. The cloud review form is not the product.\n\n"
+    access += "The temporary product link needs the host laptop and connector to stay running; it can change on restart. "
+    access += "Use only fictional details in the shared demo. Your review-form links are a separate service.\n\n"
+    access += "For another laptop or agent, start at [the knowledge base](../knowledge/README.md). "
+    access += "Clone the indicated branch, create your own local configuration, and read the model-download permission requirements.\n"
+    (ROOT / "docs/TEAM_ACCESS.md").write_text(access, encoding="utf-8")
+    print(json.dumps({"branch": branch, "observations": len(rows), "expected": expected,
+                      "public_product_url": public.get("url"), "knowledge_base_written": True}))
+
+
+if __name__ == "__main__":
+    main()

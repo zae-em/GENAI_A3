@@ -1,0 +1,12 @@
+{
+  "release": "2026.12.0",
+  "source": "https://github.com/cloudflare/cloudflared/releases/download/2026.12.0/cloudflared-windows-amd64.exe",
+  "bytes": 55584112,
+  "sha256": "d0e5ea55d46d0d28e5b55029f5a960b08751594634eb75e43652aeeb0082bcba",
+  "official_checksum_verified": true,
+  "reported_version": "cloudflared version 2026.12.0 (built 2026-12-03T06:32 UTC)",
+  "approved_by_owner": true,
+  "private_code_in_repository": false,
+  "paid_resources": false,
+  "created_at": "2026-12-05T20:41:02.825952+00:00"
+}

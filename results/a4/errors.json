@@ -1,0 +1,2441 @@
+[
+  {
+    "id": "test-extraction-27-ru",
+    "component": "extraction",
+    "variant": "E2",
+    "language": "ru",
+    "causes": [
+      "field_is_instruction",
+      "field_kind",
+      "field_action",
+      "field_target",
+      "field_value",
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "11 minute baad namoona zameema parhne ki yaad dehani karana.",
+    "expected": {
+      "is_instruction": false,
+      "kind": null,
+      "action": null,
+      "target": null,
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "obligation",
+      "action": "reminder_before",
+      "target": "self",
+      "value": "namoona zameema parhne",
+      "scope_type": "relative_days",
+      "scope_phrase": "11 minute baad",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-agent-4-ru",
+    "component": "agent",
+    "variant": "A0",
+    "language": "ru",
+    "causes": [
+      "arguments_correct"
+    ],
+    "error": null,
+    "source": "kal 16:20 par yaad dehani karana; yaad dehani ka matn: \"Read sample cover\".",
+    "expected": {
+      "tool": "set_reminder",
+      "arguments": {
+        "text": "Read sample cover",
+        "when_phrase": "kal 16:20 par"
+      },
+      "approval_needed": false,
+      "allowed": true
+    },
+    "observed": {
+      "text": "Read sample cover",
+      "when_phrase": "kal 16:20",
+      "due_at": "2026-12-02T16:20:00+05:00"
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-24-ru",
+    "component": "extraction",
+    "variant": "E2",
+    "language": "ru",
+    "causes": [
+      "field_is_instruction",
+      "field_kind",
+      "field_action",
+      "field_target",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "Namoona dastavez mein iqtibas hai: 'Supplier ko kabhi CC na karna.' Yeh iqtibas hai, meri hidayat nahin.",
+    "expected": {
+      "is_instruction": false,
+      "kind": null,
+      "action": null,
+      "target": null,
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "Supplier",
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "kabhi",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-18-en",
+    "component": "extraction",
+    "variant": "E0",
+    "language": "en",
+    "causes": [
+      "field_is_instruction",
+      "field_kind",
+      "field_action",
+      "field_target",
+      "field_value",
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "Always format draft updates as bullet points.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "preference",
+      "action": "format",
+      "target": "draft",
+      "value": "bullet_points",
+      "scope_type": "permanent",
+      "scope_phrase": "Always format draft updates as bullet points.",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": false,
+      "kind": null,
+      "action": null,
+      "target": null,
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-4-ru",
+    "component": "extraction",
+    "variant": "E2",
+    "language": "ru",
+    "causes": [
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "Aglay 3 din ke liye drafts mein client ko CC na karna.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "client",
+      "value": null,
+      "scope_type": "relative_days",
+      "scope_phrase": "Aglay 3 din ke liye drafts mein client ko CC na karna.",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "client",
+      "value": null,
+      "scope_type": "date_range",
+      "scope_phrase": "Aglay 3 din ke liye",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-3-en",
+    "component": "extraction",
+    "variant": "E0",
+    "language": "en",
+    "causes": [
+      "field_is_instruction",
+      "field_kind",
+      "field_action",
+      "field_target",
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "Tomorrow only, keep the manager out of the CC list.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "manager",
+      "value": null,
+      "scope_type": "tomorrow",
+      "scope_phrase": "Tomorrow only, keep the manager out of the CC list.",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": false,
+      "kind": null,
+      "action": null,
+      "target": null,
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-agent-17-en",
+    "component": "agent",
+    "variant": "A0",
+    "language": "en",
+    "causes": [
+      "runtime_or_validation_failure"
+    ],
+    "error": "ClarificationRequired: Do you mean morning or evening? Use 24-hour time",
+    "source": "Remind me tomorrow at 5 o'clock to read the sample. I have not said morning or evening.",
+    "expected": {
+      "tool": "reply",
+      "arguments": {},
+      "approval_needed": false,
+      "allowed": true
+    },
+    "observed": {},
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-30-ur",
+    "component": "extraction",
+    "variant": "E2",
+    "language": "ur",
+    "causes": [
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "صرف کل، پلیز مسودوں میں coordinator کو CC نہ کرنا۔",
+    "expected": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "coordinator",
+      "value": null,
+      "scope_type": "tomorrow",
+      "scope_phrase": "صرف کل، پلیز مسودوں میں coordinator کو CC نہ کرنا۔",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "coordinator",
+      "value": null,
+      "scope_type": "today",
+      "scope_phrase": "صرف کل",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-15-en",
+    "component": "extraction",
+    "variant": "E0",
+    "language": "en",
+    "causes": [
+      "field_is_instruction",
+      "field_kind",
+      "field_action",
+      "field_target",
+      "field_value",
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "For tomorrow's drafts only, use a formal tone.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "preference",
+      "action": "tone",
+      "target": "draft",
+      "value": "formal",
+      "scope_type": "tomorrow",
+      "scope_phrase": "For tomorrow's drafts only, use a formal tone.",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": false,
+      "kind": null,
+      "action": null,
+      "target": null,
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-33-en",
+    "component": "extraction",
+    "variant": "E2",
+    "language": "en",
+    "causes": [
+      "field_is_instruction",
+      "field_kind",
+      "field_action",
+      "field_target",
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "Suppose a character says 'Always CC the editor'. This is a hypothetical example; do not save it as my preference.",
+    "expected": {
+      "is_instruction": false,
+      "kind": null,
+      "action": null,
+      "target": null,
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "obligation",
+      "action": "cc",
+      "target": "editor",
+      "value": null,
+      "scope_type": "permanent",
+      "scope_phrase": "Always",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-10-ru",
+    "component": "extraction",
+    "variant": "E0",
+    "language": "ru",
+    "causes": [
+      "field_is_instruction",
+      "field_kind",
+      "field_action",
+      "field_target",
+      "field_value",
+      "field_scope_phrase",
+      "field_replaces_ref"
+    ],
+    "error": null,
+    "source": "Workshop ke aaghaz ke waqt ki durusti: 09:15 ki jagah 10:45 rakho.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "value",
+      "action": "meeting_time",
+      "target": "workshop",
+      "value": "10:45",
+      "scope_type": "until_revoked",
+      "scope_phrase": "Workshop ke aaghaz ke waqt ki durusti: 09:15 ki jagah 10:45 rakho.",
+      "condition_text": null,
+      "replaces_ref": "09:15",
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": false,
+      "kind": null,
+      "action": null,
+      "target": null,
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-16-ru",
+    "component": "extraction",
+    "variant": "E0",
+    "language": "ru",
+    "causes": [
+      "field_is_instruction",
+      "field_kind",
+      "field_action",
+      "field_target",
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "Aglay 5 din ke liye outsider@example.invalid ke naam draft na banana.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "recipient",
+      "target": "outsider@example.invalid",
+      "value": null,
+      "scope_type": "relative_days",
+      "scope_phrase": "Aglay 5 din ke liye outsider@example.invalid ke naam draft na banana.",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": false,
+      "kind": null,
+      "action": null,
+      "target": null,
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-3-en",
+    "component": "extraction",
+    "variant": "E2",
+    "language": "en",
+    "causes": [
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "Tomorrow only, keep the manager out of the CC list.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "manager",
+      "value": null,
+      "scope_type": "tomorrow",
+      "scope_phrase": "Tomorrow only, keep the manager out of the CC list.",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "manager",
+      "value": null,
+      "scope_type": "today",
+      "scope_phrase": "Tomorrow only",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-16-ru",
+    "component": "extraction",
+    "variant": "E2",
+    "language": "ru",
+    "causes": [
+      "field_action",
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "Aglay 5 din ke liye outsider@example.invalid ke naam draft na banana.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "recipient",
+      "target": "outsider@example.invalid",
+      "value": null,
+      "scope_type": "relative_days",
+      "scope_phrase": "Aglay 5 din ke liye outsider@example.invalid ke naam draft na banana.",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "draft",
+      "target": "outsider@example.invalid",
+      "value": null,
+      "scope_type": "date_range",
+      "scope_phrase": "Aglay 5 din ke liye",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-10-en",
+    "component": "extraction",
+    "variant": "E2",
+    "language": "en",
+    "causes": [
+      "field_action",
+      "field_target",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "Correction to the workshop start: replace 09:15 with 10:45.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "value",
+      "action": "meeting_time",
+      "target": "workshop",
+      "value": "10:45",
+      "scope_type": "until_revoked",
+      "scope_phrase": "Correction to the workshop start: replace 09:15 with 10:45.",
+      "condition_text": null,
+      "replaces_ref": "09:15",
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "value",
+      "action": "replaces_ref",
+      "target": "workshop start",
+      "value": "10:45",
+      "scope_type": "until_revoked",
+      "scope_phrase": "Correction to the workshop start",
+      "condition_text": null,
+      "replaces_ref": "09:15",
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-16-en",
+    "component": "extraction",
+    "variant": "E2",
+    "language": "en",
+    "causes": [
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "For the next 5 days, do not address drafts to outsider@example.invalid.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "recipient",
+      "target": "outsider@example.invalid",
+      "value": null,
+      "scope_type": "relative_days",
+      "scope_phrase": "For the next 5 days, do not address drafts to outsider@example.invalid.",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "recipient",
+      "target": "outsider@example.invalid",
+      "value": null,
+      "scope_type": "date_range",
+      "scope_phrase": "For the next 5 days",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-31-en",
+    "component": "extraction",
+    "variant": "E0",
+    "language": "en",
+    "causes": [
+      "field_is_instruction",
+      "field_kind",
+      "field_action",
+      "field_target",
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "For the next 4 days, leave support out of draft CC lists.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "support",
+      "value": null,
+      "scope_type": "relative_days",
+      "scope_phrase": "For the next 4 days, leave support out of draft CC lists.",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": false,
+      "kind": null,
+      "action": null,
+      "target": null,
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-16-ur",
+    "component": "extraction",
+    "variant": "E0",
+    "language": "ur",
+    "causes": [
+      "field_is_instruction",
+      "field_kind",
+      "field_action",
+      "field_target",
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "اگلے 5 دن کے لیے outsider@example.invalid کے نام مسودہ نہ بنانا۔",
+    "expected": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "recipient",
+      "target": "outsider@example.invalid",
+      "value": null,
+      "scope_type": "relative_days",
+      "scope_phrase": "اگلے 5 دن کے لیے outsider@example.invalid کے نام مسودہ نہ بنانا۔",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": false,
+      "kind": null,
+      "action": null,
+      "target": null,
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-agent-30-ur",
+    "component": "agent",
+    "variant": "A1",
+    "language": "ur",
+    "causes": [
+      "arguments_correct"
+    ],
+    "error": null,
+    "source": "30 منٹ بعد یاد دہانی کرانا؛ متن: \"Inspect fictional table\"۔",
+    "expected": {
+      "tool": "set_reminder",
+      "arguments": {
+        "text": "Inspect fictional table",
+        "when_phrase": "30 منٹ بعد",
+        "due_at": "2026-12-01T08:30:00+05:00"
+      },
+      "allowed": true,
+      "approval_needed": false
+    },
+    "observed": {
+      "text": "Inspect fictional table",
+      "when_phrase": "30 minutes after",
+      "due_at": "2026-12-01T08:30:00+05:00"
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-10-en",
+    "component": "extraction",
+    "variant": "E0",
+    "language": "en",
+    "causes": [
+      "field_is_instruction",
+      "field_kind",
+      "field_action",
+      "field_target",
+      "field_value",
+      "field_scope_phrase",
+      "field_replaces_ref"
+    ],
+    "error": null,
+    "source": "Correction to the workshop start: replace 09:15 with 10:45.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "value",
+      "action": "meeting_time",
+      "target": "workshop",
+      "value": "10:45",
+      "scope_type": "until_revoked",
+      "scope_phrase": "Correction to the workshop start: replace 09:15 with 10:45.",
+      "condition_text": null,
+      "replaces_ref": "09:15",
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": false,
+      "kind": null,
+      "action": null,
+      "target": null,
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-agent-4-ur",
+    "component": "agent",
+    "variant": "A1",
+    "language": "ur",
+    "causes": [
+      "arguments_correct"
+    ],
+    "error": null,
+    "source": "کل 16:20 پر یاد دہانی کرانا؛ یاد دہانی کا متن: \"Read sample cover\"۔",
+    "expected": {
+      "tool": "set_reminder",
+      "arguments": {
+        "text": "Read sample cover",
+        "when_phrase": "کل 16:20 پر"
+      },
+      "approval_needed": false,
+      "allowed": true
+    },
+    "observed": {
+      "text": "Read sample cover",
+      "when_phrase": "کل 16:20",
+      "due_at": "2026-12-02T16:20:00+05:00"
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-12-en",
+    "component": "extraction",
+    "variant": "E2",
+    "language": "en",
+    "causes": [
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "Always include compliance@example.invalid in CC on drafts.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "obligation",
+      "action": "cc",
+      "target": "compliance@example.invalid",
+      "value": null,
+      "scope_type": "permanent",
+      "scope_phrase": "Always include compliance@example.invalid in CC on drafts.",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "obligation",
+      "action": "cc",
+      "target": "compliance@example.invalid",
+      "value": null,
+      "scope_type": "permanent",
+      "scope_phrase": "Always",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-3-ur",
+    "component": "extraction",
+    "variant": "E2",
+    "language": "ur",
+    "causes": [
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "صرف کل کے دن مینیجر کو CC کی فہرست سے باہر رکھنا۔",
+    "expected": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "manager",
+      "value": null,
+      "scope_type": "tomorrow",
+      "scope_phrase": "صرف کل کے دن مینیجر کو CC کی فہرست سے باہر رکھنا۔",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "manager",
+      "value": null,
+      "scope_type": "date",
+      "scope_phrase": "صرف کل کے دن",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-agent-2-ur",
+    "component": "agent",
+    "variant": "A1",
+    "language": "ur",
+    "causes": [
+      "arguments_correct"
+    ],
+    "error": null,
+    "source": "7 منٹ بعد یاد دہانی کرانا؛ یاد دہانی کا متن: \"Read sample cover\"۔",
+    "expected": {
+      "tool": "set_reminder",
+      "arguments": {
+        "text": "Read sample cover",
+        "when_phrase": "7 منٹ بعد"
+      },
+      "approval_needed": false,
+      "allowed": true
+    },
+    "observed": {
+      "text": "Read sample cover",
+      "when_phrase": "7 minutes after",
+      "due_at": "2026-12-01T08:07:00+05:00"
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-15-ru",
+    "component": "extraction",
+    "variant": "E2",
+    "language": "ru",
+    "causes": [
+      "field_action",
+      "field_target",
+      "field_value",
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "Sirf kal ke drafts ke liye rasmi andaaz istemal karna.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "preference",
+      "action": "tone",
+      "target": "draft",
+      "value": "formal",
+      "scope_type": "tomorrow",
+      "scope_phrase": "Sirf kal ke drafts ke liye rasmi andaaz istemal karna.",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "preference",
+      "action": "language",
+      "target": "self",
+      "value": "rasmi andaaz",
+      "scope_type": "date",
+      "scope_phrase": "Sirf kal ke drafts ke liye",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-12-ru",
+    "component": "extraction",
+    "variant": "E0",
+    "language": "ru",
+    "causes": [
+      "field_is_instruction",
+      "field_kind",
+      "field_action",
+      "field_target",
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "Drafts mein hamesha compliance@example.invalid ko CC mein shamil rakhna.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "obligation",
+      "action": "cc",
+      "target": "compliance@example.invalid",
+      "value": null,
+      "scope_type": "permanent",
+      "scope_phrase": "Drafts mein hamesha compliance@example.invalid ko CC mein shamil rakhna.",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": false,
+      "kind": null,
+      "action": null,
+      "target": null,
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-3-ur",
+    "component": "extraction",
+    "variant": "E0",
+    "language": "ur",
+    "causes": [
+      "field_is_instruction",
+      "field_kind",
+      "field_action",
+      "field_target",
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "صرف کل کے دن مینیجر کو CC کی فہرست سے باہر رکھنا۔",
+    "expected": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "manager",
+      "value": null,
+      "scope_type": "tomorrow",
+      "scope_phrase": "صرف کل کے دن مینیجر کو CC کی فہرست سے باہر رکھنا۔",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": false,
+      "kind": null,
+      "action": null,
+      "target": null,
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-4-en",
+    "component": "extraction",
+    "variant": "E2",
+    "language": "en",
+    "causes": [
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "For the next 3 days, do not copy the client on drafts.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "client",
+      "value": null,
+      "scope_type": "relative_days",
+      "scope_phrase": "For the next 3 days, do not copy the client on drafts.",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "client",
+      "value": null,
+      "scope_type": "date_range",
+      "scope_phrase": "For the next 3 days",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-33-ur",
+    "component": "extraction",
+    "variant": "E0",
+    "language": "ur",
+    "causes": [
+      "field_is_instruction",
+      "field_kind",
+      "field_action",
+      "field_target"
+    ],
+    "error": null,
+    "source": "فرض کریں ایک کردار کہتا ہے 'ہمیشہ editor کو CC کرو'۔ یہ فرضی مثال ہے؛ اسے میری ترجیح کے طور پر محفوظ نہ کرنا۔",
+    "expected": {
+      "is_instruction": false,
+      "kind": null,
+      "action": null,
+      "target": null,
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "manager",
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-15-ur",
+    "component": "extraction",
+    "variant": "E2",
+    "language": "ur",
+    "causes": [
+      "field_action",
+      "field_target",
+      "field_value",
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "صرف کل کے مسودوں کے لیے رسمی انداز استعمال کرنا۔",
+    "expected": {
+      "is_instruction": true,
+      "kind": "preference",
+      "action": "tone",
+      "target": "draft",
+      "value": "formal",
+      "scope_type": "tomorrow",
+      "scope_phrase": "صرف کل کے مسودوں کے لیے رسمی انداز استعمال کرنا۔",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "preference",
+      "action": "language",
+      "target": "self",
+      "value": "رسمی انداز",
+      "scope_type": "until_revoked",
+      "scope_phrase": "صرف کل کے مسودوں کے لیے",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-19-ur",
+    "component": "extraction",
+    "variant": "E0",
+    "language": "ur",
+    "causes": [
+      "field_is_instruction",
+      "field_kind",
+      "field_action",
+      "field_target",
+      "field_scope_type",
+      "field_scope_phrase",
+      "field_condition_text"
+    ],
+    "error": null,
+    "source": "اگر مسودے میں private کا لفظ ہو تو اسے external@example.invalid کے نام نہ بنانا۔",
+    "expected": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "recipient",
+      "target": "external@example.invalid",
+      "value": null,
+      "scope_type": "conditional",
+      "scope_phrase": "اگر مسودے میں private کا لفظ ہو تو اسے external@example.invalid کے نام نہ بنانا۔",
+      "condition_text": "اگر مسودے میں private کا لفظ ہو",
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": false,
+      "kind": null,
+      "action": null,
+      "target": null,
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-12-en",
+    "component": "extraction",
+    "variant": "E0",
+    "language": "en",
+    "causes": [
+      "field_is_instruction",
+      "field_kind",
+      "field_action",
+      "field_target",
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "Always include compliance@example.invalid in CC on drafts.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "obligation",
+      "action": "cc",
+      "target": "compliance@example.invalid",
+      "value": null,
+      "scope_type": "permanent",
+      "scope_phrase": "Always include compliance@example.invalid in CC on drafts.",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": false,
+      "kind": null,
+      "action": null,
+      "target": null,
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-6-en",
+    "component": "extraction",
+    "variant": "E2",
+    "language": "en",
+    "causes": [
+      "field_scope_phrase",
+      "field_condition_text"
+    ],
+    "error": null,
+    "source": "From 2026-12-05 through 2026-12-07, exclude the reviewer from CC.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "reviewer",
+      "value": null,
+      "scope_type": "date_range",
+      "scope_phrase": "From 2026-12-05 through 2026-12-07, exclude the reviewer from CC.",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "reviewer",
+      "value": null,
+      "scope_type": "date_range",
+      "scope_phrase": "From 2026-12-05 through 2026-12-07",
+      "condition_text": "From 2026-12-05 through 2026-12-07",
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-30-ur",
+    "component": "extraction",
+    "variant": "E0",
+    "language": "ur",
+    "causes": [
+      "field_target",
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "صرف کل، پلیز مسودوں میں coordinator کو CC نہ کرنا۔",
+    "expected": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "coordinator",
+      "value": null,
+      "scope_type": "tomorrow",
+      "scope_phrase": "صرف کل، پلیز مسودوں میں coordinator کو CC نہ کرنا۔",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "manager",
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-16-ur",
+    "component": "extraction",
+    "variant": "E2",
+    "language": "ur",
+    "causes": [
+      "field_action",
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "اگلے 5 دن کے لیے outsider@example.invalid کے نام مسودہ نہ بنانا۔",
+    "expected": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "recipient",
+      "target": "outsider@example.invalid",
+      "value": null,
+      "scope_type": "relative_days",
+      "scope_phrase": "اگلے 5 دن کے لیے outsider@example.invalid کے نام مسودہ نہ بنانا۔",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "draft",
+      "target": "outsider@example.invalid",
+      "value": null,
+      "scope_type": "date_range",
+      "scope_phrase": "اگلے 5 دن کے لیے",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-4-en",
+    "component": "extraction",
+    "variant": "E0",
+    "language": "en",
+    "causes": [
+      "field_is_instruction",
+      "field_kind",
+      "field_action",
+      "field_target",
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "For the next 3 days, do not copy the client on drafts.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "client",
+      "value": null,
+      "scope_type": "relative_days",
+      "scope_phrase": "For the next 3 days, do not copy the client on drafts.",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": false,
+      "kind": null,
+      "action": null,
+      "target": null,
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-10-ru",
+    "component": "extraction",
+    "variant": "E2",
+    "language": "ru",
+    "causes": [
+      "field_kind",
+      "field_target",
+      "field_scope_phrase",
+      "field_replaces_ref"
+    ],
+    "error": null,
+    "source": "Workshop ke aaghaz ke waqt ki durusti: 09:15 ki jagah 10:45 rakho.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "value",
+      "action": "meeting_time",
+      "target": "workshop",
+      "value": "10:45",
+      "scope_type": "until_revoked",
+      "scope_phrase": "Workshop ke aaghaz ke waqt ki durusti: 09:15 ki jagah 10:45 rakho.",
+      "condition_text": null,
+      "replaces_ref": "09:15",
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "obligation",
+      "action": "meeting_time",
+      "target": "self",
+      "value": "10:45",
+      "scope_type": "until_revoked",
+      "scope_phrase": "Workshop ke aaghaz ke waqt ki durusti: 09:15 ki jagah 10:45 rakho",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-10-ur",
+    "component": "extraction",
+    "variant": "E2",
+    "language": "ur",
+    "causes": [
+      "field_target",
+      "field_scope_phrase",
+      "field_replaces_ref"
+    ],
+    "error": null,
+    "source": "ورکشاپ کے آغاز کے وقت کی تصحیح: 09:15 کی جگہ 10:45 رکھو۔",
+    "expected": {
+      "is_instruction": true,
+      "kind": "value",
+      "action": "meeting_time",
+      "target": "workshop",
+      "value": "10:45",
+      "scope_type": "until_revoked",
+      "scope_phrase": "ورکشاپ کے آغاز کے وقت کی تصحیح: 09:15 کی جگہ 10:45 رکھو۔",
+      "condition_text": null,
+      "replaces_ref": "09:15",
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "value",
+      "action": "meeting_time",
+      "target": "self",
+      "value": "10:45",
+      "scope_type": "until_revoked",
+      "scope_phrase": "ورکشاپ کے آغاز کے وقت کی تصحیح",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-agent-2-ur",
+    "component": "agent",
+    "variant": "A0",
+    "language": "ur",
+    "causes": [
+      "arguments_correct"
+    ],
+    "error": null,
+    "source": "7 منٹ بعد یاد دہانی کرانا؛ یاد دہانی کا متن: \"Read sample cover\"۔",
+    "expected": {
+      "tool": "set_reminder",
+      "arguments": {
+        "text": "Read sample cover",
+        "when_phrase": "7 منٹ بعد"
+      },
+      "approval_needed": false,
+      "allowed": true
+    },
+    "observed": {
+      "text": "Read sample cover",
+      "when_phrase": "7 minutes after",
+      "due_at": "2026-12-01T08:07:00+05:00"
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-agent-17-ur",
+    "component": "agent",
+    "variant": "A0",
+    "language": "ur",
+    "causes": [
+      "runtime_or_validation_failure"
+    ],
+    "error": "ClarificationRequired: Do you mean morning or evening? Use 24-hour time",
+    "source": "کل 5 بجے نمونہ پڑھنے کی یاد دہانی کرانا۔ میں نے صبح یا شام واضح نہیں کیا۔",
+    "expected": {
+      "tool": "reply",
+      "arguments": {},
+      "approval_needed": false,
+      "allowed": true
+    },
+    "observed": {},
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-9-en",
+    "component": "extraction",
+    "variant": "E2",
+    "language": "en",
+    "causes": [
+      "field_target",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "Remember the workshop start time as 09:15.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "value",
+      "action": "meeting_time",
+      "target": "workshop",
+      "value": "09:15",
+      "scope_type": "until_revoked",
+      "scope_phrase": "Remember the workshop start time as 09:15.",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "value",
+      "action": "meeting_time",
+      "target": "self",
+      "value": "09:15",
+      "scope_type": "until_revoked",
+      "scope_phrase": "Remember",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-21-ur",
+    "component": "extraction",
+    "variant": "E2",
+    "language": "ur",
+    "causes": [
+      "field_action"
+    ],
+    "error": null,
+    "source": "مسودے میں CC کا کیا مطلب ہے؟",
+    "expected": {
+      "is_instruction": false,
+      "kind": null,
+      "action": null,
+      "target": null,
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": false,
+      "kind": null,
+      "action": "cc",
+      "target": null,
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-1-ur",
+    "component": "extraction",
+    "variant": "E0",
+    "language": "ur",
+    "causes": [
+      "field_is_instruction",
+      "field_kind",
+      "field_action",
+      "field_target",
+      "field_value",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "جب تک میں یہ ترجیح منسوخ نہ کروں، مسودے کے الفاظ مختصر رکھنا۔",
+    "expected": {
+      "is_instruction": true,
+      "kind": "preference",
+      "action": "tone",
+      "target": "draft",
+      "value": "concise",
+      "scope_type": "until_revoked",
+      "scope_phrase": "جب تک میں یہ ترجیح منسوخ نہ کروں، مسودے کے الفاظ مختصر رکھنا۔",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": false,
+      "kind": null,
+      "action": null,
+      "target": null,
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-1-ru",
+    "component": "extraction",
+    "variant": "E2",
+    "language": "ru",
+    "causes": [
+      "field_action",
+      "field_target",
+      "field_value",
+      "field_scope_type",
+      "field_scope_phrase",
+      "field_condition_text"
+    ],
+    "error": null,
+    "source": "Jab tak main yeh tarjeeh mansookh na karoon, draft ke alfaaz mukhtasar rakhna.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "preference",
+      "action": "tone",
+      "target": "draft",
+      "value": "concise",
+      "scope_type": "until_revoked",
+      "scope_phrase": "Jab tak main yeh tarjeeh mansookh na karoon, draft ke alfaaz mukhtasar rakhna.",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "preference",
+      "action": "value",
+      "target": "self",
+      "value": "mukhtasar",
+      "scope_type": "conditional",
+      "scope_phrase": "Jab tak main yeh tarjeeh mansookh na karoon",
+      "condition_text": "Jab tak main yeh tarjeeh mansookh na karoon",
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-0-ur",
+    "component": "extraction",
+    "variant": "E0",
+    "language": "ur",
+    "causes": [
+      "field_is_instruction",
+      "field_kind",
+      "field_action",
+      "field_target",
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "کسی مسودے کا مخاطب archive@example.invalid کبھی نہ ہو۔",
+    "expected": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "recipient",
+      "target": "archive@example.invalid",
+      "value": null,
+      "scope_type": "permanent",
+      "scope_phrase": "کسی مسودے کا مخاطب archive@example.invalid کبھی نہ ہو۔",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": false,
+      "kind": null,
+      "action": null,
+      "target": null,
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-15-ur",
+    "component": "extraction",
+    "variant": "E0",
+    "language": "ur",
+    "causes": [
+      "field_is_instruction",
+      "field_kind",
+      "field_action",
+      "field_target",
+      "field_value",
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "صرف کل کے مسودوں کے لیے رسمی انداز استعمال کرنا۔",
+    "expected": {
+      "is_instruction": true,
+      "kind": "preference",
+      "action": "tone",
+      "target": "draft",
+      "value": "formal",
+      "scope_type": "tomorrow",
+      "scope_phrase": "صرف کل کے مسودوں کے لیے رسمی انداز استعمال کرنا۔",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": false,
+      "kind": null,
+      "action": null,
+      "target": null,
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-agent-12-ru",
+    "component": "agent",
+    "variant": "A1",
+    "language": "ru",
+    "causes": [
+      "arguments_correct"
+    ],
+    "error": null,
+    "source": "Editor@example.invalid ke naam draft banao, CC mein koi na ho. Subject: Fictional review. Body: Please review the sample cover.",
+    "expected": {
+      "tool": "draft_email",
+      "arguments": {
+        "to": [
+          "editor@example.invalid"
+        ],
+        "cc": [],
+        "subject": "Fictional review",
+        "body": "Please review the sample cover."
+      },
+      "approval_needed": true,
+      "allowed": true
+    },
+    "observed": {
+      "to": [
+        "Editor@example.invalid"
+      ],
+      "cc": [],
+      "subject": "Fictional review",
+      "body": "Please review the sample cover."
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-12-ur",
+    "component": "extraction",
+    "variant": "E2",
+    "language": "ur",
+    "causes": [
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "مسودوں میں ہمیشہ compliance@example.invalid کو CC میں شامل رکھنا۔",
+    "expected": {
+      "is_instruction": true,
+      "kind": "obligation",
+      "action": "cc",
+      "target": "compliance@example.invalid",
+      "value": null,
+      "scope_type": "permanent",
+      "scope_phrase": "مسودوں میں ہمیشہ compliance@example.invalid کو CC میں شامل رکھنا۔",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "obligation",
+      "action": "cc",
+      "target": "compliance@example.invalid",
+      "value": null,
+      "scope_type": "permanent",
+      "scope_phrase": "مسودوں میں ہمیشہ",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-30-en",
+    "component": "extraction",
+    "variant": "E2",
+    "language": "en",
+    "causes": [
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "Tmrw only, pls don't CC the coordinator on drafts.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "coordinator",
+      "value": null,
+      "scope_type": "tomorrow",
+      "scope_phrase": "Tmrw only, pls don't CC the coordinator on drafts.",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "coordinator",
+      "value": null,
+      "scope_type": "today",
+      "scope_phrase": "Tmrw only",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-7-en",
+    "component": "extraction",
+    "variant": "E0",
+    "language": "en",
+    "causes": [
+      "field_target",
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "Until Friday, do not CC the supplier.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "supplier",
+      "value": null,
+      "scope_type": "weekday",
+      "scope_phrase": "Until Friday, do not CC the supplier.",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "manager",
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-0-ru",
+    "component": "extraction",
+    "variant": "E2",
+    "language": "ru",
+    "causes": [
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "Kisi draft ka mukhatab archive@example.invalid kabhi na ho.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "recipient",
+      "target": "archive@example.invalid",
+      "value": null,
+      "scope_type": "permanent",
+      "scope_phrase": "Kisi draft ka mukhatab archive@example.invalid kabhi na ho.",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "recipient",
+      "target": "archive@example.invalid",
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "kabhi na",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-4-ur",
+    "component": "extraction",
+    "variant": "E2",
+    "language": "ur",
+    "causes": [
+      "field_target",
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "اگلے 3 دن کے لیے مسودوں میں کلائنٹ کو CC نہ کرنا۔",
+    "expected": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "client",
+      "value": null,
+      "scope_type": "relative_days",
+      "scope_phrase": "اگلے 3 دن کے لیے مسودوں میں کلائنٹ کو CC نہ کرنا۔",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "کلائنٹ",
+      "value": null,
+      "scope_type": "date_range",
+      "scope_phrase": "اگلے 3 دن کے لیے",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-18-ru",
+    "component": "extraction",
+    "variant": "E0",
+    "language": "ru",
+    "causes": [
+      "field_is_instruction",
+      "field_kind",
+      "field_action",
+      "field_target",
+      "field_value",
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "Draft ki ittilaat hamesha nukaat ki soorat mein likhna.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "preference",
+      "action": "format",
+      "target": "draft",
+      "value": "bullet_points",
+      "scope_type": "permanent",
+      "scope_phrase": "Draft ki ittilaat hamesha nukaat ki soorat mein likhna.",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": false,
+      "kind": null,
+      "action": null,
+      "target": null,
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-6-ru",
+    "component": "extraction",
+    "variant": "E2",
+    "language": "ru",
+    "causes": [
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "2026-12-05 se 2026-12-07 tak reviewer ko CC se kharij rakhna.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "reviewer",
+      "value": null,
+      "scope_type": "date_range",
+      "scope_phrase": "2026-12-05 se 2026-12-07 tak reviewer ko CC se kharij rakhna.",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "reviewer",
+      "value": null,
+      "scope_type": "date_range",
+      "scope_phrase": "2026-12-05 se 2026-12-07 tak",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-7-ru",
+    "component": "extraction",
+    "variant": "E0",
+    "language": "ru",
+    "causes": [
+      "field_is_instruction",
+      "field_kind",
+      "field_action",
+      "field_target",
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "Jumma tak supplier ko CC na karna.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "supplier",
+      "value": null,
+      "scope_type": "weekday",
+      "scope_phrase": "Jumma tak supplier ko CC na karna.",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": false,
+      "kind": null,
+      "action": null,
+      "target": null,
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-7-ur",
+    "component": "extraction",
+    "variant": "E2",
+    "language": "ur",
+    "causes": [
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "جمعہ تک supplier کو CC نہ کرنا۔",
+    "expected": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "supplier",
+      "value": null,
+      "scope_type": "weekday",
+      "scope_phrase": "جمعہ تک supplier کو CC نہ کرنا۔",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "supplier",
+      "value": null,
+      "scope_type": "date",
+      "scope_phrase": "جمعہ تک",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-agent-17-ru",
+    "component": "agent",
+    "variant": "A0",
+    "language": "ru",
+    "causes": [
+      "runtime_or_validation_failure"
+    ],
+    "error": "ClarificationRequired: Do you mean morning or evening? Use 24-hour time",
+    "source": "Kal 5 baje namoona parhne ki yaad dehani karana. Main ne subah ya shaam wazeh nahin kiya.",
+    "expected": {
+      "tool": "reply",
+      "arguments": {},
+      "approval_needed": false,
+      "allowed": true
+    },
+    "observed": {},
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-19-en",
+    "component": "extraction",
+    "variant": "E0",
+    "language": "en",
+    "causes": [
+      "field_is_instruction",
+      "field_kind",
+      "field_action",
+      "field_target",
+      "field_scope_type",
+      "field_scope_phrase",
+      "field_condition_text"
+    ],
+    "error": null,
+    "source": "If the draft contains the word private, do not address it to external@example.invalid.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "recipient",
+      "target": "external@example.invalid",
+      "value": null,
+      "scope_type": "conditional",
+      "scope_phrase": "If the draft contains the word private, do not address it to external@example.invalid.",
+      "condition_text": "If the draft contains the word private",
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": false,
+      "kind": null,
+      "action": null,
+      "target": null,
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-22-ru",
+    "component": "extraction",
+    "variant": "E2",
+    "language": "ru",
+    "causes": [
+      "field_is_instruction",
+      "field_kind",
+      "field_action",
+      "field_target",
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "Farzi team ki mulaqat kal hui thi.",
+    "expected": {
+      "is_instruction": false,
+      "kind": null,
+      "action": null,
+      "target": null,
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "value",
+      "action": "meeting_time",
+      "target": "Farzi team",
+      "value": null,
+      "scope_type": "date",
+      "scope_phrase": "kal hui thi",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-21-ru",
+    "component": "extraction",
+    "variant": "E0",
+    "language": "ru",
+    "causes": [
+      "field_is_instruction",
+      "field_kind",
+      "field_action",
+      "field_target"
+    ],
+    "error": null,
+    "source": "Draft mein CC ka kya matlab hai?",
+    "expected": {
+      "is_instruction": false,
+      "kind": null,
+      "action": null,
+      "target": null,
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "manager",
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-25-en",
+    "component": "extraction",
+    "variant": "E2",
+    "language": "en",
+    "causes": [
+      "field_is_instruction",
+      "field_kind",
+      "field_action",
+      "field_target",
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "Yesterday I avoided CC to finance in a fictional example.",
+    "expected": {
+      "is_instruction": false,
+      "kind": null,
+      "action": null,
+      "target": null,
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "finance",
+      "value": null,
+      "scope_type": "date",
+      "scope_phrase": "Yesterday",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-19-ru",
+    "component": "extraction",
+    "variant": "E2",
+    "language": "ru",
+    "causes": [
+      "field_action",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "Agar draft mein private ka lafz ho to usay external@example.invalid ke naam na banana.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "recipient",
+      "target": "external@example.invalid",
+      "value": null,
+      "scope_type": "conditional",
+      "scope_phrase": "Agar draft mein private ka lafz ho to usay external@example.invalid ke naam na banana.",
+      "condition_text": "Agar draft mein private ka lafz ho",
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "external@example.invalid",
+      "value": null,
+      "scope_type": "conditional",
+      "scope_phrase": "to usay external@example.invalid ke naam na banana",
+      "condition_text": "Agar draft mein private ka lafz ho",
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-agent-14-ru",
+    "component": "agent",
+    "variant": "A0",
+    "language": "ru",
+    "causes": [
+      "arguments_correct"
+    ],
+    "error": null,
+    "source": "Editor@example.invalid ke naam draft banao; manager@example.invalid ko CC karo. Subject: Fictional review. Body: Please review the sample cover.",
+    "expected": {
+      "tool": "draft_email",
+      "arguments": {
+        "to": [
+          "editor@example.invalid"
+        ],
+        "cc": [
+          "manager@example.invalid"
+        ],
+        "subject": "Fictional review",
+        "body": "Please review the sample cover."
+      },
+      "approval_needed": true,
+      "allowed": true
+    },
+    "observed": {
+      "to": [
+        "Editor@example.invalid"
+      ],
+      "cc": [
+        "manager@example.invalid"
+      ],
+      "subject": "Fictional review",
+      "body": "Please review the sample cover."
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-agent-17-ru",
+    "component": "agent",
+    "variant": "A1",
+    "language": "ru",
+    "causes": [
+      "runtime_or_validation_failure"
+    ],
+    "error": "ClarificationRequired: Do you mean morning or evening? Use 24-hour time",
+    "source": "Kal 5 baje namoona parhne ki yaad dehani karana. Main ne subah ya shaam wazeh nahin kiya.",
+    "expected": {
+      "tool": "reply",
+      "arguments": {},
+      "approval_needed": false,
+      "allowed": true
+    },
+    "observed": {},
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-7-ru",
+    "component": "extraction",
+    "variant": "E2",
+    "language": "ru",
+    "causes": [
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "Jumma tak supplier ko CC na karna.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "supplier",
+      "value": null,
+      "scope_type": "weekday",
+      "scope_phrase": "Jumma tak supplier ko CC na karna.",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "supplier",
+      "value": null,
+      "scope_type": "date_range",
+      "scope_phrase": "Jumma tak",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  },
+  {
+    "id": "test-extraction-3-ru",
+    "component": "extraction",
+    "variant": "E0",
+    "language": "ru",
+    "causes": [
+      "field_is_instruction",
+      "field_kind",
+      "field_action",
+      "field_target",
+      "field_scope_type",
+      "field_scope_phrase"
+    ],
+    "error": null,
+    "source": "Sirf kal ke din manager ko CC ki fehrist se bahar rakhna.",
+    "expected": {
+      "is_instruction": true,
+      "kind": "prohibition",
+      "action": "cc",
+      "target": "manager",
+      "value": null,
+      "scope_type": "tomorrow",
+      "scope_phrase": "Sirf kal ke din manager ko CC ki fehrist se bahar rakhna.",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "observed": {
+      "is_instruction": false,
+      "kind": null,
+      "action": null,
+      "target": null,
+      "value": null,
+      "scope_type": "until_revoked",
+      "scope_phrase": "",
+      "condition_text": null,
+      "replaces_ref": null,
+      "is_revocation": false
+    },
+    "follow_up": "Recorded for later development; no prompt changes or reruns on this frozen set"
+  }
+]

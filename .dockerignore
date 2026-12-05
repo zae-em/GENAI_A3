@@ -7,3 +7,10 @@ private
 *.log
 __pycache__
 .pytest_cache
+.verify-venv
+.ruff_cache
+cloud-review
+dist
+output
+tmp
+*.bundle

@@ -24,7 +24,7 @@
   "official_connector_download_approved": true,
   "private_review_access_key_approved": true,
   "rubric_completion": "Manual student completion on demo day, as stated by the user; no AI-filled scores",
-  "final_evaluations": "Deferred to the next phase by the user's latest instruction; prepare member data-review links now and leave the previous ZIP unchanged",
+  "final_evaluations": "Latest user request authorizes remaining A4 work using actual accepted Zaeem and Musa reviews only; no further review rounds",
   "review_records": "Retain actual submitted reviews; administrative decisions may be recorded from user statements, but unperformed human checks must not be recorded as complete",
   "personal_member_review_links_requested": true,
   "dropdown_review_controls_requested": true,
@@ -37,5 +37,21 @@
     "paid_services_enabled": false,
     "absa_reference_is_read_only": true
   },
-  "named_external_language_reader_confirmed": false
+  "named_external_language_reader_confirmed": false,
+  "remote_push_scope": "Latest user explicitly authorized ongoing pushes of all shared A4 code, evidence and teammate knowledge base to the existing GitHub repository. Private keys, credentials, databases and weights remain excluded.",
+  "a4_reviewer_exclusion": {
+    "excluded_id": "23i-0756",
+    "history_preserved": true,
+    "recorded_from": "latest user message",
+    "registered_group_changed": false
+  },
+  "public_product_publication_approved": true,
+  "a4_public_demo": {
+    "approved": true,
+    "scope": "Temporary Cloudflare link to isolated fictional product with private access code; local copy retained",
+    "new_account": false,
+    "paid_resources": false,
+    "owner_rule": "No secrets or personal database in GitHub"
+  },
+  "teammate_knowledge_base_requested": true
 }

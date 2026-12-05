@@ -1,3 +1,5 @@
+import hashlib
+import hmac
 import os
 from pathlib import Path
 
@@ -9,6 +11,26 @@ from dotenv import load_dotenv
 ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT / ".env")
 st.set_page_config(page_title="Anchor · Your instructions, remembered", page_icon="✦", layout="wide")
+SHARED_DEMO = os.getenv("ANCHOR_SHARED_DEMO", "false").lower() == "true"
+if SHARED_DEMO:
+    expected = os.getenv("ANCHOR_DEMO_ACCESS_SHA256", "")
+    if not expected:
+        st.error("Demo access is not configured.")
+        st.stop()
+    if not st.session_state.get("demo_authorized"):
+        st.title("Anchor evaluation demo")
+        st.write("Enter the private demo access code supplied by the team.")
+        with st.form("demo_access"):
+            supplied = st.text_input("Demo access code", type="password")
+            submitted = st.form_submit_button("Open demo")
+        if submitted:
+            if supplied and hmac.compare_digest(hashlib.sha256(supplied.encode()).hexdigest(), expected):
+                st.session_state.demo_authorized = True
+                st.rerun()
+            else:
+                st.error("The access code is incorrect.")
+        st.stop()
+    st.info("Shared fictional demo: use made-up details. All visitors share this demo workspace. Email is never sent.")
 st.markdown("""<style>
 .stApp {background:#f7faf9;color:#162f2a} h1,h2,h3 {color:#163f36}
 [data-testid="stSidebar"] {background:#e9f1ed} .block-container {max-width:1140px;padding-top:2.5rem}
@@ -39,7 +61,10 @@ with st.sidebar:
     st.markdown('<div class="brand">anchor<span style="color:#d79849">.</span></div>', unsafe_allow_html=True)
     st.caption("Your instructions, remembered.")
     st.divider()
-    page = st.radio("Workspace", ["Chat", "My instructions", "Draft approvals", "Reminders", "Evaluation", "Call log"],
+    pages = ["Chat", "My instructions", "Draft approvals", "Reminders", "Tasks", "Call log"]
+    if not SHARED_DEMO:
+        pages.insert(-1, "Evaluation")
+    page = st.radio("Workspace", pages,
                     label_visibility="collapsed")
     st.divider()
     st.caption("English · اردو · Roman Urdu")
@@ -51,9 +76,20 @@ def instruction_card(item):
         st.write(item["source_text"])
         st.caption(f"{item['status'].upper()} · {item['valid_from']} → {item['valid_until'] or 'until revoked'}")
         if item["status"] == "pending":
+            matches = [old for old in (request("GET", "/instructions") or [])
+                       if old["id"] != item["id"] and old["status"] in {"active", "expired", "scheduled"}
+                       and old["action"] == item["action"] and old["target"] == item["target"]]
+            replacement = None
+            if len(matches) > 1:
+                options = {old["id"]: old for old in matches}
+                replacement = st.selectbox("Choose the existing rule to replace or revoke", list(options),
+                    format_func=lambda identifier: f"Rule {identifier}: {options[identifier]['source_text']}",
+                    key=f"replace-{item['id']}")
+            elif matches:
+                st.caption(f"Confirming replaces or revokes rule {matches[0]['id']}: {matches[0]['source_text']}")
             left, right = st.columns(2)
             if left.button("Confirm instruction", key=f"confirm-{item['id']}", use_container_width=True):
-                if request("POST", f"/instructions/{item['id']}/decision", {"decision": "confirm"}):
+                if request("POST", f"/instructions/{item['id']}/decision", {"decision": "confirm", "replace_id": replacement}):
                     st.rerun()
             if right.button("Cancel", key=f"cancel-{item['id']}", use_container_width=True):
                 if request("POST", f"/instructions/{item['id']}/decision", {"decision": "cancel"}):
@@ -69,6 +105,8 @@ if page == "Chat":
     st.title("What should I remember?")
     st.write("Set a rule, plan a reminder, or prepare a draft. You can always see what Anchor remembers.")
     language = st.selectbox("Conversation language", ["Roman Urdu", "English", "اردو"], label_visibility="collapsed")
+    message_kind = st.selectbox("Message type", ["My message", "Action request", "Forwarded text (store only)"])
+    st.caption("Choose Action request for a one-time task, reminder or draft. Choose My message to give a lasting rule.")
     health = request("GET", "/health")
     if health and not health["model_assets_ready"]:
         st.info("The local model is being prepared. Chat will be available after its approved download completes.")
@@ -83,7 +121,8 @@ if page == "Chat":
         instruction_card(item)
     if text := st.chat_input("Write in English, Urdu or Roman Urdu…"):
         with st.spinner("Anchor is reading your message…"):
-            result = request("POST", "/chat", {"text": text, "language": {"English": "en", "اردو": "ur", "Roman Urdu": "ru"}[language]})
+            result = request("POST", "/actions" if message_kind == "Action request" else "/chat", {"text": text, "language": {"English": "en", "اردو": "ur", "Roman Urdu": "ru"}[language],
+                                              "forwarded": message_kind == "Forwarded text (store only)"})
         if result:
             st.rerun()
 elif page == "My instructions":
@@ -157,6 +196,14 @@ elif page == "Reminders":
         st.dataframe(pd.DataFrame(items)[["text", "due_at", "status", "notification_status"]], hide_index=True, use_container_width=True)
     else:
         st.info("No reminders yet. Try asking for one in a few minutes.")
+elif page == "Tasks":
+    st.title("Tasks")
+    st.write("Ask Anchor in chat to add a task. Your saved tasks appear here.")
+    items = request("GET", "/tasks") or []
+    if items:
+        st.dataframe(pd.DataFrame(items)[["text", "created_at"]], hide_index=True, use_container_width=True)
+    else:
+        st.info("No saved tasks yet.")
 elif page == "Evaluation":
     st.title("Evidence, not guesses")
     st.write("Results appear only after their scripts run. Final evaluation requires checked, frozen test sets.")
@@ -171,6 +218,9 @@ elif page == "Evaluation":
 else:
     st.title("Call log")
     st.caption("Model and tool calls for this user, with measured latency and validation outcomes.")
+    summary = request("GET", "/observability")
+    if summary:
+        st.json(summary, expanded=False)
     logs = request("GET", "/logs") or {}
     for name, items in logs.items():
         st.subheader(name.replace("_", " ").title())
@@ -179,7 +229,10 @@ else:
         else:
             st.caption("No calls recorded.")
 
-with st.sidebar.expander("Demo controls"):
+with st.sidebar.expander("Demo controls", expanded=False):
+    if SHARED_DEMO:
+        st.caption("Administrative controls are unavailable in the shared demo.")
+        st.stop()
     st.caption("For rehearsals only. The demo clock is disabled unless explicitly enabled in local configuration.")
     moment = st.text_input("Clock override (ISO date/time with offset)", placeholder="YYYY-MM-DDTHH:MM:SS+05:00")
     if st.button("Set demo clock"):

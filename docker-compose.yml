@@ -3,6 +3,7 @@ x-common: &common
   env_file: .env
   environment: &environment
     ANCHOR_DATABASE_URL: sqlite:////app/runtime/anchor.db
+    ANCHOR_SCHEDULER_DATABASE_URL: sqlite:////app/runtime/scheduler.db
     ANCHOR_MODEL_URL: http://host.docker.internal:11434
     ANCHOR_TOKENIZER_PATH: /app/models/qwen/tokenizer
     ANCHOR_API_URL: http://backend:8000
@@ -22,14 +23,24 @@ services:
       migrate:
         condition: service_completed_successfully
     ports: ["127.0.0.1:8000:8000"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
   web:
     <<: *common
-    depends_on: [backend]
+    depends_on:
+      backend:
+        condition: service_healthy
     command: python -m streamlit run web/streamlit_app.py --server.headless true --server.address 0.0.0.0 --server.port 8501 --browser.gatherUsageStats false
     ports: ["127.0.0.1:8501:8501"]
+    restart: unless-stopped
   scheduler:
     <<: *common
     depends_on:
       migrate:
         condition: service_completed_successfully
     command: python -m app.scheduler.jobs
+    restart: unless-stopped

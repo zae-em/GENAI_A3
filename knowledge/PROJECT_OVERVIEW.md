@@ -1,0 +1,32 @@
+# What we are doing
+
+Anchor is a multilingual coordination assistant. A person can say a lasting
+rule, inspect its interpretation, and confirm it. Later requests should respect
+the rule only while it applies. The ledger is the database list of those rules.
+
+The model understands text and proposes a structured rule or tool call. Python
+calculates times, checks expiry, applies the confirmed rules and stores actions.
+A person approves email drafts. The application never sends email. Reminders
+appear locally; optional consented ntfy alerts contain only a generic message.
+
+The product supports English, Urdu script and Roman Urdu. Its frontend is
+Streamlit, backend FastAPI, database SQLite, and inference an approved local
+Qwen model through Ollama. It uses existing weights; it does not train a model.
+Alif is retained as a development candidate with an explicitly different adapter.
+
+The research originally asked whether a ledger helps after conversation
+compaction, and whether that benefit differs by language. The available data
+cannot answer that full question. The completed component work instead compares
+instruction extraction against a keyword baseline and action planning with
+ledger text hidden versus shown. Both action conditions retain the same guard.
+
+The two reviewers supplied checks of fictional reference items. They did not
+independently rate the same generated outputs, so that separate human-evaluation
+requirement is missing. A correct engineering test is also not a model accuracy
+result. We keep these distinctions visible in the paper and checklist.
+
+Use **Action request** for a one-time task, reminder or draft. This choice
+bypasses automatic standing-rule extraction while keeping the real ledger guard.
+Use **My message** for normal chat or a lasting instruction. Read a pending rule
+before confirming; cancel a mistaken interpretation. **Forwarded text** stores a
+quoted message as data without treating it as an instruction.

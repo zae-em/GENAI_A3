@@ -33,7 +33,7 @@ from app.models.schemas import (
     NotificationPreferences,
     NotificationTest,
 )
-from app.models.tables import Instruction, Message, ModelCall, Reminder, ToolCall
+from app.models.tables import Instruction, Message, ModelCall, Reminder, Task, ToolCall
 
 
 def serialise(row):
@@ -100,8 +100,7 @@ def create_app(settings=None, model_client=None, clock=None, notification_client
                 "external_integration": "ntfy browser reminders",
                 "demo_clock_enabled": settings.demo_clock_enabled}
 
-    @app.post("/chat")
-    def chat(body: ChatRequest, user_id=Depends(user)):
+    def handle_chat(body: ChatRequest, user_id, *, action_only=False):
         with locks[user_id]:
             now = clock.now().isoformat()
             # Commit the incoming message before any model call opens its separate logging transaction.
@@ -116,8 +115,8 @@ def create_app(settings=None, model_client=None, clock=None, notification_client
                 result = {"reply": "Forwarded text was stored as data. State an instruction or action in your own message."}
             else:
                 try:
-                    extraction, version = extractor.extract(body.text, body.language, user_id)
-                    if extraction.is_instruction:
+                    extraction, version = (None, None) if action_only else extractor.extract(body.text, body.language, user_id)
+                    if extraction is not None and extraction.is_instruction:
                         with session_scope(sessions) as session:
                             message = session.get(Message, message_id)
                             item = ledger.propose(session, message, extraction, version)
@@ -135,6 +134,16 @@ def create_app(settings=None, model_client=None, clock=None, notification_client
                 session.add(Message(user_id=user_id, role="assistant", text=result["reply"], language=body.language,
                                     channel=body.channel, timestamp=clock.now().isoformat(), tokens=0))
             return result
+
+    @app.post("/chat")
+    def chat(body: ChatRequest, user_id=Depends(user)):
+        return handle_chat(body, user_id)
+
+    @app.post("/actions")
+    def action_request(body: ChatRequest, user_id=Depends(user)):
+        # The person explicitly chose a one-off action. This route still uses
+        # schema validation, the actual ledger guard and draft approval.
+        return handle_chat(body, user_id, action_only=True)
 
     @app.get("/messages")
     def messages(user_id=Depends(user)):
@@ -178,6 +187,30 @@ def create_app(settings=None, model_client=None, clock=None, notification_client
         with sessions() as session:
             return [{key: value for key, value in serialise(x).items() if key != "notification_topic"}
                     for x in session.scalars(select(Reminder).where(Reminder.user_id == user_id))]
+
+    @app.get("/tasks")
+    def tasks(user_id=Depends(user)):
+        with sessions() as session:
+            return [serialise(x) for x in session.scalars(select(Task).where(Task.user_id == user_id)
+                                                        .order_by(Task.id.desc()))]
+
+    @app.get("/observability")
+    def observability(user_id=Depends(user)):
+        from eval.metrics import latency, rate
+        with sessions() as session:
+            calls = list(session.scalars(select(ModelCall).where(ModelCall.user_id == user_id)))
+            tools = list(session.scalars(select(ToolCall).where(ToolCall.user_id == user_id)))
+            return {"model_requests": len(calls), "tool_requests": len(tools),
+                    "model_latency_ms": latency([call.latency_ms for call in calls]),
+                    "model_failure_rate": rate([not call.ok for call in calls]),
+                    "input_tokens": sum(call.input_tokens for call in calls),
+                    "output_tokens": sum(call.output_tokens for call in calls),
+                    "model_versions": sorted({call.model for call in calls}),
+                    "prompt_versions": sorted({call.prompt_version for call in calls}),
+                    "incremental_model_api_fee_usd": 0,
+                    "total_economic_cost_usd": None,
+                    "cost_note": "Local inference has no metered API fee; electricity, equipment and internet are unmeasured",
+                    "guard_blocked_tool_requests": sum(not call.guard_result.get("allowed", False) for call in tools)}
 
     @app.get("/notifications")
     def notifications(user_id=Depends(user)):

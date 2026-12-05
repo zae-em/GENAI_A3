@@ -17,4 +17,10 @@ results/runs/
 output/
 dist/
 cloud-review/
+/tmp/
+/submission/a4/*PREVIEW*
+/submission/a4/paper/*.aux
+/submission/a4/paper/*.log
+/submission/a4/paper/*.out
+/submission/a4/paper/main.pdf
 !results/.gitkeep

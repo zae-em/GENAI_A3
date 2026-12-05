@@ -1,0 +1,15 @@
+{
+  "freeze_sha256": "18c01b657fd96c6217060d9049fa1b839d9ac95f561f060a6d3a87b63d5cedef",
+  "started_or_resumed_at": "2026-12-05T19:54:18.255052+00:00",
+  "git_head": "db2dd4b28bd8bf8eec75cc7f118b9c3202443010",
+  "remaining_tasks": 228,
+  "completed_tasks": 0,
+  "model": "anchor-qwen",
+  "settings": {
+    "context_window": 8192,
+    "max_output_tokens": 384,
+    "seed": 1,
+    "tool_mode": "native",
+    "prompt_format": "official_chat"
+  }
+}

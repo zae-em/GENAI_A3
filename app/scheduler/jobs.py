@@ -9,7 +9,7 @@ from sqlalchemy import select, update
 
 from app.channels.notifications import NotificationUnavailable, NtfyClient, permitted_topic
 from app.core.clock import TZ, aware
-from app.core.config import ROOT, get_settings
+from app.core.config import get_settings
 from app.models.db import factory, make_engine, session_scope
 from app.models.tables import Message, Reminder
 
@@ -71,7 +71,7 @@ def main():
     settings = get_settings()
     sessions = factory(make_engine(settings.database_url))
     scheduler = BackgroundScheduler(timezone=TZ, jobstores={"default": SQLAlchemyJobStore(
-        url=f"sqlite:///{(ROOT / 'runtime' / 'scheduler.db').as_posix()}")})
+        url=settings.scheduler_database_url)})
     scheduler.start()
     try:
         while True:

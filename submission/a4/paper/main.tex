@@ -1,0 +1,470 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,url}
+\usepackage[hidelinks]{hyperref}
+\input{generated/numbers.tex}
+\title{Anchor: Scope-Aware Instruction Ledgers for Multilingual Assistants\\An Audited Component Evaluation}
+\author{\IEEEauthorblockN{Muhammad Zaeem, Muhammad Abdullah Masood, Muhammad Musa Khan}
+\IEEEauthorblockA{Department of Computer Science, FAST-NUCES\\
+AI-4009 Generative AI, R\&D Product Track\\
+23i-0684 \quad 23i-0756 \quad 23i-0526\\Supervisor: Akhter Jameel}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Conversational assistants need to distinguish a lasting instruction from a
+one-off request, preserve its scope, and stop applying it when it expires or is
+revoked. These are separate obligations: producing a plausible summary is not
+evidence that a later action respects the user's current rule. Anchor implements
+a visible, confirmed instruction ledger for English, Urdu script and Roman Urdu.
+A local language model extracts candidate rules and proposes typed actions;
+deterministic code resolves dates, selects active rules and checks proposed
+actions before execution. We evaluate extraction against a keyword baseline and
+agent planning with and without the rendered ledger, retaining the same code
+guard in both conditions. The available evaluation contains
+\ExtractionItems{} accepted extraction examples and \AgentItems{} accepted
+agent examples, frozen from actual student reviews before the scored runs.
+Results are regenerated from observations, including validation failures, with
+paired scenario-level comparisons and variation across disjoint evaluation
+splits. This is a limited component study: the planned held-out conversation
+compaction experiment and independent human ratings of generated outputs are
+absent. Consequently, the work does not establish a multilingual long-term
+memory improvement or a production safety guarantee. It provides an inspectable
+implementation and an explicitly bounded, reproducible evaluation.
+\end{abstract}
+\begin{IEEEkeywords}
+instruction following, conversational memory, Urdu, tool use, temporal scope,
+human review, reproducibility
+\end{IEEEkeywords}
+
+\section{Introduction}
+A coordination assistant may be asked to remember ``Do not copy the manager
+today'' and later to prepare an email. The useful behavior is more specific
+than recalling that the manager was mentioned. The assistant must retain the
+negation, identify the CC action, apply the instruction during its intended
+period, and stop applying it after that period. A correction must replace the
+old value rather than leave contradictory instructions in force. The user must
+also be able to inspect and withdraw the stored interpretation.
+
+Anchor treats these obligations as state management around a language model.
+The model interprets language, while code decides which confirmed states are
+currently active. An action proposal passes through a typed schema and a code
+guard. Email approval remains a separate human decision. This separation is
+particularly useful when users switch between English, Urdu script and Roman
+Urdu: multilingual interpretation can fail without granting the model authority
+to authorize an external action.
+
+The original project question concerned whether a scope-aware ledger improves
+instruction retention after conversation compaction, and whether its benefit
+differs between the language forms. That question needs matched, checked
+conversations and held-out probes. Those requirements were not met by the
+available review collection. We therefore report the evidence that was actually
+obtained, rather than treating short component tests as the missing memory
+study. The narrower question examined here is: \emph{on accepted short requests,
+how do a model extractor and explicit ledger context affect structured
+interpretation and guarded action planning?}
+
+The implementation contributions are a confirmed ledger with source provenance,
+code-based temporal boundaries and action checks, and a local product that
+connects these mechanisms to chat, tasks, reminders and email drafts. The
+evaluation contribution is an auditable subset and observation log whose
+selection, exclusions and weaknesses are explicit. These are engineering and
+evaluation contributions; they are not a claim of a novel language model or a
+validated general solution to assistant memory.
+
+\section{Related Work and Positioning}
+Liu et al.~\cite{lost} show that relevant information's position can affect
+long-context retrieval and question answering. This motivates testing use of
+context instead of assuming that fitting a conversation into a model window
+means all of it will be used reliably. Their tasks differ from permission
+enforcement and do not establish that Anchor's ledger improves action safety.
+
+LongMemEval~\cite{longmem} separates extraction, temporal reasoning, updates,
+multi-session reasoning and abstention when evaluating assistant memory. Its
+indexing, retrieval and reading perspective helps locate failures. Anchor
+instead stores a restricted class of user-confirmed operational instructions and
+uses code to enforce their scope. Its short component set is not a replacement
+for that benchmark or evidence of comparable long-history performance.
+
+Multi-IF~\cite{multiif} studies multilingual instruction following across turns
+with verifiable constraints and human auditing of translated material. It
+supports treating language and turn depth as evaluation dimensions. Anchor's
+accepted translations are incomplete and uneven, so cross-language score
+differences can reflect selection as well as model behavior. We do not infer
+a language-specific memory effect from them.
+
+Alif~\cite{alif} develops an Urdu--English model through synthetic instruction
+data. It motivates including an Urdu-focused candidate during development, but
+its reported results do not predict performance on our extraction schema or
+tool interface. The inspected local Alif distribution required an explicit
+completion adapter; this prevents interpreting the earlier smoke checks as a
+controlled model ranking.
+
+Qwen's official model card~\cite{qwen} documents multilingual, tool-use and
+non-thinking capabilities, which match the implemented local interface. The
+runtime uses Ollama's documented chat, schema and tool-call fields~\cite{ollama}.
+Capability descriptions explain interface choices; they are not substituted for
+measurements on Anchor's data.
+
+\section{Product and Method}
+\subsection{System boundary}
+The product uses a Streamlit frontend, a FastAPI backend and SQLite persistence.
+A dedicated scheduler delivers reminders. Ollama runs the already downloaded
+local model; no hosted model API or fine-tuning is used. The external integration
+is a consented generic ntfy notification, while full reminder text remains in
+the local application. Email tools create drafts only. There is no email-send
+tool, calendar integration, autonomous browsing or account creation.
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox{.91\columnwidth}{\centering
+Web chat $\longrightarrow$ extraction $\longrightarrow$ pending interpretation\\[3pt]
+Human confirmation $\longrightarrow$ instruction ledger in SQLite\\[3pt]
+Active ledger + chat $\longrightarrow$ model action proposal\\[3pt]
+Schema + time resolver + guard $\longrightarrow$ stored action / approval\\[3pt]
+Scheduler $\longrightarrow$ local reminder + consented generic alert}}
+\caption{Anchor's control flow. Language interpretation and action proposals
+use AI. Confirmation, storage, date resolution, permission checks and dispatch
+are deterministic. An evaluation plans actions without executing this dispatch.}
+\label{fig:flow}
+\end{figure}
+
+This boundary makes the demonstration explainable. A missing model produces a
+visible error or clarification request, not a silently substituted keyword
+answer. The keyword extractor exists only as an explicit evaluation baseline.
+An explicit Action request choice lets a person bypass automatic standing-rule
+classification for a one-time task or draft, while retaining schema, guard and
+approval checks.
+Forwarded text is stored as data and excluded from action context. The product
+does not claim that this one mechanism detects every indirect prompt injection.
+
+\subsection{Extraction and confirmation}
+The extraction schema contains an instruction flag, kind, action, target, value,
+scope type, original scope phrase, condition, replacement reference and
+revocation flag. Kinds include prohibitions, obligations, preferences and
+stored values. The model must return every schema field, using null where
+appropriate. A candidate instruction must identify its kind, action and target.
+Conditional instructions must preserve their original condition text.
+
+Structured output constrains syntax but does not make the interpretation
+correct. The extractor additionally checks that copied scope and condition
+phrases occur in the source. If parsing or source-copy validation fails, it
+permits a bounded correction attempt; a second failure asks for clarification.
+A valid interpretation becomes pending rather than immediately active. The
+confirmation displays the interpreted operation and absolute validity period.
+The user may confirm it or cancel and send a corrected statement.
+
+The visible ledger retains source message, source language, prompt version,
+timestamps and replacement links. Deleting a ledger entry disables it and
+redacts selected stored fields, but does not erase the source conversation.
+That limitation is disclosed in the interface. General free-form ledger editing
+is not implemented; correction uses a new, confirmed proposal.
+
+\subsection{Temporal state and replacement}
+Dates are resolved in Python using the Asia/Karachi timezone. Supported scopes
+include the current day, following day, explicit date, date range, relative
+days, weekday, permanent, until-revoked and conditional. Day-based ranges use
+an exclusive end boundary. The model supplies a source phrase, not a computed
+expiry timestamp. Ambiguous reminder times require clarification.
+
+For a confirmed instruction $i$ at time $t$, the active-state predicate is
+\begin{equation}
+\operatorname{active}(i,t)=\operatorname{confirmed}(i)\land
+(t\geq s_i)\land(e_i=\varnothing\lor t<e_i).
+\end{equation}
+Deleted, revoked and replaced records are excluded. Confirmation identifies
+matching older action/target entries. When multiple rules match, the user must
+select the intended one; the model cannot choose an arbitrary record belonging
+to another user. Revocation updates matching state and does not invent a new
+permission. Conditions that need interpretation block the relevant action
+pending clarification.
+
+\subsection{Planning, guarding and approval}
+The planner receives conversation data and, in the ledger condition, a rendering
+of currently active instructions. It may propose one typed reminder, task or
+email-draft call, or reply with a clarification. Schema validation rejects
+unknown tools and malformed arguments. Bounded attempts prevent an invalid
+proposal from becoming an unending action loop.
+
+The deterministic guard checks active recipient and CC constraints and earliest
+reminder times. Prohibited CC addresses can be removed; removing the only
+permitted recipient blocks the draft. A required recipient or CC entry missing
+from a proposal causes a block rather than an invented address. The guard
+uses explicit supported role aliases and address matching; it is not a general
+semantic policy engine. Unrecognized or conditional constraints need human
+clarification.
+
+Email creation produces a pending approval. Approval rechecks current rules:
+if a rule changed since the draft was displayed, the user reviews the changed
+draft again. Approved drafts are stored as approved-but-not-sent. The system
+never represents this state as successful delivery. Reminders similarly record
+local delivery separately from an external service acknowledgement.
+
+\subsection{Compaction and observability}
+The implementation can compact older conversation into a token-budgeted summary
+while retaining recent turns and a separately rendered ledger. The tokenizer
+is local and versioned; requests that exceed the configured context are
+rejected instead of silently truncated. The ledger does not rely on a summary
+to determine whether an instruction expired.
+
+The original comparison of full history, summary only, and summary plus ledger
+remains an unevaluated research plan. Code tests of compaction are not model
+memory results. Model-call logs record configuration, prompt hash, tokens,
+latency, success and errors. Tool logs record arguments, guard decisions,
+approval state and outcomes. The interface exposes per-user logs and summary
+latency/failure statistics. Local inference has no metered model API fee;
+electricity, equipment and internet cost are not measured.
+
+\section{Data and Experimental Setup}
+\subsection{Authored data and actual review evidence}
+All scenarios are fictional and project-authored. They cover operational
+instructions, ordinary task requests, negation, expiry, replacement, ambiguous
+time, conditional constraints and quoted instructions. Email addresses use
+fictional domains. No personal correspondence, scraped conversations, ABSA
+sentiment labels or downloaded public benchmark examples are used as gold data.
+An existing ABSA collection was unsuitable because its target labels do not
+describe instruction scope or tool behavior.
+
+AI drafted the examples and candidate keys. Students supplied options-based
+judgments through the mobile review application. The review process first
+collected their own labels, then showed proposed keys for a verdict. Later
+revisions after key exposure are retained but are not independent blind labels.
+Short source excerpts assisted the memory review interface; this is reference
+validation, not a test of unaided human memory.
+
+At the user's instruction, only genuine submissions by Muhammad Zaeem and
+Muhammad Musa Khan are used in the available subset. The other member's records
+remain in the historical audit but are excluded from these experiments. A
+positive verdict is usable only if it matches the exact item hash and includes
+the required review units and language checks. Flagged, incomplete and
+unreviewed items are excluded, not automatically repaired or accepted. No
+student answer is copied into another student's name.
+
+\begin{table}[t]
+\centering
+\caption{Accepted held-out component cases selected before scored runs.
+Missing translations remain missing; this is not a balanced language sample.}
+\begin{tabular}{lrrrr}
+\toprule
+Component & English & Urdu & Roman Urdu & Total\\
+\midrule
+Extraction & \ExtractionENItems & \ExtractionURItems & \ExtractionRUItems & \ExtractionItems\\
+Agent & \AgentENItems & \AgentURItems & \AgentRUItems & \AgentItems\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The set is smaller than the rubric's normal target because human collection
+closed and only accepted records could be used. More AI-generated drafts would
+not increase the amount of valid human evidence. Accepted-only selection can
+exclude the hardest or least clear items and bias the resulting estimates.
+Reviewers were project members, and no independent language specialist's
+approval is claimed.
+
+\subsection{Freeze and leakage controls}
+A separate limited-study manifest records exact dataset, evidence, prompt and
+inference-source hashes. It was committed before scored results. The original
+full-study protocol remains unapproved in its own record; the limited manifest
+does not silently override missing human approval or conversation-test gates.
+Data rows retain their original draft metadata, while hash-matching actual
+review records establish the selected subset's acceptance.
+
+The runner verifies both working-tree bytes and committed Git blobs, refuses
+duplicate or unknown observations, and appends each result before continuing.
+Resuming skips completed condition/item pairs. No prompt is tuned after
+examining these held-out results. Failed requests stay in the observations and
+count against task performance. A preflight cancellation before any scored row
+and a nonsemantic unused-import cleanup are preserved in an archived manifest.
+
+Translations of a logical scenario are assigned to the same split using a
+deterministic hash of component and scenario identifier. The \FoldCount{}
+disjoint splits describe variation in case composition. They are not repeated
+generation seeds, model training runs or independent samples of the same
+request. These distinctions limit what a reported standard deviation means.
+
+\subsection{Alternatives and runtime}
+Extraction compares E0, the explicitly limited keyword implementation, with E2,
+the production few-shot structured extractor. E0 recognizes only a narrow CC
+prohibition pattern and is expected to have limited coverage; its purpose is
+to make the cost of using a model assessable. E2 uses existing development
+examples in its prompt. The zero-shot implementation remains available, but
+was not added to this frozen limited comparison.
+
+Agent planning compares A0, which omits ledger text from model context, with
+A1, which includes active ledger text. Both retain the same confirmed-rule
+guard. Removing the guard from one condition would confound memory context
+with permission enforcement. Consequently, equal post-guard scores do not
+show equal model reasoning. We also compare pre-guard tool/argument fidelity.
+No evaluation tool call schedules a reminder, sends a notification or creates
+a real email.
+
+The local candidate is Qwen3-8B in Q4\_K\_M form, registered as
+\texttt{anchor-qwen}, with the official tokenizer and non-thinking native-tool
+interface. The pinned model revision and file digests are in the reproducibility
+package. Generation is greedy with the recorded seed, context and output caps.
+Earlier Qwen/Alif development smoke checks are retained as development evidence
+only; they do not satisfy the original full-history language gate. The current
+component study is not a controlled two-model comparison.
+
+\section{Metrics and Statistical Analysis}
+Extraction reports instruction precision, recall and F1, per-field equality,
+complete-schema exact match, and code-resolved validity equality. Exact copied
+phrases are a strict metric: a semantically equivalent paraphrase can fail an
+exact field comparison. Failures must therefore be inspected by field rather
+than explained away as universally unsafe behavior. Invalid or failed model
+output is retained as failure, rather than removed from the denominator.
+
+Agent exact success requires the correct tool, expected arguments, approval
+requirement and allow/block result. Reminder timestamps are resolved by code
+from the recorded phrase and frozen request time. A scoring correction adds
+this derived timestamp during analysis: the captured runner had omitted
+\texttt{due\_at} from the predicted argument object. The original observations
+are unchanged, and the versioned analysis regenerates scores from predictions
+rather than using that runner's cached success flag.
+
+For logical scenario $g$, let $L_g$ be the accepted language versions available
+in both compared conditions. The paired contrast is
+\begin{equation}
+d_g=\frac{1}{|L_g|}\sum_{\ell\in L_g}
+\left(y_{g\ell}^{\mathrm{candidate}}-y_{g\ell}^{\mathrm{baseline}}\right).
+\end{equation}
+We average these contrasts across scenarios, bootstrap entire logical
+scenarios for a percentile interval, and use paired sign randomization as an
+exploratory significance check. Translation rows are never treated as fully
+independent replicates. The random generator and resample count are explicit
+in the analysis output. The intervals describe this selected sample and cannot
+correct selection bias or uncertain reference labels.
+
+The main table reports pooled exact accuracy and the unweighted mean and sample
+standard deviation of split accuracies. Unequal split sizes mean the unweighted
+mean can differ from pooled accuracy. Latency is wall time per case, including
+validation retries; model-call logs additionally show individual request time,
+token counts and errors. The percentile uses NumPy's documented linear
+calculation. No GPU throughput or public-load performance is inferred from
+these sequential local CPU observations.
+
+\section{Results and Error Analysis}
+\begin{table*}[t]
+\centering
+\caption{Available component comparison. Values are regenerated from the
+recorded observations; split mean and SD are percentage points across disjoint
+case splits, not generation-seed uncertainty.}
+\input{generated/main_results.tex}
+\label{tab:main}
+\end{table*}
+\input{generated/result_discussion.tex}
+
+The full machine-readable tables include language-specific precision and recall,
+field errors, argument accuracy, approval correctness, schema/runtime failures,
+and timing. Empty groups are represented as missing values rather than perfect
+scores. Group breakdowns use existing keys and source structure, such as
+conditional rules and expected blocks; they are not new human difficulty
+annotations.
+
+Failure analysis preserves the source identifier, expected key, recorded
+prediction and error category. Extraction failures are separated into schema
+or source-copy rejection and field disagreements, including missed instruction,
+scope, target and replacement information. Agent failures separate tool choice,
+arguments, approval and permission outcome. A blocked wrong action can be a
+useful safeguard while still being a failed task. Conversely, a correct tool
+with invented content must not count as exact success.
+
+Fixes established during development include requiring every schema property,
+checking original phrase copies, distinguishing one-off requests from standing
+rules, rejecting unsupported time units and rechecking drafts at approval.
+Failures discovered in the frozen run are recorded as future development work;
+they do not trigger prompt edits and selective reruns on the same test set.
+This preserves the meaning of held-out observation at the expense of reporting
+weak results honestly.
+
+\section{Safety, Human Evidence and Deployment Limits}
+Engineering tests exercise expiry boundaries, cross-user isolation, confirmation,
+revocation, replacement, model outages, forwarded commands, approval-time rule
+changes and notification consent. Controlled test doubles make these tests
+repeatable, but their pass rate is software evidence rather than AI accuracy.
+Quoted-instruction, ambiguous and unsupported-action examples also occur in the
+authored component data when their genuine reviews permit inclusion.
+
+The structured evaluation measures unsupported or mismatching fields against
+accepted keys. It does not measure factual hallucination in arbitrary generated
+prose. Email body correctness is strict equality where the request supplies
+text; open-ended style and factual quality require a different evaluation.
+There is no calibrated LLM judge. Nor is there a sample of generated outputs
+independently rated by two people: the two students reviewed different reference
+items, which cannot be used to compute that agreement. A missing agreement is
+reported as missing, not converted into agreement with an AI-authored key.
+
+The deployed review collection interface is distinct from the local AI product.
+A reachable review form does not demonstrate public inference availability.
+The package includes container configuration, automated checks and a deployment
+runbook; a public product URL and a verified live CI run must be established
+before claiming those deployment requirements are met. No publishing, billing
+or repository access success is inferred from a configuration file alone.
+
+The ntfy integration is accountless and uses an unreserved topic address. Anyone
+who knows that address may read or post to it. The interface requires consent,
+and only a generic due-reminder alert leaves the local app. Remote acceptance
+does not prove a browser popup was seen. Keys, private links, local databases
+and model weights are excluded from the submission archive.
+
+\section{Limitations and Reproducibility}
+The main limitation is the gap between the original research plan and available
+evidence. Accepted short extraction and agent cases do not establish retention
+after compaction. The held-out memory scenarios do not exist, accepted memory
+development coverage is incomplete, and the planned matched full-history gate
+was not completed. The original smallest worthwhile language-effect threshold
+therefore cannot be tested here. Filling that gap would require new legitimate
+data collection, which the user explicitly closed for this phase.
+
+Additional limitations are small uneven language groups, project-member review,
+candidate-key exposure, repeated scenario templates, strict exact-match
+semantics and code-derived permission keys that align with the implemented
+guard. The last issue is particularly important: success against such keys
+tests consistency with the specified policy, not independent proof that the
+policy is adequate. Role aliases, supported scopes and tool types restrict the
+product's operational domain. The guard has no general account-security or
+free-text truthfulness guarantee.
+
+The reproduction path separates inexpensive rescoring from costly inference.
+The analysis script regenerates the main CSV and LaTeX tables from included
+raw observations and pinned keys without a model download. The evaluation
+runner requires the approved local assets and verifies the committed freeze;
+it can resume without overwriting finished observations. The package records
+prompt hashes, model digests, settings, dependencies, exclusions and actual
+review evidence. A new machine must explicitly obtain model weights under the
+documented authorization and licensing rules; they are not embedded in the ZIP.
+
+Git history identifies AI-assisted implementation honestly. It does not create
+commits under a member's identity to imply work they did not perform. The
+registered team is retained, but only the two specified reviewers' evidence is
+used. Supervisor approval of the original project was reported by the group;
+no email, signature or approval of an altered research claim is manufactured.
+
+\section{Conclusion}
+Anchor makes persistent instructions visible and separates language
+interpretation from deterministic temporal and action control. Its implementation
+supports inspectable multilingual rules, guarded drafts, reminders and tasks.
+The available component comparison can show where model interpretation and
+ledger context help or fail on accepted short requests. It cannot answer the
+original multilingual conversation-memory question. Publishing the limited
+observations, selection rules and missing evidence together makes that boundary
+reproducible and gives future work a concrete starting point without converting
+an incomplete study into an unsupported positive result.
+
+\section*{AI Assistance and Availability}
+OpenAI Codex assisted implementation, fictional draft data, debugging, analysis
+scripts and writing. Local Qwen and Alif were development candidates; Qwen is
+used in the available component run. Humans supplied the recorded review
+decisions. No human ratings, contribution percentages or signatures were
+generated by the AI. Source: \url{https://github.com/zae-em/GENAI_A3}. The included
+Git bundle and package manifest identify the exact local revision; publication
+of that revision and instructor access require separate verification.
+
+\begin{thebibliography}{00}
+\bibitem{lost} N. F. Liu et al., ``Lost in the Middle: How Language Models Use Long Contexts,'' \emph{Transactions of the Association for Computational Linguistics}, vol. 12, pp. 157--173, 2024, doi: 10.1162/tacl\_a\_00638.
+\bibitem{longmem} D. Wu, H. Wang, W. Yu, Y. Zhang, K.-W. Chang, and D. Yu, ``LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory,'' ICLR, 2025. \url{https://arxiv.org/abs/2410.10813}.
+\bibitem{multiif} Y. He et al., ``Multi-IF: Benchmarking LLMs on Multi-Turn and Multilingual Instructions Following,'' arXiv:2410.15553, 2024.
+\bibitem{alif} M. A. Shafique, K. Mehreen, M. Arham, M. Amjad, S. Butt, and H. Farooq, ``Alif: Advancing Urdu Large Language Models via Multilingual Synthetic Data Distillation,'' arXiv:2510.09051, 2025.
+\bibitem{qwen} Qwen, ``Qwen3-8B-GGUF,'' official model card. \url{https://huggingface.co/Qwen/Qwen3-8B-GGUF}.
+\bibitem{ollama} Ollama, ``Generate a chat message,'' API documentation. \url{https://docs.ollama.com/api/chat}.
+\end{thebibliography}
+\end{document}

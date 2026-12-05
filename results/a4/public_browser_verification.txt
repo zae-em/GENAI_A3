@@ -1,0 +1,20 @@
+Browser tab: 3, Title: "Anchor · Your instructions, remembered", URL: "https://louis-long-essential-position.trycloudflare.com/".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 6, 33, 41-45, 47-53
++			41 container
++				42 button (collapsed) Description: Expand sidebar, Secondary Actions: Expand
++				43 pop up button (collapsed) Description: Main menu, Secondary Actions: Expand
++					44 button Show/hide columns
++					45 button Download as CSV
+~					46 button Search
++					47 button Fullscreen
++					48 container
++						49 image
++							50 table
++								51 row text created_at
++									52 cell (selectable) text
++									53 cell (selectable) created_at
++								54 row (selectable) Inspect the fictional lantern sketch 2026-12-06T01:29:59.074872+05:00
++									55 cell (selectable) Value: Inspect the fictional lantern sketch, ID: glide-cell-0-0
++									56 cell (selectable) Value: 2026-12-06T01:29:59.074872+05:00, ID: glide-cell-1-0
+The focused UI element is 24 radio button (settable, integer) Description: Tasks, Value: 1

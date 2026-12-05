@@ -1,0 +1,79 @@
+{
+  "sources": [
+    {
+      "key": "lost",
+      "title": "Lost in the Middle: How Language Models Use Long Contexts",
+      "url": "https://aclanthology.org/2024.tacl-1.9/",
+      "resolved_url": "https://aclanthology.org/2024.tacl-1.9/",
+      "http_status": 200,
+      "title_present": true,
+      "source_sha256": "653173f1fb5b66995315ffc4fd408a4118a9af5fcf3840fcad346cc4913eac8b",
+      "supported_use": "Position of relevant information affects the studied long-context tasks; not an action-safety result",
+      "metadata_and_claims_opened_in_chat": true,
+      "checked_at": "2026-12-05T20:25:49.129774+00:00"
+    },
+    {
+      "key": "longmem",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "url": "https://arxiv.org/abs/2410.10813",
+      "resolved_url": "https://arxiv.org/abs/2410.10813",
+      "http_status": 200,
+      "title_present": true,
+      "source_sha256": "99daea50e12f2d4b626df58da79690c50a0893bbbe0b58fea0f00c98a1a22ddb",
+      "supported_use": "Separates extraction, temporal reasoning, updates, multi-session reasoning and abstention",
+      "metadata_and_claims_opened_in_chat": true,
+      "checked_at": "2026-12-05T20:25:50.129096+00:00"
+    },
+    {
+      "key": "multiif",
+      "title": "Multi-IF: Benchmarking LLMs on Multi-Turn and Multilingual Instructions Following",
+      "url": "https://arxiv.org/abs/2410.15553",
+      "resolved_url": "https://arxiv.org/abs/2410.15553",
+      "http_status": 200,
+      "title_present": true,
+      "source_sha256": "a66b7514bfb5cf760cb1bb96039c03d04d50db2144796c58ab74e69d48c3ed76",
+      "supported_use": "Multi-turn multilingual instruction following with human auditing; not an Urdu benchmark claim",
+      "metadata_and_claims_opened_in_chat": true,
+      "checked_at": "2026-12-05T20:25:50.418866+00:00"
+    },
+    {
+      "key": "alif",
+      "title": "Alif: Advancing Urdu Large Language Models via Multilingual Synthetic Data Distillation",
+      "url": "https://arxiv.org/abs/2510.09051",
+      "resolved_url": "https://arxiv.org/abs/2510.09051",
+      "http_status": 200,
+      "title_present": true,
+      "source_sha256": "ab3c508d8d1beeac0593fbcad85469953b3447f0add4eb86152614e6ad9d277d",
+      "supported_use": "Urdu-English model with synthetic instruction data; its benchmark performance is not transferred to Anchor",
+      "metadata_and_claims_opened_in_chat": true,
+      "checked_at": "2026-12-05T20:25:50.721940+00:00"
+    },
+    {
+      "key": "qwen",
+      "title": "Qwen3-8B-GGUF",
+      "url": "https://huggingface.co/Qwen/Qwen3-8B-GGUF",
+      "resolved_url": "https://huggingface.co/Qwen/Qwen3-8B-GGUF",
+      "http_status": 200,
+      "title_present": true,
+      "source_sha256": "b6a733ae0c8f7fe87ec6e8a625e552bb6ef9f281f6da2f9d2a3a6d16e1a20002",
+      "supported_use": "Official capability and interface description; no model-card accuracy used as Anchor accuracy",
+      "metadata_and_claims_opened_in_chat": true,
+      "checked_at": "2026-12-05T20:25:51.433613+00:00"
+    },
+    {
+      "key": "ollama",
+      "title": "Generate a chat message",
+      "url": "https://docs.ollama.com/api/chat",
+      "resolved_url": "https://docs.ollama.com/api/chat",
+      "http_status": 200,
+      "title_present": true,
+      "source_sha256": "bfb75e04e20328d6a717d33c1ec60e653cbeb6628ba409e0ec486a413db5eca2",
+      "supported_use": "Chat, schema, tool and timing/token response interface",
+      "metadata_and_claims_opened_in_chat": true,
+      "checked_at": "2026-12-05T20:25:52.310904+00:00"
+    }
+  ],
+  "source_count": 6,
+  "claim_scope": "Narrow descriptions read in the original papers/model and API pages; no borrowed numerical result is reported",
+  "not_evidence_of_human_student_review": true
+}

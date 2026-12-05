@@ -1,0 +1,78 @@
+# Reproduce the available Assignment 4 evidence
+
+The authoritative scope is `data/available_eval/config.json`. Only hash-matching
+accepted reviews by Zaeem and Musa are used. Abdullah's records remain historical
+and are excluded. Flagged and unreviewed items remain unresolved. No further
+review round is scheduled or required to reproduce this package.
+
+## Regenerate results without inference
+
+From the repository root, install the checked dependencies and run:
+
+```powershell
+python -m pip install -r requirements.lock
+python -m pip install --no-deps -e .
+python -m scripts.analyze_a4
+```
+
+This checks the expected observation keys and regenerates
+`results/a4/analysis.json`, `main_results.csv`, `errors.json` and the paper's
+generated tables. It refuses an incomplete comparison. `--allow-partial` is only
+for progress inspection and must never be represented as final results.
+
+The included `results/a4/reviewed_rows.jsonl` is the immutable inference record.
+The analysis explicitly recomputes reminder timestamps in code. Its normalized
+date scoring corrects the capture runner's omitted derived timestamp; the
+captured cached success flags are not the authoritative final metrics. No
+reference key or model response is changed by this correction.
+
+Model-call JSON is exported from the dedicated evaluation database on the
+original laptop. That JSON is included for timings/tokens/errors; the private
+database itself is not distributed. Rescoring on another machine preserves the
+included call log instead of inventing a replacement measurement.
+
+## Repeat inference
+
+Local model/tokenizer downloads require permission. Follow the existing model
+setup instructions only after obtaining it. Approved asset revisions and hashes
+are in `results/model_downloads.json`; never substitute a different model and
+reuse the old output path.
+
+```powershell
+python -c "from eval.run_reviewed import verify_freeze; verify_freeze()"
+python -m eval.run_reviewed --out results/a4/reproduction_rows.jsonl
+```
+
+Use a fresh output for a new measurement. The default runner resumes its saved
+condition/item pairs and does not overwrite a completed result. Same prompts,
+tokenizer, model weights, quantization, seed, decoding, context and output limits
+are required for comparable results. Runtime versions and CPU load can affect
+outputs and timing even with the same seed. No evaluation action is executed.
+
+## Interpretation
+
+The case splits group translations by logical scenario. Reported split SD is
+variation across different cases, not model generation-seed variability.
+Clustered bootstrap and sign randomization average translations within a
+scenario before resampling. Every failed/invalid model request stays in the
+task denominator. Cost reports distinguish the local metered API fee from
+unmeasured equipment/electricity/internet cost.
+
+The original full-study gate remains in `scripts/freeze_data.py`. The limited
+study does not approve `data/protocol.json` or fabricate the missing held-out
+memory conversations. The forms collected reference checks on disjoint items;
+they do not meet the separate two-person generated-output rating requirement.
+There is no human agreement estimate or calibrated LLM judge for those outputs.
+
+## Other reproducible checks
+
+```powershell
+python -m scripts.verify
+docker compose config --quiet
+docker compose up --build -d
+```
+
+The first command uses controlled software fixtures, not real-model benchmarks.
+The latter command needs Docker Engine, the local `.env`, and an already running
+Ollama service with approved assets. It does not pull a new model. See the
+deployment runbook for the inference prerequisite and public availability gap.
