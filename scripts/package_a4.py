@@ -1,0 +1,120 @@
+"""Package committed A4 deliverables, complete source and genuine Git history."""
+import hashlib
+import io
+import json
+import subprocess
+import zipfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+from app.core.config import ROOT
+from scripts.scan_shared_source import check, local_secrets
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args], cwd=ROOT)
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def main():
+    if git("status", "--porcelain").strip():
+        raise SystemExit("Commit the final source and evidence before creating the archive")
+    analysis = json.loads((ROOT / "results/a4/analysis.json").read_text(encoding="utf-8"))
+    paper = json.loads((ROOT / "results/a4/paper_build.json").read_text(encoding="utf-8"))
+    pitch = json.loads((ROOT / "results/a4/pitch_build.json").read_text(encoding="utf-8"))
+    if analysis["status"] != "complete_limited_comparison" or paper["preview"] or not pitch["final"]:
+        raise SystemExit("Final packaging refused: comparison/paper/pitch is not final")
+    if not paper["within_official_page_range"]:
+        raise SystemExit("Paper page range is not met")
+    security = check(history=True)
+    if not security["passed"]:
+        raise SystemExit("Known project secret detected; no release archive created")
+    secrets = local_secrets()
+    head = git("rev-parse", "HEAD").decode().strip()
+    branch = git("branch", "--show-current").decode().strip()
+    remote = git("ls-remote", "--heads", "origin", branch).decode().split()
+    remote_head = remote[0] if remote else None
+    previous = ROOT / "dist/Anchor_Assignment3_Submission.zip"
+    old_digest = digest(previous.read_bytes()) if previous.exists() else None
+    expected_old = "68c6d334c9c190e41b41ab31a07feaa8d44868f64acd171f8efb5ed73d5eda45"
+    if old_digest is not None and old_digest != expected_old:
+        raise SystemExit("Original Assignment 3 ZIP differs from the preserved baseline; inspect it before packaging")
+    source_archive = zipfile.ZipFile(io.BytesIO(git("archive", "--format=zip", "HEAD")))
+    source = {name: source_archive.read(name) for name in source_archive.namelist() if not name.endswith("/")}
+    prohibited = {".env", ".git", "private", "runtime", "models", ".venv", "node_modules", "cloud-review", "tmp", "dist", "output"}
+    for name, data in source.items():
+        path = Path(name)
+        if path.parts[0] in prohibited or path.suffix in {".gguf", ".db", ".log"}:
+            raise SystemExit(f"Prohibited release path: {name}")
+        if any(secret in data for secret in secrets):
+            raise SystemExit(f"Actual local secret in release file: {name}")
+    required = ["Anchor_Research_Paper.pdf", "Anchor_Investor_Pitch.pptx", "Anchor_Investor_Pitch.pdf",
+                "AI_CARD.md", "AI_TOOLS_DECLARATION.md", "EVIDENCE_CHECKLIST.md", "OpenAPI.json", "START_HERE.html"]
+    for name in required:
+        if "submission/a4/"+name not in source:
+            raise SystemExit("Missing A4 deliverable: "+name)
+    files = {"source/"+name: data for name, data in source.items()}
+    for name in required:
+        data = source["submission/a4/"+name]
+        if name == "START_HERE.html":
+            data = data.decode().replace("../../docs/", "source/docs/").replace("../../knowledge/", "source/knowledge/")
+            data = data.replace("../../data/", "source/data/").replace("../../results/", "source/results/").encode()
+        files[name] = data
+    for name, data in source.items():
+        if name.startswith("submission/a4/paper/"):
+            files["paper/"+name.removeprefix("submission/a4/paper/")] = data
+    files["README.txt"] = ("Anchor / AI-4009 Assignment 4 / R&D Product\n\n"
+        "Open START_HERE.html. The root contains the paper, editable pitch, AI card and evidence checklist.\n"
+        "Complete committed source and the teammate/agent knowledge base are under source/.\n"
+        "For model-free rescoring: cd source, install requirements.lock, then python -m scripts.analyze_a4.\n"
+        "For Git-backed reproduction: git clone repository.bundle restored-repository\n"
+        "Use the documented branch and asset permissions; no weights, private codes, API keys or local databases are included.\n\n"
+        "The limited component comparison is complete. The original held-out long-memory study and separate\n"
+        "two-person generated-output ratings are missing. Genuine contribution/live-evaluation requirements\n"
+        "remain human matters; the checklist does not invent their completion.\n\n"
+        "The protected public demo link requires the host laptop and connector to stay on. Ask Zaeem\n"
+        "privately for its access code; it is not in this archive or GitHub. The review forms are a separate service.\n").encode()
+    dist = ROOT / "dist"
+    dist.mkdir(exist_ok=True)
+    bundle = dist / "Anchor_Assignment4_Repository.bundle"
+    subprocess.run(["git", "bundle", "create", str(bundle), "--all"], cwd=ROOT, check=True, capture_output=True)
+    subprocess.run(["git", "bundle", "verify", str(bundle)], cwd=ROOT, check=True, capture_output=True)
+    files["repository.bundle"] = bundle.read_bytes()
+    manifest = {"created_at": datetime.now(timezone.utc).isoformat(), "git_head": head, "branch": branch,
+                "repository": "https://github.com/zae-em/GENAI_A3", "remote_head": remote_head,
+                "packaged_commit_published": remote_head == head, "experiment_status": analysis["status"],
+                "observations": analysis["observations"], "expected_observations": analysis["expected_observations"],
+                "fully_submission_ready": False, "evidence_checklist": "EVIDENCE_CHECKLIST.md",
+                "secret_audit": security, "old_assignment3_zip_sha256": old_digest,
+                "old_assignment3_unchanged": old_digest == expected_old if old_digest else None,
+                "course_portal_submission_performed": False,
+                "files": [{"path": name, "bytes": len(data), "sha256": digest(data)} for name, data in sorted(files.items())]}
+    files["PACKAGE_MANIFEST.json"] = (json.dumps(manifest, indent=2)+"\n").encode()
+    archive = dist / "Anchor_Assignment4_Package.zip"
+    prefix = "Anchor_Assignment4/"
+    with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as target:
+        for name, data in sorted(files.items()):
+            target.writestr(prefix+name, data)
+    with zipfile.ZipFile(archive) as release:
+        if release.testzip() is not None:
+            raise ValueError("ZIP integrity failed")
+        for name, data in files.items():
+            if digest(release.read(prefix+name)) != digest(data):
+                raise ValueError("ZIP entry hash mismatch: "+name)
+    if previous.exists() and digest(previous.read_bytes()) != old_digest:
+        raise ValueError("Old Assignment 3 ZIP changed unexpectedly")
+    verification = {"archive": str(archive), "bytes": archive.stat().st_size, "sha256": digest(archive.read_bytes()),
+                    "files": len(files), "git_head": head, "packaged_commit_published": remote_head == head,
+                    "zip_crc_and_all_entry_hashes_verified": True, "git_bundle_verified": True,
+                    "known_secret_history_scan_passed": security["passed"], "fully_submission_ready": False,
+                    "reason": "See the explicit missing-evidence checklist; no approvals or ratings are fabricated"}
+    (dist / "Anchor_Assignment4_Package.sha256").write_text(verification["sha256"]+"  "+archive.name+"\n", encoding="ascii")
+    (dist / "assignment4_package_verification.json").write_text(json.dumps(verification, indent=2)+"\n", encoding="utf-8")
+    print(json.dumps(verification, indent=2))
+
+
+if __name__ == "__main__":
+    main()

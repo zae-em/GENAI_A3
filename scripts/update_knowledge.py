@@ -27,7 +27,7 @@ def main():
              "actual_reviewers_used": freeze["config"]["reviewers"], "excluded_reviewer_ids": freeze["config"]["excluded_reviewer_ids"],
              "review_collection_closed": True, "accepted_item_counts": freeze["counts"],
              "checkpoint_observations": len(rows), "expected_observations": expected,
-             "inference_complete": len(rows) == expected, "analysis_status": analysis.get("status", "not_generated"),
+             "inference_complete": analysis.get("status") == "complete_limited_comparison", "analysis_status": analysis.get("status", "not_generated"),
              "analysis_observations": analysis.get("observations"), "local_product_url": "http://127.0.0.1:8502",
              "public_product_url": public.get("url"), "public_link_is_temporary": True,
              "public_access_code_in_repository": False, "public_access_instruction": "Ask Zaeem privately for the demo access code",

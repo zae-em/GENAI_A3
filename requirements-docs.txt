@@ -1,0 +1,3 @@
+# Optional document builders; not needed for the product, unit tests or rescoring.
+pypdf==6.21.4
+reportlab==4.4.9

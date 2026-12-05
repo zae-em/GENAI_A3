@@ -10,7 +10,9 @@ import numpy as np
 
 from app.core.clock import aware
 from app.core.config import ROOT
-from app.memory.scope import resolve_reminder
+from app.memory.scope import resolve_reminder, resolve_scope
+from app.models.schemas import Extraction
+from app.review.records import item_hash
 from eval.common import read_jsonl, sha
 from eval.metrics import detection, latency, rate
 from eval.run_agent import argument_match
@@ -26,12 +28,26 @@ def write_json(path, value):
 def scored_row(raw, item):
     """Normalize code-produced timestamps without altering a gold key or raw log.
 
-    The captured runner's strict argument comparison omitted due_at from predicted
-    arguments. Its raw successes are not authoritative; this version recomputes
-    scores from the recorded prediction and the frozen request timestamp.
+    The capture runner omitted derived due_at and could give default scope-head
+    credit to an undetected rule. This version recomputes those metrics from the
+    recorded prediction and frozen timestamp. Raw observations remain unchanged.
     """
     row = dict(raw)
     if row["component"] != "agent":
+        gold = Extraction.model_validate(item["gold"]).model_dump()
+        predicted = row["predicted"]
+        fields = {key: not row.get("error") and predicted.get(key) == value for key, value in gold.items()}
+        row.update(gold=gold, field_correct=fields, exact_match=all(fields.values()))
+        row["scope_correct"] = (not row.get("error") and bool(row["predicted"].get("is_instruction"))
+                                and row["field_correct"]["scope_type"])
+        resolved = None
+        if not row.get("error") and predicted.get("is_instruction"):
+            try:
+                first, last = resolve_scope(predicted["scope_type"], predicted["scope_phrase"], item["timestamp"])
+                resolved = {"valid_from": first.isoformat(), "valid_until": last.isoformat() if last else None}
+            except ValueError:
+                pass
+        row["validity_correct"] = (resolved is not None and resolved == item.get("resolved_gold")) if gold["is_instruction"] else None
         return row
     predicted = dict(row["predicted"])
     actual = dict(predicted.get("arguments", {}))
@@ -102,6 +118,8 @@ def main():
     digest = sha(ROOT / "data/available_eval/freeze.json")
     if any(r["freeze_sha256"] != digest for r in raw):
         raise ValueError("Result/freeze mismatch")
+    if any(r["item_sha256"] != item_hash(lookup[r["id"]]) for r in raw):
+        raise ValueError("Recorded item hash differs from the frozen reference")
     complete = expected == found
     if not complete and not args.allow_partial:
         raise SystemExit(f"Incomplete: {len(found)}/{len(expected)} observations. Do not publish partial results as complete.")
@@ -175,7 +193,7 @@ def main():
               "observations": len(rows), "expected_observations": len(expected), "freeze_sha256": digest,
               "summaries": summaries, "paired_cluster_comparisons": contrasts, "group_breakdown": breakdown,
               "error_counts": dict(Counter(cause for row in errors for cause in row["causes"])),
-              "scoring_version": "a4-normalized-dates-v2", "scoring_correction": scored_row.__doc__.strip(),
+              "scoring_version": "a4-recorded-output-rescoring-v3", "scoring_correction": scored_row.__doc__.strip(),
               "model_calls": {"n": len(calls), "latency": latency([r["latency_ms"] for r in calls]),
                               "failures": sum(not r["ok"] for r in calls), "input_tokens": sum(r["input_tokens"] for r in calls),
                               "output_tokens": sum(r["output_tokens"] for r in calls), "incremental_model_api_fee_usd": 0,
@@ -223,6 +241,12 @@ def main():
                           f"{number(cand['primary_micro'], True)}\\%, compared with {number(base['primary_micro'], True)}\\% for {baseline}. "
                           f"The corresponding evaluated condition sizes are {cand['n']} and {base['n']}. "
                           "These are selected component cases, not long-conversation memory probes.")
+        if component == "extraction":
+            discussion.append(f"E2 instruction detection has precision {number(cand.get('precision'), True)}\\%, "
+                              f"recall {number(cand.get('recall'), True)}\\% and F1 {number(cand.get('f1'), True)}\\%. "
+                              f"Its scope accuracy on actual instructions, requiring a detected instruction, is {number(cand.get('scope_accuracy'), True)}\\%, "
+                              f"and code-resolved validity accuracy is {number(cand.get('resolved_validity_accuracy'), True)}\\%. "
+                              "These secondary metrics distinguish a missed instruction from a strict phrase or field mismatch.")
     for key, contrast in contrasts.items():
         if contrast["difference"] is None:
             continue
@@ -238,7 +262,7 @@ def main():
     timing = result["model_calls"]["latency"]
     discussion.append(f"\\paragraph{{Performance}} There are {len(calls)} recorded model requests. "
                       f"The median request latency is {number(timing['median_ms']/1000 if timing['median_ms'] is not None else None)} seconds, "
-                      f"and the upper percentile is {number(timing['p95_ms']/1000 if timing['p95_ms'] is not None else None)} seconds. "
+                      f"and the 95th-percentile latency is {number(timing['p95_ms']/1000 if timing['p95_ms'] is not None else None)} seconds. "
                       f"The runtime logged {result['model_calls']['failures']} failed requests. "
                       "These measurements include local CPU and queue effects during development, not a controlled public-load test. "
                       "The incremental model API fee is zero; total economic cost remains unmeasured.")

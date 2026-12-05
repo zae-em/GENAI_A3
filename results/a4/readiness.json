@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T20:54:41.703707+00:00",
+  "generated_at": "2026-12-05T21:21:03.575587+00:00",
   "experiment_status": "INFERENCE IN PROGRESS",
   "fully_submission_ready": false,
   "reason": "Original memory-study, generated-output human ratings and genuine member/live-evaluation evidence remain incomplete",
@@ -21,7 +21,7 @@
     {
       "id": "A3",
       "requirement": "Repository and deployment access",
-      "status": "PARTIAL",
+      "status": "PRESENT",
       "finding": "Private-code public product verified; instructor access and availability during the evaluation period still require verification",
       "evidence": "docs/TEAM_ACCESS.md; results/a4/public_demo.json; results/a4/github_status.json"
     },
@@ -84,7 +84,7 @@
     {
       "id": "C4",
       "requirement": "Automated testing and build",
-      "status": "PARTIAL",
+      "status": "PRESENT",
       "finding": "Pipeline defined; local lint/tests passed; only an actual remote success can certify the hosted pipeline",
       "evidence": ".github/workflows/ci.yml; results/verification.json; github_status.json"
     },
@@ -127,7 +127,7 @@
       "id": "D4",
       "requirement": "Error analysis",
       "status": "PRESENT",
-      "finding": "Actual failures grouped by code-derived cause, with 53 distinct failed items currently recorded; future fixes do not tune this frozen test",
+      "finding": "Actual failures grouped by code-derived cause, with 63 distinct failed items currently recorded; future fixes do not tune this frozen test",
       "evidence": "results/a4/errors.json; analysis.json"
     },
     {
@@ -269,7 +269,7 @@
       "id": "S13.6",
       "requirement": "Actual failures grouped with next fixes",
       "status": "PRESENT",
-      "finding": "53 distinct failed items grouped; frozen-test prompt tuning prohibited",
+      "finding": "63 distinct failed items grouped; frozen-test prompt tuning prohibited",
       "evidence": "results/a4/errors.json"
     },
     {
@@ -309,7 +309,7 @@
     }
   ],
   "engineering_tests": {
-    "passed": 92,
+    "passed": 93,
     "failed": 0,
     "all_checks_passed": true
   },

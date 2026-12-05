@@ -21,3 +21,11 @@ def test_paired_clusters_do_not_count_translations_as_independent_scenarios():
     result = grouped_difference(rows, "agent", "A0", "A1", "success", resamples=100, seed=1)
     assert result["logical_scenarios"] == 1 and result["difference"] == 1
     assert result["ci95"] == [1, 1]
+
+
+def test_missed_instruction_cannot_receive_default_scope_credit():
+    raw = {"component": "extraction", "predicted": {"is_instruction": False, "scope_type": "until_revoked"},
+           "field_correct": {"scope_type": True}, "scope_correct": True, "error": None}
+    item = {"gold": {"is_instruction": True, "kind": "prohibition", "action": "cc", "target": "fixture"},
+            "timestamp": "2026-12-01T08:00:00+05:00"}
+    assert scored_row(raw, item)["scope_correct"] is False

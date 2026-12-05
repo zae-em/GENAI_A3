@@ -44,10 +44,7 @@ def local_secrets():
     return [value.encode() for value in values]
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--history", action="store_true")
-    args = parser.parse_args()
+def check(history=False):
     secrets = local_secrets()
     failures = []
     names = [s.decode() for s in git("diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z").split(b"\0") if s]
@@ -58,7 +55,7 @@ def main():
         if any(value in staged_bytes for value in secrets):
             failures.append({"path": name, "reason": "actual local secret detected"})
     blob_count = 0
-    if args.history:
+    if history:
         objects = list(dict.fromkeys(line.split(b" ", 1)[0] for line in git("rev-list", "--objects", "--all").splitlines()))
         checked = git("cat-file", "--batch-check=%(objectname) %(objecttype)", input=b"\n".join(objects)+b"\n")
         blobs = [line.split()[0] for line in checked.splitlines() if line.endswith(b" blob")]
@@ -79,9 +76,17 @@ def main():
               "history_blobs": blob_count, "known_local_secrets_checked": len(secrets),
               "passed": not failures, "failures": failures,
               "scope": "Known project environment and private review/demo credentials; no claim of detecting every possible unknown secret"}
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--history", action="store_true")
+    args = parser.parse_args()
+    result = check(history=args.history)
     (ROOT / "results/a4/secret_scan.json").write_text(json.dumps(result, indent=2)+"\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
-    if failures:
+    if not result["passed"]:
         raise SystemExit(1)
 
 

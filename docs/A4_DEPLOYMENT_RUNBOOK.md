@@ -72,13 +72,21 @@ enabled in the local configuration. Restore real time after a controlled demo.
 
 ## Public evaluation availability
 
-The existing cloud URL hosts review collection, not the AI product. A real public
-product deployment still needs an authenticated web gateway and continuously
-available inference during evaluation. The laptop must remain on if it supplies
-that inference. Do not claim a local URL or a review form meets public deployment.
+The cloud review URL hosts review collection and is separate from the AI product.
+The owner-approved product URL is in `docs/TEAM_ACCESS.md`: a temporary Cloudflare
+gateway to the isolated app on port 8502. A private access code is required and
+admin controls are hidden. The laptop and connector must stay on for inference
+and public access. The hostname can change on restart and has no uptime guarantee.
 
-Cloud product publishing, new access tokens/accounts, paid hosting or a new
-remote repository push require explicit owner approval. The code, container and
-runbook can be reviewed before that final action. No paid resource is enabled by
-this package. Instructor repository access and a live remote pipeline must also
-be verified; local tests do not establish either.
+For this prepared local setup, `scripts/restart_a4_demo.ps1 -PublicProfile` starts
+the protected isolated profile using the already approved private access file.
+`python -m scripts.publish_a4_demo` opens its temporary connector. Do not start
+duplicate connector processes. The private code is never printed by these
+commands or copied into GitHub; share it privately with the authorized team.
+
+The owner authorized this private-code temporary publication and ongoing shared
+project pushes. New account/token types, paid hosting, external messages and
+portal submissions still need the required approval. The actual hosted pipeline
+result is in `results/a4/github_status.json`; local checks alone do not establish
+remote success. Instructor access to the private demo and future evaluation
+availability must still be verified.

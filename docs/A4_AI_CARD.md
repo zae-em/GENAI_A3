@@ -22,10 +22,10 @@ Explicit Action request bypasses standing-rule classification, while keeping sch
 
 | Component | Alternative | Evaluated cases | Pooled exact (%) | Split mean (%) | Split SD (pp) | Failure rate (%) |
 |---|---|---:|---:|---:|---:|---:|
-| extraction | E0 | 30 | 20.00 | 17.37 | 15.25 | 0.00 |
-| extraction | E2 | 32 | 3.12 | 6.67 | 11.55 | 0.00 |
-| agent | A0 | 25 | 76.00 | 75.19 | 11.98 | 12.00 |
-| agent | A1 | 21 | 76.19 | 76.40 | 4.45 | 4.76 |
+| extraction | E0 | 43 | 27.91 | 24.93 | 21.74 | 0.00 |
+| extraction | E2 | 50 | 2.00 | 3.33 | 5.77 | 0.00 |
+| agent | A0 | 36 | 80.56 | 80.44 | 9.95 | 8.33 |
+| agent | A1 | 34 | 79.41 | 78.89 | 7.70 | 5.88 |
 
 The split SD describes different case composition, not repeated generation-seed variation. Translations stay in one scenario group; paired intervals resample groups. Invalid outputs and failures remain in denominators. The authoritative scorer corrects an omitted derived reminder timestamp from recorded predictions without changing keys or raw observations.
 

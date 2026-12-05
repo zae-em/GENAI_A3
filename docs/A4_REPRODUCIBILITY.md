@@ -25,6 +25,8 @@ The analysis explicitly recomputes reminder timestamps in code. Its normalized
 date scoring corrects the capture runner's omitted derived timestamp; the
 captured cached success flags are not the authoritative final metrics. No
 reference key or model response is changed by this correction.
+Scope accuracy also requires the rule to have been detected; an undetected rule
+cannot receive credit merely because a default scope field matches the key.
 
 Model-call JSON is exported from the dedicated evaluation database on the
 original laptop. That JSON is included for timings/tokens/errors; the private

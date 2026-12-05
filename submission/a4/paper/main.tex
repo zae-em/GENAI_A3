@@ -320,6 +320,8 @@ this derived timestamp during analysis: the captured runner had omitted
 \texttt{due\_at} from the predicted argument object. The original observations
 are unchanged, and the versioned analysis regenerates scores from predictions
 rather than using that runner's cached success flag.
+Scope accuracy additionally requires the instruction to be detected, preventing
+a missed rule from receiving accidental credit from a default scope value.
 
 For logical scenario $g$, let $L_g$ be the accepted language versions available
 in both compared conditions. The paired contrast is
@@ -393,12 +395,21 @@ independently rated by two people: the two students reviewed different reference
 items, which cannot be used to compute that agreement. A missing agreement is
 reported as missing, not converted into agreement with an AI-authored key.
 
-The deployed review collection interface is distinct from the local AI product.
-A reachable review form does not demonstrate public inference availability.
-The package includes container configuration, automated checks and a deployment
-runbook; a public product URL and a verified live CI run must be established
-before claiming those deployment requirements are met. No publishing, billing
-or repository access success is inferred from a configuration file alone.
+The review collection interface remains distinct from the AI product. The
+product is now reachable through an owner-approved temporary Cloudflare gateway
+to an isolated local workspace. A private access-code screen precedes chat;
+administrative controls are hidden. Browser checks verified authentication and
+the real-model saved task on desktop and phone-sized views. The local inference
+endpoint itself remains private. The public hostname changes on restart and
+requires the host laptop and connector to remain awake; it is not a durable
+production deployment or an uptime guarantee.
+
+The repository includes container configuration and hosted automated checks.
+An actual GitHub Actions run passed the software tests and application image
+build; the exact run and commit are recorded in the evidence. This does not
+invent an instructor's receipt of the private code or availability throughout
+the future evaluation period. No billing account was created or paid resource
+enabled.
 
 The ntfy integration is accountless and uses an unreserved topic address. Anyone
 who knows that address may read or post to it. The interface requires consent,

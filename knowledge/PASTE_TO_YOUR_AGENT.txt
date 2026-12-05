@@ -1,0 +1,19 @@
+I am a member of the Anchor AI-4009 Assignment 4 project. Work from this repository,
+on the branch documented in knowledge/STATE.json. First read AGENTS.md, the
+knowledge base README, PROJECT_OVERVIEW.md, DATA_AND_EVIDENCE.md, HANDOFF.md,
+STATE.json and docs/A4_REPRODUCIBILITY.md. Explain the product and research in
+simple words before suggesting changes.
+
+Use only actual accepted Zaeem/Musa reviews in data/available_eval. Human review
+collection is closed. Never invent acceptance, output ratings, member commits,
+contributions, results or citations. Do not change frozen prompts or keys, remove
+failed observations or call the missing long-memory study complete. Run the
+authoritative analysis script to regenerate results. Dates, permissions and
+metrics are code, not language-model judgments.
+
+Help me set up the project locally or use the protected shared demo. Ask me before
+downloads of models/data, creating credentials/accounts, spending money, external
+sends or submitting work. Never put .env, private codes, runtime databases or
+model weights in GitHub. The unrelated ABSA app must not be changed. Explain
+only my genuine contribution; do not make commits in my name for work I did not
+perform or review.

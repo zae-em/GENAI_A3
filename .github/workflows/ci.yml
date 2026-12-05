@@ -6,6 +6,16 @@ on:
 permissions:
   contents: read
 jobs:
+  review-service:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Review service and navigation with isolated fixtures
+        working-directory: review_cloud
+        run: node --experimental-strip-types --test tests/review-service.test.ts tests/review-ui-state.test.ts
   tests:
     runs-on: ubuntu-latest
     steps:

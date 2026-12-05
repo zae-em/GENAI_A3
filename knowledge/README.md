@@ -16,3 +16,11 @@ its limits, not a claim that every rubric checkpoint has been met.
 real local files; an agent should check current files and Git status rather than
 assume an old chat or status snapshot is still current. No private access code
 or account credential belongs in this knowledge base.
+
+The ancillary phone-review application's source is mirrored in `review_cloud/`.
+It excludes provider credentials and private state. Read its notice before using
+framework helpers; the live review service and collected records are unchanged.
+
+To start a new chat on a teammate's laptop, copy
+[`PASTE_TO_YOUR_AGENT.txt`](PASTE_TO_YOUR_AGENT.txt). It directs the agent to the
+actual project files without requiring this conversation's history.

@@ -21,6 +21,8 @@ The scorer resolves reminder times from recorded phrases and the frozen clock.
 This corrects an omitted derived timestamp in the capture runner's cached
 success field; it never changes a gold answer or model proposal. Keep that
 correction disclosed when explaining the scores.
+The final scope metric also requires an instruction to have been detected,
+preventing a missed rule from receiving accidental default-scope credit.
 
 Translation versions of a scenario stay in the same evaluation split. The split
 SD measures case composition, not different training or generation runs.
