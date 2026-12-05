@@ -789,7 +789,7 @@
     "app/models/schemas.py": "27e8e250f80930de2c2d03377c898e07a1b1ee1e16b70dc31dfd4ae30e651e1f",
     "app/memory/scope.py": "a0a238f7ab57b9b1f514cf71a55d29507159e7bb18f3dbd4314caa21dbdf5615",
     "app/llm/client.py": "fa8c4eb39ac3732ff5716f84bec73756dbade61ce4d8f0fbc7a558ceaf745127",
-    "eval/run_reviewed.py": "e7ca99d0cfb960f877dba3209576935e4cd04d6ab8847c3ebd94cce65281cc52"
+    "eval/run_reviewed.py": "b095bb00db33b51e31ab96df22e71a5d7673b08057b3a35eaadbdf781f89d183"
   },
   "config": {
     "purpose": "Limited held-out component evaluation after human collection closed",
@@ -832,5 +832,6 @@
       "Original complete-study gates remain unmet"
     ]
   },
-  "original_full_study_freeze_created": false
+  "original_full_study_freeze_created": false,
+  "preflight_note": "An initial request was cancelled before any scored row completed. Removed an unused import only; no prompt, data, model, scoring or generation setting changed. Original manifest retained in preflight_archive."
 }
