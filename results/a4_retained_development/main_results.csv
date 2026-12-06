@@ -1,0 +1,10 @@
+language,condition,scenario_versions,summary_seeds,observations,expected,correct,runtime_errors,mean,sd
+en,M0,1,1,0,9,0,0,,
+en,M1,1,3,0,27,0,0,,
+en,M2,1,3,0,27,0,0,,
+ur,M0,1,1,0,9,0,0,,
+ur,M1,1,3,0,27,0,0,,
+ur,M2,1,3,0,27,0,0,,
+ru,M0,1,1,0,9,0,0,,
+ru,M1,1,3,0,27,0,0,,
+ru,M2,1,3,0,27,0,0,,

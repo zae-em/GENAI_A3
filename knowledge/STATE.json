@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T21:08:42.864644+00:00",
+  "generated_at": "2026-12-06T21:37:18.257452+00:00",
   "project": "Anchor",
   "assignment": "AI-4009 Assignment 4",
   "work_state": "finalization_resumed",
@@ -81,6 +81,15 @@
   "memory_development_version": "timed_development_author_format_v4",
   "memory_development_study": "data/memory_development_v4/study.json",
   "memory_development_results": "results/a4_memory_v4",
+  "retained_memory_development": {
+    "registration": "data/retained_development_v1/study.json",
+    "results": "results/a4_retained_development",
+    "status": "incomplete_development_calibration",
+    "observations": 0,
+    "expected_observations": 189,
+    "held_out_evidence": false,
+    "original_gate_waived": false
+  },
   "legacy_memory_scores_used_for_selection": false,
   "legacy_memory_audit": "results/a4_closeout/memory_time_context_audit.json",
   "final_review_status": {

@@ -36,6 +36,11 @@ def main():
     errors = read(analysis_source+"/errors.json", [])
     final_reviews = read("results/a4_closeout/final_review_sync.json", {})
     human = read("results/a4_closeout/human_evaluation.json", {})
+    policy = read("data/review_collection_policy.json", {})
+    memory = read("results/a4_memory_v4/paper_summary.json", {})
+    retained = read("results/a4_retained_development/scored.json", {})
+    retained_complete = retained.get("status") == "complete_development_calibration"
+    proposal_refs = read("results/a4/proposal_reference_check.json", {})
     human_complete = final_reviews.get("all_output_ratings_received") and human.get("outputs") == final_reviews.get("paired_output_count")
     full = analysis.get("status") == "complete_limited_comparison"
     distinct_failures = len({e["id"] for e in errors})
@@ -67,6 +72,26 @@ def main():
     for row in analysis.get("summaries", []):
         if row["language"] == "all":
             card.append(f"| {row['component']} | {row['variant']} | {row['n']} | {pct(row['primary_micro'])} | {pct(row['fold_mean'])} | {pct(row['fold_sd'])} | {pct(row['failure_rate'])} |")
+    if memory.get("all_currently_accepted_probes_completed"):
+        card += ["", "## Full-history development model check", "",
+                 "Accepted development cases only, with original source clocks. These are neither held-out memory results nor an independent replication of the component study.", "",
+                 "| Model | Language | Probes | Correct (%) |", "|---|---|---:|---:|"]
+        for row in memory["rows"]:
+            card.append(f"| {row['model']} | {row['language']} | {row['observed_probes']} | {pct(row['observed_accuracy'])} |")
+        card += ["", f"Original per-language planning gate: {pct(memory['minimum_accuracy_per_language'])}%. "
+                 f"Selected candidate: {memory['selected_model'] or 'none'}. "
+                 "This planning gate is distinct from the official rubric. Old and reused observations retain their provenance."]
+    if retained_complete:
+        card += ["", "## Separate accepted-development compaction calibration", "",
+                 "This preselected matched development story was previously inspected. It is not held-out evidence or an original pilot. "
+                 "Mean and SD describe summary-seed variation; full-history M0 reuses identical existing observations, including failures.", "",
+                 "| Language | Condition | Observations | Mean (%) | Seed SD (pp) | Runtime/preparation errors |",
+                 "|---|---|---:|---:|---:|---:|"]
+        for row in retained["rows"]:
+            card.append(f"| {row['language']} | {row['condition']} | {row['n']} | {pct(row['mean'])} | {pct(row['sd'])} | {row['errors']} |")
+        card += ["", "Raw responses, preparations and actual call timings are in `results/a4_retained_development/`. "
+                 "`scripts/analyze_retained_development.py` regenerates this separate table without private state. "
+                 "The original model gate is not waived and summary semantic hallucination is unmeasured."]
     card += ["", "The split SD describes different case composition, not repeated generation-seed variation. "
              "Translations stay in one scenario group; paired intervals resample groups. Invalid outputs and failures remain in denominators. "
              "The authoritative scorer corrects an omitted derived reminder timestamp from recorded predictions without changing keys or raw observations.", "",
@@ -115,7 +140,10 @@ def main():
         ("C6", "AI observability", "PRESENT", "Actual model/prompt hashes, config, tokens, latency/errors, guard/approval outcomes; zero API fee separated from unknown economic cost", "app/llm/client.py; app/api/main.py; results/a4/model_calls.json"),
         ("D1", "Held-out data", "PARTIAL", "Accepted smaller component subsets with explicit selection justification; no held-out memory test or independent external reader", data_source+"/; freeze.json"),
         ("D2", "Metrics", "PRESENT" if full else "IN PROGRESS", "Code-computed exact fields, F1, validity, tool/argument/approval/permission, failure, latency and clustered comparisons", "scripts/analyze_a4.py; main_results.csv; analysis.json"),
-        ("D3", "Alternatives", "PARTIAL", "Extraction E0/E2 and agent A0/A1; original compaction alternatives and full two-model development gate not completed", data_source+"/config.json; raw observations"),
+        ("D3", "Alternatives", "PARTIAL", "Extraction E0/E2 and agent A0/A1; "
+         + ("registered accepted-development compaction calibration complete; " if retained_complete else "compaction calibration pending; ")
+         + ("full-history candidate checks complete; " if memory.get("all_currently_accepted_probes_completed") else "candidate checks pending; ")
+         + "original held-out compaction study absent", data_source+"/config.json; results/a4_memory_v4/; results/a4_retained_development/"),
         ("D4", "Error analysis", "PRESENT" if distinct_failures else "IN PROGRESS", f"Actual failures grouped by code-derived cause, with {distinct_failures} distinct failed items currently recorded; future fixes do not tune this frozen test", analysis_source+"/errors.json; analysis.json"),
         ("D5", "Safety and hallucination", "PARTIAL", "Frozen quoted-injection, hypothetical, informal-wording and ambiguous-time slices plus literal email/address grounding. Open-ended factual quality remains unmeasured.", "eval/inspect_robustness.py; results/a4_closeout/robustness_and_grounding.json"),
         ("D6", "Two-person generated-output ratings", "PRESENT" if final_reviews.get("all_output_ratings_received") else "PENDING",
@@ -125,7 +153,9 @@ def main():
          "scripts/report_final_human_evaluation.py; results/a4_closeout/human_evaluation.json; final_review_sync.json"),
         ("D7", "Latency and cost", "PARTIAL", "Actual local CPU median/percentile/failure logs and metered API fee; total economic cost and public-load benchmark unmeasured", "analysis.json; model_calls.json; cost_plan.json"),
         ("E1", "Question and related work", "PARTIAL", "Focused limited component question and verified narrow primary-source claims; original memory question remains unanswered", "paper/main.tex; results/a4/references.json"),
-        ("E2", "Experimental design", "PARTIAL", "Committed freeze, alternatives and grouped disjoint splits; these are not repeated generation seeds or the missing original conversation pilot", "freeze.json; config.json; eval/run_reviewed.py"),
+        ("E2", "Experimental design", "PARTIAL", "Committed freeze, alternatives and grouped disjoint component splits; "
+         + ("separate summary-seed variation on accepted development data; " if retained_complete else "development calibration pending; ")
+         + "original held-out conversation pilot absent", "freeze.json; config.json; eval/run_reviewed.py; results/a4_retained_development/"),
         ("E3", "Results and interpretation", "PRESENT" if full else "IN PROGRESS", "Split mean/SD and clustered paired intervals/sign randomization; explicit selected-sample and negative-result limits", "analysis.json; paper generated tables"),
         ("E4", "Paper format", "PRESENT" if not paper.get("preview", True) and paper.get("within_official_page_range") else "IN PROGRESS", "Genuine IEEEtran conference template; final page count and visual evidence recorded separately", "results/a4/paper_build.json; paper source/PDF"),
         ("E5", "Reproducibility", "PRESENT" if full else "IN PROGRESS", "Source, hashes, accepted data, raw observations, configs and table regeneration; model weights require separate approved access", "docs/A4_REPRODUCIBILITY.md; repository and package manifest"),
@@ -138,7 +168,9 @@ def main():
     ]
     section13 = [
         ("S13.1", "Original proposal structure and required content", "HISTORICAL EVIDENCE", "Original built proposal and heading/visual audits retained; this does not certify current human approvals", "submission/Anchor_Proposal.pdf; results/proposal_build.json; proposal_visual_qa.json"),
-        ("S13.2", "Every cited reference checked", "PARTIAL", "New paper primary references opened and audited; original proposal is a separate historical document", "results/a4/references.json; proposal/references.json"),
+        ("S13.2", "Every cited reference checked", "PRESENT" if proposal_refs.get("all_narrow_claims_opened_and_checked_by_agent") else "PARTIAL",
+         "Paper and historical proposal claims opened at their narrow cited scope. The old PBS endpoint now returns 404; its cached primary row matches the historical input and is not an A4 market/adoption claim.",
+         "results/a4/references.json; results/a4/proposal_reference_check.json; proposal/references.json"),
         ("S13.3", "Real integrated chat/ledger/compaction/guard/approval/reminder", "PARTIAL", "Earlier real-model workflow plus current public task/forwarded checks; ntfy replaces Telegram by user instruction", "workflow_check.json; notification_integration.json; product_check.json"),
         ("S13.4", "Frozen checked test set for every AI component", "MISSING", "Smaller extraction/agent subsets exist; held-out memory scenarios do not", data_source+"/freeze.json; original full-study gate unchanged"),
         ("S13.5", "All reported numbers from reproducible code", "PRESENT" if full else "IN PROGRESS", "Scoring, intervals, latency and cost arithmetic are scripts; planning inputs explicitly distinguished", "scripts/analyze_a4.py; capture_a4_environment.py"),
@@ -158,7 +190,7 @@ def main():
                   "The original list is retained explicitly. Missing original research evidence is not waived by the limited analysis or by closing review collection.", "",
                   "| Check | Original requirement | Evidence status | Finding | Evidence |", "|---|---|---|---|---|"]
     checklist += ["| "+" | ".join(row)+" |" for row in section13]
-    checklist += ["", "The team reopened the final memory and paired-output checks. The frozen component evidence retains its original membership. "
+    checklist += ["", "The final forms are complete and human collection is closed. Their accepted development examples and paired ratings do not supply missing held-out conversations. The frozen component evidence retains its original membership. "
                   "Supervisor approval of the original project is user-reported; no documentary email or agreement to a revised research claim is invented.", ""]
     write("docs/A4_CHECKLIST.md", "\n".join(checklist))
     write("submission/a4/EVIDENCE_CHECKLIST.md", "\n".join(checklist))
@@ -201,7 +233,9 @@ portal submission or paid service is performed by this declaration.
                  "official_checkpoints": [dict(zip(("id", "requirement", "status", "finding", "evidence"), row, strict=True)) for row in rows],
                  "section13": [dict(zip(("id", "requirement", "status", "finding", "evidence"), row, strict=True)) for row in section13],
                  "engineering_tests": {k: verification.get(k) for k in ("passed", "failed", "all_checks_passed")},
-                 "runtime_version": environment.get("ollama"), "additional_review_rounds_requested": read("docs/authorizations.json", {}).get("final_review_reopened", {}).get("approved", False)}
+                 "runtime_version": environment.get("ollama"), "additional_review_rounds_requested": policy.get("additional_review_rounds_allowed", False),
+                 "review_collection_closed": not policy.get("additional_review_rounds_allowed", False),
+                 "accepted_development_compaction_complete": retained_complete}
     write("results/a4/readiness.json", json.dumps(readiness, indent=2)+"\n")
     links = [("Research paper", "Anchor_Research_Paper.pdf"), ("Paper source", "paper/main.tex"),
              ("Investor pitch", pitch.get("file", "Anchor_Investor_Pitch.pptx")), ("Pitch PDF", pitch.get("pdf_file", "Anchor_Investor_Pitch.pdf")),

@@ -21,9 +21,11 @@ cannot answer that full question. The completed component work instead compares
 instruction extraction against a keyword baseline and action planning with
 ledger text hidden versus shown. Both action conditions retain the same guard.
 
-The original reviewers checked fictional reference items. A final round now asks
-both students to rate the same actual drafts independently and supplies missing
-development examples. Its responses and agreement are reported separately.
+The original reviewers checked fictional reference items. The final round is
+complete: it supplied paired ratings of actual drafts and remaining development
+acceptances. Collection is now closed. Its actual responses and agreement are
+reported separately. A registered compaction calibration uses an already
+accepted development story; it cannot become an unseen test by being rerun.
 
 Use **Action request** for a one-time task, reminder or draft. This choice
 bypasses automatic standing-rule extraction while keeping the real ledger guard.

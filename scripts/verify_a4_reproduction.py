@@ -25,6 +25,11 @@ def main():
         commands += [[sys.executable, "-c", "from eval.expanded_evidence import verify_expanded; verify_expanded(require_runner=True)"],
                      [sys.executable, "-m", "scripts.analyze_a4", "--expanded"],
                      [sys.executable, "-m", "eval.inspect_robustness", "--expanded"]]
+    retained_path = ROOT / "results/a4_retained_development/scored.json"
+    retained = retained_path.exists() and json.loads(retained_path.read_text(encoding="utf-8")).get("status") == "complete_development_calibration"
+    if retained:
+        commands += [[sys.executable, "-c", "from eval.retained_development import verify; verify()"],
+                     [sys.executable, "-m", "scripts.analyze_retained_development"]]
     checks = []
     for args in commands:
         result = subprocess.run(args, cwd=target, capture_output=True, text=True)
@@ -39,6 +44,9 @@ def main():
     if expanded:
         paths += ["results/a4_expanded/main_results.csv"] + ["submission/a4/paper/generated_expanded/"+name
                   for name in ("numbers.tex", "main_results.tex", "result_discussion.tex", "robustness.tex")]
+    if retained:
+        paths += ["results/a4_retained_development/main_results.csv",
+                  "submission/a4/paper/generated_memory/retained_development.tex"]
     for name in paths:
         # Git normalizes text on Windows; compare canonical newline bytes.
         before = (ROOT / name).read_bytes().replace(b"\r\n", b"\n")
@@ -50,6 +58,7 @@ def main():
               "private_assets_absent_before_run": private_absent,
               "commands": checks, "compared": compared,
               "expanded_three_reviewer_analysis_checked": expanded,
+              "accepted_development_compaction_checked": retained,
               "passed": private_absent and all(row["matches"] for row in compared),
               "model_or_dataset_downloads": False, "external_messages_sent": False,
               "limitation": "Confirms source/output portability in a clean clone on this laptop, not a second physical machine"}

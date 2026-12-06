@@ -156,12 +156,17 @@ response after interruption. Timing summaries count actual new model calls.
 
 ```powershell
 python -c "from eval.retained_development import verify; verify()"
+# On the original inference laptop, inspect its durable capture journal:
 python -m eval.retained_development report
+# On any checked source checkout, after the shared calibration is complete:
+python -m scripts.analyze_retained_development
 # Only on the approved local inference laptop, with no other evaluation active:
 python -m eval.retained_development run
 ```
 
-The `report` command needs no model download or inference. The checked source,
+The scorer uses only shared files, without private databases or tokenizers. The
+capture `report` command reads the inference laptop's journal and makes no model
+request. The checked source,
 observation rows and actual response/call logs are shared under
 `results/a4_retained_development/`. Before any output exists, the registration
 records intent only. `scripts/run_retained_after_development.ps1` can wait for

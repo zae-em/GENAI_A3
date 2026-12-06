@@ -34,6 +34,10 @@ def main():
     timed_study = read(memory_study, {})
     development = read(memory_results+"/development_progress.json", {})
     development_snapshot = read(memory_results+"/paper_summary.json", {})
+    retained = read("results/a4_retained_development/scored.json", {})
+    retained_capture = read("results/a4_retained_development/analysis.json", {})
+    if retained_capture.get("observations", 0) > retained.get("observations", 0):
+        retained = retained_capture
     development_state = development.get("status", "corrected_study_registered" if timed_study else "not_started")
     if development_snapshot.get("rows") and any(r["observed_probes"] for r in development_snapshot["rows"]):
         development_state = ("completed_currently_accepted_development_only" if development_snapshot.get("all_currently_accepted_probes_completed")
@@ -61,6 +65,13 @@ def main():
              "memory_development_version": timed_study.get("version"),
              "memory_development_study": memory_study,
              "memory_development_results": memory_results,
+             "retained_memory_development": {
+                 "registration": "data/retained_development_v1/study.json",
+                 "results": "results/a4_retained_development",
+                 "status": retained.get("status", "registered_waiting"),
+                 "observations": retained.get("observations", 0),
+                 "expected_observations": retained.get("expected_observations"),
+                 "held_out_evidence": False, "original_gate_waived": False},
              "legacy_memory_scores_used_for_selection": False,
              "legacy_memory_audit": "results/a4_closeout/memory_time_context_audit.json",
              "final_review_status": {key: final_reviews.get(key) for key in (

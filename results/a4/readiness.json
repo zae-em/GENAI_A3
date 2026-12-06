@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T18:31:28.987972+00:00",
+  "generated_at": "2026-12-06T21:37:15.173415+00:00",
   "experiment_status": "COMPLETE LIMITED COMPARISON",
   "analysis_source": "results/a4_expanded",
   "dataset_source": "data/available_eval_v2",
@@ -123,8 +123,8 @@
       "id": "D3",
       "requirement": "Alternatives",
       "status": "PARTIAL",
-      "finding": "Extraction E0/E2 and agent A0/A1; original compaction alternatives and full two-model development gate not completed",
-      "evidence": "data/available_eval_v2/config.json; raw observations"
+      "finding": "Extraction E0/E2 and agent A0/A1; compaction calibration pending; candidate checks pending; original held-out compaction study absent",
+      "evidence": "data/available_eval_v2/config.json; results/a4_memory_v4/; results/a4_retained_development/"
     },
     {
       "id": "D4",
@@ -165,8 +165,8 @@
       "id": "E2",
       "requirement": "Experimental design",
       "status": "PARTIAL",
-      "finding": "Committed freeze, alternatives and grouped disjoint splits; these are not repeated generation seeds or the missing original conversation pilot",
-      "evidence": "freeze.json; config.json; eval/run_reviewed.py"
+      "finding": "Committed freeze, alternatives and grouped disjoint component splits; development calibration pending; original held-out conversation pilot absent",
+      "evidence": "freeze.json; config.json; eval/run_reviewed.py; results/a4_retained_development/"
     },
     {
       "id": "E3",
@@ -243,9 +243,9 @@
     {
       "id": "S13.2",
       "requirement": "Every cited reference checked",
-      "status": "PARTIAL",
-      "finding": "New paper primary references opened and audited; original proposal is a separate historical document",
-      "evidence": "results/a4/references.json; proposal/references.json"
+      "status": "PRESENT",
+      "finding": "Paper and historical proposal claims opened at their narrow cited scope. The old PBS endpoint now returns 404; its cached primary row matches the historical input and is not an A4 market/adoption claim.",
+      "evidence": "results/a4/references.json; results/a4/proposal_reference_check.json; proposal/references.json"
     },
     {
       "id": "S13.3",
@@ -312,12 +312,14 @@
     }
   ],
   "engineering_tests": {
-    "passed": 137,
+    "passed": 152,
     "failed": 0,
     "all_checks_passed": true
   },
   "runtime_version": {
     "version": "0.40.21"
   },
-  "additional_review_rounds_requested": true
+  "additional_review_rounds_requested": false,
+  "review_collection_closed": true,
+  "accepted_development_compaction_complete": false
 }

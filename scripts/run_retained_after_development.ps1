@@ -26,10 +26,10 @@ if ([AnchorRetainedQueuePower]::SetThreadExecutionState([uint32]2147483649) -eq 
 try {
     Write-QueueState 'waiting' 'Existing full-history candidates retain priority; no concurrent inference.'
     while (Get-Process -Id $WaitForProcess -ErrorAction SilentlyContinue) { Start-Sleep -Seconds 15 }
-    Invoke-EvaluationPython @('-m','scripts.report_timed_development','--require-available-complete')
+    Invoke-EvaluationPython -CommandArguments @('-m','scripts.report_timed_development','--require-available-complete')
     Write-QueueState 'development_calibration' 'Accepted development data only; no model-gate waiver or held-out pilot.'
-    Invoke-EvaluationPython @('-m','eval.retained_development','run')
-    Invoke-EvaluationPython @('-m','scripts.update_knowledge')
+    Invoke-EvaluationPython -CommandArguments @('-m','eval.retained_development','run')
+    Invoke-EvaluationPython -CommandArguments @('-m','scripts.update_knowledge')
     Write-QueueState 'completed' 'Registered development calibration completed; document verification and packaging follow separately.'
 }
 catch {

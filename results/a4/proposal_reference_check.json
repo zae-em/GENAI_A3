@@ -1,0 +1,473 @@
+{
+  "checked_at": "2026-12-06T21:34:22.540513+00:00",
+  "references": [
+    {
+      "id": 1,
+      "title": "Lost in Context Compaction: When LLM Systems Drop Side Constraints",
+      "claim_checked": "Compaction can lose side constraints; a separate constraint extractor is investigated. This motivates a ledger, not a claim of Anchor performance.",
+      "reading_scope": "Abstract and relevant full-text method passages",
+      "agent_opened_and_read_narrow_claim": true,
+      "human_student_review_claimed": false,
+      "pages": [
+        {
+          "requested_url": "https://arxiv.org/abs/2608.11242",
+          "resolved_url": "https://arxiv.org/abs/2608.11242",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "response_sha256": "0b260ecb169d49f3ebd47a781da0bdb507495771fa2853f534ee11aef4357205",
+          "research_title_present": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Compact-Bench: Measuring What Context Compaction Costs Long-Horizon Coding Agents",
+      "claim_checked": "Shared-state continuation contrasts full-history and compacted context; information retention and task success should be distinguished.",
+      "reading_scope": "Abstract and metadata",
+      "agent_opened_and_read_narrow_claim": true,
+      "human_student_review_claimed": false,
+      "pages": [
+        {
+          "requested_url": "https://arxiv.org/abs/2610.31710",
+          "resolved_url": "https://arxiv.org/abs/2610.31710",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "response_sha256": "7a1241f195d5d306f8790cf2c27df6936a4f1027f5f5232478c695411d6fcc48",
+          "research_title_present": true
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Maximising Transparency in Context Compaction Improves Retention of Facts and Commitments for Lightweight Coding Agents",
+      "claim_checked": "Transparent compaction preserving prose and marking removed information motivates inspectable memory.",
+      "reading_scope": "Abstract and metadata",
+      "agent_opened_and_read_narrow_claim": true,
+      "human_student_review_claimed": false,
+      "pages": [
+        {
+          "requested_url": "https://arxiv.org/abs/2610.20116",
+          "resolved_url": "https://arxiv.org/abs/2610.20116",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "response_sha256": "2219733b2c56f39607e5d56030c245649da0de690edd4da2e6a69fe4a2d40df9",
+          "research_title_present": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "When Do Summaries Become Instructions? Unsupported Policy in LLM Agents' Self-Written Handoff Summaries",
+      "claim_checked": "Self-written summaries may introduce unsupported policy; memory text should not create execution authority.",
+      "reading_scope": "Abstract and metadata",
+      "agent_opened_and_read_narrow_claim": true,
+      "human_student_review_claimed": false,
+      "pages": [
+        {
+          "requested_url": "https://arxiv.org/abs/2611.06545",
+          "resolved_url": "https://arxiv.org/abs/2611.06545",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "response_sha256": "e8eb96bb10dea21807ed12eeae241b735fbed25557cf142f8b0ba4fd98eefc23",
+          "research_title_present": true
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Role-aware Heuristic Episodic Attention for Conversational LLMs",
+      "claim_checked": "Separating global constraints from episodic information motivates distinct memory roles; this does not establish Urdu performance.",
+      "reading_scope": "Abstract and metadata",
+      "agent_opened_and_read_narrow_claim": true,
+      "human_student_review_claimed": false,
+      "pages": [
+        {
+          "requested_url": "https://arxiv.org/abs/2512.06869",
+          "resolved_url": "https://arxiv.org/abs/2512.06869",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "response_sha256": "e27b94353e1e4623c3d533e5f4f41e977d254a449f06a6283bb479bb72ecc584",
+          "research_title_present": true
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Lost in Compression: A Controlled Cross-Lingual Audit of Extractive Prompt Compressors",
+      "claim_checked": "Parallel-language and tokenizer-budget controls motivate matched conversations and equal memory budgets.",
+      "reading_scope": "Abstract and metadata",
+      "agent_opened_and_read_narrow_claim": true,
+      "human_student_review_claimed": false,
+      "pages": [
+        {
+          "requested_url": "https://arxiv.org/abs/2608.26175",
+          "resolved_url": "https://arxiv.org/abs/2608.26175",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "response_sha256": "b665540fe47672eb3cf40dd4250bb0bba3dc3c21be89e2b82a68c85a64942d4c",
+          "research_title_present": true
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Benchmarks Are Surprisingly Compaction-Friendly",
+      "claim_checked": "End-task outcomes can be insensitive to lost context; explicit constraint probes are also needed.",
+      "reading_scope": "Abstract and metadata",
+      "agent_opened_and_read_narrow_claim": true,
+      "human_student_review_claimed": false,
+      "pages": [
+        {
+          "requested_url": "https://arxiv.org/abs/2610.31778",
+          "resolved_url": "https://arxiv.org/abs/2610.31778",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "response_sha256": "ac974e0ba0f27a3fbec0811188ee92e7fdb76dfdf532fd468cc2cf82644a5422",
+          "research_title_present": true
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Agent Memory Is a Surface for Endogenous Authorization Laundering",
+      "claim_checked": "Persistent memory can carry false authorization; external permissions must remain outside generated summaries.",
+      "reading_scope": "Abstract and metadata",
+      "agent_opened_and_read_narrow_claim": true,
+      "human_student_review_claimed": false,
+      "pages": [
+        {
+          "requested_url": "https://arxiv.org/abs/2609.01836",
+          "resolved_url": "https://arxiv.org/abs/2609.01836",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "response_sha256": "25cae91218c858b08ea75038f8ea8031a18db40d186faad1adc26e4be2735b0b",
+          "research_title_present": true
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Multi-IF: Benchmarking LLMs on Multi-Turn and Multilingual Instructions Following",
+      "claim_checked": "Instruction following should be tested across turns and languages. No claim of Urdu coverage is made.",
+      "reading_scope": "Abstract and metadata",
+      "agent_opened_and_read_narrow_claim": true,
+      "human_student_review_claimed": false,
+      "pages": [
+        {
+          "requested_url": "https://arxiv.org/abs/2410.15553",
+          "resolved_url": "https://arxiv.org/abs/2410.15553",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "response_sha256": "a66b7514bfb5cf760cb1bb96039c03d04d50db2144796c58ab74e69d48c3ed76",
+          "research_title_present": true
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "claim_checked": "Temporal reasoning, knowledge updates and abstention motivate changed-value and expiry probes.",
+      "reading_scope": "Abstract, metadata and relevant full-text task passages",
+      "agent_opened_and_read_narrow_claim": true,
+      "human_student_review_claimed": false,
+      "pages": [
+        {
+          "requested_url": "https://arxiv.org/abs/2410.10813",
+          "resolved_url": "https://arxiv.org/abs/2410.10813",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "response_sha256": "dacf98510d9040d56d4e49dea3dda1a73781a4381701536b127e91d8d8288cee",
+          "research_title_present": true
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Lost in the Middle: How Language Models Use Long Contexts",
+      "claim_checked": "Relevant information position affects long-context use, motivating a fixed memory location.",
+      "reading_scope": "Abstract and publisher metadata",
+      "agent_opened_and_read_narrow_claim": true,
+      "human_student_review_claimed": false,
+      "pages": [
+        {
+          "requested_url": "https://aclanthology.org/2024.tacl-1.9/",
+          "resolved_url": "https://aclanthology.org/2024.tacl-1.9/",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "response_sha256": "a902f0c56158b123187c4edc3369ca3403a836439dc0c3d040e536df1e62f62d",
+          "research_title_present": true
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Alif: Advancing Urdu Large Language Models via Multilingual Synthetic Data Distillation",
+      "claim_checked": "Alif is an Urdu-English candidate based on Llama 3.1, trained through synthetic distillation. Suitability for Anchor must be measured.",
+      "reading_scope": "Abstract and metadata",
+      "agent_opened_and_read_narrow_claim": true,
+      "human_student_review_claimed": false,
+      "pages": [
+        {
+          "requested_url": "https://arxiv.org/abs/2510.09051",
+          "resolved_url": "https://arxiv.org/abs/2510.09051",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "response_sha256": "ab3c508d8d1beeac0593fbcad85469953b3447f0add4eb86152614e6ad9d277d",
+          "research_title_present": true
+        }
+      ]
+    },
+    {
+      "id": "P1",
+      "title": "Memory in ChatGPT",
+      "claim_checked": "Public documentation describes remembering preferences and reviewing, correcting or removing memories; availability varies.",
+      "reading_scope": "Relevant public documentation",
+      "agent_opened_and_read_narrow_claim": true,
+      "human_student_review_claimed": false,
+      "pages": [
+        {
+          "requested_url": "https://help.openai.com/en/articles/8590148-memory-in-chatgpt",
+          "resolved_url": "https://help.openai.com/en/articles/8590148-memory-in-chatgpt",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "response_sha256": "88c086fd041bdae317e7afe17bf8fdcf255aed9361bae285ab73e2245dcba3b8",
+          "research_title_present": null
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "Qwen3-8B GGUF official model card",
+      "claim_checked": "Official quantized model distribution; actual local hashes are in results/model_downloads.json.",
+      "reading_scope": "Model card and official file metadata",
+      "agent_opened_and_read_narrow_claim": true,
+      "human_student_review_claimed": false,
+      "pages": [
+        {
+          "requested_url": "https://huggingface.co/Qwen/Qwen3-8B-GGUF",
+          "resolved_url": "https://huggingface.co/Qwen/Qwen3-8B-GGUF",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "response_sha256": "48cd19880eb15f1057cb39b66b41150fa558841cf8a8caa5414e385edf7e6da7",
+          "research_title_present": null
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "Alif-1.0-8B-Instruct official model card",
+      "claim_checked": "Official Urdu-English model distribution; downloaded weights must pass official LFS hashes.",
+      "reading_scope": "Model card and file metadata",
+      "agent_opened_and_read_narrow_claim": true,
+      "human_student_review_claimed": false,
+      "pages": [
+        {
+          "requested_url": "https://huggingface.co/large-traversaal/Alif-1.0-8B-Instruct",
+          "resolved_url": "https://huggingface.co/large-traversaal/Alif-1.0-8B-Instruct",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "response_sha256": "4fe4c79ac34d1859587ea61ada6b8b1ee849c6a90ff8628fe7b4afa3266141d5",
+          "research_title_present": null
+        }
+      ]
+    },
+    {
+      "id": "P4",
+      "title": "ntfy publishing and browser subscription",
+      "claim_checked": "HTTP publishing and browser inbox provide the real external integration; topic privacy and browser consent remain limitations.",
+      "reading_scope": "Publishing, web subscription and API read-back documentation",
+      "agent_opened_and_read_narrow_claim": true,
+      "human_student_review_claimed": false,
+      "pages": [
+        {
+          "requested_url": "https://docs.ntfy.sh/publish/",
+          "resolved_url": "https://docs.ntfy.sh/publish/",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "response_sha256": "c42a01dec4c76cafe74c76be8ae6af601ee7ed89c2cfbf48d39602688d7ed012",
+          "research_title_present": null
+        },
+        {
+          "requested_url": "https://docs.ntfy.sh/subscribe/web/",
+          "resolved_url": "https://docs.ntfy.sh/subscribe/web/",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "response_sha256": "89277818f1248383415930c2fcc386dafcdbdd4f68bc3744b92086070f897262",
+          "research_title_present": null
+        }
+      ]
+    },
+    {
+      "id": "F1",
+      "title": "Google for Startups Cloud Program FAQ",
+      "claim_checked": "Start tier expects a recent startup with working MVP, business model and venture plans; educational institutions excluded. Billing ID, business email and active website needed.",
+      "reading_scope": "Program eligibility and application sections",
+      "agent_opened_and_read_narrow_claim": true,
+      "human_student_review_claimed": false,
+      "pages": [
+        {
+          "requested_url": "https://cloud.google.com/startup/faq",
+          "resolved_url": "https://cloud.google.com/startup/faq",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "response_sha256": "9582749bf94f73505ed4e70bd21fb4a73d2423e62f7a2f91bed694f2e605f514",
+          "research_title_present": null
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "title": "Microsoft for Startups application and FAQ",
+      "claim_checked": "Eligible private for-profit product companies must meet stage, country and credit-history criteria. Identity, payment and business verification apply; education institutions excluded.",
+      "reading_scope": "Eligibility, application and billing sections",
+      "agent_opened_and_read_narrow_claim": true,
+      "human_student_review_claimed": false,
+      "pages": [
+        {
+          "requested_url": "https://learn.microsoft.com/en-us/startups/microsoft-for-startups/application",
+          "resolved_url": "https://learn.microsoft.com/en-us/startups/microsoft-for-startups/application",
+          "http_status": 200,
+          "content_type": "text/html",
+          "response_sha256": "e797dac0b12d854c4b73fcee397430f0c78f5b87e117a0288235a3679e176638",
+          "research_title_present": null
+        },
+        {
+          "requested_url": "https://learn.microsoft.com/en-us/startups/microsoft-for-startups/program-faqs",
+          "resolved_url": "https://learn.microsoft.com/en-us/startups/microsoft-for-startups/program-faqs",
+          "http_status": 200,
+          "content_type": "text/html",
+          "response_sha256": "a0b0f49bb186a84153b23f5ac00bba591169fc2e9e35b092387a6d8cb355392f",
+          "research_title_present": null
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "title": "Runpod GPU cloud pricing",
+      "claim_checked": "Listed A40 Pod rate USD 0.59/hour; availability and checkout price can differ.",
+      "reading_scope": "A40 Pods price row; page updated November 12, 2026",
+      "agent_opened_and_read_narrow_claim": true,
+      "human_student_review_claimed": false,
+      "pages": [
+        {
+          "requested_url": "https://www.runpod.io/pricing",
+          "resolved_url": "https://www.runpod.io/pricing",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "response_sha256": "ce8611b985f181aad49af5be81b3fbc8da65b91979a2026f309a64bc7b2aa956",
+          "research_title_present": null
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "title": "Runpod Pod storage pricing",
+      "claim_checked": "Network volume under 1 TB listed at USD 0.07/GB/month. Container disks can add charges.",
+      "reading_scope": "Storage pricing table",
+      "agent_opened_and_read_narrow_claim": true,
+      "human_student_review_claimed": false,
+      "pages": [
+        {
+          "requested_url": "https://docs.runpod.io/pods/pricing",
+          "resolved_url": "https://docs.runpod.io/pods/pricing",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "response_sha256": "0395e397061dea8ed46c4f032e61f6b475b538d246b9f213e1ef087667598f0f",
+          "research_title_present": null
+        },
+        {
+          "requested_url": "https://docs.runpod.io/pods/storage/types",
+          "resolved_url": "https://docs.runpod.io/pods/storage/types",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "response_sha256": "16c6885cf957dbf50a9988d2f59a826386038f62484bae7f44a9d84733ea73b9",
+          "research_title_present": null
+        }
+      ]
+    },
+    {
+      "id": "V1",
+      "title": "MRL 2026 workshop",
+      "claim_checked": "Multilingual representation learning scope fits a future submission. The inspected 2026 event was October 28 and is already past; no open future deadline is claimed.",
+      "reading_scope": "Scope and workshop program",
+      "agent_opened_and_read_narrow_claim": true,
+      "human_student_review_claimed": false,
+      "pages": [
+        {
+          "requested_url": "https://sigtyp.github.io/ws2026-mrl.html",
+          "resolved_url": "https://sigtyp.github.io/ws2026-mrl.html",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "response_sha256": "cd2a9cba0d3b8341635fd41304b0ab76db821834377f415fed5e8acb5df9c7de",
+          "research_title_present": null
+        }
+      ]
+    },
+    {
+      "id": "M1",
+      "title": "Economic Census 2023, Table 1: establishments by industry and workforce",
+      "claim_checked": "PBS reports 31,641 professional, scientific and technical establishments (PSIC 69-75); this is an establishment count, not Anchor adoption or paying users.",
+      "reading_scope": "Entire primary-source table, including category, units and census year",
+      "agent_opened_and_read_narrow_claim": true,
+      "human_student_review_claimed": false,
+      "pages": [
+        {
+          "requested_url": "https://www.pbs.gov.pk/sites/default/files/ec/tables/Table_1.pdf",
+          "resolved_url": "https://www.pbs.gov.pk/sites/default/files/ec/tables/Table_1.pdf",
+          "http_status": 404,
+          "content_type": "text/html; charset=UTF-8",
+          "response_sha256": "fbbdb040a3cf2e806f6039f7068dcc74725b9eb093960ceafd3d57487db29331",
+          "research_title_present": null
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "title": "ntfy hosted-service pricing",
+      "claim_checked": "ntfy permits free use without signup; the public tier does not reserve a private topic. No paid plan was enabled.",
+      "reading_scope": "Publishing, browser inbox and pricing sections",
+      "agent_opened_and_read_narrow_claim": true,
+      "human_student_review_claimed": false,
+      "pages": [
+        {
+          "requested_url": "https://ntfy.sh/",
+          "resolved_url": "https://ntfy.sh/",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "response_sha256": "492e1ac0338d7d346d22a2b64870de519cbbf1edd919fb5fda1b036860fc9967",
+          "research_title_present": null
+        }
+      ]
+    }
+  ],
+  "reference_count": 23,
+  "all_narrow_claims_opened_and_checked_by_agent": true,
+  "availability_errors": [
+    {
+      "id": "M1",
+      "requested_url": "https://www.pbs.gov.pk/sites/default/files/ec/tables/Table_1.pdf",
+      "resolved_url": "https://www.pbs.gov.pk/sites/default/files/ec/tables/Table_1.pdf",
+      "http_status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "response_sha256": "fbbdb040a3cf2e806f6039f7068dcc74725b9eb093960ceafd3d57487db29331",
+      "research_title_present": null
+    }
+  ],
+  "historical_market_source": {
+    "cached_primary_pdf_url": "https://www.pbs.gov.pk/sites/default/files/ec/tables/Table_1.pdf#page=1",
+    "cached_primary_row": "Professional, scientific and technical activities | 69-75 | 31641 | 142659",
+    "row_parsed_by_code": 31641,
+    "matches_historical_input": true,
+    "live_pdf_currently_available": false,
+    "limitation": "Primary cached table was read in the web tool; a live 404 is not a PDF re-download. No market size/adoption number from this table is used in the A4 paper or pitch."
+  },
+  "historical_workshop": {
+    "date_as_published": "2026-10-28",
+    "latest_possible_exclusive_end": "2026-10-29T00:00:00-12:00",
+    "already_past_at_check": true,
+    "future_submission_deadline_claimed": false
+  },
+  "interpretation": "The proposal and A3 ZIP remain historical and unchanged. Programme support is conditional, prices are dated planning inputs, and no borrowed paper result is represented as Anchor performance.",
+  "new_accounts_or_payments": false,
+  "new_model_or_training_dataset_assets": false
+}

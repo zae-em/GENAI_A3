@@ -48,6 +48,10 @@ jobs:
           git diff --exit-code -- results/a4_expanded/main_results.csv submission/a4/paper/generated_expanded
       - name: Check paper PDF against its recorded source and generated tables
         run: python -c "import json; from pathlib import Path; from scripts.paper_inputs import verify_paper_inputs; verify_paper_inputs(Path('.'), json.loads(Path('results/a4/paper_build.json').read_text(encoding='utf-8')))"
+      - name: Recalculate completed development calibration from shared records
+        run: |
+          python -c "import json, subprocess, sys; from pathlib import Path; p=Path('results/a4_retained_development/scored.json'); complete=p.exists() and json.loads(p.read_text(encoding='utf-8')).get('status')=='complete_development_calibration'; complete and subprocess.run([sys.executable,'-m','scripts.analyze_retained_development'],check=True)"
+          git diff --exit-code -- results/a4_retained_development/main_results.csv submission/a4/paper/generated_memory/retained_development.tex
       - name: Build application image
         run: docker build --tag anchor-ci .
       - name: Archive engineering evidence

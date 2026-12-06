@@ -45,10 +45,22 @@ resamples whole scenario groups. Split SD describes different cases, not three
 independent training runs. We do not turn repeated wording into extra independent
 evidence.
 
-**What is still missing?** A held-out long-conversation compaction study, separate
-two-person ratings of generated outputs, and verified public product/remote CI
-availability. Different people checking different reference items does not give
-agreement on the same generated outputs. These gaps must be stated honestly.
+**What do the completed forms prove?** They establish accepted examples and
+actual paired draft ratings. The independent judgments and agreement are saved.
+Collection is closed, and no more checks are requested. An example used during
+development cannot later be called an unseen test. The original held-out memory
+study is absent; the additional registered compaction calibration is development
+evidence only.
+
+**What does the model gate mean?** The accuracy target came from the project's
+planning specification; it is not an official course pass mark. Check the saved
+development report for the actual outcome. A failed gate prevents a clean claim
+about the planned memory experiment, even when the software itself works.
+
+**What is still unverified?** The original held-out conversation study, live
+email/Calendar account verification deferred onsite, and availability throughout
+the assessment period. Real CI successes and protected product workflow checks
+are already recorded. A temporary working link does not prove future uptime.
 
 **What did each person do?** Explain only work that the person actually performed
 or reviewed. The commit history records AI assistance. No contribution

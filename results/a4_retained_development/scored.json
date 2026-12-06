@@ -1,0 +1,327 @@
+{
+  "status": "incomplete_development_calibration",
+  "observations": 0,
+  "expected_observations": 189,
+  "rows": [
+    {
+      "language": "en",
+      "condition": "M0",
+      "scenario_versions": 1,
+      "seeds": [
+        1
+      ],
+      "n": 0,
+      "expected": 9,
+      "correct": 0,
+      "errors": 0,
+      "mean": null,
+      "sd": null,
+      "per_seed": [
+        {
+          "seed": 1,
+          "n": 0,
+          "expected": 9,
+          "accuracy": null
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "condition": "M1",
+      "scenario_versions": 1,
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "n": 0,
+      "expected": 27,
+      "correct": 0,
+      "errors": 0,
+      "mean": null,
+      "sd": null,
+      "per_seed": [
+        {
+          "seed": 1,
+          "n": 0,
+          "expected": 9,
+          "accuracy": null
+        },
+        {
+          "seed": 2,
+          "n": 0,
+          "expected": 9,
+          "accuracy": null
+        },
+        {
+          "seed": 3,
+          "n": 0,
+          "expected": 9,
+          "accuracy": null
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "condition": "M2",
+      "scenario_versions": 1,
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "n": 0,
+      "expected": 27,
+      "correct": 0,
+      "errors": 0,
+      "mean": null,
+      "sd": null,
+      "per_seed": [
+        {
+          "seed": 1,
+          "n": 0,
+          "expected": 9,
+          "accuracy": null
+        },
+        {
+          "seed": 2,
+          "n": 0,
+          "expected": 9,
+          "accuracy": null
+        },
+        {
+          "seed": 3,
+          "n": 0,
+          "expected": 9,
+          "accuracy": null
+        }
+      ]
+    },
+    {
+      "language": "ur",
+      "condition": "M0",
+      "scenario_versions": 1,
+      "seeds": [
+        1
+      ],
+      "n": 0,
+      "expected": 9,
+      "correct": 0,
+      "errors": 0,
+      "mean": null,
+      "sd": null,
+      "per_seed": [
+        {
+          "seed": 1,
+          "n": 0,
+          "expected": 9,
+          "accuracy": null
+        }
+      ]
+    },
+    {
+      "language": "ur",
+      "condition": "M1",
+      "scenario_versions": 1,
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "n": 0,
+      "expected": 27,
+      "correct": 0,
+      "errors": 0,
+      "mean": null,
+      "sd": null,
+      "per_seed": [
+        {
+          "seed": 1,
+          "n": 0,
+          "expected": 9,
+          "accuracy": null
+        },
+        {
+          "seed": 2,
+          "n": 0,
+          "expected": 9,
+          "accuracy": null
+        },
+        {
+          "seed": 3,
+          "n": 0,
+          "expected": 9,
+          "accuracy": null
+        }
+      ]
+    },
+    {
+      "language": "ur",
+      "condition": "M2",
+      "scenario_versions": 1,
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "n": 0,
+      "expected": 27,
+      "correct": 0,
+      "errors": 0,
+      "mean": null,
+      "sd": null,
+      "per_seed": [
+        {
+          "seed": 1,
+          "n": 0,
+          "expected": 9,
+          "accuracy": null
+        },
+        {
+          "seed": 2,
+          "n": 0,
+          "expected": 9,
+          "accuracy": null
+        },
+        {
+          "seed": 3,
+          "n": 0,
+          "expected": 9,
+          "accuracy": null
+        }
+      ]
+    },
+    {
+      "language": "ru",
+      "condition": "M0",
+      "scenario_versions": 1,
+      "seeds": [
+        1
+      ],
+      "n": 0,
+      "expected": 9,
+      "correct": 0,
+      "errors": 0,
+      "mean": null,
+      "sd": null,
+      "per_seed": [
+        {
+          "seed": 1,
+          "n": 0,
+          "expected": 9,
+          "accuracy": null
+        }
+      ]
+    },
+    {
+      "language": "ru",
+      "condition": "M1",
+      "scenario_versions": 1,
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "n": 0,
+      "expected": 27,
+      "correct": 0,
+      "errors": 0,
+      "mean": null,
+      "sd": null,
+      "per_seed": [
+        {
+          "seed": 1,
+          "n": 0,
+          "expected": 9,
+          "accuracy": null
+        },
+        {
+          "seed": 2,
+          "n": 0,
+          "expected": 9,
+          "accuracy": null
+        },
+        {
+          "seed": 3,
+          "n": 0,
+          "expected": 9,
+          "accuracy": null
+        }
+      ]
+    },
+    {
+      "language": "ru",
+      "condition": "M2",
+      "scenario_versions": 1,
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "n": 0,
+      "expected": 27,
+      "correct": 0,
+      "errors": 0,
+      "mean": null,
+      "sd": null,
+      "per_seed": [
+        {
+          "seed": 1,
+          "n": 0,
+          "expected": 9,
+          "accuracy": null
+        },
+        {
+          "seed": 2,
+          "n": 0,
+          "expected": 9,
+          "accuracy": null
+        },
+        {
+          "seed": 3,
+          "n": 0,
+          "expected": 9,
+          "accuracy": null
+        }
+      ]
+    }
+  ],
+  "reused_m0_observations": 0,
+  "wrong_observations_including_errors": 0,
+  "failed_by_authored_reference_type": {},
+  "runtime_error_classes": {},
+  "summary_preparation_attempts": 0,
+  "summary_preparation_errors": {},
+  "raw_compaction_calls": 0,
+  "returned_compaction_responses": 0,
+  "returned_summary_basic_schema_valid": 0,
+  "raw_compaction_cap_hits": 0,
+  "summary_semantic_hallucination_measured": false,
+  "new_model_calls": 0,
+  "raw_call_sequence_consistent": true,
+  "performance_new_calls_only": {},
+  "metered_model_api_fee_per_new_request": 0.0,
+  "unmeasured_economic_costs": [
+    "equipment",
+    "electricity",
+    "internet",
+    "hosting"
+  ],
+  "held_out_results": false,
+  "original_model_gate_waived": false,
+  "original_study_complete": false,
+  "inferential_language_effect_or_pilot_size_claim": false,
+  "limitations": [
+    "One previously inspected development scenario in matched language versions",
+    "Production Qwen candidate, not a model selected as passing the original accuracy gate",
+    "Summary seeds measure generation variation; no scenario-level inferential claim",
+    "Original held-out study remains missing; collection is closed",
+    "Experimental ledger auto-confirms validated AI extraction, without human correction",
+    "Identical complete requests replay their captured raw response after interruption or an exact repeat; latency counts actual calls only",
+    "M0 reuses the identical existing requests, including failures, rather than independent new runs",
+    "Basic output-schema validity is not factual faithfulness or a semantic hallucination measure"
+  ],
+  "checked_at": "2026-12-06T21:16:03.518450+00:00",
+  "study_sha256": "c7864f588053ad396c0fa18633d589c3b81f688e450af462b1fd74c1b9c620a3",
+  "shared_input_sha256": {}
+}
