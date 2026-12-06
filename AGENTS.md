@@ -13,14 +13,13 @@ plain language and preserve honest evidence.
 
 - Follow the official Assignment 4 brief/rubric. This is the R&D Product track:
   working product, AI evaluation, research paper, reproducibility and pitch.
-- Use only actual accepted reviews by Muhammad Zaeem and Muhammad Musa Khan in
-  `data/available_eval/`. Exclude Abdullah's reviews from this analysis, while
-  preserving historical records and the registered group. Never copy a person's
-  answers into another person's name or claim independent agreement from disjoint
-  reviews.
+- The owner now authorizes Abdullah's actual submitted reviews too. Keep the
+  earlier two-reviewer freeze and observations intact. Create a separate version
+  for the expanded three-member analysis. Never copy one person's answers into
+  another person's name or infer independent agreement from disjoint reviews.
 - The owner explicitly reopened only the necessary final human review: checked
   memory examples and independent ratings of the same actual AI outputs by
-  Zaeem and Musa, including real Urdu/Roman Urdu checking. Do not reuse answers
+  the student reviewers, including real Urdu/Roman Urdu checking. Do not reuse answers
   under another person's name or count draft items as accepted. The earlier
   collection-closed instruction is superseded only for this final required work.
 - The original full-study protocol is not approved. The limited frozen component

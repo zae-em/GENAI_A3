@@ -23,7 +23,13 @@ def item_hash(item):
 
 def accepted_items():
     verify_freeze()
-    original = read_jsonl(ROOT / "data/available_eval/dev/memory.jsonl")
+    authorization = json.loads((ROOT / "docs/authorizations.json").read_text(encoding="utf-8"))
+    data = ROOT / "data/available_eval"
+    if authorization.get("include_abdullah_actual_reviews", {}).get("approved"):
+        from eval.expanded_evidence import DATA, verify_expanded
+        verify_expanded()
+        data = DATA
+    original = read_jsonl(data / "dev/memory.jsonl")
     directory = ROOT / "data/final_closeout"
     additions = directory / "accepted_dev.jsonl"
     if additions.exists():
@@ -31,7 +37,7 @@ def accepted_items():
         for item in read_jsonl(additions):
             record = evidence.get(item["id"], {})
             if (record.get("item_sha256") != item_hash(item) or record.get("accepted") is not True
-                    or record.get("member_id") not in {"23i-0684", "23i-0526"}
+                    or record.get("member_id") not in {"23i-0684", "23i-0526", "23i-0756"}
                     or not record.get("cloud_event_id")
                     or record.get("verdict", {}).get("cloud_event_id") != record["cloud_event_id"]
                     or record["verdict"].get("data", {}).get("decision") != "accept"):
@@ -84,6 +90,7 @@ def selection(items, directory):
                 "expected_accepted_probes": sum(len(i["probes"]) for i in items if i["language"] == lang),
                 "observed_probes": len(group),
                 "correct": sum(r["correct"] for r in group),
+                "errors": sum(bool(r["error"]) for r in group),
                 "observed_accuracy": sum(r["correct"] for r in group) / len(group) if group else None,
             }
         full = matched and all(g["observed_probes"] == g["expected_accepted_probes"] for g in languages.values())
@@ -157,8 +164,27 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--export-calls", action="store_true", help="Update the shared timing file from the private laptop database")
+    parser.add_argument("--paper-table", action="store_true", help="Write the development table after both models finish all currently accepted probes")
     args = parser.parse_args()
     report = selection(accepted_items(), DIRECTORY)
+    if args.paper_table:
+        candidates = report["models"]
+        if any(g["observed_probes"] != g["expected_accepted_probes"]
+               for candidate in candidates.values() for g in candidate["languages"].values()):
+            raise SystemExit("Finish both models' accepted development probes before building the table")
+        lines = [
+            r"\begin{table}[t]\centering\small",
+            r"\caption{Follow-up full-history development checks. Failures count as wrong. This is development evidence.}",
+            r"\begin{tabular}{llrrrr}\hline",
+            r"Model & Language & Stories & Probes & Correct (\%) & Errors\\\hline",
+        ]
+        for model, candidate in candidates.items():
+            for language, row in candidate["languages"].items():
+                name = {"en": "English", "ur": "Urdu", "ru": "Roman Urdu"}[language]
+                accuracy = "--" if row["observed_accuracy"] is None else f"{100*row['observed_accuracy']:.1f}"
+                lines.append(f"{model.title()} & {name} & {row['accepted_scenarios']} & {row['observed_probes']} & {accuracy} & {row['errors']}" + r"\\")
+        lines += [r"\hline\end{tabular}\end{table}", ""]
+        (ROOT / "submission/a4/paper/generated/development.tex").write_text("\n".join(lines), encoding="utf-8", newline="\n")
     shared = DIRECTORY / "development_calls.json"
     if args.export_calls:
         export_calls(shared)

@@ -3,6 +3,7 @@
 This does not approve the original protocol, resolve concerns, or satisfy its
 missing memory study / double-rating gates. It creates a separate audit trail.
 """
+import argparse
 import json
 from collections import Counter
 from datetime import datetime, timezone
@@ -23,13 +24,24 @@ def write_json(path, value):
 
 
 def main():
-    if (TARGET / "freeze.json").exists():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--target", default="data/available_eval")
+    parser.add_argument("--include-abdullah", action="store_true")
+    args = parser.parse_args()
+    target = (ROOT / args.target).resolve()
+    if not target.is_relative_to((ROOT / "data").resolve()):
+        raise SystemExit("The freeze must remain in this project's data directory")
+    members_used = [*MEMBERS_USED, "23i-0756"] if args.include_abdullah else MEMBERS_USED
+    authorization = json.loads((ROOT / "docs/authorizations.json").read_text(encoding="utf-8"))
+    if args.include_abdullah and not authorization.get("include_abdullah_actual_reviews", {}).get("approved"):
+        raise SystemExit("Including Abdullah requires the owner's recorded instruction")
+    if (target / "freeze.json").exists():
         raise SystemExit("Already frozen. Never replace a manifest after evaluation has begun.")
     protocol = json.loads((ROOT / "data/protocol.json").read_text(encoding="utf-8"))
-    names = [MEMBERS[member] for member in MEMBERS_USED]
+    names = [MEMBERS[member] for member in members_used]
     limited_protocol = protocol | {"label_review_mode": "student_team", "label_review_members": names}
     accepted, exclusions, coverage = [], [], {}
-    for member in MEMBERS_USED:
+    for member in members_used:
         current = state(ROOT, member)
         accepted.extend((path, item) for path, item, _ref in current["accepted"])
         exclusions.extend({"id": item["id"], "reason": status, "owner": MEMBERS[member]}
@@ -49,20 +61,21 @@ def main():
         groups.setdefault(relative, []).append(item)
     protected = []
     for relative, selected in groups.items():
-        destination = TARGET / relative
+        destination = target / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text("".join(json.dumps(item, ensure_ascii=False)+"\n" for item in sorted(selected, key=lambda x: x["id"])),
                                encoding="utf-8", newline="\n")
         protected.append(destination)
     selected_ids = {item["id"] for item in items}
     evidence = [r for r in records if r.get("item_id") in selected_ids]
-    review_path = TARGET / "review_evidence.jsonl"
+    review_path = target / "review_evidence.jsonl"
     review_path.write_text("".join(json.dumps(r, ensure_ascii=False)+"\n" for r in evidence), encoding="utf-8", newline="\n")
     protected.append(review_path)
     config = {
         "purpose": "Limited held-out component evaluation after human collection closed",
-        "reviewers": names, "excluded_reviewer_ids": ["23i-0756"],
-        "authorization": "User instructed completion from Zaeem and Musa only; no additional review rounds",
+        "reviewers": names, "excluded_reviewer_ids": [] if args.include_abdullah else ["23i-0756"],
+        "authorization": ("Owner explicitly restored Abdullah's actual reviews for a versioned expanded analysis"
+                          if args.include_abdullah else "Original instruction restricted this freeze to Zaeem and Musa"),
         "original_protocol_approved": bool(protocol.get("approved_by_students")),
         "original_protocol_superseded": False,
         "model": "anchor-qwen", "context_window": 8192, "max_output_tokens": 384,
@@ -76,8 +89,8 @@ def main():
                        "No independent reader beyond the student team", "Smaller accepted test sets than normal rubric target",
                        "Accepted-only selection can bias results", "Original complete-study gates remain unmet"],
     }
-    write_json(TARGET / "config.json", config)
-    protected.append(TARGET / "config.json")
+    write_json(target / "config.json", config)
+    protected.append(target / "config.json")
     protected += list((ROOT / "app/llm/prompts").glob("*.md"))
     protected += [ROOT / "app/memory/extractor.py", ROOT / "app/agent/loop.py", ROOT / "app/agent/guard.py",
                   ROOT / "app/agent/tools.py", ROOT / "app/models/schemas.py", ROOT / "app/memory/scope.py",
@@ -93,7 +106,7 @@ def main():
         "excluded": exclusions, "files": {p.relative_to(ROOT).as_posix(): sha(p) for p in protected},
         "config": config, "original_full_study_freeze_created": False,
     }
-    write_json(TARGET / "freeze.json", manifest)
+    write_json(target / "freeze.json", manifest)
     print(json.dumps({"counts": manifest["counts"], "review_coverage": coverage,
                       "known_gaps": config["known_gaps"]}, indent=2))
 

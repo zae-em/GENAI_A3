@@ -15,6 +15,11 @@
   "create_submission_zip": true,
   "remote_push": true,
   "finalization_resumed_on_main": true,
+  "include_abdullah_actual_reviews": {
+    "approved": true,
+    "approval_text": "abdullah has also filled the review form now use his too in all the things",
+    "scope": "Include his authentic accepted records in a separately frozen expanded analysis. Preserve the original observations and never copy a person's responses."
+  },
   "live_email_setup": "Deferred to the team onsite by the owner; no account access, delivery test or new credentials requested.",
   "external_submission": false,
   "paid_services": false,
