@@ -1,8 +1,9 @@
 # Handoff to another agent
 
 The owner requested local and published product access, ongoing GitHub pushes,
-and this shared knowledge base. Complete the remaining authorized work; do not
-restart dataset collection. Read `AGENTS.md` and verify `knowledge/STATE.json`
+and this shared knowledge base. The owner has now explicitly reopened only the
+necessary final human reviews and approved Google credential setup (no external
+test send/event yet). Complete the finalization work. Read `AGENTS.md` and verify `knowledge/STATE.json`
 against current files.
 
 The working branch is `codex/a4-finalization`. Commit only real work under its

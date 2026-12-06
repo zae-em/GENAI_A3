@@ -21,6 +21,8 @@ def make_engine(url: str):
     return engine
 
 def factory(engine):
+    from app.features.audit import install_audit_hooks
+    install_audit_hooks()
     return sessionmaker(bind=engine, expire_on_commit=False)
 
 @contextmanager

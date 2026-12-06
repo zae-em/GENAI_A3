@@ -29,6 +29,11 @@ class Settings(BaseSettings):
     tool_mode: str = "native"
     prompt_format: str = "official_chat"
     seed: int = 1
+    shared_demo: bool = False
+    external_actions_enabled: bool = False
+    google_user_id: str = "demo"
+    google_client_path: str = str(ROOT / "private/google/client.json")
+    google_token_path: str = str(ROOT / "private/google/tokens.json")
 
     def permits_user(self, user_id: str) -> bool:
         return user_id in {x.strip() for x in self.allowed_web_users.split(",") if x.strip()}

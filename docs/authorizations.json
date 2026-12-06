@@ -53,5 +53,17 @@
     "paid_resources": false,
     "owner_rule": "No secrets or personal database in GitHub"
   },
-  "teammate_knowledge_base_requested": true
+  "teammate_knowledge_base_requested": true,
+  "final_review_reopened": {
+    "approved": true,
+    "scope": "Necessary final memory-example checks and independent ratings of the same AI outputs by Zaeem and Musa, with actual Urdu/Roman Urdu reading",
+    "approval_text": "Reopen the necessary final review"
+  },
+  "google_credential_setup": {
+    "approved": true,
+    "approval_text": "Approve the Google credential setup",
+    "scope": "Free Desktop OAuth client, Gmail/Calendar API enablement and local consent flow; owner handles sign-in",
+    "billing_enabled": false,
+    "external_test_send_or_event_approved": false
+  }
 }

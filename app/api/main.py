@@ -8,6 +8,7 @@ from pathlib import Path
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from sqlalchemy import select
+from sqlalchemy.orm.exc import StaleDataError
 
 from app.agent.loop import Agent
 from app.agent.tools import decide_approval
@@ -20,6 +21,11 @@ from app.channels.notifications import (
 )
 from app.core.clock import Clock
 from app.core.config import ROOT, get_settings
+from app.features.audit import audit_coverage
+from app.features.contracts import CalendarRequest, ExternalConfirmation, InstructionEdit, TaskUpdate
+from app.features.editing import ConflictError, decide_edit, list_instructions, owned_instruction, update_task
+from app.features.external_actions import calendar_payload, perform, prepare_calendar, review_hash
+from app.integrations.google_workspace import GoogleUnavailable, GoogleWorkspace
 from app.llm.client import ContextBudgetError, ModelClient, ModelUnavailable
 from app.memory import ledger
 from app.memory.compactor import Compactor
@@ -33,13 +39,24 @@ from app.models.schemas import (
     NotificationPreferences,
     NotificationTest,
 )
-from app.models.tables import Instruction, Message, ModelCall, Reminder, Task, ToolCall
+from app.models.tables import (
+    AuditEvent,
+    CalendarProposal,
+    ExternalAction,
+    Instruction,
+    InstructionEditLink,
+    Message,
+    ModelCall,
+    Reminder,
+    Task,
+    ToolCall,
+)
 
 
 def serialise(row):
     return {c.name: getattr(row, c.name) for c in row.__table__.columns}
 
-def create_app(settings=None, model_client=None, clock=None, notification_client=None):
+def create_app(settings=None, model_client=None, clock=None, notification_client=None, google_client=None):
     settings = settings or get_settings()
     engine = make_engine(settings.database_url)
     sessions = factory(engine)
@@ -49,6 +66,7 @@ def create_app(settings=None, model_client=None, clock=None, notification_client
     extractor = Extractor(client)
     agent = Agent(client, settings, compactor, clock)
     notifier = notification_client or NtfyClient()
+    workspace = google_client or GoogleWorkspace(settings)
     locks = defaultdict(threading.Lock)
 
     @asynccontextmanager
@@ -83,10 +101,21 @@ def create_app(settings=None, model_client=None, clock=None, notification_client
         from fastapi.responses import JSONResponse
         return JSONResponse(status_code=502, content={"detail": str(exc)})
 
+    @app.exception_handler(GoogleUnavailable)
+    async def google_error(request: Request, exc):
+        from fastapi.responses import JSONResponse
+        return JSONResponse(status_code=503, content={"detail": str(exc)})
+
     @app.exception_handler(ValueError)
     async def value_error(request: Request, exc):
         from fastapi.responses import JSONResponse
         return JSONResponse(status_code=422, content={"detail": str(exc)})
+
+    @app.exception_handler(ConflictError)
+    @app.exception_handler(StaleDataError)
+    async def conflict(request: Request, exc):
+        from fastapi.responses import JSONResponse
+        return JSONResponse(status_code=409, content={"detail": "The record changed. Reload it before continuing"})
 
     @app.exception_handler(LookupError)
     async def missing(request: Request, exc):
@@ -154,12 +183,41 @@ def create_app(settings=None, model_client=None, clock=None, notification_client
     @app.get("/instructions")
     def instructions(user_id=Depends(user)):
         with sessions() as session:
-            return [ledger.serialise(x, clock.now()) for x in ledger.rows(session, user_id)]
+            return list_instructions(session, user_id, clock.now())
+
+    @app.post("/instructions/{item_id}/edit")
+    def edit_instruction(item_id: int, body: InstructionEdit, user_id=Depends(user)):
+        with locks[user_id]:
+            with sessions() as session:
+                original = owned_instruction(session, user_id, item_id)
+                if original.version != body.expected_version:
+                    raise ConflictError("The original instruction changed")
+                if original.status != "active":
+                    raise ValueError("Only confirmed rules can be edited")
+            extraction, version = extractor.extract(body.text, body.language, user_id)
+            if not extraction.is_instruction:
+                raise ValueError("No lasting instruction was detected; the original rule is unchanged")
+            with session_scope(sessions) as session:
+                original = owned_instruction(session, user_id, item_id)
+                if original.version != body.expected_version or original.status != "active":
+                    raise ConflictError("The original instruction changed during interpretation")
+                message = Message(user_id=user_id, role="user", channel="web", text=body.text,
+                                  language=body.language, timestamp=clock.now().isoformat(), tokens=0, forwarded=False)
+                session.add(message)
+                session.flush()
+                proposed = ledger.propose(session, message, extraction, version)
+                session.add(InstructionEditLink(user_id=user_id, original_id=item_id, proposed_id=proposed.id,
+                                                expected_version=body.expected_version))
+                return {"reply": ledger.confirmation(proposed), "instruction": ledger.serialise(proposed, clock.now()),
+                        "editing_instruction_id": item_id, "original_remains_active_until_confirmation": True}
 
     @app.post("/instructions/{item_id}/decision")
     def instruction_decision(item_id: int, body: InstructionDecision, user_id=Depends(user)):
         with locks[user_id], session_scope(sessions) as session:
-            item = ledger.decide(session, user_id, item_id, body.decision, clock.now(), body.replace_id)
+            item = decide_edit(session, user_id, item_id, body.decision)
+            if item is None:
+                item = ledger.decide(session, user_id, item_id, body.decision, clock.now(), body.replace_id)
+            session.flush()
             return ledger.serialise(item, clock.now())
 
     @app.delete("/instructions/{item_id}")
@@ -174,13 +232,43 @@ def create_app(settings=None, model_client=None, clock=None, notification_client
     @app.get("/approvals")
     def approvals(user_id=Depends(user)):
         with sessions() as session:
-            return [serialise(x) for x in session.scalars(select(ToolCall).where(
+            return [serialise(x) | {"review_hash": review_hash(x.arguments_json)} for x in session.scalars(select(ToolCall).where(
                 ToolCall.user_id == user_id, ToolCall.tool == "draft_email").order_by(ToolCall.id.desc()))]
 
     @app.post("/approvals/{call_id}")
     def approval(call_id: int, body: ApprovalDecision, user_id=Depends(user)):
         with locks[user_id], session_scope(sessions) as session:
             return serialise(decide_approval(session, user_id, call_id, body.decision, clock))
+
+    @app.get("/integrations/google")
+    def google_status(user_id=Depends(user)):
+        result = workspace.status()
+        if user_id != settings.google_user_id:
+            result = {"external_actions_enabled": False, "setup_needed": True,
+                      "notice": "This workspace has no Google account connection"}
+        return result
+
+    @app.post("/approvals/{call_id}/send")
+    def send_draft(call_id: int, body: ExternalConfirmation, user_id=Depends(user)):
+        with locks[user_id]:
+            return perform(sessions, user_id, call_id, "gmail_send", body, clock, workspace)
+
+    @app.get("/calendar")
+    def calendar_items(user_id=Depends(user)):
+        with sessions() as session:
+            return [serialise(row) | {"review_hash": review_hash(calendar_payload(row))} for row in session.scalars(
+                select(CalendarProposal).where(CalendarProposal.user_id == user_id).order_by(CalendarProposal.id.desc()))]
+
+    @app.post("/calendar")
+    def propose_calendar(body: CalendarRequest, user_id=Depends(user)):
+        with locks[user_id], session_scope(sessions) as session:
+            row = prepare_calendar(session, user_id, body, clock.now())
+            return serialise(row) | {"review_hash": review_hash(calendar_payload(row))}
+
+    @app.post("/calendar/{item_id}/publish")
+    def publish_calendar(item_id: int, body: ExternalConfirmation, user_id=Depends(user)):
+        with locks[user_id]:
+            return perform(sessions, user_id, item_id, "calendar_publish", body, clock, workspace)
 
     @app.get("/reminders")
     def reminders(user_id=Depends(user)):
@@ -193,6 +281,18 @@ def create_app(settings=None, model_client=None, clock=None, notification_client
         with sessions() as session:
             return [serialise(x) for x in session.scalars(select(Task).where(Task.user_id == user_id)
                                                         .order_by(Task.id.desc()))]
+
+    @app.patch("/tasks/{item_id}")
+    def patch_task(item_id: int, body: TaskUpdate, user_id=Depends(user)):
+        with locks[user_id], session_scope(sessions) as session:
+            return serialise(update_task(session, user_id, item_id, body, clock.now()))
+
+    @app.get("/audit")
+    def audit(user_id=Depends(user)):
+        with sessions() as session:
+            rows = list(session.scalars(select(AuditEvent).where(AuditEvent.user_id == user_id)
+                                        .order_by(AuditEvent.id)))
+            return {"verification": audit_coverage(session, user_id), "events": [serialise(row) for row in rows]}
 
     @app.get("/observability")
     def observability(user_id=Depends(user)):
@@ -260,7 +360,8 @@ def create_app(settings=None, model_client=None, clock=None, notification_client
         with sessions() as session:
             return {name: [serialise(x) for x in session.scalars(select(table).where(
                     table.user_id == user_id).order_by(table.id.desc()).limit(100))]
-                    for name, table in [("model_calls", ModelCall), ("tool_calls", ToolCall)]}
+                    for name, table in [("model_calls", ModelCall), ("tool_calls", ToolCall),
+                                        ("external_actions", ExternalAction)]}
 
     @app.post("/admin/clock", dependencies=[Depends(administrator)])
     def update_clock(body: ClockUpdate):

@@ -31,7 +31,8 @@ def main():
         if not access_path.exists():
             raise SystemExit("Public profile requires owner-approved private access configuration; none is created automatically")
         access = json.loads(access_path.read_text(encoding="utf-8"))
-        environment.update(ANCHOR_SHARED_DEMO="true", ANCHOR_DEMO_ACCESS_SHA256=access["sha256"])
+        environment.update(ANCHOR_SHARED_DEMO="true", ANCHOR_DEMO_ACCESS_SHA256=access["sha256"],
+                           ANCHOR_EXTERNAL_ACTIONS_ENABLED="false")
     subprocess.run([sys.executable, "scripts/init_db.py"], cwd=ROOT, env=environment, check=True)
     services = {
         "backend": ["-m", "uvicorn", "app.api.main:app", "--host", "127.0.0.1", "--port", "8001", "--workers", "1"],

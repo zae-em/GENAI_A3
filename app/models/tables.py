@@ -1,4 +1,4 @@
-from sqlalchemy import JSON, Boolean, ForeignKey, Integer, Text
+from sqlalchemy import JSON, Boolean, ForeignKey, Integer, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.models.db import Base
@@ -38,6 +38,8 @@ class Instruction(Base):
     replaced_by_id: Mapped[int | None] = mapped_column(Integer)
     prompt_version: Mapped[str]
     created_at: Mapped[str]
+    version: Mapped[int] = mapped_column(default=1, server_default="1")
+    __mapper_args__ = {"version_id_col": version}
 
 class Summary(Base):
     __tablename__ = "summaries"
@@ -110,3 +112,61 @@ class Task(Base):
     user_id: Mapped[str] = mapped_column(index=True)
     text: Mapped[str] = mapped_column(Text)
     created_at: Mapped[str]
+    status: Mapped[str] = mapped_column(default="todo", server_default="todo")
+    updated_at: Mapped[str | None]
+    completed_at: Mapped[str | None]
+    version: Mapped[int] = mapped_column(default=1, server_default="1")
+    __mapper_args__ = {"version_id_col": version}
+
+
+class InstructionEditLink(Base):
+    __tablename__ = "instruction_edit_links"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[str] = mapped_column(index=True)
+    original_id: Mapped[int] = mapped_column(ForeignKey("instructions.id"))
+    proposed_id: Mapped[int] = mapped_column(ForeignKey("instructions.id"), unique=True)
+    expected_version: Mapped[int]
+
+
+class AuditEvent(Base):
+    __tablename__ = "audit_events"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[str] = mapped_column(index=True)
+    entity_type: Mapped[str]
+    entity_id: Mapped[int]
+    event_type: Mapped[str]
+    before_json: Mapped[dict | None] = mapped_column(JSON)
+    after_json: Mapped[dict | None] = mapped_column(JSON)
+    changed_at: Mapped[str]
+    previous_hash: Mapped[str]
+    event_hash: Mapped[str]
+
+
+class CalendarProposal(Base):
+    __tablename__ = "calendar_proposals"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[str] = mapped_column(index=True)
+    summary: Mapped[str]
+    description: Mapped[str] = mapped_column(Text)
+    start_at: Mapped[str]
+    end_at: Mapped[str]
+    status: Mapped[str] = mapped_column(default="pending", server_default="pending")
+    created_at: Mapped[str]
+    version: Mapped[int] = mapped_column(default=1, server_default="1")
+    __mapper_args__ = {"version_id_col": version}
+
+
+class ExternalAction(Base):
+    __tablename__ = "external_actions"
+    __table_args__ = (UniqueConstraint("user_id", "kind", "source_id"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[str] = mapped_column(index=True)
+    kind: Mapped[str]
+    source_id: Mapped[int]
+    request_hash: Mapped[str]
+    provider_reference: Mapped[str]
+    status: Mapped[str]
+    result_json: Mapped[dict] = mapped_column(JSON, default=dict)
+    created_at: Mapped[str]
+    updated_at: Mapped[str]
+    latency_ms: Mapped[float] = mapped_column(default=0)

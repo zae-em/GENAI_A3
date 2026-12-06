@@ -8,17 +8,17 @@ the original supervisor approval is not evidence of approval of a narrowed scope
 
 | Planned area | Actual available behavior | Remaining limitation |
 |---|---|---|
-| Multilingual chat and ledger | Local model, pending interpretation, visible confirmed rules, expiry, replacement and revocation | Interpretation is fallible; general free-form rule editing is absent |
+| Multilingual chat and ledger | Local model, pending interpretation, visible confirmed rules, expiry, replacement, revocation and free-text edit proposals | Edited rule replaces the original only after confirmation; interpretation remains fallible |
 | Compaction | Budgeted summary and separately rendered active ledger | No held-out memory result or repeated-compaction study |
-| Tasks | Add and list user-owned tasks | Task completion/update workflow is absent |
+| Tasks | Add/list/edit/complete/reopen/delete user-owned tasks with stale-edit protection | Real usage remains subject to model interpretation when initially creating a task |
 | Reminders | Persistent scheduler, local delivery and consented generic ntfy integration | Public topic privacy limit and host availability |
-| Email | Typed draft, policy guard, human approval and approval-time recheck | Approval stores a draft; Gmail sending is absent |
-| Calendar | No connected Calendar service | Google Calendar integration is absent |
-| Audit and operations | Model/tool logs, versions, errors, token counts and per-user observability | No general immutable history of every ledger mutation |
+| Email | Draft, guard, approval, separate confirmed Gmail send adapter, current-rule/hash recheck and persisted duplicate protection | Google credentials and live send verification are pending; public shared demo blocks sends |
+| Calendar | Prepare/review local event and explicitly publish through Google Calendar adapter | Google credentials and a real event receipt are pending; no guest invitations |
+| Audit and operations | Append-only rule/task/Calendar/external-action mutation records, per-user hash-chain verification and model/tool logs | Captures changes from installation, not invented older history; DB-admin tampering is outside the app boundary |
 | Hosting | Verified protected temporary product gateway, with private local inference | Laptop must stay awake; evaluation-period uptime and instructor receipt of code unverified |
 
-These differences are explicit incomplete requirements, not completed extended
-features. The current package is the completed available component experiment
-and implemented product evidence. It cannot honestly be certified as meeting
-every final-assignment requirement. It contains no invented supervisor waiver,
-human rating, member contribution, email delivery or Calendar event.
+The original published ZIP is a historical snapshot. New finalization work does
+not retroactively change it or the frozen component experiment. Remaining account,
+research and human-evaluation requirements are still explicit. No supervisor
+waiver, human rating, member contribution, email delivery or Calendar receipt is
+invented. The owner has now explicitly reopened the necessary final human review.

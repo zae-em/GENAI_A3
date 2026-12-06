@@ -33,10 +33,12 @@ def local_secrets():
                 for key, candidates in parse_qs(urlsplit(value).query).items():
                     if key in {"k", "key", "access_key", "token"}:
                         values.update(v for v in candidates if len(v) >= 12)
-    for filename in ("review_links.json", "cloud_review_access.json", "a4_demo_access.json"):
+    for filename in ("review_links.json", "cloud_review_access.json", "a4_demo_access.json", "final_review_access.json"):
         file = ROOT / "private" / filename
         if file.exists():
             visit(json.loads(file.read_text(encoding="utf-8")))
+    for file in (ROOT / "private/google").glob("*.json"):
+        visit(json.loads(file.read_text(encoding="utf-8")))
     database = ROOT / "runtime/anchor.db"
     if database.exists():
         with sqlite3.connect(f"file:{database.as_posix()}?mode=ro", uri=True) as connection:

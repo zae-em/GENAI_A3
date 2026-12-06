@@ -14,9 +14,11 @@ plain language and preserve honest evidence.
   preserving historical records and the registered group. Never copy a person's
   answers into another person's name or claim independent agreement from disjoint
   reviews.
-- Human data collection is closed for this phase. Do not request more review
-  forms unless the user explicitly reopens collection. Report the resulting
-  missing evidence honestly.
+- The owner explicitly reopened only the necessary final human review: checked
+  memory examples and independent ratings of the same actual AI outputs by
+  Zaeem and Musa, including real Urdu/Roman Urdu checking. Do not reuse answers
+  under another person's name or count draft items as accepted. The earlier
+  collection-closed instruction is superseded only for this final required work.
 - The original full-study protocol is not approved. The limited frozen component
   comparison does not approve it or manufacture held-out memory scenarios.
 - New model/dataset downloads, paid services, accounts/tokens, external sends and

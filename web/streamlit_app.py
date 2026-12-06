@@ -1,7 +1,9 @@
 import hashlib
 import hmac
 import os
+from datetime import datetime, time, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import httpx
 import pandas as pd
@@ -61,14 +63,14 @@ with st.sidebar:
     st.markdown('<div class="brand">anchor<span style="color:#d79849">.</span></div>', unsafe_allow_html=True)
     st.caption("Your instructions, remembered.")
     st.divider()
-    pages = ["Chat", "My instructions", "Draft approvals", "Reminders", "Tasks", "Call log"]
+    pages = ["Chat", "My instructions", "Draft approvals", "Reminders", "Tasks", "Calendar", "History", "Call log"]
     if not SHARED_DEMO:
         pages.insert(-1, "Evaluation")
     page = st.radio("Workspace", pages,
                     label_visibility="collapsed")
     st.divider()
     st.caption("English · اردو · Roman Urdu")
-    st.caption("Runs locally. Email drafts stay with you.")
+    st.caption("Local AI. You confirm rules and external actions.")
 
 def instruction_card(item):
     with st.container(border=True):
@@ -76,10 +78,14 @@ def instruction_card(item):
         st.write(item["source_text"])
         st.caption(f"{item['status'].upper()} · {item['valid_from']} → {item['valid_until'] or 'until revoked'}")
         if item["status"] == "pending":
+            if item.get("editing_instruction_id"):
+                st.info(f"This edits rule {item['editing_instruction_id']}. The old rule stays in effect until you confirm.")
             matches = [old for old in (request("GET", "/instructions") or [])
                        if old["id"] != item["id"] and old["status"] in {"active", "expired", "scheduled"}
                        and old["action"] == item["action"] and old["target"] == item["target"]]
             replacement = None
+            if item.get("editing_instruction_id"):
+                matches = []
             if len(matches) > 1:
                 options = {old["id"]: old for old in matches}
                 replacement = st.selectbox("Choose the existing rule to replace or revoke", list(options),
@@ -96,6 +102,16 @@ def instruction_card(item):
                     st.rerun()
             st.caption("To correct the wording, cancel and send the corrected instruction in chat.")
         elif item["status"] != "deleted":
+            if item["status"] in {"active", "scheduled", "expired"}:
+                with st.expander("Edit this rule"):
+                    with st.form(f"edit-rule-{item['id']}"):
+                        edited = st.text_area("Write the corrected instruction", value=item["source_text"])
+                        if st.form_submit_button("Interpret edited rule"):
+                            result = request("POST", f"/instructions/{item['id']}/edit", {
+                                "text": edited, "language": item["language"], "expected_version": item["version"]})
+                            if result:
+                                st.rerun()
+                    st.caption("Check the proposed interpretation before confirming. Deletion and changes remain in the history.")
             if st.button("Delete instruction", key=f"delete-{item['id']}"):
                 if request("DELETE", f"/instructions/{item['id']}"):
                     st.rerun()
@@ -143,7 +159,8 @@ elif page == "My instructions":
                 instruction_card(item)
 elif page == "Draft approvals":
     st.title("A final look, then your decision")
-    st.write("Review recipients and wording. Approval stores the draft; email sending is future work.")
+    st.write("Review recipients and wording. Approval saves the draft. Sending through a connected Gmail account is a separate explicit action.")
+    google = request("GET", "/integrations/google") or {}
     items = request("GET", "/approvals") or []
     if not items:
         st.info("Ask Anchor to draft an email and it will appear here.")
@@ -162,6 +179,19 @@ elif page == "Draft approvals":
                     if column.button(label, key=f"{decision}-{item['id']}", use_container_width=True):
                         if request("POST", f"/approvals/{item['id']}", {"decision": decision}):
                             st.rerun()
+            elif item["approval_status"] == "approved_not_sent" and google.get("external_actions_enabled") and google.get("gmail_authorized"):
+                with st.popover("Send this approved draft through Gmail"):
+                    st.write("This sends the displayed message to the displayed recipients. Check them before continuing.")
+                    if st.button("Confirm and send email", key=f"send-{item['id']}"):
+                        result = request("POST", f"/approvals/{item['id']}/send", {
+                            "confirm_external_action": True, "review_hash": item["review_hash"]})
+                        if result:
+                            st.session_state["last_external_result"] = result
+                            st.rerun()
+    if not google.get("gmail_authorized") or not google.get("external_actions_enabled"):
+        st.info("Gmail sending is not enabled here. Drafting and approval still work. Local account setup is documented in docs/GOOGLE_SETUP.md.")
+    if st.session_state.get("last_external_result"):
+        st.json(st.session_state["last_external_result"])
 elif page == "Reminders":
     st.title("A nudge at the right time")
     st.write("Create reminders through chat. Read their full text here and receive a gentle alert in your browser inbox.")
@@ -200,10 +230,70 @@ elif page == "Tasks":
     st.title("Tasks")
     st.write("Ask Anchor in chat to add a task. Your saved tasks appear here.")
     items = request("GET", "/tasks") or []
-    if items:
-        st.dataframe(pd.DataFrame(items)[["text", "created_at"]], hide_index=True, use_container_width=True)
+    visible = [item for item in items if item["status"] != "deleted"]
+    if visible:
+        for item in visible:
+            with st.container(border=True):
+                st.write(item["text"])
+                st.caption(item["status"].upper())
+                with st.form(f"task-{item['id']}"):
+                    text = st.text_input("Task text", value=item["text"])
+                    status = st.selectbox("Status", ["todo", "done", "deleted"],
+                                          index=["todo", "done", "deleted"].index(item["status"]))
+                    if st.form_submit_button("Save task"):
+                        if request("PATCH", f"/tasks/{item['id']}", {"text": text, "status": status,
+                                                                   "expected_version": item["version"]}):
+                            st.rerun()
     else:
         st.info("No saved tasks yet.")
+elif page == "Calendar":
+    st.title("Calendar")
+    st.write("Prepare an event, check its dates and publish only after an explicit confirmation. No guests are invited.")
+    timezone = ZoneInfo("Asia/Karachi")
+    today = datetime.now(timezone).date()
+    with st.form("calendar-event"):
+        title = st.text_input("Event title")
+        description = st.text_area("Notes", value="Fictional project event")
+        left, right = st.columns(2)
+        start_day = left.date_input("Start date", value=today + timedelta(days=1), min_value=today)
+        start_time = left.time_input("Start time (Asia/Karachi)", value=time(14, 0))
+        end_day = right.date_input("End date", value=today + timedelta(days=1), min_value=today)
+        end_time = right.time_input("End time (Asia/Karachi)", value=time(15, 0))
+        if st.form_submit_button("Prepare event for review"):
+            result = request("POST", "/calendar", {"summary": title, "description": description,
+                "start_at": datetime.combine(start_day, start_time, timezone).isoformat(),
+                "end_at": datetime.combine(end_day, end_time, timezone).isoformat()})
+            if result:
+                st.rerun()
+    google = request("GET", "/integrations/google") or {}
+    if not google.get("calendar_authorized") or not google.get("external_actions_enabled"):
+        st.info("Google Calendar publishing is disabled until local account setup. Prepared events stay in Anchor.")
+    for item in request("GET", "/calendar") or []:
+        with st.container(border=True):
+            st.subheader(item["summary"])
+            st.caption(f"{item['start_at']} to {item['end_at']} | {item['status'].upper()}")
+            st.write(item["description"])
+            if item["status"] == "pending" and google.get("external_actions_enabled") and google.get("calendar_authorized"):
+                if st.button("Confirm and publish to my Google Calendar", key=f"publish-event-{item['id']}"):
+                    result = request("POST", f"/calendar/{item['id']}/publish", {
+                        "confirm_external_action": True, "review_hash": item["review_hash"]})
+                    if result:
+                        st.session_state["last_external_result"] = result
+                        st.rerun()
+    if st.session_state.get("last_external_result"):
+        st.json(st.session_state["last_external_result"])
+elif page == "History":
+    st.title("Change history")
+    st.write("Rule and task changes recorded since audit installation. Earlier history is not reconstructed.")
+    result = request("GET", "/audit")
+    if result:
+        if result["verification"]["chain_valid"]:
+            st.success("Stored history chain verified.")
+        else:
+            st.error("The stored history chain does not match. Ask the local administrator to investigate.")
+        for item in reversed(result["events"]):
+            with st.expander(f"{item['entity_type']} {item['entity_id']} - {item['event_type']} - {item['changed_at']}"):
+                st.json({"before": item["before_json"], "after": item["after_json"]})
 elif page == "Evaluation":
     st.title("Evidence, not guesses")
     st.write("Results appear only after their scripts run. Final evaluation requires checked, frozen test sets.")

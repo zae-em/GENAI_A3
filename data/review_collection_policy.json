@@ -1,7 +1,8 @@
 {
-  "authority": "User explicitly instructed that the group will finish only the existing review forms, with no further review round",
+  "authority": "User explicitly answered: Reopen the necessary final review",
   "current_round": "a4-team-batch-01",
-  "additional_review_rounds_allowed": false,
+  "additional_review_rounds_allowed": true,
+  "reopened_scope": "Only required final memory-example validation and independent ratings of the same actual AI outputs by Zaeem and Musa, with real Urdu/Roman Urdu checking",
   "use_only_actual_human_submissions": true,
   "copy_reviews_into_other_members_names": false,
   "automatically_accept_flagged_or_unreviewed_items": false,

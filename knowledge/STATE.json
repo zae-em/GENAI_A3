@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T21:58:16.785046+00:00",
+  "generated_at": "2026-12-06T08:42:29.373979+00:00",
   "project": "Anchor",
   "assignment": "AI-4009 Assignment 4",
   "track": "R&D Product",
@@ -12,7 +12,8 @@
   "excluded_reviewer_ids": [
     "23i-0756"
   ],
-  "review_collection_closed": true,
+  "review_collection_closed": false,
+  "current_review_scope": "Only required final memory-example validation and independent ratings of the same actual AI outputs by Zaeem and Musa, with real Urdu/Roman Urdu checking",
   "accepted_item_counts": {
     "agent/dev/ur": 2,
     "agent/dev/en": 3,
@@ -40,8 +41,8 @@
   "public_access_code_in_repository": false,
   "public_access_instruction": "Ask Zaeem privately for the demo access code",
   "local_engineering_test_result": {
-    "checked_at": "2026-12-05T21:46:39.721053+00:00",
-    "passed": 93,
+    "checked_at": "2026-12-06T08:40:25.400309+00:00",
+    "passed": 103,
     "failed": 0,
     "all_checks_passed": true
   },
