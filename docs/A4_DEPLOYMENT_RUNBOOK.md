@@ -47,7 +47,9 @@ time, or an email draft with recipients and content. Choose **Action request**
 for a one-time operation; this avoids mistakenly proposing a lasting rule.
 The action still passes through the actual ledger guard. View saved tasks and queued
 reminders in their respective pages. Review an email draft's TO/CC/body before
-approval. Approval stores the draft; it sends no email. Choose the forwarded-text
+approval. A separate delivery confirmation requires an enabled local account
+adapter. Live account setup has been deferred to the team onsite. File exports
+are available from Approvals and Calendar. Choose the forwarded-text
 message type for quoted material that must be stored only as data.
 
 External generic reminder alerts are optional. Enabling them and sending any

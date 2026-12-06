@@ -26,10 +26,9 @@ def main():
     notice = """# Anchor review UI source mirror
 
 This is the application source of the existing phone review UI, provided so
-teammates and their agents can inspect the collection process. The live cloud
-review site is unchanged. The owner reopened only necessary final human checks.
-The new `app/final/` and `/api/final-review` source is work in progress and has
-not been published. This mirror does not deploy it or create human records.
+teammates and their agents can inspect the collection process. The owner reopened
+the final memory checks and paired ratings. The routes are `/final` and
+`/api/final-review`. Publication is verified separately from mirroring source.
 
 Provider hosting metadata, credentials, `.dev.vars`, local databases,
 `node_modules` and deployment archives are excluded. The original managed Sites

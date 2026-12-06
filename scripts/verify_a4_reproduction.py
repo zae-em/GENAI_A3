@@ -17,7 +17,8 @@ def main():
                     str(ROOT), str(target)], check=True, capture_output=True)
     private_absent = all(not (target / name).exists() for name in (".env", "private", "runtime", "models"))
     commands = [[sys.executable, "-c", "from eval.run_reviewed import verify_freeze; verify_freeze()"],
-                [sys.executable, "-m", "scripts.analyze_a4"]]
+                [sys.executable, "-m", "scripts.analyze_a4"],
+                [sys.executable, "-m", "eval.inspect_robustness"]]
     checks = []
     for args in commands:
         result = subprocess.run(args, cwd=target, capture_output=True, text=True)
@@ -27,7 +28,8 @@ def main():
             raise RuntimeError(result.stdout + result.stderr)
     compared = []
     paths = ["results/a4/main_results.csv", "submission/a4/paper/generated/numbers.tex",
-             "submission/a4/paper/generated/main_results.tex", "submission/a4/paper/generated/result_discussion.tex"]
+             "submission/a4/paper/generated/main_results.tex", "submission/a4/paper/generated/result_discussion.tex",
+             "submission/a4/paper/generated/robustness.tex"]
     for name in paths:
         # Git normalizes text on Windows; compare canonical newline bytes.
         before = (ROOT / name).read_bytes().replace(b"\r\n", b"\n")

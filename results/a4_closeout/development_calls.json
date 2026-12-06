@@ -249,5 +249,27 @@
       "tool_mode": "native",
       "thinking": false
     }
+  },
+  {
+    "id": 12,
+    "created_at": "2026-12-06T17:52:17.212907+05:00",
+    "model": "anchor-qwen",
+    "prompt_version": "probe_v1:e36e256c40f44b9b08d4c47884599579b89c307667b7cf7249f327373d214ce8",
+    "input_tokens": 7113,
+    "output_tokens": 0,
+    "latency_ms": 363107.2057999845,
+    "ok": false,
+    "error": "ReadTimeout",
+    "configuration": {
+      "runtime": "ollama",
+      "quantization": "Q4_K_M",
+      "temperature": 0,
+      "seed": 1,
+      "max_tokens": 32,
+      "context_window": 8192,
+      "prompt_format": "official_chat",
+      "tool_mode": "native",
+      "thinking": false
+    }
   }
 ]

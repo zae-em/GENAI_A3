@@ -19,20 +19,27 @@ def main():
     verification = read("results/verification.json", {})
     policy = read("data/review_collection_policy.json", {})
     stop = read("results/a4_closeout/STOP_STATUS.json", {})
+    resumed = read("docs/authorizations.json", {}).get("finalization_resumed_on_main", False)
+    final_reviews = read("results/a4_closeout/final_review_sync.json", {})
+    development = read("results/a4_closeout/development_progress.json", {})
     rows_path = ROOT / "results/a4/reviewed_rows.jsonl"
     rows = read_jsonl(rows_path) if rows_path.exists() else []
     branch = subprocess.check_output(["git", "branch", "--show-current"], cwd=ROOT, text=True).strip()
     expected = sum(value*len(freeze["config"][f"{key.split('/')[0]}_alternatives"])
                    for key, value in freeze["counts"].items() if "/test/" in key)
     state = {"generated_at": datetime.now(timezone.utc).isoformat(), "project": "Anchor", "assignment": "AI-4009 Assignment 4",
-             "work_state": stop.get("status", "active"), "handoff_file": stop.get("handoff"),
+             "work_state": "finalization_resumed" if resumed else stop.get("status", "active"), "handoff_file": stop.get("handoff"),
              "track": "R&D Product", "branch": branch, "repository": "https://github.com/zae-em/GENAI_A3",
              "actual_reviewers_used": freeze["config"]["reviewers"], "excluded_reviewer_ids": freeze["config"]["excluded_reviewer_ids"],
              "review_collection_closed": not policy.get("additional_review_rounds_allowed", False),
              "current_review_scope": policy.get("reopened_scope", "Original collection closed"),
              "accepted_item_counts": freeze["counts"],
              "checkpoint_observations": len(rows), "expected_observations": expected,
-             "inference_complete": analysis.get("status") == "complete_limited_comparison", "analysis_status": analysis.get("status", "not_generated"),
+             "limited_component_inference_complete": analysis.get("status") == "complete_limited_comparison",
+             "analysis_status": analysis.get("status", "not_generated"),
+             "memory_development_status": development.get("status"),
+             "final_review_status": {key: final_reviews.get(key) for key in (
+                 "accepted_dev_items", "protocol_decisions_received", "paired_output_count", "all_output_ratings_received")},
              "analysis_observations": analysis.get("observations"), "local_product_url": "http://127.0.0.1:8502",
              "public_product_url": public.get("url"), "public_link_is_temporary": True,
              "public_access_code_in_repository": False, "public_access_instruction": "Ask Zaeem privately for the demo access code",

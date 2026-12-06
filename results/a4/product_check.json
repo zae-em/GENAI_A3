@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-05T20:31:24.253133+00:00",
+  "checked_at": "2026-12-06T12:47:18.825971+00:00",
   "checks": {
     "health_ok": true,
     "unauthorized_task_read_denied": true,
@@ -83,7 +83,11 @@
       "id": 1,
       "user_id": "demo",
       "text": "Inspect the fictional lantern sketch",
-      "created_at": "2026-12-06T01:29:59.074872+05:00"
+      "created_at": "2026-12-06T01:29:59.074872+05:00",
+      "status": "todo",
+      "updated_at": null,
+      "completed_at": null,
+      "version": 1
     }
   ],
   "instructions": [
@@ -107,7 +111,8 @@
       "is_revocation": false,
       "replaced_by_id": null,
       "prompt_version": "extract_fewshot_v1:5522b74ab24bde8d0312f18dc7e5086307bca132ab33237d128694c0f3d529e6",
-      "created_at": "2026-12-06T01:09:21.449248+05:00"
+      "created_at": "2026-12-06T01:09:21.449248+05:00",
+      "version": 1
     }
   ],
   "model_and_tool_logs": {
@@ -188,7 +193,8 @@
         "latency_ms": 20.42960000107996,
         "created_at": "2026-12-06T01:29:59.074872+05:00"
       }
-    ]
+    ],
+    "external_actions": []
   },
   "observability": {
     "model_requests": 2,

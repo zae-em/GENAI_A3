@@ -16,7 +16,10 @@ Start with [teammate access](docs/TEAM_ACCESS.md) and the
 
 The model reads language and proposes typed actions. Python computes dates, expiry,
 permission checks and metrics. Instructions remain pending until the user confirms them.
-Email approval stores a draft as `approved_not_sent`; there is no email-sending tool.
+Email approval stores the draft. Sending requires separate confirmation, an enabled
+account integration and a fresh check of the current rules. The shared product
+demo disables external account writes. Approved drafts and Calendar events can
+also be downloaded as `.eml` and `.ics` files.
 
 ## Team
 
@@ -330,9 +333,10 @@ clarification. Ambiguous times such as `kal 5 baje` ask for morning/evening rath
 General language/tone preferences reach the model; the guard only enforces machine-checkable
 recipient/CC/time restrictions. A growing ledger can exceed its budget and is rejected explicitly.
 
-Assignment 4: ledger editing, task listing/completion, real email sending, Calendar, full audit
-history, deployment/CI, main study, ablations, repeated compaction, second-model research,
-spelling variation, code mixing, voice and fine-tuning. No current claim depends on these working.
+The final product supports task edits and completion, confirmed rule edits, an
+audit history, email and Calendar exports, and optional account adapters. The
+research paper currently reports the frozen extraction and action comparison.
+See [the scope audit](docs/A4_SCOPE_AUDIT.md) for live service and research evidence.
 
 ## Sources used for implementation
 

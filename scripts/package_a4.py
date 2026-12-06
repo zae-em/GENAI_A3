@@ -82,8 +82,8 @@ def main():
         "For Git-backed reproduction: git clone repository.bundle restored-repository\n"
         "Use the documented branch and asset permissions; no weights, private codes, API keys or local databases are included.\n\n"
         "The limited component comparison is complete. The original held-out long-memory study and separate\n"
-        "two-person generated-output ratings are missing. Original sending/Calendar/task-completion and\n"
-        "general editing scope is also incomplete; see source/docs/A4_SCOPE_AUDIT.md. Genuine contribution/live-evaluation requirements\n"
+        "two-person generated-output ratings are still subject to human review. Task completion, rule editing,\n"
+        "audit history and file exports are implemented. Live account verification is deferred to the team onsite. See source/docs/A4_SCOPE_AUDIT.md. Genuine contribution/live-evaluation requirements\n"
         "remain human matters; the checklist does not invent their completion.\n\n"
         "The protected public demo link requires the host laptop and connector to stay on. Ask Zaeem\n"
         "privately for its access code; it is not in this archive or GitHub. The review forms are a separate service.\n").encode()
@@ -104,6 +104,13 @@ def main():
                 "files": [{"path": name, "bytes": len(data), "sha256": digest(data)} for name, data in sorted(files.items())]}
     files["PACKAGE_MANIFEST.json"] = (json.dumps(manifest, indent=2)+"\n").encode()
     archive = dist / "Anchor_Assignment4_Package.zip"
+    if archive.exists():
+        prior = digest(archive.read_bytes())
+        snapshot = dist / ("Anchor_Assignment4_Previous_" + prior[:12] + ".zip")
+        if not snapshot.exists():
+            snapshot.write_bytes(archive.read_bytes())
+        if digest(snapshot.read_bytes()) != prior:
+            raise ValueError("Previous Assignment 4 ZIP backup does not match")
     prefix = "Anchor_Assignment4/"
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as target:
         for name, data in sorted(files.items()):

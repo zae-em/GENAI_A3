@@ -4,8 +4,9 @@ knowledge base README, PROJECT_OVERVIEW.md, DATA_AND_EVIDENCE.md, HANDOFF.md,
 STATE.json and docs/A4_REPRODUCIBILITY.md. Explain the product and research in
 simple words before suggesting changes.
 
-Use only actual accepted Zaeem/Musa reviews in data/available_eval. Human review
-collection is closed. Never invent acceptance, output ratings, member commits,
+Use the actual accepted Zaeem/Musa records in data/available_eval for the frozen
+comparison. The owner reopened the final memory checks and independent ratings
+of the same AI outputs. Keep the new round separate. Never invent acceptance, output ratings, member commits,
 contributions, results or citations. Do not change frozen prompts or keys, remove
 failed observations or call the missing long-memory study complete. Run the
 authoritative analysis script to regenerate results. Dates, permissions and

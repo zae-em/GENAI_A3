@@ -28,7 +28,7 @@ export default function FinalReviewApp(){
     const result=await response.json() as State&{error?:string};if(!response.ok)throw new Error(result.error??"The response was not confirmed saved.");return result as State;
   },[]);
   useEffect(()=>{const q=new URLSearchParams(location.search),member=PEOPLE[q.get("p")??""]??q.get("member")??"";
-    const token=q.get("k")??sessionStorage.getItem(`anchor-final-key:${member}`)??"";
+    const token=new URLSearchParams(location.hash.slice(1)).get("k")??q.get("k")??sessionStorage.getItem(`anchor-final-key:${member}`)??"";
     if(!Object.values(PEOPLE).includes(member)||!token){setError("Open your own final review link supplied by Zaeem.");return;}
     credentials.current={member,token};sessionStorage.setItem(`anchor-final-key:${member}`,token);
     history.replaceState(null,"",`${location.pathname}?member=${encodeURIComponent(member)}`);

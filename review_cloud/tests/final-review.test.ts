@@ -56,3 +56,11 @@ test("incomplete or injected ratings are rejected; protocol uncertainty remains 
   await saveFinal(db,batch,"a",body("protocol","protocol",{plan:"unsure",own_work:true}));
   assert.equal((await finalState(db,batch,"a")).cards.find(c=>c.id==="protocol")!.saved.plan,"unsure");
 });
+test("reused event ID across members does not acknowledge an unsaved rating",async()=>{
+  const db=database();
+  const first=body("output","output_rating",{correctness:1,groundedness:1,clarity:1,own_work:true});
+  await saveFinal(db,batch,"a",first);
+  await rejects(saveFinal(db,batch,"b",first),409);
+  const other=await finalState(db,batch,"b");
+  assert.equal(other.cards.find(card=>card.id==="output")?.status,"waiting");
+});

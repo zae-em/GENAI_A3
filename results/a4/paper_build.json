@@ -4,7 +4,7 @@
   "preview": false,
   "analysis_status": "complete_limited_comparison",
   "file": "submission/a4/Anchor_Research_Paper.pdf",
-  "sha256": "522c8b0e7276dd0bbd0410f064a2a035741d3df97e0ec1396cfa1f2a52207ff5",
+  "sha256": "98cf61e2012d44e717161055d3f504897753eecec5b4e44f75ee89c0693d8ad7",
   "within_official_page_range": true,
   "visual_inspection": "Agent inspected every final rendered page; see results/a4/visual_qa.json"
 }

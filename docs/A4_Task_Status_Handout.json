@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-06T13:20:51.175423+05:00",
+  "generated_at": "2026-12-06T18:02:29.743549+05:00",
   "timezone": "Asia/Karachi",
-  "source_commit": "76ec6fc4006ca0b53df0e3c82525a1d9b0716343",
+  "source_commit": "077154b44261cddbcdcfd6b31657878e228f7bc5",
   "experiment_status": "complete_limited_comparison",
   "full_assignment_complete": false,
-  "review_collection_closed": true,
+  "review_collection_closed": false,
   "counts_from_saved_evidence": {
     "accepted_items": 147,
     "extraction_test_cases": 64,
     "agent_test_cases": 50,
     "observations": 228,
     "expected_observations": 228,
-    "engineering_tests_passed": 93,
+    "engineering_tests_passed": 122,
     "paper_pages": 6,
     "pitch_slides": 10,
     "distinct_failed_items": 71,
@@ -31,7 +31,7 @@
             ],
             [
               "Visible instructions",
-              "Propose, inspect, confirm or cancel rules; view stored rules; delete, replace and revoke them. Code checks expiry and ownership."
+              "Propose, confirm, cancel, edit, replace and revoke rules. Original rules remain active until an edit is confirmed. Code checks expiry, ownership and stale edits."
             ],
             [
               "Safe action flow",
@@ -39,7 +39,7 @@
             ],
             [
               "Tasks and reminders",
-              "Add and list tasks; queue persistent reminders and record local delivery. Optional ntfy integration has a recorded consented generic setup test."
+              "Add, edit, complete, reopen and delete tasks. Queue persistent reminders and record local delivery. The consented generic ntfy setup test is recorded."
             ],
             [
               "Drafts and compaction",
@@ -60,15 +60,15 @@
             ],
             [
               "Software checks",
-              "93 engineering tests and lint passed. Hosted GitHub tests, model-free rescoring and image build succeeded at the recorded commit."
+              "122 engineering tests and lint passed. Hosted GitHub tests, model-free rescoring and image build succeeded at the recorded commit."
             ],
             [
               "Logs and access control",
-              "User-scoped access, protected fictional demo, model/prompt versions, tokens, latency, errors, guard decisions and approval outcomes."
+              "User-scoped access, protected fictional demo, rule/task audit chain, model/prompt versions, tokens, latency, errors, guard decisions and approval outcomes."
             ],
             [
               "Portable source",
-              "Shared GitHub branch and draft PR; dependencies, configuration examples, secret checks and genuine agent-authored history. Private state and weights excluded."
+              "Shared source on GitHub main; dependencies, configuration examples, secret checks and genuine agent-authored history. Private state and weights excluded."
             ],
             [
               "Team handoff",
@@ -137,24 +137,14 @@
   ],
   "remaining": [
     [
-      "Finish product features",
-      "Implement task editing/completion, general rule editing and a complete ledger-change audit history.",
-      "Engineering work"
-    ],
-    [
       "Connect email and Calendar",
-      "Complete Gmail sending and Google Calendar integration; test approvals, failure handling and actual delivery/event outcomes.",
-      "Engineering + owner setup/permission"
-    ],
-    [
-      "Agree final project scope",
-      "Confirm with Akhter Jameel whether to complete the original scope or accept a reduced scope. Original approval is user-reported; revised-scope agreement is absent.",
-      "Group + supervisor"
+      "The team deferred live connection and delivery verification to onsite. Approved exports and account adapters are available.",
+      "Owner at the demonstration"
     ],
     [
       "Prepare memory-study data",
-      "Create and genuinely check held-out long conversations/probes, including language checks; freeze new data before new final runs.",
-      "Only if collection is explicitly reopened"
+      "Complete the development checks and plan decision. Then author, check and freeze matched held-out conversations before inference.",
+      "Researchers and actual readers"
     ],
     [
       "Complete original study",
@@ -209,7 +199,12 @@
   "pdf": {
     "path": "docs/Anchor_Task_Status_Handout.pdf",
     "pages": 3,
-    "sha256": "cd7e51386227563a6bfc740c14cf002564bf0610b7ef81414d9dfc6e12e37676",
-    "visual_inspection": "Codex agent inspected every final rendered page: readable tables, no clipping/overlap; not a student acceptance/signoff"
+    "sha256": "928721e05b640fa72f305391f84220cdad804296e0d6df10b1465f9e38ce3f1b",
+    "visual_inspection": "Codex inspected all rendered pages; readable tables with no visible clipping or overlap",
+    "render_sha256": [
+      "79e4b452c3ba4f2dcd0b3bdda78690ec2b84c173bd5168d2794f41d1ed059d82",
+      "ac0f9baf4668ea7aa5a85d6ec3e065a9adccf8bf25e83ac30f651ff66cc6a15e",
+      "9325dc12903090546c47f8a0653779d0431e8410796a8b0595f30830b5a76be3"
+    ]
   }
 }

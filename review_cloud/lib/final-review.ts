@@ -78,6 +78,9 @@ export async function saveFinal(db:D1Like,batch:FinalBatch,member:string,input:u
   } else throw new ReviewError(400,"This save step does not match the card.");
   await db.prepare("INSERT INTO review_events (event_id, round_id, member_id, case_id, source_sha256, phase, payload_json, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO NOTHING")
     .bind(body.event_id,batch.round_id,member,card.id,card.source_sha256,phase,JSON.stringify(data),new Date().toISOString()).run();
-  const found=await db.prepare("SELECT event_id FROM review_events WHERE event_id = ?").bind(body.event_id).first();
-  if(!found)throw new ReviewError(409,"Save was not confirmed. Reload and try again.");
+  const found=await db.prepare("SELECT * FROM review_events WHERE event_id = ?").bind(body.event_id).first() as Event & {round_id:string} | null;
+  if(!found || found.round_id!==batch.round_id || found.member_id!==member ||
+     found.case_id!==card.id || found.source_sha256!==card.source_sha256 ||
+     found.phase!==phase || found.payload_json!==JSON.stringify(data))
+    throw new ReviewError(409,"Save was not confirmed. Reload and try again.");
 }

@@ -111,8 +111,10 @@ The product uses a Streamlit frontend, a FastAPI backend and SQLite persistence.
 A dedicated scheduler delivers reminders. Ollama runs the already downloaded
 local model; no hosted model API or fine-tuning is used. The external integration
 is a consented generic ntfy notification, while full reminder text remains in
-the local application. Email tools create drafts only. There is no email-send
-tool, calendar integration, autonomous browsing or account creation.
+the local application. The evaluated email tool produces drafts. The product
+also supports task and rule edits, an audit trail, and exports of approved
+drafts and calendar events. External delivery requires a separate user
+confirmation and a configured account; live delivery is outside the experiment.
 
 \begin{figure}[t]
 \centering
@@ -156,8 +158,8 @@ The user may confirm it or cancel and send a corrected statement.
 The visible ledger retains source message, source language, prompt version,
 timestamps and replacement links. Deleting a ledger entry disables it and
 redacts selected stored fields, but does not erase the source conversation.
-That limitation is disclosed in the interface. General free-form ledger editing
-is not implemented; correction uses a new, confirmed proposal.
+The interface discloses that limit. A free-text edit creates a linked
+proposal. The original rule stays active until its replacement is confirmed.
 
 \subsection{Temporal state and replacement}
 Dates are resolved in Python using the Asia/Karachi timezone. Supported scopes
@@ -253,8 +255,8 @@ Agent & \AgentENItems & \AgentURItems & \AgentRUItems & \AgentItems\\
 \end{tabular}
 \end{table}
 
-The set is smaller than the rubric's normal target because human collection
-closed and only accepted records could be used. More AI-generated drafts would
+The set is smaller than the rubric's normal target because only accepted
+records available at freeze time could be used. More AI-generated drafts would
 not increase the amount of valid human evidence. Accepted-only selection can
 exclude the hardest or least clear items and bias the resulting estimates.
 Reviewers were project members, and no independent language specialist's
@@ -385,6 +387,7 @@ changes and notification consent. Controlled test doubles make these tests
 repeatable, but their pass rate is software evidence rather than AI accuracy.
 Quoted-instruction, ambiguous and unsupported-action examples also occur in the
 authored component data when their genuine reviews permit inclusion.
+\input{generated/robustness.tex}
 
 The structured evaluation measures unsupported or mismatching fields against
 accepted keys. It does not measure factual hallucination in arbitrary generated
@@ -423,8 +426,8 @@ evidence. Accepted short extraction and agent cases do not establish retention
 after compaction. The held-out memory scenarios do not exist, accepted memory
 development coverage is incomplete, and the planned matched full-history gate
 was not completed. The original smallest worthwhile language-effect threshold
-therefore cannot be tested here. Filling that gap would require new legitimate
-data collection, which the user explicitly closed for this phase.
+therefore cannot be tested here. A subsequent review round collects development
+checks and paired output ratings separately from this frozen comparison.
 
 Additional limitations are small uneven language groups, project-member review,
 candidate-key exposure, repeated scenario templates, strict exact-match

@@ -13,6 +13,7 @@ From the repository root, install the checked dependencies and run:
 python -m pip install -r requirements.lock
 python -m pip install --no-deps -e .
 python -m scripts.analyze_a4
+python -m eval.inspect_robustness
 ```
 
 This checks the expected observation keys and regenerates
@@ -67,6 +68,24 @@ they do not meet the separate two-person generated-output rating requirement.
 There is no human agreement estimate or calibrated LLM judge for those outputs.
 
 ## Other reproducible checks
+
+### Continuing the original memory study
+
+The original frozen extraction/action study can be reproduced without the new round.
+For the separate final round, each student uses their personal `/final` link.
+`python -m scripts.sync_final_reviews` reads the authenticated hosted export on
+the owner's laptop. `--reproduce` rechecks saved shareable evidence offline when available.
+Use `python -m scripts.check_memory_scenarios --audit-development` to check source
+alignment and measure the approved tokenizers' actual input lengths.
+
+`python -m eval.memory_gate` checks each candidate's saved probes in all three
+languages. On the inference laptop, `python -m eval.memory_gate --export-calls
+--out results/a4_closeout/development_progress.json` also refreshes measured timing.
+`python -m eval.run_memory_pilot` performs preflight. Add `--run` only after
+the model, student plan decisions, checked held-out scenarios and committed freeze
+meet the original protocol. Failed requests remain in the observations.
+
+### Engineering and deployment
 
 ```powershell
 python -m scripts.verify

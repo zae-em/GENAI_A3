@@ -2,11 +2,11 @@
 
 Repository: https://github.com/zae-em/GENAI_A3
 
-Latest work branch: `codex/a4-finalization`.
+Latest work branch: `main`.
 
 Local product: http://127.0.0.1:8502
 
-Published product: https://louis-long-essential-position.trycloudflare.com
+Published product: https://hampton-languages-syntax-connected.trycloudflare.com
 
 Enter the private demo access code supplied by Zaeem. The code is not in GitHub.
 

@@ -32,10 +32,10 @@ SD measures case composition, not different training or generation runs.
 Confidence intervals resample whole scenario groups. Smaller accepted sets,
 project-member checks and candidate-key exposure limit the conclusions.
 
-Missing evidence must remain missing: held-out long-memory scenarios, independent
-ratings of generated outputs and genuine member contribution claims. The user
-closed further review rounds. Do not quietly author and auto-accept new data to
-fill these gaps. There is no calibrated model judge replacing human ratings.
+The owner reopened final memory checks and independent ratings of the same
+generated drafts. The original round stays frozen. `scripts/sync_final_reviews.py`
+imports the new round separately, verifies hashes and reports which records are
+still missing. Student reader checks and external reader checks are distinct.
 
 All reported numbers come from scripts. Open original sources before citing
 them. The new paper's narrow cited claims are audited in

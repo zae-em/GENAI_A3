@@ -6,7 +6,6 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import httpx
-import pandas as pd
 import streamlit as st
 from dotenv import load_dotenv
 
@@ -230,7 +229,8 @@ elif page == "Reminders":
                         st.rerun()
     items = request("GET", "/reminders") or []
     if items:
-        st.dataframe(pd.DataFrame(items)[["text", "due_at", "status", "notification_status"]], hide_index=True, use_container_width=True)
+        st.dataframe([{key: item.get(key) for key in ("text", "due_at", "status", "notification_status")}
+                      for item in items], hide_index=True, use_container_width=True)
     else:
         st.info("No reminders yet. Try asking for one in a few minutes.")
 elif page == "Tasks":
@@ -328,7 +328,7 @@ else:
     for name, items in logs.items():
         st.subheader(name.replace("_", " ").title())
         if items:
-            st.dataframe(pd.DataFrame(items), hide_index=True, use_container_width=True)
+            st.dataframe(items, hide_index=True, use_container_width=True)
         else:
             st.caption("No calls recorded.")
 

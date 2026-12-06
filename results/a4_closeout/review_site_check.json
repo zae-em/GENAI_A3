@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-12-06T13:04:38.096555+00:00",
+  "origin": "anchor-review-team23i.lastingheather512.chatgpt.site",
+  "route": "/final",
+  "round_id": "a4-final-closeout-02",
+  "members": {
+    "zaeem": {
+      "assigned": 11,
+      "submitted": 0
+    },
+    "musa": {
+      "assigned": 11,
+      "submitted": 0
+    }
+  },
+  "anonymous_status": 401,
+  "method": "Read-only production GET, exact assignments and hashes",
+  "submitted_by_this_check": false
+}

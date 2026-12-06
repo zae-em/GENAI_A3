@@ -2,8 +2,9 @@
 
 Start here on another laptop or with another coding agent.
 
-**Current owner stop/handoff:** Musa should first read [MUSA_TO_DO.md](../MUSA_TO_DO.md).
-The latest finalization is unfinished; inference and the review preview were stopped.
+**Current branch:** use `main`. The owner resumed the final assignment after
+the [Musa handoff](../MUSA_TO_DO.md). Check the [current evidence](../docs/A4_CHECKLIST.md)
+and the [team access guide](../docs/TEAM_ACCESS.md) for outstanding decisions.
 
 1. Read [the simple overview](PROJECT_OVERVIEW.md).
 2. Read [data and evidence rules](DATA_AND_EVIDENCE.md).

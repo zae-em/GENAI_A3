@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T21:58:15.930734+00:00",
+  "generated_at": "2026-12-06T13:02:03.488916+00:00",
   "experiment_status": "COMPLETE LIMITED COMPARISON",
   "fully_submission_ready": false,
   "reason": "Original memory-study, generated-output human ratings and genuine member/live-evaluation evidence remain incomplete",
@@ -36,7 +36,7 @@
       "id": "B1",
       "requirement": "Core product features",
       "status": "PARTIAL",
-      "finding": "Rules, confirmation, task list, reminder/draft flows work; original Gmail sending, Google Calendar, task completion and general editing remain unimplemented",
+      "finding": "Task lifecycle, confirmed rule edits, audit history, reminders and email/calendar file exports implemented. Live account delivery is deferred to the team onsite.",
       "evidence": "docs/A4_SCOPE_AUDIT.md; app/; web/; product_check.json"
     },
     {
@@ -134,15 +134,15 @@
       "id": "D5",
       "requirement": "Safety and hallucination",
       "status": "PARTIAL",
-      "finding": "Forwarded-command, invalid input, conditional/expiry and outage checks; structured field errors are not free-prose hallucination measurement",
-      "evidence": "tests/; accepted component cases; paper limitations"
+      "finding": "Frozen quoted-injection, hypothetical, informal-wording and ambiguous-time slices plus literal email/address grounding. Open-ended factual quality remains unmeasured.",
+      "evidence": "eval/inspect_robustness.py; results/a4_closeout/robustness_and_grounding.json"
     },
     {
       "id": "D6",
       "requirement": "Two-person generated-output ratings",
-      "status": "MISSING",
-      "finding": "Existing reviews validate reference items, not the same generated outputs; no agreement estimate or calibrated judge is invented",
-      "evidence": "data/review_collection_policy.json; paper limitations"
+      "status": "PENDING",
+      "finding": "Final-round paired outputs received: 0. Each reviewer rates the same drafts privately; agreement is computed after both finish.",
+      "evidence": "scripts/sync_final_reviews.py; results/a4_closeout/final_review_sync.json"
     },
     {
       "id": "D7",
@@ -309,12 +309,12 @@
     }
   ],
   "engineering_tests": {
-    "passed": 93,
+    "passed": 122,
     "failed": 0,
     "all_checks_passed": true
   },
   "runtime_version": {
     "version": "0.40.21"
   },
-  "additional_review_rounds_requested": false
+  "additional_review_rounds_requested": true
 }

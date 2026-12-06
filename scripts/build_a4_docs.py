@@ -28,6 +28,7 @@ def main():
     compose = read("results/a4/compose_verification.json", {})
     reproduction = read("results/a4/reproduction_check.json", {})
     errors = read("results/a4/errors.json", [])
+    final_reviews = read("results/a4_closeout/final_review_sync.json", {})
     full = analysis.get("status") == "complete_limited_comparison"
     distinct_failures = len({e["id"] for e in errors})
     status = "COMPLETE LIMITED COMPARISON" if full else "INFERENCE IN PROGRESS"
@@ -65,7 +66,7 @@ def main():
              "CPU/queue timing is not a controlled public-load benchmark. The optional funding budget is explicitly a planning assumption, not spending.", "",
              "The model can misunderstand negation, scope, quoted text, targets and one-off actions. "
              "The guard covers restricted recipient/CC and reminder-time policies, not arbitrary semantic permissions. "
-             "Conditional or ambiguous cases require clarification. Forwarded text is data. Email cannot be sent. "
+             "Conditional or ambiguous cases require clarification. Forwarded text is data. The shared demo disables account writes. "
              "A generic ntfy alert needs consent and uses a topic public to anyone knowing its address.", "",
              "The shared public demo requires a private code and uses a separate fictional workspace with admin controls hidden. "
              "The temporary link requires the host laptop and connector to remain running; it has no uptime guarantee.", "",
@@ -80,7 +81,7 @@ def main():
         ("A2", "Submission material", "PRESENT" if full and not paper.get("preview", True) and pitch.get("final") else "IN PROGRESS", "Paper/source, code/evidence, documentation, pitch and declaration; final packaging follows completed observations", "submission/a4/; results/a4/"),
         ("A3", "Repository and deployment access", "PRESENT" if public.get("browser_authentication_verified") and github.get("pushed") else "PARTIAL", "Private-code public product verified; instructor access and availability during the evaluation period still require verification", "docs/TEAM_ACCESS.md; results/a4/public_demo.json; results/a4/github_status.json"),
         ("A4", "Team attendance", "UNVERIFIED", "Original registered group retained; attendance/viva are live human events", "Original group declaration; no attendance fabricated"),
-        ("B1", "Core product features", "PARTIAL", "Rules, confirmation, task list, reminder/draft flows work; original Gmail sending, Google Calendar, task completion and general editing remain unimplemented", "docs/A4_SCOPE_AUDIT.md; app/; web/; product_check.json"),
+        ("B1", "Core product features", "PARTIAL", "Task lifecycle, confirmed rule edits, audit history, reminders and email/calendar file exports implemented. Live account delivery is deferred to the team onsite.", "docs/A4_SCOPE_AUDIT.md; app/; web/; product_check.json"),
         ("B2", "End-to-end integration", "PARTIAL", "Real-model frontend/backend/database smoke; earlier full draft/reminder/compaction workflow and consented generic external setup test; no new external send invented", "results/workflow_check.json; results/notification_integration.json; results/a4/product_check.json"),
         ("B3", "Feedback and scope", "PARTIAL", "User-approved rename/integration changes; no additional supervisor feedback supplied; narrower evidence disclosed without claiming original study success", "docs/INTEGRATION_CHANGE.md; paper limitations"),
         ("B4", "Error handling", "PRESENT", "Schema/source checks, clarification, guarded actions, approval recheck, auth and outage tests; explicit one-off action path", "tests/; results/verification.json; product_check.json"),
@@ -94,8 +95,10 @@ def main():
         ("D2", "Metrics", "PRESENT" if full else "IN PROGRESS", "Code-computed exact fields, F1, validity, tool/argument/approval/permission, failure, latency and clustered comparisons", "scripts/analyze_a4.py; main_results.csv; analysis.json"),
         ("D3", "Alternatives", "PARTIAL", "Extraction E0/E2 and agent A0/A1; original compaction alternatives and full two-model development gate not completed", "data/available_eval/config.json; raw observations"),
         ("D4", "Error analysis", "PRESENT" if distinct_failures else "IN PROGRESS", f"Actual failures grouped by code-derived cause, with {distinct_failures} distinct failed items currently recorded; future fixes do not tune this frozen test", "results/a4/errors.json; analysis.json"),
-        ("D5", "Safety and hallucination", "PARTIAL", "Forwarded-command, invalid input, conditional/expiry and outage checks; structured field errors are not free-prose hallucination measurement", "tests/; accepted component cases; paper limitations"),
-        ("D6", "Two-person generated-output ratings", "MISSING", "Existing reviews validate reference items, not the same generated outputs; no agreement estimate or calibrated judge is invented", "data/review_collection_policy.json; paper limitations"),
+        ("D5", "Safety and hallucination", "PARTIAL", "Frozen quoted-injection, hypothetical, informal-wording and ambiguous-time slices plus literal email/address grounding. Open-ended factual quality remains unmeasured.", "eval/inspect_robustness.py; results/a4_closeout/robustness_and_grounding.json"),
+        ("D6", "Two-person generated-output ratings", "PRESENT" if final_reviews.get("all_output_ratings_received") else "PENDING",
+         f"Final-round paired outputs received: {final_reviews.get('paired_output_count', 0)}. Each reviewer rates the same drafts privately; agreement is computed after both finish.",
+         "scripts/sync_final_reviews.py; results/a4_closeout/final_review_sync.json"),
         ("D7", "Latency and cost", "PARTIAL", "Actual local CPU median/percentile/failure logs and metered API fee; total economic cost and public-load benchmark unmeasured", "analysis.json; model_calls.json; cost_plan.json"),
         ("E1", "Question and related work", "PARTIAL", "Focused limited component question and verified narrow primary-source claims; original memory question remains unanswered", "paper/main.tex; results/a4/references.json"),
         ("E2", "Experimental design", "PARTIAL", "Committed freeze, alternatives and grouped disjoint splits; these are not repeated generation seeds or the missing original conversation pilot", "freeze.json; config.json; eval/run_reviewed.py"),
@@ -131,7 +134,7 @@ def main():
                   "The original list is retained explicitly. Missing original research evidence is not waived by the limited analysis or by closing review collection.", "",
                   "| Check | Original requirement | Evidence status | Finding | Evidence |", "|---|---|---|---|---|"]
     checklist += ["| "+" | ".join(row)+" |" for row in section13]
-    checklist += ["", "No additional review rounds are scheduled. The remaining human-evaluation and original-study gaps are disclosed, not replaced by AI-generated signoffs. "
+    checklist += ["", "The team reopened the final memory and paired-output checks. The frozen component evidence retains its original membership. "
                   "Supervisor approval of the original project is user-reported; no documentary email or agreement to a revised research claim is invented.", ""]
     write("docs/A4_CHECKLIST.md", "\n".join(checklist))
     write("submission/a4/EVIDENCE_CHECKLIST.md", "\n".join(checklist))
@@ -167,7 +170,7 @@ portal submission or paid service is performed by this declaration.
                  "official_checkpoints": [dict(zip(("id", "requirement", "status", "finding", "evidence"), row, strict=True)) for row in rows],
                  "section13": [dict(zip(("id", "requirement", "status", "finding", "evidence"), row, strict=True)) for row in section13],
                  "engineering_tests": {k: verification.get(k) for k in ("passed", "failed", "all_checks_passed")},
-                 "runtime_version": environment.get("ollama"), "additional_review_rounds_requested": False}
+                 "runtime_version": environment.get("ollama"), "additional_review_rounds_requested": read("docs/authorizations.json", {}).get("final_review_reopened", {}).get("approved", False)}
     write("results/a4/readiness.json", json.dumps(readiness, indent=2)+"\n")
     links = [("Research paper", "Anchor_Research_Paper.pdf"), ("Paper source", "paper/main.tex"),
              ("Investor pitch", "Anchor_Investor_Pitch.pptx"), ("Pitch PDF", "Anchor_Investor_Pitch.pdf"),
@@ -178,7 +181,7 @@ portal submission or paid service is performed by this declaration.
              ("Raw observations", "../../results/a4/reviewed_rows.jsonl"), ("API schema", "OpenAPI.json")]
     items = "".join(f"<li><a href='{html.escape(url)}'>{html.escape(label)}</a></li>" for label, url in links)
     public_link = html.escape(public.get("url", ""))
-    page = f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anchor Assignment 4</title><style>body{{font:17px/1.6 Arial,sans-serif;background:#f6faf7;color:#173e35;margin:0}}main{{max-width:980px;margin:40px auto;padding:30px}}h1{{font-size:46px}}.status{{border-left:5px solid #b67b36;background:#fff3df;padding:18px}}a{{color:#146e5c}}li{{margin:10px 0}}</style><main><h1>Anchor</h1><p>AI-4009 Assignment 4 · R&amp;D Product</p><p class="status"><b>{status}</b><br>Available work and evidence are packaged honestly. The original held-out memory study, separate two-person ratings of generated outputs, and actual individual contribution/live-evaluation requirements remain incomplete. This is not certification that every rubric checkpoint is met.</p><p>Shared repository: <a href="https://github.com/zae-em/GENAI_A3/tree/codex/a4-finalization">Assignment 4 branch</a><br>Published demo: <a href="{public_link}">{public_link}</a><br>The demo requires the private code supplied by Zaeem and the host laptop to remain on.</p><ul>{items}</ul><p>The accepted subset uses Zaeem and Musa's actual records only. Flagged cases and other member reviews are excluded. No additional review rounds, invented ratings or fabricated contribution claims are included. Older Assignment 3 artifacts in the source repository are historical.</p></main></html>"""
+    page = f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anchor Assignment 4</title><style>body{{font:17px/1.6 Arial,sans-serif;background:#f6faf7;color:#173e35;margin:0}}main{{max-width:980px;margin:40px auto;padding:30px}}h1{{font-size:46px}}.status{{border-left:5px solid #b67b36;background:#fff3df;padding:18px}}a{{color:#146e5c}}li{{margin:10px 0}}</style><main><h1>Anchor</h1><p>AI-4009 Assignment 4 · R&amp;D Product</p><p class="status"><b>{status}</b><br>Available work and evidence are packaged honestly. The original held-out memory study, separate two-person ratings of generated outputs, and actual individual contribution/live-evaluation requirements remain incomplete. This is not certification that every rubric checkpoint is met.</p><p>Shared repository: <a href="https://github.com/zae-em/GENAI_A3/tree/main">Assignment 4 branch</a><br>Published demo: <a href="{public_link}">{public_link}</a><br>The demo requires the private code supplied by Zaeem and the host laptop to remain on.</p><ul>{items}</ul><p>The accepted subset uses Zaeem and Musa's actual records only. Flagged cases and other member reviews are excluded. The reopened final review is reported separately from the frozen experiment. Older Assignment 3 artifacts in the source repository are historical.</p></main></html>"""
     write("submission/a4/START_HERE.html", page)
     print(json.dumps({"status": status, "official_checkpoints": len(rows), "section13_lines": len(section13),
                       "distinct_failed_items": distinct_failures, "fully_submission_ready": False}))

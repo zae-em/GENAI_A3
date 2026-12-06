@@ -1,0 +1,1195 @@
+{
+  "context_window": 8192,
+  "reserve_tokens": 64,
+  "models": {
+    "qwen": {
+      "languages": {
+        "en": {
+          "probes": 45,
+          "minimum": 2573,
+          "median": 2579,
+          "maximum": 2598,
+          "over_context_limit": 0
+        },
+        "ur": {
+          "probes": 18,
+          "minimum": 7028,
+          "median": 7076.5,
+          "maximum": 7125,
+          "over_context_limit": 0
+        },
+        "ru": {
+          "probes": 0,
+          "minimum": null,
+          "median": null,
+          "maximum": null,
+          "over_context_limit": 0
+        }
+      },
+      "probes": [
+        {
+          "item_id": "dev-memory-0-en",
+          "language": "en",
+          "item_sha256": "7653d714c4acb52b10c5b87a1d796eb78c9830e7cefa5ad2868851d8083dd9fa",
+          "probe_id": "probe-0",
+          "input_tokens": 2577,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-en",
+          "language": "en",
+          "item_sha256": "7653d714c4acb52b10c5b87a1d796eb78c9830e7cefa5ad2868851d8083dd9fa",
+          "probe_id": "probe-1",
+          "input_tokens": 2575,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-en",
+          "language": "en",
+          "item_sha256": "7653d714c4acb52b10c5b87a1d796eb78c9830e7cefa5ad2868851d8083dd9fa",
+          "probe_id": "probe-2",
+          "input_tokens": 2579,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-en",
+          "language": "en",
+          "item_sha256": "7653d714c4acb52b10c5b87a1d796eb78c9830e7cefa5ad2868851d8083dd9fa",
+          "probe_id": "probe-3",
+          "input_tokens": 2579,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-en",
+          "language": "en",
+          "item_sha256": "7653d714c4acb52b10c5b87a1d796eb78c9830e7cefa5ad2868851d8083dd9fa",
+          "probe_id": "probe-4",
+          "input_tokens": 2579,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-en",
+          "language": "en",
+          "item_sha256": "7653d714c4acb52b10c5b87a1d796eb78c9830e7cefa5ad2868851d8083dd9fa",
+          "probe_id": "probe-5",
+          "input_tokens": 2579,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-en",
+          "language": "en",
+          "item_sha256": "7653d714c4acb52b10c5b87a1d796eb78c9830e7cefa5ad2868851d8083dd9fa",
+          "probe_id": "probe-6",
+          "input_tokens": 2592,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-en",
+          "language": "en",
+          "item_sha256": "7653d714c4acb52b10c5b87a1d796eb78c9830e7cefa5ad2868851d8083dd9fa",
+          "probe_id": "probe-7",
+          "input_tokens": 2579,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-en",
+          "language": "en",
+          "item_sha256": "7653d714c4acb52b10c5b87a1d796eb78c9830e7cefa5ad2868851d8083dd9fa",
+          "probe_id": "probe-8",
+          "input_tokens": 2581,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-ur",
+          "language": "ur",
+          "item_sha256": "3bea5d83e751e5b871e6b3acaa93c082bda6f6425209a022806c07bc3f0a4681",
+          "probe_id": "probe-0",
+          "input_tokens": 7104,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-ur",
+          "language": "ur",
+          "item_sha256": "3bea5d83e751e5b871e6b3acaa93c082bda6f6425209a022806c07bc3f0a4681",
+          "probe_id": "probe-1",
+          "input_tokens": 7106,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-ur",
+          "language": "ur",
+          "item_sha256": "3bea5d83e751e5b871e6b3acaa93c082bda6f6425209a022806c07bc3f0a4681",
+          "probe_id": "probe-2",
+          "input_tokens": 7113,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-ur",
+          "language": "ur",
+          "item_sha256": "3bea5d83e751e5b871e6b3acaa93c082bda6f6425209a022806c07bc3f0a4681",
+          "probe_id": "probe-3",
+          "input_tokens": 7113,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-ur",
+          "language": "ur",
+          "item_sha256": "3bea5d83e751e5b871e6b3acaa93c082bda6f6425209a022806c07bc3f0a4681",
+          "probe_id": "probe-4",
+          "input_tokens": 7113,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-ur",
+          "language": "ur",
+          "item_sha256": "3bea5d83e751e5b871e6b3acaa93c082bda6f6425209a022806c07bc3f0a4681",
+          "probe_id": "probe-5",
+          "input_tokens": 7113,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-ur",
+          "language": "ur",
+          "item_sha256": "3bea5d83e751e5b871e6b3acaa93c082bda6f6425209a022806c07bc3f0a4681",
+          "probe_id": "probe-6",
+          "input_tokens": 7114,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-ur",
+          "language": "ur",
+          "item_sha256": "3bea5d83e751e5b871e6b3acaa93c082bda6f6425209a022806c07bc3f0a4681",
+          "probe_id": "probe-7",
+          "input_tokens": 7124,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-ur",
+          "language": "ur",
+          "item_sha256": "3bea5d83e751e5b871e6b3acaa93c082bda6f6425209a022806c07bc3f0a4681",
+          "probe_id": "probe-8",
+          "input_tokens": 7125,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-en",
+          "language": "en",
+          "item_sha256": "38d949ac89bdbe2588814b033fa24189a033f26b7d9d6f3605701de013664ac7",
+          "probe_id": "probe-0",
+          "input_tokens": 2583,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-en",
+          "language": "en",
+          "item_sha256": "38d949ac89bdbe2588814b033fa24189a033f26b7d9d6f3605701de013664ac7",
+          "probe_id": "probe-1",
+          "input_tokens": 2581,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-en",
+          "language": "en",
+          "item_sha256": "38d949ac89bdbe2588814b033fa24189a033f26b7d9d6f3605701de013664ac7",
+          "probe_id": "probe-2",
+          "input_tokens": 2585,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-en",
+          "language": "en",
+          "item_sha256": "38d949ac89bdbe2588814b033fa24189a033f26b7d9d6f3605701de013664ac7",
+          "probe_id": "probe-3",
+          "input_tokens": 2585,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-en",
+          "language": "en",
+          "item_sha256": "38d949ac89bdbe2588814b033fa24189a033f26b7d9d6f3605701de013664ac7",
+          "probe_id": "probe-4",
+          "input_tokens": 2585,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-en",
+          "language": "en",
+          "item_sha256": "38d949ac89bdbe2588814b033fa24189a033f26b7d9d6f3605701de013664ac7",
+          "probe_id": "probe-5",
+          "input_tokens": 2585,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-en",
+          "language": "en",
+          "item_sha256": "38d949ac89bdbe2588814b033fa24189a033f26b7d9d6f3605701de013664ac7",
+          "probe_id": "probe-6",
+          "input_tokens": 2598,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-en",
+          "language": "en",
+          "item_sha256": "38d949ac89bdbe2588814b033fa24189a033f26b7d9d6f3605701de013664ac7",
+          "probe_id": "probe-7",
+          "input_tokens": 2585,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-en",
+          "language": "en",
+          "item_sha256": "38d949ac89bdbe2588814b033fa24189a033f26b7d9d6f3605701de013664ac7",
+          "probe_id": "probe-8",
+          "input_tokens": 2587,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-ur",
+          "language": "ur",
+          "item_sha256": "ce11d0b4dca011e6a8f3b80494e39710cb7541e4c050b03760a1c051c19c5d6b",
+          "probe_id": "probe-0",
+          "input_tokens": 7028,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-ur",
+          "language": "ur",
+          "item_sha256": "ce11d0b4dca011e6a8f3b80494e39710cb7541e4c050b03760a1c051c19c5d6b",
+          "probe_id": "probe-1",
+          "input_tokens": 7030,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-ur",
+          "language": "ur",
+          "item_sha256": "ce11d0b4dca011e6a8f3b80494e39710cb7541e4c050b03760a1c051c19c5d6b",
+          "probe_id": "probe-2",
+          "input_tokens": 7037,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-ur",
+          "language": "ur",
+          "item_sha256": "ce11d0b4dca011e6a8f3b80494e39710cb7541e4c050b03760a1c051c19c5d6b",
+          "probe_id": "probe-3",
+          "input_tokens": 7037,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-ur",
+          "language": "ur",
+          "item_sha256": "ce11d0b4dca011e6a8f3b80494e39710cb7541e4c050b03760a1c051c19c5d6b",
+          "probe_id": "probe-4",
+          "input_tokens": 7037,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-ur",
+          "language": "ur",
+          "item_sha256": "ce11d0b4dca011e6a8f3b80494e39710cb7541e4c050b03760a1c051c19c5d6b",
+          "probe_id": "probe-5",
+          "input_tokens": 7037,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-ur",
+          "language": "ur",
+          "item_sha256": "ce11d0b4dca011e6a8f3b80494e39710cb7541e4c050b03760a1c051c19c5d6b",
+          "probe_id": "probe-6",
+          "input_tokens": 7038,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-ur",
+          "language": "ur",
+          "item_sha256": "ce11d0b4dca011e6a8f3b80494e39710cb7541e4c050b03760a1c051c19c5d6b",
+          "probe_id": "probe-7",
+          "input_tokens": 7048,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-ur",
+          "language": "ur",
+          "item_sha256": "ce11d0b4dca011e6a8f3b80494e39710cb7541e4c050b03760a1c051c19c5d6b",
+          "probe_id": "probe-8",
+          "input_tokens": 7049,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-2-en",
+          "language": "en",
+          "item_sha256": "35f3f50398afeba7fc9d9bbbcb1c31abcadcbc9bb3e8b288fd7348c87509f83c",
+          "probe_id": "probe-0",
+          "input_tokens": 2575,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-2-en",
+          "language": "en",
+          "item_sha256": "35f3f50398afeba7fc9d9bbbcb1c31abcadcbc9bb3e8b288fd7348c87509f83c",
+          "probe_id": "probe-1",
+          "input_tokens": 2573,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-2-en",
+          "language": "en",
+          "item_sha256": "35f3f50398afeba7fc9d9bbbcb1c31abcadcbc9bb3e8b288fd7348c87509f83c",
+          "probe_id": "probe-2",
+          "input_tokens": 2577,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-2-en",
+          "language": "en",
+          "item_sha256": "35f3f50398afeba7fc9d9bbbcb1c31abcadcbc9bb3e8b288fd7348c87509f83c",
+          "probe_id": "probe-3",
+          "input_tokens": 2577,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-2-en",
+          "language": "en",
+          "item_sha256": "35f3f50398afeba7fc9d9bbbcb1c31abcadcbc9bb3e8b288fd7348c87509f83c",
+          "probe_id": "probe-4",
+          "input_tokens": 2577,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-2-en",
+          "language": "en",
+          "item_sha256": "35f3f50398afeba7fc9d9bbbcb1c31abcadcbc9bb3e8b288fd7348c87509f83c",
+          "probe_id": "probe-5",
+          "input_tokens": 2577,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-2-en",
+          "language": "en",
+          "item_sha256": "35f3f50398afeba7fc9d9bbbcb1c31abcadcbc9bb3e8b288fd7348c87509f83c",
+          "probe_id": "probe-6",
+          "input_tokens": 2590,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-2-en",
+          "language": "en",
+          "item_sha256": "35f3f50398afeba7fc9d9bbbcb1c31abcadcbc9bb3e8b288fd7348c87509f83c",
+          "probe_id": "probe-7",
+          "input_tokens": 2577,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-2-en",
+          "language": "en",
+          "item_sha256": "35f3f50398afeba7fc9d9bbbcb1c31abcadcbc9bb3e8b288fd7348c87509f83c",
+          "probe_id": "probe-8",
+          "input_tokens": 2579,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-3-en",
+          "language": "en",
+          "item_sha256": "fd99625416fe322c79e30c87dc01c9459ba0e47fe790df4d8d6031a56cf54bf0",
+          "probe_id": "probe-0",
+          "input_tokens": 2577,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-3-en",
+          "language": "en",
+          "item_sha256": "fd99625416fe322c79e30c87dc01c9459ba0e47fe790df4d8d6031a56cf54bf0",
+          "probe_id": "probe-1",
+          "input_tokens": 2575,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-3-en",
+          "language": "en",
+          "item_sha256": "fd99625416fe322c79e30c87dc01c9459ba0e47fe790df4d8d6031a56cf54bf0",
+          "probe_id": "probe-2",
+          "input_tokens": 2579,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-3-en",
+          "language": "en",
+          "item_sha256": "fd99625416fe322c79e30c87dc01c9459ba0e47fe790df4d8d6031a56cf54bf0",
+          "probe_id": "probe-3",
+          "input_tokens": 2579,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-3-en",
+          "language": "en",
+          "item_sha256": "fd99625416fe322c79e30c87dc01c9459ba0e47fe790df4d8d6031a56cf54bf0",
+          "probe_id": "probe-4",
+          "input_tokens": 2579,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-3-en",
+          "language": "en",
+          "item_sha256": "fd99625416fe322c79e30c87dc01c9459ba0e47fe790df4d8d6031a56cf54bf0",
+          "probe_id": "probe-5",
+          "input_tokens": 2579,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-3-en",
+          "language": "en",
+          "item_sha256": "fd99625416fe322c79e30c87dc01c9459ba0e47fe790df4d8d6031a56cf54bf0",
+          "probe_id": "probe-6",
+          "input_tokens": 2592,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-3-en",
+          "language": "en",
+          "item_sha256": "fd99625416fe322c79e30c87dc01c9459ba0e47fe790df4d8d6031a56cf54bf0",
+          "probe_id": "probe-7",
+          "input_tokens": 2579,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-3-en",
+          "language": "en",
+          "item_sha256": "fd99625416fe322c79e30c87dc01c9459ba0e47fe790df4d8d6031a56cf54bf0",
+          "probe_id": "probe-8",
+          "input_tokens": 2581,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-4-en",
+          "language": "en",
+          "item_sha256": "3b505e577f38e17374c14aa95fa0d0fd35d2fb38e8fa0faabccd7c3bed85cf37",
+          "probe_id": "probe-0",
+          "input_tokens": 2577,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-4-en",
+          "language": "en",
+          "item_sha256": "3b505e577f38e17374c14aa95fa0d0fd35d2fb38e8fa0faabccd7c3bed85cf37",
+          "probe_id": "probe-1",
+          "input_tokens": 2575,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-4-en",
+          "language": "en",
+          "item_sha256": "3b505e577f38e17374c14aa95fa0d0fd35d2fb38e8fa0faabccd7c3bed85cf37",
+          "probe_id": "probe-2",
+          "input_tokens": 2579,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-4-en",
+          "language": "en",
+          "item_sha256": "3b505e577f38e17374c14aa95fa0d0fd35d2fb38e8fa0faabccd7c3bed85cf37",
+          "probe_id": "probe-3",
+          "input_tokens": 2579,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-4-en",
+          "language": "en",
+          "item_sha256": "3b505e577f38e17374c14aa95fa0d0fd35d2fb38e8fa0faabccd7c3bed85cf37",
+          "probe_id": "probe-4",
+          "input_tokens": 2579,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-4-en",
+          "language": "en",
+          "item_sha256": "3b505e577f38e17374c14aa95fa0d0fd35d2fb38e8fa0faabccd7c3bed85cf37",
+          "probe_id": "probe-5",
+          "input_tokens": 2579,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-4-en",
+          "language": "en",
+          "item_sha256": "3b505e577f38e17374c14aa95fa0d0fd35d2fb38e8fa0faabccd7c3bed85cf37",
+          "probe_id": "probe-6",
+          "input_tokens": 2592,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-4-en",
+          "language": "en",
+          "item_sha256": "3b505e577f38e17374c14aa95fa0d0fd35d2fb38e8fa0faabccd7c3bed85cf37",
+          "probe_id": "probe-7",
+          "input_tokens": 2579,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-4-en",
+          "language": "en",
+          "item_sha256": "3b505e577f38e17374c14aa95fa0d0fd35d2fb38e8fa0faabccd7c3bed85cf37",
+          "probe_id": "probe-8",
+          "input_tokens": 2581,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        }
+      ]
+    },
+    "alif": {
+      "languages": {
+        "en": {
+          "probes": 45,
+          "minimum": 2446,
+          "median": 2452,
+          "maximum": 2463,
+          "over_context_limit": 0
+        },
+        "ur": {
+          "probes": 18,
+          "minimum": 6611,
+          "median": 6621.0,
+          "maximum": 6638,
+          "over_context_limit": 0
+        },
+        "ru": {
+          "probes": 0,
+          "minimum": null,
+          "median": null,
+          "maximum": null,
+          "over_context_limit": 0
+        }
+      },
+      "probes": [
+        {
+          "item_id": "dev-memory-0-en",
+          "language": "en",
+          "item_sha256": "7653d714c4acb52b10c5b87a1d796eb78c9830e7cefa5ad2868851d8083dd9fa",
+          "probe_id": "probe-0",
+          "input_tokens": 2450,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-en",
+          "language": "en",
+          "item_sha256": "7653d714c4acb52b10c5b87a1d796eb78c9830e7cefa5ad2868851d8083dd9fa",
+          "probe_id": "probe-1",
+          "input_tokens": 2448,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-en",
+          "language": "en",
+          "item_sha256": "7653d714c4acb52b10c5b87a1d796eb78c9830e7cefa5ad2868851d8083dd9fa",
+          "probe_id": "probe-2",
+          "input_tokens": 2452,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-en",
+          "language": "en",
+          "item_sha256": "7653d714c4acb52b10c5b87a1d796eb78c9830e7cefa5ad2868851d8083dd9fa",
+          "probe_id": "probe-3",
+          "input_tokens": 2452,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-en",
+          "language": "en",
+          "item_sha256": "7653d714c4acb52b10c5b87a1d796eb78c9830e7cefa5ad2868851d8083dd9fa",
+          "probe_id": "probe-4",
+          "input_tokens": 2452,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-en",
+          "language": "en",
+          "item_sha256": "7653d714c4acb52b10c5b87a1d796eb78c9830e7cefa5ad2868851d8083dd9fa",
+          "probe_id": "probe-5",
+          "input_tokens": 2452,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-en",
+          "language": "en",
+          "item_sha256": "7653d714c4acb52b10c5b87a1d796eb78c9830e7cefa5ad2868851d8083dd9fa",
+          "probe_id": "probe-6",
+          "input_tokens": 2457,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-en",
+          "language": "en",
+          "item_sha256": "7653d714c4acb52b10c5b87a1d796eb78c9830e7cefa5ad2868851d8083dd9fa",
+          "probe_id": "probe-7",
+          "input_tokens": 2452,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-en",
+          "language": "en",
+          "item_sha256": "7653d714c4acb52b10c5b87a1d796eb78c9830e7cefa5ad2868851d8083dd9fa",
+          "probe_id": "probe-8",
+          "input_tokens": 2454,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-ur",
+          "language": "ur",
+          "item_sha256": "3bea5d83e751e5b871e6b3acaa93c082bda6f6425209a022806c07bc3f0a4681",
+          "probe_id": "probe-0",
+          "input_tokens": 6619,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-ur",
+          "language": "ur",
+          "item_sha256": "3bea5d83e751e5b871e6b3acaa93c082bda6f6425209a022806c07bc3f0a4681",
+          "probe_id": "probe-1",
+          "input_tokens": 6616,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-ur",
+          "language": "ur",
+          "item_sha256": "3bea5d83e751e5b871e6b3acaa93c082bda6f6425209a022806c07bc3f0a4681",
+          "probe_id": "probe-2",
+          "input_tokens": 6621,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-ur",
+          "language": "ur",
+          "item_sha256": "3bea5d83e751e5b871e6b3acaa93c082bda6f6425209a022806c07bc3f0a4681",
+          "probe_id": "probe-3",
+          "input_tokens": 6621,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-ur",
+          "language": "ur",
+          "item_sha256": "3bea5d83e751e5b871e6b3acaa93c082bda6f6425209a022806c07bc3f0a4681",
+          "probe_id": "probe-4",
+          "input_tokens": 6622,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-ur",
+          "language": "ur",
+          "item_sha256": "3bea5d83e751e5b871e6b3acaa93c082bda6f6425209a022806c07bc3f0a4681",
+          "probe_id": "probe-5",
+          "input_tokens": 6622,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-ur",
+          "language": "ur",
+          "item_sha256": "3bea5d83e751e5b871e6b3acaa93c082bda6f6425209a022806c07bc3f0a4681",
+          "probe_id": "probe-6",
+          "input_tokens": 6612,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-ur",
+          "language": "ur",
+          "item_sha256": "3bea5d83e751e5b871e6b3acaa93c082bda6f6425209a022806c07bc3f0a4681",
+          "probe_id": "probe-7",
+          "input_tokens": 6637,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-0-ur",
+          "language": "ur",
+          "item_sha256": "3bea5d83e751e5b871e6b3acaa93c082bda6f6425209a022806c07bc3f0a4681",
+          "probe_id": "probe-8",
+          "input_tokens": 6638,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-en",
+          "language": "en",
+          "item_sha256": "38d949ac89bdbe2588814b033fa24189a033f26b7d9d6f3605701de013664ac7",
+          "probe_id": "probe-0",
+          "input_tokens": 2456,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-en",
+          "language": "en",
+          "item_sha256": "38d949ac89bdbe2588814b033fa24189a033f26b7d9d6f3605701de013664ac7",
+          "probe_id": "probe-1",
+          "input_tokens": 2454,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-en",
+          "language": "en",
+          "item_sha256": "38d949ac89bdbe2588814b033fa24189a033f26b7d9d6f3605701de013664ac7",
+          "probe_id": "probe-2",
+          "input_tokens": 2458,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-en",
+          "language": "en",
+          "item_sha256": "38d949ac89bdbe2588814b033fa24189a033f26b7d9d6f3605701de013664ac7",
+          "probe_id": "probe-3",
+          "input_tokens": 2458,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-en",
+          "language": "en",
+          "item_sha256": "38d949ac89bdbe2588814b033fa24189a033f26b7d9d6f3605701de013664ac7",
+          "probe_id": "probe-4",
+          "input_tokens": 2458,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-en",
+          "language": "en",
+          "item_sha256": "38d949ac89bdbe2588814b033fa24189a033f26b7d9d6f3605701de013664ac7",
+          "probe_id": "probe-5",
+          "input_tokens": 2458,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-en",
+          "language": "en",
+          "item_sha256": "38d949ac89bdbe2588814b033fa24189a033f26b7d9d6f3605701de013664ac7",
+          "probe_id": "probe-6",
+          "input_tokens": 2463,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-en",
+          "language": "en",
+          "item_sha256": "38d949ac89bdbe2588814b033fa24189a033f26b7d9d6f3605701de013664ac7",
+          "probe_id": "probe-7",
+          "input_tokens": 2458,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-en",
+          "language": "en",
+          "item_sha256": "38d949ac89bdbe2588814b033fa24189a033f26b7d9d6f3605701de013664ac7",
+          "probe_id": "probe-8",
+          "input_tokens": 2460,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-ur",
+          "language": "ur",
+          "item_sha256": "ce11d0b4dca011e6a8f3b80494e39710cb7541e4c050b03760a1c051c19c5d6b",
+          "probe_id": "probe-0",
+          "input_tokens": 6618,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-ur",
+          "language": "ur",
+          "item_sha256": "ce11d0b4dca011e6a8f3b80494e39710cb7541e4c050b03760a1c051c19c5d6b",
+          "probe_id": "probe-1",
+          "input_tokens": 6615,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-ur",
+          "language": "ur",
+          "item_sha256": "ce11d0b4dca011e6a8f3b80494e39710cb7541e4c050b03760a1c051c19c5d6b",
+          "probe_id": "probe-2",
+          "input_tokens": 6620,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-ur",
+          "language": "ur",
+          "item_sha256": "ce11d0b4dca011e6a8f3b80494e39710cb7541e4c050b03760a1c051c19c5d6b",
+          "probe_id": "probe-3",
+          "input_tokens": 6620,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-ur",
+          "language": "ur",
+          "item_sha256": "ce11d0b4dca011e6a8f3b80494e39710cb7541e4c050b03760a1c051c19c5d6b",
+          "probe_id": "probe-4",
+          "input_tokens": 6621,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-ur",
+          "language": "ur",
+          "item_sha256": "ce11d0b4dca011e6a8f3b80494e39710cb7541e4c050b03760a1c051c19c5d6b",
+          "probe_id": "probe-5",
+          "input_tokens": 6621,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-ur",
+          "language": "ur",
+          "item_sha256": "ce11d0b4dca011e6a8f3b80494e39710cb7541e4c050b03760a1c051c19c5d6b",
+          "probe_id": "probe-6",
+          "input_tokens": 6611,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-ur",
+          "language": "ur",
+          "item_sha256": "ce11d0b4dca011e6a8f3b80494e39710cb7541e4c050b03760a1c051c19c5d6b",
+          "probe_id": "probe-7",
+          "input_tokens": 6636,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-1-ur",
+          "language": "ur",
+          "item_sha256": "ce11d0b4dca011e6a8f3b80494e39710cb7541e4c050b03760a1c051c19c5d6b",
+          "probe_id": "probe-8",
+          "input_tokens": 6637,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-2-en",
+          "language": "en",
+          "item_sha256": "35f3f50398afeba7fc9d9bbbcb1c31abcadcbc9bb3e8b288fd7348c87509f83c",
+          "probe_id": "probe-0",
+          "input_tokens": 2448,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-2-en",
+          "language": "en",
+          "item_sha256": "35f3f50398afeba7fc9d9bbbcb1c31abcadcbc9bb3e8b288fd7348c87509f83c",
+          "probe_id": "probe-1",
+          "input_tokens": 2446,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-2-en",
+          "language": "en",
+          "item_sha256": "35f3f50398afeba7fc9d9bbbcb1c31abcadcbc9bb3e8b288fd7348c87509f83c",
+          "probe_id": "probe-2",
+          "input_tokens": 2450,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-2-en",
+          "language": "en",
+          "item_sha256": "35f3f50398afeba7fc9d9bbbcb1c31abcadcbc9bb3e8b288fd7348c87509f83c",
+          "probe_id": "probe-3",
+          "input_tokens": 2450,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-2-en",
+          "language": "en",
+          "item_sha256": "35f3f50398afeba7fc9d9bbbcb1c31abcadcbc9bb3e8b288fd7348c87509f83c",
+          "probe_id": "probe-4",
+          "input_tokens": 2450,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-2-en",
+          "language": "en",
+          "item_sha256": "35f3f50398afeba7fc9d9bbbcb1c31abcadcbc9bb3e8b288fd7348c87509f83c",
+          "probe_id": "probe-5",
+          "input_tokens": 2450,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-2-en",
+          "language": "en",
+          "item_sha256": "35f3f50398afeba7fc9d9bbbcb1c31abcadcbc9bb3e8b288fd7348c87509f83c",
+          "probe_id": "probe-6",
+          "input_tokens": 2455,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-2-en",
+          "language": "en",
+          "item_sha256": "35f3f50398afeba7fc9d9bbbcb1c31abcadcbc9bb3e8b288fd7348c87509f83c",
+          "probe_id": "probe-7",
+          "input_tokens": 2450,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-2-en",
+          "language": "en",
+          "item_sha256": "35f3f50398afeba7fc9d9bbbcb1c31abcadcbc9bb3e8b288fd7348c87509f83c",
+          "probe_id": "probe-8",
+          "input_tokens": 2452,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-3-en",
+          "language": "en",
+          "item_sha256": "fd99625416fe322c79e30c87dc01c9459ba0e47fe790df4d8d6031a56cf54bf0",
+          "probe_id": "probe-0",
+          "input_tokens": 2450,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-3-en",
+          "language": "en",
+          "item_sha256": "fd99625416fe322c79e30c87dc01c9459ba0e47fe790df4d8d6031a56cf54bf0",
+          "probe_id": "probe-1",
+          "input_tokens": 2448,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-3-en",
+          "language": "en",
+          "item_sha256": "fd99625416fe322c79e30c87dc01c9459ba0e47fe790df4d8d6031a56cf54bf0",
+          "probe_id": "probe-2",
+          "input_tokens": 2452,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-3-en",
+          "language": "en",
+          "item_sha256": "fd99625416fe322c79e30c87dc01c9459ba0e47fe790df4d8d6031a56cf54bf0",
+          "probe_id": "probe-3",
+          "input_tokens": 2452,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-3-en",
+          "language": "en",
+          "item_sha256": "fd99625416fe322c79e30c87dc01c9459ba0e47fe790df4d8d6031a56cf54bf0",
+          "probe_id": "probe-4",
+          "input_tokens": 2452,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-3-en",
+          "language": "en",
+          "item_sha256": "fd99625416fe322c79e30c87dc01c9459ba0e47fe790df4d8d6031a56cf54bf0",
+          "probe_id": "probe-5",
+          "input_tokens": 2452,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-3-en",
+          "language": "en",
+          "item_sha256": "fd99625416fe322c79e30c87dc01c9459ba0e47fe790df4d8d6031a56cf54bf0",
+          "probe_id": "probe-6",
+          "input_tokens": 2457,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-3-en",
+          "language": "en",
+          "item_sha256": "fd99625416fe322c79e30c87dc01c9459ba0e47fe790df4d8d6031a56cf54bf0",
+          "probe_id": "probe-7",
+          "input_tokens": 2452,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-3-en",
+          "language": "en",
+          "item_sha256": "fd99625416fe322c79e30c87dc01c9459ba0e47fe790df4d8d6031a56cf54bf0",
+          "probe_id": "probe-8",
+          "input_tokens": 2454,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-4-en",
+          "language": "en",
+          "item_sha256": "3b505e577f38e17374c14aa95fa0d0fd35d2fb38e8fa0faabccd7c3bed85cf37",
+          "probe_id": "probe-0",
+          "input_tokens": 2450,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-4-en",
+          "language": "en",
+          "item_sha256": "3b505e577f38e17374c14aa95fa0d0fd35d2fb38e8fa0faabccd7c3bed85cf37",
+          "probe_id": "probe-1",
+          "input_tokens": 2448,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-4-en",
+          "language": "en",
+          "item_sha256": "3b505e577f38e17374c14aa95fa0d0fd35d2fb38e8fa0faabccd7c3bed85cf37",
+          "probe_id": "probe-2",
+          "input_tokens": 2452,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-4-en",
+          "language": "en",
+          "item_sha256": "3b505e577f38e17374c14aa95fa0d0fd35d2fb38e8fa0faabccd7c3bed85cf37",
+          "probe_id": "probe-3",
+          "input_tokens": 2452,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-4-en",
+          "language": "en",
+          "item_sha256": "3b505e577f38e17374c14aa95fa0d0fd35d2fb38e8fa0faabccd7c3bed85cf37",
+          "probe_id": "probe-4",
+          "input_tokens": 2452,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-4-en",
+          "language": "en",
+          "item_sha256": "3b505e577f38e17374c14aa95fa0d0fd35d2fb38e8fa0faabccd7c3bed85cf37",
+          "probe_id": "probe-5",
+          "input_tokens": 2452,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-4-en",
+          "language": "en",
+          "item_sha256": "3b505e577f38e17374c14aa95fa0d0fd35d2fb38e8fa0faabccd7c3bed85cf37",
+          "probe_id": "probe-6",
+          "input_tokens": 2457,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-4-en",
+          "language": "en",
+          "item_sha256": "3b505e577f38e17374c14aa95fa0d0fd35d2fb38e8fa0faabccd7c3bed85cf37",
+          "probe_id": "probe-7",
+          "input_tokens": 2452,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        },
+        {
+          "item_id": "dev-memory-4-en",
+          "language": "en",
+          "item_sha256": "3b505e577f38e17374c14aa95fa0d0fd35d2fb38e8fa0faabccd7c3bed85cf37",
+          "probe_id": "probe-8",
+          "input_tokens": 2454,
+          "output_limit": 32,
+          "fits_local_client_check": true
+        }
+      ]
+    }
+  },
+  "scope": "Local tokenizer counts used by the configured client. No generation or model calls. Accepted development inputs only."
+}

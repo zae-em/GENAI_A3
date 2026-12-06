@@ -9,7 +9,7 @@ before the pull request is merged.
 ```powershell
 git clone https://github.com/zae-em/GENAI_A3.git
 cd GENAI_A3
-git checkout codex/a4-finalization
+git checkout main
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.lock
 .\.venv\Scripts\python.exe -m pip install --no-deps -e .

@@ -7,10 +7,9 @@ plain language and preserve honest evidence.
 
 ## Current authority and scope
 
-- Latest instruction: stop current work, preserve it, create `MUSA_TO_DO.md` and
-  push shared source/evidence to GitHub for Musa. Do not resume experiments or
-  account setup until explicitly asked to continue. Original scope is unchanged;
-  the owner instructed not to involve the supervisor.
+- The owner explicitly resumed finalization and requested that all shared work
+  reach GitHub's `main` branch. Preserve Musa's historical handoff and experiment
+  checkpoints. The original scope and the instruction not to involve the supervisor stand.
 
 - Follow the official Assignment 4 brief/rubric. This is the R&D Product track:
   working product, AI evaluation, research paper, reproducibility and pitch.

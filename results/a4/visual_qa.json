@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-05T21:52:40.932802+00:00",
+  "checked_at": "2026-12-06T13:03:29.411070+00:00",
   "reviewer": "Codex agent",
   "human_acceptance_or_contribution_signoff": false,
   "documents": [
     {
       "file": "submission/a4/Anchor_Research_Paper.pdf",
       "pages": 6,
-      "sha256": "522c8b0e7276dd0bbd0410f064a2a035741d3df97e0ec1396cfa1f2a52207ff5",
+      "sha256": "98cf61e2012d44e717161055d3f504897753eecec5b4e44f75ee89c0693d8ad7",
       "pages_visually_inspected_by_agent": [
         1,
         2,
@@ -16,12 +16,12 @@
         6
       ],
       "render_sha256": [
-        "05bd6a398198c4423c6059f176db4d81010ea0943b94dd103f74046263832f4e",
-        "9985ad970cdc40ce64372192d3aec8c83de70d09d0d20158b9681dc8decefae1",
-        "9c74c062bf63987d2b25674090583e003d33fdcf08d75190f8cf30792d83b0fc",
-        "9c2c7f14e9c2f5939ec60be62dc07e3985f5cfca1cabc3310929e9ca2307dcbc",
-        "1e1584aad52910427f6efe3bbac1c8c6d60cc687acc0664d3e57c6bcd1e14982",
-        "7dae21d3cb765c677c848fafb02ac584eb5ec7260b738db96edacdd3574e3f0e"
+        "c7ebf9c94f60a17c2056ca7752c389bd380fe77955566ecb836a20888808d298",
+        "8ca000d75afb7c3f76fce9e9801072fb1d23a50d182f21014447cd695d6a02cf",
+        "e5a6bc781a0fd6167fc35fc805fd5cc0bcf6aec008d4b38fa813a983ecae349e",
+        "5da346a13e6a088a2fbc8bd25128ad7051328ddf3f9f5bf74698b542abca43ba",
+        "b841ac465a44edb91d60b5cf18652d58680e9697dd3af2836bd46063266c4982",
+        "80803ac4871c2254134dcda74c4e133a8c947d441a02e721d1c7c1e3e8f21b83"
       ],
       "finding": "Readable complete pages; no visible clipping or overlaps. Pitch screenshot embedded and chart/Canvas checked."
     },

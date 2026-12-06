@@ -1,5 +1,9 @@
 # Musa to do - Anchor final assignment handoff
 
+**Handoff snapshot.** The owner subsequently resumed work on `main`. For current
+progress, review [the knowledge base](knowledge/README.md) and [the evidence
+checklist](docs/A4_CHECKLIST.md). The stopped-run counts below describe the handoff.
+
 Zaeem explicitly stopped the work and asked Musa to continue. **Keep the original
 scope. Do not contact the supervisor or infer a reduced scope. Do not pay for a
 service, enable billing, or enter payment details.**
@@ -12,12 +16,11 @@ Read `AGENTS.md`, `knowledge/README.md`, `knowledge/HANDOFF.md`,
 ## Start here on Musa's laptop or agent
 
 ```powershell
-git clone --branch codex/a4-finalization https://github.com/zae-em/GENAI_A3.git
+git clone --branch main https://github.com/zae-em/GENAI_A3.git
 cd GENAI_A3
 ```
 
-If already cloned, switch to `codex/a4-finalization` and pull after preserving any
-local work. The default `main` branch does not contain the latest finalization.
+If already cloned, switch to `main` and pull after preserving any local work.
 Read `knowledge/TEAM_SETUP.md` and `knowledge/PASTE_TO_YOUR_AGENT.txt`.
 
 The root `review_cloud/` folder contains the sanitized review-app source,
@@ -252,7 +255,7 @@ python -m scripts.verify
 - Preserve the original Assignment 3 ZIP. Preserve the currently published
   Assignment 4 ZIP as an older snapshot before producing a new release. Its
   verification is `dist/assignment4_package_verification.json` on Zaeem's laptop.
-- Commit and push shared source/evidence on `codex/a4-finalization`, scan staged
+- Commit and push shared source/evidence on `main`, scan staged
   bytes and full history for secrets, and verify CI. Rebuild/verify the final ZIP
   and its model-free reproduction after the evidence is complete.
 - Publish a clearly labelled new GitHub asset if needed. Submit to the course

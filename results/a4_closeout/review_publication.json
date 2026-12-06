@@ -1,0 +1,14 @@
+{
+  "recorded_at": "2026-12-06T13:04:32.238330+00:00",
+  "project_id": "appgprj_6b12a6b0d324819181fe21e415bc0520",
+  "source_commit": "3efdcb39dca42178d7365055b1df6c0fbabc8da2",
+  "version_number": 6,
+  "version_id": "appgprj_6b12a6b0d324819181fe21e415bc0520~appgver_53a05495207c81918fbd37d45510231f",
+  "deployment_id": "appgdep_6b155a1cffe48191aac21c0502f5bf08",
+  "status": "succeeded",
+  "url": "https://anchor-review-team23i.lastingheather512.chatgpt.site",
+  "archive_sha256": "76f2f84572404df2ea55568972017b97876713375d29a8ba46dfb9d663110c2c",
+  "verification": "Native Sites deployment succeeded; read-only production and mobile checks recorded separately",
+  "private_keys_published": false,
+  "human_submissions_created": false
+}

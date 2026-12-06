@@ -19,7 +19,13 @@ flowchart TD
     M --> V[Code: validate schema and resolve time]
     V --> G[Code: guard with actual active rules]
     G --> D[Email draft awaiting approval]
-    D --> R[Human approval and code recheck; store, never send]
+    D --> R[Human approval and rule recheck]
+    R --> E[Download approved draft]
+    R --> XW[Separate delivery confirmation and current-rule check]
+    API --> CE[Review calendar proposal]
+    CE --> IC[Download calendar file]
+    CE --> XW
+    XW --> AC[Configured account adapter in local profile]
     G --> T[(Stored task)]
     G --> Q[(Queued reminder)]
     Q --> W[Dedicated scheduler]
@@ -41,6 +47,8 @@ flowchart TD
 | `app/agent/loop.py` | Request one typed plan, then invoke the guarded tool boundary | Model planning |
 | `app/agent/guard.py` | Apply recipient/CC and reminder-time rules; block unresolved conditions | No |
 | `app/agent/tools.py` | Validate and store actions; recheck approval | No |
+| `app/features/` | Task versions and edits, rule replacements, audit-chain verification, exports and confirmed external actions | No |
+| `app/integrations/` | Deliver previously confirmed content when the local owner connects an account | No |
 | `app/scheduler/jobs.py` | Claim a due reminder once; deliver locally and optionally notify externally | No |
 | `app/llm/client.py` | Local tokenizer, context checks, runtime calls, version and latency logging | Inference adapter |
 | `eval/` and `scripts/analyze_a4.py` | Experiments and reproducible scoring | Models only during inference; metrics are code |
@@ -55,6 +63,9 @@ and outcome. `Reminder` records local and external delivery separately.
 `NotificationSubscription` contains an explicitly consented private routing
 address; this table never enters the ZIP. `Task` stores the requested task.
 `ModelCall` stores model/prompt/configuration, tokens, latency and errors.
+`InstructionEditLink` connects an edit proposal to its original version.
+`CalendarProposal` stores a reviewed event. `ExternalAction` records attempts
+and provider receipts. `AuditEvent` records mutations and the preceding event hash.
 
 Users can see only their own rows. The demo user is allow-listed; this is not an
 open signup service. Separate API and admin keys live in the local environment.
@@ -70,8 +81,9 @@ The model cannot create tools, approve email, decide expiry, or calculate metric
 An explicit Action request uses `/actions` to bypass standing-rule extraction;
 it retains the same agent, schema checks, ledger guard and draft approval.
 The ledger supports a restricted vocabulary; unknown constraints are not a
-general policy engine. Email sending and calendar integration remain outside
-the approved core boundary documented in the original proposal.
+general policy engine. External-account actions require a separate confirmation,
+an unchanged content hash and user ownership. A send with an uncertain outcome
+is held for reconciliation. The shared demonstration disables these actions.
 
 The external ntfy inbox is public to anyone knowing its random address. Only a
 generic alert leaves the machine, after consent. Receipt from the service does

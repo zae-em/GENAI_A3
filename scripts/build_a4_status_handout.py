@@ -60,17 +60,17 @@ def main():
         {"title": "Work completed", "subtitle": "Working product, engineering and team access", "groups": [
             ("Product delivered", [
                 ("Chat and local AI", "English, Urdu script and Roman Urdu interface; local Qwen inference and official tokenizer. Alif is retained as a development candidate."),
-                ("Visible instructions", "Propose, inspect, confirm or cancel rules; view stored rules; delete, replace and revoke them. Code checks expiry and ownership."),
+                ("Visible instructions", "Propose, confirm, cancel, edit, replace and revoke rules. Original rules remain active until an edit is confirmed. Code checks expiry, ownership and stale edits."),
                 ("Safe action flow", "Structured action proposals, supported-tool validation, active-rule guard and email approval-time recheck. Explicit Action request avoids lasting-rule routing."),
-                ("Tasks and reminders", "Add and list tasks; queue persistent reminders and record local delivery. Optional ntfy integration has a recorded consented generic setup test."),
+                ("Tasks and reminders", "Add, edit, complete, reopen and delete tasks. Queue persistent reminders and record local delivery. The consented generic ntfy setup test is recorded."),
                 ("Drafts and compaction", "Create and approve email drafts; compact older chat under a token budget with a separate active ledger. Email is not sent."),
                 ("Error handling", "Clarification, schema/source checks, model-outage handling, forwarded-text isolation and notification consent controls are implemented."),
             ]),
             ("Engineering and sharing delivered", [
                 ("Application services", "FastAPI, Streamlit, SQLite, migrations and dedicated scheduler. Isolated Compose startup and host model/tokenizer access passed."),
                 ("Software checks", f"{tests['passed']} engineering tests and lint passed. Hosted GitHub tests, model-free rescoring and image build succeeded at the recorded commit."),
-                ("Logs and access control", "User-scoped access, protected fictional demo, model/prompt versions, tokens, latency, errors, guard decisions and approval outcomes."),
-                ("Portable source", "Shared GitHub branch and draft PR; dependencies, configuration examples, secret checks and genuine agent-authored history. Private state and weights excluded."),
+                ("Logs and access control", "User-scoped access, protected fictional demo, rule/task audit chain, model/prompt versions, tokens, latency, errors, guard decisions and approval outcomes."),
+                ("Portable source", "Shared source on GitHub main; dependencies, configuration examples, secret checks and genuine agent-authored history. Private state and weights excluded."),
                 ("Team handoff", "Knowledge base, setup/runbook, viva guide, agent onboarding prompt, sanitized review-app source and verified GitHub ZIP download."),
             ]),
         ]},
@@ -92,10 +92,8 @@ def main():
         ]},
     ]
     remaining = [
-        ("Finish product features", "Implement task editing/completion, general rule editing and a complete ledger-change audit history.", "Engineering work"),
-        ("Connect email and Calendar", "Complete Gmail sending and Google Calendar integration; test approvals, failure handling and actual delivery/event outcomes.", "Engineering + owner setup/permission"),
-        ("Agree final project scope", "Confirm with Akhter Jameel whether to complete the original scope or accept a reduced scope. Original approval is user-reported; revised-scope agreement is absent.", "Group + supervisor"),
-        ("Prepare memory-study data", "Create and genuinely check held-out long conversations/probes, including language checks; freeze new data before new final runs.", "Only if collection is explicitly reopened"),
+        ("Connect email and Calendar", "The team deferred live connection and delivery verification to onsite. Approved exports and account adapters are available.", "Owner at the demonstration"),
+        ("Prepare memory-study data", "Complete the development checks and plan decision. Then author, check and freeze matched held-out conversations before inference.", "Researchers and actual readers"),
         ("Complete original study", "Agree the protocol; finish full-history model/language checks, memory pilot, sample planning, full-history/summary/ledger comparisons and planned ablations.", "Research work after valid data/approval"),
         ("Rate actual AI outputs", "Independent people judge the same generated answers; calculate real agreement. Existing example-label forms do not provide this evidence.", "Human participation; collection decision"),
         ("Broaden AI evaluation", "Finish open-ended output/hallucination and robustness evidence; address weak interpretation using new development material, preserving the current frozen test.", "Engineering + legitimate evaluation data"),
@@ -111,7 +109,7 @@ def main():
               "hosted_ci_success_recorded": any(r["conclusion"] == "success" for r in ci["runs"])}
     record = {"generated_at": now.isoformat(), "timezone": "Asia/Karachi", "source_commit": head,
               "experiment_status": analysis["status"], "full_assignment_complete": False,
-              "review_collection_closed": True, "counts_from_saved_evidence": counts,
+              "review_collection_closed": state["review_collection_closed"], "counts_from_saved_evidence": counts,
               "completed_sections": sections, "remaining": remaining,
               "original_submission_zip": package["archive"], "original_submission_zip_sha256": package["sha256"],
               "evidence_sources": ["docs/A4_CHECKLIST.md", "docs/A4_SCOPE_AUDIT.md", "knowledge/STATE.json",
@@ -177,8 +175,8 @@ def main():
     story += [PageBreak(), para("Anchor | Work remaining", "title"),
               para("What must still be implemented, measured, agreed or performed by people", "sub")]
     story += [grid(["Remaining task", "Next action / evidence needed", "Needs"], remaining, [108, width - 216, 108]), Spacer(1, 10),
-              para("Collection is closed. This handout does not open new forms, accept new labels or schedule another review round. Research/human-rating gaps remain missing unless the group explicitly reopens the relevant work.", "small"),
-              Spacer(1, 6), para("Suggested order: agree scope; finish product work; complete any explicitly reopened research/human evaluation; update the package; rehearse and submit. No dates or member assignments are invented.", "small"),
+              para("The final review is open to Zaeem and Musa. Each person checks assigned memory examples and rates the same AI drafts independently.", "small"),
+              Spacer(1, 6), para("Complete the personal checks first. Use accepted items to compare development models, then follow the agreed research plan. Rehearse the live workflows and submit the verified package.", "small"),
               Spacer(1, 6), para("Audit sources: docs/A4_CHECKLIST.md, docs/A4_SCOPE_AUDIT.md and the results/a4 evidence files. Full readiness remains false. Manual rubric completion and live attendance are student/evaluator tasks.", "small")]
     output = ROOT / "output/pdf/Anchor_Task_Status_Handout.pdf"
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -208,7 +206,7 @@ def main():
             body += ["</tbody></table>"]
         html_sections.append("".join(body) + "</section>")
     pending = "".join("<tr>" + "".join(f"<td>{escaped(cell)}</td>" for cell in row) + "</tr>" for row in remaining)
-    html_sections.append("<section><h1>Work remaining</h1><table><thead><tr><th>Task</th><th>Next action</th><th>Needs</th></tr></thead><tbody>" + pending + "</tbody></table><p>Human collection remains closed unless explicitly reopened. Full assignment readiness is incomplete.</p></section>")
+    html_sections.append("<section><h1>Work remaining</h1><table><thead><tr><th>Task</th><th>Next action</th><th>Needs</th></tr></thead><tbody>" + pending + "</tbody></table><p>The final memory and paired-output checks are open. Full assignment readiness is incomplete.</p></section>")
     page = """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anchor task status handout</title><style>body{font:16px/1.5 Arial,sans-serif;color:#173e35;background:#f5f9f6;margin:0}main{max-width:1050px;margin:auto;padding:30px}h1{font-size:30px}h2{font-size:21px}section{background:white;padding:24px;margin:20px 0}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #d5e2da}th{color:white;background:#173e35}tr:nth-child(even){background:#eef5f1}.status{background:#fff2db;padding:18px}@media print{body{background:white}main{padding:0}section{page-break-after:always;margin:0;padding:0}table{font-size:10pt}td,th{padding:6pt}}a{color:#167a63}</style><main><h1>Anchor - Completed and remaining tasks</h1>"""
     page += f"<p>{escaped(stamp)} | Evidence snapshot from {escaped(head[:12])}</p><p class='status'><b>Limited component evaluation complete. Full assignment scope incomplete.</b> This is a task handout, not a filled marking rubric or human signoff.</p>"
     page += "".join(html_sections) + "<p>Sources: <a href='A4_CHECKLIST.md'>evidence checklist</a> and <a href='A4_SCOPE_AUDIT.md'>original-scope audit</a>. The original ZIP is unchanged by this handout.</p></main></html>"

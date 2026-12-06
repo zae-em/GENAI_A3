@@ -6,7 +6,8 @@ the rule only while it applies. The ledger is the database list of those rules.
 
 The model understands text and proposes a structured rule or tool call. Python
 calculates times, checks expiry, applies the confirmed rules and stores actions.
-A person approves email drafts. The application never sends email. Reminders
+A person approves email drafts. Connected account actions require an additional
+confirmation. The team deferred live account setup to onsite. Reminders
 appear locally; optional consented ntfy alerts contain only a generic message.
 
 The product supports English, Urdu script and Roman Urdu. Its frontend is
@@ -20,10 +21,9 @@ cannot answer that full question. The completed component work instead compares
 instruction extraction against a keyword baseline and action planning with
 ledger text hidden versus shown. Both action conditions retain the same guard.
 
-The two reviewers supplied checks of fictional reference items. They did not
-independently rate the same generated outputs, so that separate human-evaluation
-requirement is missing. A correct engineering test is also not a model accuracy
-result. We keep these distinctions visible in the paper and checklist.
+The original reviewers checked fictional reference items. A final round now asks
+both students to rate the same actual drafts independently and supplies missing
+development examples. Its responses and agreement are reported separately.
 
 Use **Action request** for a one-time task, reminder or draft. This choice
 bypasses automatic standing-rule extraction while keeping the real ledger guard.

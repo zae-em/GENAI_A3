@@ -33,7 +33,7 @@ The split SD describes different case composition, not repeated generation-seed 
 
 Model-call logs contain prompt/model versions, configuration, tokens, latency and errors. The local metered model API fee is zero; equipment, electricity and internet cost remain unmeasured. CPU/queue timing is not a controlled public-load benchmark. The optional funding budget is explicitly a planning assumption, not spending.
 
-The model can misunderstand negation, scope, quoted text, targets and one-off actions. The guard covers restricted recipient/CC and reminder-time policies, not arbitrary semantic permissions. Conditional or ambiguous cases require clarification. Forwarded text is data. Email cannot be sent. A generic ntfy alert needs consent and uses a topic public to anyone knowing its address.
+The model can misunderstand negation, scope, quoted text, targets and one-off actions. The guard covers restricted recipient/CC and reminder-time policies, not arbitrary semantic permissions. Conditional or ambiguous cases require clarification. Forwarded text is data. The shared demo disables account writes. A generic ntfy alert needs consent and uses a topic public to anyone knowing its address.
 
 The shared public demo requires a private code and uses a separate fictional workspace with admin controls hidden. The temporary link requires the host laptop and connector to remain running; it has no uptime guarantee.
 
