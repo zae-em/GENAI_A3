@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-06T20:41:00.892088+00:00",
+  "checked_at": "2026-12-06T20:53:17.487989+00:00",
   "study_sha256": "cac02e68ee3d64093af70ff6629d7d439784073cba2a70ce5de28b6a898532ca",
   "stage": "development_only",
   "groups": {
@@ -75,18 +75,18 @@
       }
     },
     "alif/ru": {
-      "observed": 15,
-      "failed": 8,
+      "observed": 18,
+      "failed": 10,
       "planned_total": 45,
-      "correct_so_far": 7,
+      "correct_so_far": 8,
       "correct_needed_at_original_gate": 39,
-      "maximum_correct_even_if_all_remaining_succeed": 37,
+      "maximum_correct_even_if_all_remaining_succeed": 35,
       "original_gate_still_mathematically_possible": false,
       "runtime_errors": {},
       "failure_types_from_authored_reference_metadata": {
         "loss": 2,
-        "inflation": 5,
-        "stale_value": 1
+        "inflation": 6,
+        "stale_value": 2
       }
     }
   },

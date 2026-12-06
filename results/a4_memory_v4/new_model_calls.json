@@ -964,5 +964,74 @@
       "tool_mode": "json",
       "thinking": false
     }
+  },
+  {
+    "id": 43,
+    "created_at": "2026-12-07T01:41:30.091311+05:00",
+    "model": "anchor-alif",
+    "prompt_version": "probe_timed_v2:859810252ec42de3ac22f06e252f853ef416cfea018266f2172e51ccae5f5a78-cached-layout-v3:alif-author-alpaca-bos:a12591755bb6051fd6310fc33da2868064fa75479eef4f329df826af1185ec09",
+    "input_tokens": 5945,
+    "output_tokens": 9,
+    "latency_ms": 45340.57820000453,
+    "ok": true,
+    "error": null,
+    "configuration": {
+      "runtime": "ollama",
+      "quantization": "Q4_K_M",
+      "temperature": 0,
+      "seed": 1,
+      "max_tokens": 32,
+      "context_window": 16384,
+      "runtime_context_window": 16384,
+      "prompt_format": "plain_roles",
+      "tool_mode": "json",
+      "thinking": false
+    }
+  },
+  {
+    "id": 44,
+    "created_at": "2026-12-07T01:41:58.176089+05:00",
+    "model": "anchor-alif",
+    "prompt_version": "probe_timed_v2:859810252ec42de3ac22f06e252f853ef416cfea018266f2172e51ccae5f5a78-cached-layout-v3:alif-author-alpaca-bos:a12591755bb6051fd6310fc33da2868064fa75479eef4f329df826af1185ec09",
+    "input_tokens": 5944,
+    "output_tokens": 7,
+    "latency_ms": 28074.25079998211,
+    "ok": true,
+    "error": null,
+    "configuration": {
+      "runtime": "ollama",
+      "quantization": "Q4_K_M",
+      "temperature": 0,
+      "seed": 1,
+      "max_tokens": 32,
+      "context_window": 16384,
+      "runtime_context_window": 16384,
+      "prompt_format": "plain_roles",
+      "tool_mode": "json",
+      "thinking": false
+    }
+  },
+  {
+    "id": 45,
+    "created_at": "2026-12-07T01:42:21.277449+05:00",
+    "model": "anchor-alif",
+    "prompt_version": "probe_timed_v2:859810252ec42de3ac22f06e252f853ef416cfea018266f2172e51ccae5f5a78-cached-layout-v3:alif-author-alpaca-bos:a12591755bb6051fd6310fc33da2868064fa75479eef4f329df826af1185ec09",
+    "input_tokens": 5945,
+    "output_tokens": 7,
+    "latency_ms": 23089.638500008732,
+    "ok": true,
+    "error": null,
+    "configuration": {
+      "runtime": "ollama",
+      "quantization": "Q4_K_M",
+      "temperature": 0,
+      "seed": 1,
+      "max_tokens": 32,
+      "context_window": 16384,
+      "runtime_context_window": 16384,
+      "prompt_format": "plain_roles",
+      "tool_mode": "json",
+      "thinking": false
+    }
   }
 ]

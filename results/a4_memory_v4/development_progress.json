@@ -57,10 +57,10 @@
         "ru": {
           "accepted_scenarios": 5,
           "expected_accepted_probes": 45,
-          "observed_probes": 15,
-          "correct": 7,
+          "observed_probes": 18,
+          "correct": 8,
           "errors": 0,
-          "observed_accuracy": 0.4666666666666667
+          "observed_accuracy": 0.4444444444444444
         }
       },
       "complete_matched_development": false,
@@ -74,7 +74,7 @@
   "held_out_results": false,
   "version": "timed_development_author_format_v4",
   "study_sha256": "cac02e68ee3d64093af70ff6629d7d439784073cba2a70ce5de28b6a898532ca",
-  "checked_at": "2026-12-06T20:41:16.601702+00:00",
+  "checked_at": "2026-12-06T20:53:01.849747+00:00",
   "call_timings": {
     "qwen": {
       "requests": 108,
@@ -87,12 +87,12 @@
       "output_tokens": 797
     },
     "alif": {
-      "requests": 42,
-      "median_ms": 29811.87014999159,
-      "p95_ms": 533970.444184984,
+      "requests": 45,
+      "median_ms": 28888.43259998248,
+      "p95_ms": 531745.1065399859,
       "error_counts": {},
-      "input_tokens": 234946,
-      "output_tokens": 323
+      "input_tokens": 252780,
+      "output_tokens": 346
     }
   },
   "qwen_reused_observations": 108,
