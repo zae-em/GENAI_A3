@@ -90,7 +90,7 @@ def analyse(items, observations, study, preparations, calls, responses):
 def outputs(result):
     buffer = io.StringIO(newline="")
     writer = csv.writer(buffer, lineterminator="\n")
-    writer.writerow(["language", "condition", "scenario_versions", "summary_seeds", "observations", "expected", "correct", "runtime_errors", "mean", "sd"])
+    writer.writerow(["language", "condition", "scenario_versions", "condition_runs", "observations", "expected", "correct", "runtime_errors", "mean", "sd"])
     for row in result["rows"]:
         writer.writerow([row["language"], row["condition"], row["scenario_versions"], len(row["seeds"]),
                          row["n"], row["expected"], row["correct"], row["errors"], row["mean"], row["sd"]])

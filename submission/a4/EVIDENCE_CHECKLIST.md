@@ -8,7 +8,7 @@ Current experiment status: **COMPLETE LIMITED COMPARISON**.
 |---|---|---|---|---|
 | A1 | Track and scope | PARTIAL | R&D track and original approval reported by the user; limited component evidence does not establish the original memory claim | docs/authorizations.json; paper source |
 | A2 | Submission material | PRESENT | Paper/source, code/evidence, documentation, pitch and declaration; final packaging follows completed observations | submission/a4/; results/a4/ |
-| A3 | Repository and deployment access | PRESENT | Private-code public product verified; instructor access and availability during the evaluation period still require verification | docs/TEAM_ACCESS.md; results/a4/public_demo.json; results/a4/github_status.json |
+| A3 | Repository and deployment access | PARTIAL | Private-code public product verified; instructor access and availability during the evaluation period still require verification | docs/TEAM_ACCESS.md; results/a4/public_demo.json; results/a4/github_status.json |
 | A4 | Team attendance | UNVERIFIED | Original registered group retained; attendance/viva are live human events | Original group declaration; no attendance fabricated |
 | B1 | Core product features | PARTIAL | Task lifecycle, confirmed rule edits, audit history, reminders and email/calendar file exports implemented. Live account delivery is deferred to the team onsite. | docs/A4_SCOPE_AUDIT.md; app/; web/; product_check.json |
 | B2 | End-to-end integration | PARTIAL | Real-model frontend/backend/database smoke; earlier full draft/reminder/compaction workflow and consented generic external setup test; no new external send invented | results/workflow_check.json; results/notification_integration.json; results/a4/product_check.json |

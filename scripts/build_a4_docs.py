@@ -83,7 +83,8 @@ def main():
                  "This planning gate is distinct from the official rubric. Old and reused observations retain their provenance."]
     if retained_complete:
         card += ["", "## Separate accepted-development compaction calibration", "",
-                 "This preselected matched development story was previously inspected. It is not held-out evidence or an original pilot. "
+                 "The separately registered retained-clock research core uses a preselected, previously inspected development story. "
+                 "The deployed compactor's held-out performance remains unmeasured. This calibration supplies no original pilot. "
                  "Mean and SD describe summary-seed variation; full-history M0 reuses identical existing observations, including failures.", "",
                  "| Language | Condition | Observations | Mean (%) | Seed SD (pp) | Runtime/preparation errors |",
                  "|---|---|---:|---:|---:|---:|"]
@@ -126,7 +127,7 @@ def main():
     rows = [
         ("A1", "Track and scope", "PARTIAL", "R&D track and original approval reported by the user; limited component evidence does not establish the original memory claim", "docs/authorizations.json; paper source"),
         ("A2", "Submission material", "PRESENT" if full and not paper.get("preview", True) and pitch.get("final") else "IN PROGRESS", "Paper/source, code/evidence, documentation, pitch and declaration; final packaging follows completed observations", "submission/a4/; results/a4/"),
-        ("A3", "Repository and deployment access", "PRESENT" if public.get("browser_authentication_verified") and github.get("pushed") else "PARTIAL", "Private-code public product verified; instructor access and availability during the evaluation period still require verification", "docs/TEAM_ACCESS.md; results/a4/public_demo.json; results/a4/github_status.json"),
+        ("A3", "Repository and deployment access", "PRESENT" if public.get("browser_authentication_verified") and public.get("instructor_access_verified") and github.get("pushed") else "PARTIAL", "Private-code public product verified; instructor access and availability during the evaluation period still require verification", "docs/TEAM_ACCESS.md; results/a4/public_demo.json; results/a4/github_status.json"),
         ("A4", "Team attendance", "UNVERIFIED", "Original registered group retained; attendance/viva are live human events", "Original group declaration; no attendance fabricated"),
         ("B1", "Core product features", "PARTIAL", "Task lifecycle, confirmed rule edits, audit history, reminders and email/calendar file exports implemented. Live account delivery is deferred to the team onsite.", "docs/A4_SCOPE_AUDIT.md; app/; web/; product_check.json"),
         ("B2", "End-to-end integration", "PARTIAL", "Real-model frontend/backend/database smoke; earlier full draft/reminder/compaction workflow and consented generic external setup test; no new external send invented", "results/workflow_check.json; results/notification_integration.json; results/a4/product_check.json"),

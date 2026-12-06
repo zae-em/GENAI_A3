@@ -1,0 +1,34 @@
+{
+  "checked_at": "2026-12-06T21:54:59.501324+00:00",
+  "http_reachable": true,
+  "checks": [
+    {
+      "surface": "local_api",
+      "url": "http://127.0.0.1:8001/health",
+      "http_status": 200,
+      "error": null,
+      "response_sha256": "43c1ddefd2f0a14fd9a88237f2e3ebc0959d90ab59871033a40d3df574b6c2b3",
+      "elapsed_ms": 138.34120001411065
+    },
+    {
+      "surface": "local_web",
+      "url": "http://127.0.0.1:8502/_stcore/health",
+      "http_status": 200,
+      "error": null,
+      "response_sha256": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+      "elapsed_ms": 55.99459999939427
+    },
+    {
+      "surface": "public_web",
+      "url": "https://hampton-languages-syntax-connected.trycloudflare.com/_stcore/health",
+      "http_status": 200,
+      "error": null,
+      "response_sha256": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+      "elapsed_ms": 1258.943900000304
+    }
+  ],
+  "model_requests": 0,
+  "external_message_sends": 0,
+  "product_workflow_retested": false,
+  "limitation": "A passive health snapshot, not a renewed functional workflow test or an evaluation-period uptime guarantee"
+}

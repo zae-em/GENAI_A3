@@ -1,26 +1,26 @@
 {
-  "checked_at": "2026-12-06T20:49:42.131956+00:00",
-  "remaining_cold_requests": 13,
+  "checked_at": "2026-12-06T21:30:41.912252+00:00",
+  "remaining_cold_requests": 10,
   "version": "v4",
   "estimate_as_of": null,
-  "remaining_cached_requests": 104,
+  "remaining_cached_requests": 83,
   "measured_latency": {
     "cold": {
-      "n": 17,
-      "median_seconds": 569.60166819999,
-      "p95_seconds": 1036.1351747799838
+      "n": 20,
+      "median_seconds": 580.3864615000057,
+      "p95_seconds": 1005.2871715449817
     },
     "cached": {
-      "n": 136,
-      "median_seconds": 37.3454142499977,
-      "p95_seconds": 74.94418492501427
+      "n": 157,
+      "median_seconds": 37.50870999999461,
+      "p95_seconds": 68.97920278001102
     }
   },
-  "remaining_compute_hours_using_medians": 3.1357624357221194,
-  "remaining_compute_hours_using_p95": 5.906653473428131,
+  "remaining_compute_hours_using_medians": 2.4769687624998915,
+  "remaining_compute_hours_using_p95": 4.3828182072752035,
   "rounded_hours_range": [
-    3,
-    6
+    2,
+    5
   ],
   "limitations": [
     "Heuristic, not a confidence interval or deadline",

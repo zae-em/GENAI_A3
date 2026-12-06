@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T21:37:15.173415+00:00",
+  "generated_at": "2026-12-06T22:07:50.644054+00:00",
   "experiment_status": "COMPLETE LIMITED COMPARISON",
   "analysis_source": "results/a4_expanded",
   "dataset_source": "data/available_eval_v2",
@@ -24,7 +24,7 @@
     {
       "id": "A3",
       "requirement": "Repository and deployment access",
-      "status": "PRESENT",
+      "status": "PARTIAL",
       "finding": "Private-code public product verified; instructor access and availability during the evaluation period still require verification",
       "evidence": "docs/TEAM_ACCESS.md; results/a4/public_demo.json; results/a4/github_status.json"
     },

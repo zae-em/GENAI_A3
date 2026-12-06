@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T21:37:18.257452+00:00",
+  "generated_at": "2026-12-06T22:06:07.435348+00:00",
   "project": "Anchor",
   "assignment": "AI-4009 Assignment 4",
   "work_state": "finalization_resumed",
@@ -62,19 +62,19 @@
     {
       "model": "alif",
       "language": "en",
-      "observed_probes": 18,
+      "observed_probes": 27,
       "expected_accepted_probes": 45
     },
     {
       "model": "alif",
       "language": "ur",
-      "observed_probes": 9,
+      "observed_probes": 27,
       "expected_accepted_probes": 45
     },
     {
       "model": "alif",
       "language": "ru",
-      "observed_probes": 18,
+      "observed_probes": 27,
       "expected_accepted_probes": 45
     }
   ],

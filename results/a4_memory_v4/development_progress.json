@@ -41,24 +41,24 @@
         "en": {
           "accepted_scenarios": 5,
           "expected_accepted_probes": 45,
-          "observed_probes": 18,
-          "correct": 10,
+          "observed_probes": 27,
+          "correct": 15,
           "errors": 0,
           "observed_accuracy": 0.5555555555555556
         },
         "ur": {
           "accepted_scenarios": 5,
           "expected_accepted_probes": 45,
-          "observed_probes": 9,
-          "correct": 4,
-          "errors": 0,
-          "observed_accuracy": 0.4444444444444444
+          "observed_probes": 27,
+          "correct": 11,
+          "errors": 1,
+          "observed_accuracy": 0.4074074074074074
         },
         "ru": {
           "accepted_scenarios": 5,
           "expected_accepted_probes": 45,
-          "observed_probes": 18,
-          "correct": 8,
+          "observed_probes": 27,
+          "correct": 12,
           "errors": 0,
           "observed_accuracy": 0.4444444444444444
         }
@@ -66,7 +66,9 @@
       "complete_matched_development": false,
       "eligible": null,
       "macro_accuracy": null,
-      "observed_errors": {}
+      "observed_errors": {
+        "ModelUnavailable": 1
+      }
     }
   },
   "five_matched_scenarios_per_language": true,
@@ -74,7 +76,7 @@
   "held_out_results": false,
   "version": "timed_development_author_format_v4",
   "study_sha256": "cac02e68ee3d64093af70ff6629d7d439784073cba2a70ce5de28b6a898532ca",
-  "checked_at": "2026-12-06T20:53:01.849747+00:00",
+  "checked_at": "2026-12-06T22:05:43.155398+00:00",
   "call_timings": {
     "qwen": {
       "requests": 108,
@@ -87,12 +89,14 @@
       "output_tokens": 797
     },
     "alif": {
-      "requests": 45,
-      "median_ms": 28888.43259998248,
-      "p95_ms": 531745.1065399859,
-      "error_counts": {},
-      "input_tokens": 252780,
-      "output_tokens": 346
+      "requests": 81,
+      "median_ms": 35644.75300000049,
+      "p95_ms": 591171.2548000214,
+      "error_counts": {
+        "ReadTimeout": 1
+      },
+      "input_tokens": 489425,
+      "output_tokens": 632
     }
   },
   "qwen_reused_observations": 108,

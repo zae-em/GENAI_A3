@@ -321,7 +321,7 @@
     "M0 reuses the identical existing requests, including failures, rather than independent new runs",
     "Basic output-schema validity is not factual faithfulness or a semantic hallucination measure"
   ],
-  "checked_at": "2026-12-06T21:16:03.518450+00:00",
+  "checked_at": "2026-12-06T22:05:20.914042+00:00",
   "study_sha256": "c7864f588053ad396c0fa18633d589c3b81f688e450af462b1fd74c1b9c620a3",
   "shared_input_sha256": {}
 }
