@@ -1,0 +1,91 @@
+{
+  "status": "incomplete_development",
+  "selected_model": null,
+  "models": {
+    "qwen": {
+      "languages": {
+        "en": {
+          "accepted_scenarios": 5,
+          "expected_accepted_probes": 45,
+          "observed_probes": 9,
+          "correct": 6,
+          "observed_accuracy": 0.6666666666666666
+        },
+        "ur": {
+          "accepted_scenarios": 2,
+          "expected_accepted_probes": 18,
+          "observed_probes": 2,
+          "correct": 0,
+          "observed_accuracy": 0.0
+        },
+        "ru": {
+          "accepted_scenarios": 0,
+          "expected_accepted_probes": 0,
+          "observed_probes": 0,
+          "correct": 0,
+          "observed_accuracy": null
+        }
+      },
+      "complete_matched_development": false,
+      "eligible": null,
+      "macro_accuracy": null,
+      "observed_errors": {
+        "ModelUnavailable": 2
+      }
+    },
+    "alif": {
+      "languages": {
+        "en": {
+          "accepted_scenarios": 5,
+          "expected_accepted_probes": 45,
+          "observed_probes": 0,
+          "correct": 0,
+          "observed_accuracy": null
+        },
+        "ur": {
+          "accepted_scenarios": 2,
+          "expected_accepted_probes": 18,
+          "observed_probes": 0,
+          "correct": 0,
+          "observed_accuracy": null
+        },
+        "ru": {
+          "accepted_scenarios": 0,
+          "expected_accepted_probes": 0,
+          "observed_probes": 0,
+          "correct": 0,
+          "observed_accuracy": null
+        }
+      },
+      "complete_matched_development": false,
+      "eligible": null,
+      "macro_accuracy": null,
+      "observed_errors": {}
+    }
+  },
+  "five_matched_scenarios_per_language": false,
+  "minimum_accuracy_per_language": 0.85,
+  "held_out_results": false,
+  "exported_call_timings": {
+    "qwen": {
+      "requests": 11,
+      "median_ms": 17917.06029998022,
+      "p95_ms": 361514.8540999944,
+      "error_counts": {
+        "ReadTimeout": 2
+      },
+      "input_tokens": 37430,
+      "output_tokens": 67
+    },
+    "alif": {
+      "requests": 0,
+      "median_ms": null,
+      "p95_ms": null,
+      "error_counts": {},
+      "input_tokens": 0,
+      "output_tokens": 0
+    }
+  },
+  "timing_scope": "Saved development calls, including failures. Token counts on a timeout are client estimates.",
+  "checked_at": "2026-12-06T12:49:46.042483+00:00"
+}

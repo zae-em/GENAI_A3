@@ -1,0 +1,207 @@
+{
+  "qwen": {
+    "errors": [],
+    "versions_by_language": {
+      "en": 5,
+      "ur": 5,
+      "ru": 5
+    },
+    "measurements": {
+      "dev-memory-0-en": {
+        "turns": 52,
+        "tokens": 2459,
+        "within_approximate_turn_target": false,
+        "within_approximate_token_target": true
+      },
+      "dev-memory-0-ur": {
+        "turns": 52,
+        "tokens": 6966,
+        "within_approximate_turn_target": false,
+        "within_approximate_token_target": false
+      },
+      "dev-memory-0-ru": {
+        "turns": 52,
+        "tokens": 4421,
+        "within_approximate_turn_target": false,
+        "within_approximate_token_target": false
+      },
+      "dev-memory-1-en": {
+        "turns": 52,
+        "tokens": 2465,
+        "within_approximate_turn_target": false,
+        "within_approximate_token_target": true
+      },
+      "dev-memory-1-ur": {
+        "turns": 52,
+        "tokens": 6890,
+        "within_approximate_turn_target": false,
+        "within_approximate_token_target": false
+      },
+      "dev-memory-1-ru": {
+        "turns": 52,
+        "tokens": 4459,
+        "within_approximate_turn_target": false,
+        "within_approximate_token_target": false
+      },
+      "dev-memory-2-en": {
+        "turns": 52,
+        "tokens": 2457,
+        "within_approximate_turn_target": false,
+        "within_approximate_token_target": true
+      },
+      "dev-memory-2-ur": {
+        "turns": 52,
+        "tokens": 6965,
+        "within_approximate_turn_target": false,
+        "within_approximate_token_target": false
+      },
+      "dev-memory-2-ru": {
+        "turns": 52,
+        "tokens": 4403,
+        "within_approximate_turn_target": false,
+        "within_approximate_token_target": false
+      },
+      "dev-memory-3-en": {
+        "turns": 52,
+        "tokens": 2459,
+        "within_approximate_turn_target": false,
+        "within_approximate_token_target": true
+      },
+      "dev-memory-3-ur": {
+        "turns": 52,
+        "tokens": 6881,
+        "within_approximate_turn_target": false,
+        "within_approximate_token_target": false
+      },
+      "dev-memory-3-ru": {
+        "turns": 52,
+        "tokens": 4471,
+        "within_approximate_turn_target": false,
+        "within_approximate_token_target": false
+      },
+      "dev-memory-4-en": {
+        "turns": 52,
+        "tokens": 2459,
+        "within_approximate_turn_target": false,
+        "within_approximate_token_target": true
+      },
+      "dev-memory-4-ur": {
+        "turns": 52,
+        "tokens": 6966,
+        "within_approximate_turn_target": false,
+        "within_approximate_token_target": false
+      },
+      "dev-memory-4-ru": {
+        "turns": 52,
+        "tokens": 4421,
+        "within_approximate_turn_target": false,
+        "within_approximate_token_target": false
+      }
+    },
+    "tokenizer_prompt_format": "official_chat",
+    "human_review_verified": false
+  },
+  "alif": {
+    "errors": [],
+    "versions_by_language": {
+      "en": 5,
+      "ur": 5,
+      "ru": 5
+    },
+    "measurements": {
+      "dev-memory-0-en": {
+        "turns": 52,
+        "tokens": 2342,
+        "within_approximate_turn_target": false,
+        "within_approximate_token_target": true
+      },
+      "dev-memory-0-ur": {
+        "turns": 52,
+        "tokens": 6485,
+        "within_approximate_turn_target": false,
+        "within_approximate_token_target": false
+      },
+      "dev-memory-0-ru": {
+        "turns": 52,
+        "tokens": 4228,
+        "within_approximate_turn_target": false,
+        "within_approximate_token_target": false
+      },
+      "dev-memory-1-en": {
+        "turns": 52,
+        "tokens": 2348,
+        "within_approximate_turn_target": false,
+        "within_approximate_token_target": true
+      },
+      "dev-memory-1-ur": {
+        "turns": 52,
+        "tokens": 6484,
+        "within_approximate_turn_target": false,
+        "within_approximate_token_target": false
+      },
+      "dev-memory-1-ru": {
+        "turns": 52,
+        "tokens": 4253,
+        "within_approximate_turn_target": false,
+        "within_approximate_token_target": false
+      },
+      "dev-memory-2-en": {
+        "turns": 52,
+        "tokens": 2340,
+        "within_approximate_turn_target": false,
+        "within_approximate_token_target": true
+      },
+      "dev-memory-2-ur": {
+        "turns": 52,
+        "tokens": 6481,
+        "within_approximate_turn_target": false,
+        "within_approximate_token_target": false
+      },
+      "dev-memory-2-ru": {
+        "turns": 52,
+        "tokens": 4213,
+        "within_approximate_turn_target": false,
+        "within_approximate_token_target": false
+      },
+      "dev-memory-3-en": {
+        "turns": 52,
+        "tokens": 2342,
+        "within_approximate_turn_target": false,
+        "within_approximate_token_target": true
+      },
+      "dev-memory-3-ur": {
+        "turns": 52,
+        "tokens": 6469,
+        "within_approximate_turn_target": false,
+        "within_approximate_token_target": false
+      },
+      "dev-memory-3-ru": {
+        "turns": 52,
+        "tokens": 4266,
+        "within_approximate_turn_target": false,
+        "within_approximate_token_target": false
+      },
+      "dev-memory-4-en": {
+        "turns": 52,
+        "tokens": 2342,
+        "within_approximate_turn_target": false,
+        "within_approximate_token_target": true
+      },
+      "dev-memory-4-ur": {
+        "turns": 52,
+        "tokens": 6485,
+        "within_approximate_turn_target": false,
+        "within_approximate_token_target": false
+      },
+      "dev-memory-4-ru": {
+        "turns": 52,
+        "tokens": 4228,
+        "within_approximate_turn_target": false,
+        "within_approximate_token_target": false
+      }
+    },
+    "tokenizer_prompt_format": "plain_roles",
+    "human_review_verified": false
+  },
+  "scope": "Structural checks on authored development drafts, independent of acceptance. No held-out data or inference."
+}
