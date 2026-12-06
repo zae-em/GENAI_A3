@@ -64,6 +64,8 @@ The Docker build defaults to `python:3.12-slim`. A local rebuild can use
 image's `/app/requirements.lock` hash with this checkout. The Dockerfile still
 installs the checked requirements and current source. This avoids downloading
 already installed dependencies on the original laptop. CI builds from the default.
+Pass the same image to `python -m scripts.verify_a4_compose --base-image <image>`
+while the isolated stack is running to record its identity and lock match.
 
 Call log shows model/prompt versions, tokens, measured latency, errors and guard
 outcomes. `/observability` summarizes only the authenticated user's calls.
