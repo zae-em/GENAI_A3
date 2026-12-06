@@ -24,7 +24,7 @@
     "data/dev/memory.jsonl": "d374fbc3156ba5bd3a5d7c5261c32ee9eefce270ec6a7fd1235a4b984558e21f",
     "eval/development_author_format.py": "b2916d53307dca5988b5d3435113f34801e5bca1a85b2255c723b5385a2e0892",
     "eval/author_format_probe.py": "1f0b5f0850955e26380135fa2f9d9231930cd3b37669902169e544cc3d8d4ae4",
-    "results/a4_closeout/alif_format_source.json": "684127d81b90583a0548448dec7f16370467b025c20e1689d004a9b8340b06c2",
+    "results/a4_closeout/alif_format_source.json": "c930e25093443abe999538d027c813539420f72afbd029169ce94533c4510eee",
     "data/memory_development_v3/study.json": "aab9b4de83795a8d443940b74fb352c9f44bccb862cf821e8f90ba15550495d9",
     "scripts/run_author_development.ps1": "3bd81b9bcb151a7329ec28684257b0664f6d6203a93ef119849db00536068f09"
   },
@@ -179,5 +179,13 @@
   "test_data": false,
   "interpretation": "Prospective development correction, not a held-out or isolated causal prompt-effect study",
   "preparation_draft_finalized_at": "2026-12-06T19:22:21.892219+00:00",
-  "finalization_note": "Source finalized before commit and before any v4 research observations. Atomic reuse protection and the executor are included."
+  "finalization_note": "Source finalized before commit and before any v4 research observations. Atomic reuse protection and the executor are included.",
+  "registration_preflight_repair": {
+    "at": "2026-12-06T19:26:06.171855+00:00",
+    "reason": "Normalize outer source-metadata JSON newlines to match Git LF before any v4 generation; template value and inference source unchanged",
+    "source": "results/a4_closeout/alif_format_source.json",
+    "previous_pinned_hash": "684127d81b90583a0548448dec7f16370467b025c20e1689d004a9b8340b06c2",
+    "correct_git_blob_hash": "c930e25093443abe999538d027c813539420f72afbd029169ce94533c4510eee",
+    "research_observations_before_repair": 0
+  }
 }
