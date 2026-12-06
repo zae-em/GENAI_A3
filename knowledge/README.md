@@ -9,6 +9,10 @@ Start here on another laptop or with another coding agent.
 5. Try the [simple demo walkthrough](DEMO_QUICKSTART.md) and read the
    [original-scope audit](../docs/A4_SCOPE_AUDIT.md).
 
+The printable [completed/remaining task handout](../docs/Anchor_Task_Status_Handout.pdf)
+and [editable browser version](../docs/Anchor_Task_Status_Handout.html) summarize
+the evidence and the remaining engineering, research and human work.
+
 The full architecture is in `docs/A4_ARCHITECTURE.md`; the plain-language viva
 guide is in `docs/A4_VIVA_GUIDE.md`. The AI card and requirement checklist are
 under `docs/` and `submission/a4/`. These documents describe actual evidence and

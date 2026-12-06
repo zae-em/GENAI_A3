@@ -1,0 +1,215 @@
+{
+  "generated_at": "2026-12-06T13:20:51.175423+05:00",
+  "timezone": "Asia/Karachi",
+  "source_commit": "76ec6fc4006ca0b53df0e3c82525a1d9b0716343",
+  "experiment_status": "complete_limited_comparison",
+  "full_assignment_complete": false,
+  "review_collection_closed": true,
+  "counts_from_saved_evidence": {
+    "accepted_items": 147,
+    "extraction_test_cases": 64,
+    "agent_test_cases": 50,
+    "observations": 228,
+    "expected_observations": 228,
+    "engineering_tests_passed": 93,
+    "paper_pages": 6,
+    "pitch_slides": 10,
+    "distinct_failed_items": 71,
+    "hosted_ci_success_recorded": true
+  },
+  "completed_sections": [
+    {
+      "title": "Work completed",
+      "subtitle": "Working product, engineering and team access",
+      "groups": [
+        [
+          "Product delivered",
+          [
+            [
+              "Chat and local AI",
+              "English, Urdu script and Roman Urdu interface; local Qwen inference and official tokenizer. Alif is retained as a development candidate."
+            ],
+            [
+              "Visible instructions",
+              "Propose, inspect, confirm or cancel rules; view stored rules; delete, replace and revoke them. Code checks expiry and ownership."
+            ],
+            [
+              "Safe action flow",
+              "Structured action proposals, supported-tool validation, active-rule guard and email approval-time recheck. Explicit Action request avoids lasting-rule routing."
+            ],
+            [
+              "Tasks and reminders",
+              "Add and list tasks; queue persistent reminders and record local delivery. Optional ntfy integration has a recorded consented generic setup test."
+            ],
+            [
+              "Drafts and compaction",
+              "Create and approve email drafts; compact older chat under a token budget with a separate active ledger. Email is not sent."
+            ],
+            [
+              "Error handling",
+              "Clarification, schema/source checks, model-outage handling, forwarded-text isolation and notification consent controls are implemented."
+            ]
+          ]
+        ],
+        [
+          "Engineering and sharing delivered",
+          [
+            [
+              "Application services",
+              "FastAPI, Streamlit, SQLite, migrations and dedicated scheduler. Isolated Compose startup and host model/tokenizer access passed."
+            ],
+            [
+              "Software checks",
+              "93 engineering tests and lint passed. Hosted GitHub tests, model-free rescoring and image build succeeded at the recorded commit."
+            ],
+            [
+              "Logs and access control",
+              "User-scoped access, protected fictional demo, model/prompt versions, tokens, latency, errors, guard decisions and approval outcomes."
+            ],
+            [
+              "Portable source",
+              "Shared GitHub branch and draft PR; dependencies, configuration examples, secret checks and genuine agent-authored history. Private state and weights excluded."
+            ],
+            [
+              "Team handoff",
+              "Knowledge base, setup/runbook, viva guide, agent onboarding prompt, sanitized review-app source and verified GitHub ZIP download."
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "title": "Evidence and files completed",
+      "subtitle": "The available component experiment is complete; the original memory study is not",
+      "groups": [
+        [
+          "Data and evaluation delivered",
+          [
+            [
+              "Actual accepted reviews",
+              "147 accepted development/test items retained from Zaeem and Musa. Flagged/unreviewed items and Abdullah's reviews are excluded; historical records remain."
+            ],
+            [
+              "Frozen held-out subset",
+              "64 extraction cases and 50 agent cases were frozen with review, prompt and inference-source hashes before the scored run."
+            ],
+            [
+              "Real inference completed",
+              "All 228 of 228 planned condition/item observations are saved: keyword versus model extraction, and agent planning without/with ledger context."
+            ],
+            [
+              "Metrics and failures",
+              "Re-runnable exact-field, detection, scope, validity, tool/argument/permission metrics; grouped splits, paired uncertainty and error analysis covering 71 distinct failed items."
+            ],
+            [
+              "Performance evidence",
+              "Measured local CPU latency, token counts and failures; model/API fee distinguished from unmeasured equipment, electricity and internet cost. Funding budget is a planning estimate."
+            ],
+            [
+              "Reproduction verified",
+              "A separate Git clone regenerated the same CSV and paper tables without private assets or model requests. Raw predictions and frozen keys were preserved."
+            ]
+          ]
+        ],
+        [
+          "Documents and submission assets delivered",
+          [
+            [
+              "Research paper",
+              "6-page IEEE-format paper, editable LaTeX source, checked primary references, generated results, weak/negative findings and explicit limitations."
+            ],
+            [
+              "Pitch and Canvas",
+              "Editable 10-slide pitch, viewing PDF, updated Lean Canvas appendix and a script-calculated cost/funding plan."
+            ],
+            [
+              "Technical documents",
+              "README, architecture/data model, AI-versus-code explanation, AI card, AI tools declaration, deployment/reproduction guides and evidence checklist."
+            ],
+            [
+              "Archive and history",
+              "Verified submission ZIP with source, observations, data/configs, documents and Git bundle. Published download matches local bytes. Original Assignment 3 ZIP preserved."
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  "remaining": [
+    [
+      "Finish product features",
+      "Implement task editing/completion, general rule editing and a complete ledger-change audit history.",
+      "Engineering work"
+    ],
+    [
+      "Connect email and Calendar",
+      "Complete Gmail sending and Google Calendar integration; test approvals, failure handling and actual delivery/event outcomes.",
+      "Engineering + owner setup/permission"
+    ],
+    [
+      "Agree final project scope",
+      "Confirm with Akhter Jameel whether to complete the original scope or accept a reduced scope. Original approval is user-reported; revised-scope agreement is absent.",
+      "Group + supervisor"
+    ],
+    [
+      "Prepare memory-study data",
+      "Create and genuinely check held-out long conversations/probes, including language checks; freeze new data before new final runs.",
+      "Only if collection is explicitly reopened"
+    ],
+    [
+      "Complete original study",
+      "Agree the protocol; finish full-history model/language checks, memory pilot, sample planning, full-history/summary/ledger comparisons and planned ablations.",
+      "Research work after valid data/approval"
+    ],
+    [
+      "Rate actual AI outputs",
+      "Independent people judge the same generated answers; calculate real agreement. Existing example-label forms do not provide this evidence.",
+      "Human participation; collection decision"
+    ],
+    [
+      "Broaden AI evaluation",
+      "Finish open-ended output/hallucination and robustness evidence; address weak interpretation using new development material, preserving the current frozen test.",
+      "Engineering + legitimate evaluation data"
+    ],
+    [
+      "Finish deployment evidence",
+      "Ensure access during assessment and instructor receipt of the private code. Current temporary demo requires the host awake; no durable uptime is established.",
+      "Hosting decision + access check"
+    ],
+    [
+      "Finish operating-cost evidence",
+      "If claiming full running cost or public-load performance, measure equipment/electricity/internet and realistic public-load latency/reliability.",
+      "Measurements; no spending without approval"
+    ],
+    [
+      "Record real team work",
+      "Each member must understand and actually perform/review their contributions; record genuine work and prepare the live workflow, difficult cases and viva.",
+      "Registered group"
+    ],
+    [
+      "Close the final submission",
+      "Recheck historical proposal references if reusing them; revise paper/pitch/AI card/checklist after new work, rebuild ZIP, complete rubric manually on demo day and submit.",
+      "Group; portal submission needs instruction"
+    ]
+  ],
+  "original_submission_zip": "D:\\Sem7\\GENAI A3\\dist\\Anchor_Assignment4_Package.zip",
+  "original_submission_zip_sha256": "351abc1bf198c7f64ee79b16bb9bc76b26b781da38b79062caaca8a6a1602388",
+  "evidence_sources": [
+    "docs/A4_CHECKLIST.md",
+    "docs/A4_SCOPE_AUDIT.md",
+    "knowledge/STATE.json",
+    "results/a4/analysis.json",
+    "results/verification.json",
+    "results/a4/compose_verification.json",
+    "results/a4/reproduction_check.json",
+    "results/a4/visual_qa.json",
+    "dist/assignment4_package_verification.json",
+    "dist/assignment4_final_ci.json"
+  ],
+  "pdf": {
+    "path": "docs/Anchor_Task_Status_Handout.pdf",
+    "pages": 3,
+    "sha256": "cd7e51386227563a6bfc740c14cf002564bf0610b7ef81414d9dfc6e12e37676",
+    "visual_inspection": "Codex agent inspected every final rendered page: readable tables, no clipping/overlap; not a student acceptance/signoff"
+  }
+}
