@@ -104,18 +104,26 @@ def categories(item):
 
 
 def main():
+    global OUT
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--allow-partial", action="store_true", help="Development progress report only; never a complete result")
+    parser.add_argument("--expanded", action="store_true", help="Score the separate three-reviewer capture")
     args = parser.parse_args()
-    freeze = json.loads((ROOT / "data/available_eval/freeze.json").read_text(encoding="utf-8"))
-    lookup = {i["id"]: i for c in ("extraction", "agent") for i in read_jsonl(ROOT / f"data/available_eval/test/{c}.jsonl")}
+    data = ROOT / "data/available_eval"
+    OUT = ROOT / "results/a4"
+    if args.expanded:
+        from eval.expanded_evidence import DATA, verify_expanded
+        verify_expanded(require_runner=True)
+        data, OUT = DATA, ROOT / "results/a4_expanded"
+    freeze = json.loads((data / "freeze.json").read_text(encoding="utf-8"))
+    lookup = {i["id"]: i for c in ("extraction", "agent") for i in read_jsonl(data / f"test/{c}.jsonl")}
     raw = read_jsonl(OUT / "reviewed_rows.jsonl") if (OUT / "reviewed_rows.jsonl").exists() else []
     expected = {(i["component"], i["id"], v) for i in lookup.values()
                 for v in freeze["config"][f"{i['component']}_alternatives"]}
     found = {(r["component"], r["id"], r["variant"]) for r in raw}
     if len(found) != len(raw) or not found.issubset(expected):
         raise ValueError("Duplicate or unexpected observation")
-    digest = sha(ROOT / "data/available_eval/freeze.json")
+    digest = sha(data / "freeze.json")
     if any(r["freeze_sha256"] != digest for r in raw):
         raise ValueError("Result/freeze mismatch")
     if any(r["item_sha256"] != item_hash(lookup[r["id"]]) for r in raw):
@@ -179,16 +187,24 @@ def main():
                 breakdown.append({"component": component, "category": category, "variant": variant, "n": len(selected),
                                   "accuracy": rate([r[metric] for r in selected])})
     calls = []
-    db = ROOT / "runtime/a4-evaluation.db"
+    db = ROOT / ("runtime/a4-expanded.db" if args.expanded else "runtime/a4-evaluation.db")
     if db.exists():
         with sqlite3.connect(f"file:{db.as_posix()}?mode=ro", uri=True) as connection:
             connection.row_factory = sqlite3.Row
             calls = [dict(r) for r in connection.execute("select * from model_calls order by id")]
         for call in calls:
             call["configuration"] = json.loads(call["configuration"])
+        if args.expanded:
+            calls = [row | {"capture_run": "original"} for row in json.loads(
+                (ROOT / "results/a4/model_calls.json").read_text(encoding="utf-8"))] + [
+                    row | {"capture_run": "expanded"} for row in calls]
         write_json(OUT / "model_calls.json", calls)
     elif (OUT / "model_calls.json").exists():
         calls = json.loads((OUT / "model_calls.json").read_text(encoding="utf-8"))
+    elif args.expanded:
+        calls = [row | {"capture_run": "original"} for row in json.loads(
+            (ROOT / "results/a4/model_calls.json").read_text(encoding="utf-8"))]
+        write_json(OUT / "model_calls.json", calls)
     result = {"generated_at": datetime.now(timezone.utc).isoformat(), "status": "complete_limited_comparison" if complete else "in_progress",
               "observations": len(rows), "expected_observations": len(expected), "freeze_sha256": digest,
               "summaries": summaries, "paired_cluster_comparisons": contrasts, "group_breakdown": breakdown,
@@ -201,6 +217,10 @@ def main():
               "limitations": freeze["config"]["known_gaps"]+["Split SD is case-mix variation, not generation-seed uncertainty",
                   "Structured field errors do not measure free-text factual hallucination", "Local CPU timings are not public-deployment load timings"],
               "human_generated_output_agreement": None, "held_out_memory_results": None}
+    if args.expanded:
+        result["analysis_version"] = "expanded_three_reviewer_v2"
+        result["observation_origins"] = dict(Counter(r["observation_origin"]["kind"] for r in raw))
+        result["limitations"].append("Expanded acceptance was recorded after the original results; original predictions are reused once and identified by source hashes")
     write_json(OUT / "analysis.json", result)
     write_json(OUT / "errors.json", errors)
     flat = []
@@ -219,7 +239,7 @@ def main():
         if row["language"] == "all":
             table.append(f"{row['component'].capitalize()} & {row['variant']} & {row['n']} & {number(row['primary_micro'], True)} & {number(row['fold_mean'], True)} & {number(row['fold_sd'], True)} \\\\")
     table += ["\\hline", "\\end{tabular}"]
-    generated = ROOT / "submission/a4/paper/generated"
+    generated = ROOT / ("submission/a4/paper/generated_expanded" if args.expanded else "submission/a4/paper/generated")
     generated.mkdir(parents=True, exist_ok=True)
     (generated / "main_results.tex").write_text("\n".join(table)+"\n", encoding="utf-8")
     dataset_counts = Counter((i["component"], i["language"]) for i in lookup.values())

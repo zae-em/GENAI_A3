@@ -1,0 +1,10 @@
+{
+  "sealed_at": "2026-12-06T13:45:04.997759+00:00",
+  "dataset_freeze_sha256": "4cd2a7b55950e91cf662acc39b2f58f73435d4ec5853dc4a1e8967541710a330",
+  "files": {
+    "eval/run_expanded.py": "119dd23c0242a0052d2c133041444f815275a3c514b549a8995e7ce2d96265ab",
+    "eval/expanded_evidence.py": "9aa449a59df373f4b43af4d45464282fd17436a50f51c45450b286c7c05a32bf"
+  },
+  "reuse_policy": "Exact immutable original observations with the same item hash, prompt source and inference settings; each reuse retains its source row and freeze hashes",
+  "test_prompt_tuning": false
+}
