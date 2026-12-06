@@ -5,9 +5,11 @@ not create held-out memory conversations. The current local candidate check
 still uses its unchanged registered full-history version.
 
 The historical compacted pilot omitted source timestamps. It remains blocked.
-`eval/retained_clock.py` is a separate prepared representation for its eventual
-replacement. It has controlled software tests, **no model evaluation yet**, and
-must be registered and calibrated on development material before held-out use.
+`eval/retained_clock.py`, `eval/retained_probe.py` and
+`eval/retained_experiment.py` prepare its replacement representation and capture
+core. They have controlled software tests, **no model evaluation yet**, and must
+be registered and calibrated on development material before held-out use.
+The core deliberately has no executable inference command or study registration.
 
 The model writes short prose entries with source-turn references. Code attaches
 the original time to each retained entry. Code resolves literal time phrases
@@ -17,13 +19,24 @@ reference or an explicit date absent from the corresponding source text.
 
 The complete retained representation includes summary text, source clocks,
 derived time facts and, in the ledger condition, the complete active ledger.
-Every part counts toward the same memory budget. Code prunes the last summary
+Every part counts toward the same memory budget. The complete ledger is rendered
+first. Its largest envelope across planned clocks is reserved before setting the
+summary generation limit. Code prunes the last summary
 entries until one fixed summary fits every planned probe clock. It cannot drop
 ledger rules to improve a score. The common recent conversation remains the
 same in both compacted conditions.
 
+The prepared probe interface preserves original source-turn numbers in the
+recent window. Its extra clock facts come only from that retained window and
+the retained summary entries. Full-history requests use the unchanged registered
+baseline interface. Probe decoding and option order remain fixed while summary
+seeds vary. Alif's author-linked input envelope applies to compaction and ledger
+extraction too. The capture core checkpoints preparations and outputs once;
+invalid summaries and failed requests remain failed outcomes after a restart.
+These are software properties checked with fixtures, not measured model scores.
+
 This preparation does not waive the model-selection gate, create test keys or
 accept examples on anyone's behalf. Before actual pilot inference, the new
-runner and these files need a committed study registration, actual accepted
+orchestrator and these files need a committed study registration, actual accepted
 held-out data, and development checks of summary generation and token use.
 The historical runner and observations must remain preserved.

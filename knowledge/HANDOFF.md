@@ -36,7 +36,9 @@ source after seeing outputs.
 The historical held-out pilot is explicitly blocked because it also omitted
 source clocks. A separate retained-clock helper is prepared in
 `eval/retained_clock.py` with controlled boundary/budget/no-restoration tests.
-It has no model observations or registered pilot yet; see
+`eval/retained_probe.py` preserves original retained indices, and
+`eval/retained_experiment.py` adds the prepared checkpointed capture core.
+It has no executable inference CLI, model observations or registered pilot yet; see
 `docs/MEMORY_CLOCK_METHOD.md`. A corrected registered runner and development
 calibration remain needed before a legitimate full pilot. Development
 results alone do not supply it. The final ratings, remaining Urdu development

@@ -33,4 +33,3 @@ def verify_paper_inputs(root, report):
     pdf = root / report["file"]
     if hashlib.sha256(pdf.read_bytes()).hexdigest() != report["sha256"]:
         raise ValueError("Paper PDF changed after compilation")
-

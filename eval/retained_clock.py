@@ -49,9 +49,8 @@ def retained_memory(entries, older, rules, timestamp, condition):
             fact["source_turn"] = index
         retained.append({"source_turn": index, "source_time": source_time,
                          "text": text, "code_time_periods": facts})
-    value = {"summary": retained}
-    if condition == "M2":
-        value["active_instruction_ledger"] = ledger.render(rules, timestamp)
+    value = {"active_instruction_ledger": ledger.render(rules, timestamp)} if condition == "M2" else {}
+    value["summary"] = retained
     return encode(value)
 
 
@@ -84,14 +83,22 @@ def summarise(client, older, rules, query_times, condition, budget, seed):
         "required": ["entries"], "additionalProperties": False}
     if not older:
         raise ValueError("No older history to compact")
+    times = sorted({aware(stamp).isoformat() for stamp in query_times})
+    if not times:
+        raise ValueError("Planned probe clocks are required")
+    base_tokens = max(client.tokenizer.count(retained_memory([], older, rules, stamp, condition)) for stamp in times)
+    maximum = budget-base_tokens
+    if maximum < 32:
+        raise ContextBudgetError("The complete ledger and memory envelope leave too little summary space")
     source = [{"source_turn": index, "role": turn["role"], "content": turn["content"],
                "recorded_at": aware(turn["timestamp"]).isoformat()} for index, turn in enumerate(older)]
     result = client.call([{"role": "system", "content": system}, {"role": "user", "content": encode(source)}],
                          purpose="compaction", prompt_version=version, schema=schema,
-                         temperature=0.7, max_tokens=budget, seed=seed)
+                         temperature=0.7, max_tokens=maximum, seed=seed)
     body = json.loads(result["message"].get("content", ""))
     if set(body) != {"entries"}:
         raise ValueError("Unexpected summary envelope")
     fitted = fit_memory(body["entries"], older, rules, query_times, condition, budget, client.tokenizer)
     return dict(fitted, cap_hit=result["cap_hit"] or fitted["removed_entries"] > 0,
+                generation_token_limit=maximum, reserved_envelope_tokens=base_tokens,
                 prompt_version=version, generated_entry_count=len(body["entries"]))
