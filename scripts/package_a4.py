@@ -1,4 +1,5 @@
 """Package committed A4 deliverables, complete source and genuine Git history."""
+import argparse
 import hashlib
 import io
 import json
@@ -21,6 +22,9 @@ def digest(data):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--checkpoint", action="store_true", help="Explicitly package an unfinished registered-development checkpoint")
+    args = parser.parse_args()
     if git("status", "--porcelain").strip():
         raise SystemExit("Commit the final source and evidence before creating the archive")
     authorization = json.loads((ROOT / "docs/authorizations.json").read_text(encoding="utf-8"))
@@ -30,6 +34,13 @@ def main():
     pitch = json.loads((ROOT / "results/a4/pitch_build.json").read_text(encoding="utf-8"))
     human = json.loads((ROOT / "results/a4_closeout/human_evaluation.json").read_text(encoding="utf-8"))
     memory_source = "results/a4_memory_v4" if (ROOT / "data/memory_development_v4/study.json").exists() else "results/a4_memory_v3"
+    memory = json.loads((ROOT / memory_source / "paper_summary.json").read_text(encoding="utf-8"))
+    retained_path = ROOT / "results/a4_retained_development/scored.json"
+    retained = json.loads(retained_path.read_text(encoding="utf-8")) if retained_path.exists() else {}
+    registered_development_complete = (memory.get("all_currently_accepted_probes_completed") is True
+                                      and retained.get("status") == "complete_development_calibration")
+    if not args.checkpoint and not registered_development_complete:
+        raise SystemExit("Registered development runs are unfinished. Use --checkpoint only for an explicitly incomplete archive.")
     if analysis["status"] != "complete_limited_comparison" or paper["preview"] or not pitch["final"]:
         raise SystemExit("Final packaging refused: comparison/paper/pitch is not final")
     for artifact in (paper, pitch):
@@ -44,6 +55,21 @@ def main():
         raise SystemExit("Clean-source rescoring is not verified")
     if analysis_source == "results/a4_expanded" and not reproduction.get("expanded_three_reviewer_analysis_checked"):
         raise SystemExit("Expanded clean-source rescoring is not verified")
+    if not args.checkpoint:
+        from eval.common import read_jsonl
+        from eval.retained_development import STUDY, selected_items, verify
+        from scripts.analyze_retained_development import analyse
+        study = verify()
+        directory = retained_path.parent
+        actual = analyse(selected_items(), read_jsonl(directory / "observations.jsonl"), study,
+                         read_jsonl(directory / "preparations.jsonl"), read_jsonl(directory / "model_calls.jsonl"),
+                         read_jsonl(directory / "responses.jsonl"))
+        if retained.get("study_sha256") != digest(STUDY.read_bytes()) or any(retained.get(key) != value for key, value in actual.items()):
+            raise SystemExit("Development summary differs from its shared observations; rescore before packaging")
+        if not reproduction.get("accepted_development_compaction_checked"):
+            raise SystemExit("Clean-source development rescoring is not verified")
+        if r"\input{generated_memory/retained_development.tex}" not in (ROOT / "submission/a4/paper/main.tex").read_text(encoding="utf-8"):
+            raise SystemExit("The paper omits the completed registered compaction calibration")
     for document in visual["documents"]:
         if digest((ROOT / document["file"]).read_bytes()) != document["sha256"]:
             raise SystemExit("Visually inspected document changed: " + document["file"])
@@ -112,6 +138,9 @@ def main():
                     if (ROOT / memory_source / "paper_summary.json").exists() else None,
                 "observations": analysis["observations"], "expected_observations": analysis["expected_observations"],
                 "fully_submission_ready": False, "evidence_checklist": "EVIDENCE_CHECKLIST.md",
+                "classification": "checkpoint" if args.checkpoint else "completed_available_evidence_with_disclosed_gaps",
+                "registered_development_complete": registered_development_complete,
+                "accepted_development_compaction": retained,
                 "secret_audit": security, "old_assignment3_zip_sha256": old_digest,
                 "old_assignment3_unchanged": old_digest == expected_old if old_digest else None,
                 "course_portal_submission_performed": False,
@@ -141,6 +170,8 @@ def main():
                     "files": len(files), "git_head": head, "packaged_commit_published": remote_head == head,
                     "zip_crc_and_all_entry_hashes_verified": True, "git_bundle_verified": True,
                     "known_secret_history_scan_passed": security["passed"], "fully_submission_ready": False,
+                    "registered_development_complete": registered_development_complete,
+                    "classification": "checkpoint" if args.checkpoint else "completed_available_evidence_with_disclosed_gaps",
                     "reason": "See the explicit missing-evidence checklist; no approvals or ratings are fabricated"}
     (dist / "Anchor_Assignment4_Package.sha256").write_text(verification["sha256"]+"  "+archive.name+"\n", encoding="ascii")
     (dist / "assignment4_package_verification.json").write_text(json.dumps(verification, indent=2)+"\n", encoding="utf-8")
