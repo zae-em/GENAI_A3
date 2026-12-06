@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-06T15:08:08.638043+00:00",
-  "source_commit": "9222e6f70fe41cc1d92f50d833582eba01c95780",
+  "checked_at": "2026-12-06T18:16:20.813047+00:00",
+  "source_commit": "ec6bad36965ee624b3ec386bac592185acf63af6",
   "method": "Separate Git clone, existing checked Python environment; no install or model request",
   "private_assets_absent_before_run": true,
   "commands": [
