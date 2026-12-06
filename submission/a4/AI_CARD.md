@@ -6,7 +6,7 @@ Evidence status: **COMPLETE LIMITED COMPARISON**. This is not certification of f
 
 The production candidate is local Qwen3-8B Q4_K_M through Ollama, in non-thinking mode with its official tokenizer. `results/model_downloads.json` pins official repositories, revisions, file sizes and hashes. `results/a4/environment.json` records the actual runtime, model digests, CPU and dependency versions. No model training or paid inference is claimed. Alif is a development candidate, not a second model in the limited held-out comparison.
 
-All examples are fictional and authored. Only actual hash-matching accepted checks by Zaeem and Musa enter `data/available_eval/`. Other reviews, flags and missing checks are excluded from this analysis without erasing history. Draft metadata remains on source rows; actual review evidence establishes acceptance of the selected subset.
+All examples are fictional and authored. The original dataset uses actual checks by Zaeem and Musa. The expanded `data/available_eval_v2/` adds Abdullah's actual accepted checks. The metrics on this card come from `results/a4_expanded/` and `data/available_eval_v2/`. Flags and missing checks are excluded from each analysis without erasing history. Draft metadata remains on source rows; actual review evidence establishes acceptance of the selected subset.
 
 ## Components
 
@@ -22,10 +22,10 @@ Explicit Action request bypasses standing-rule classification, while keeping sch
 
 | Component | Alternative | Evaluated cases | Pooled exact (%) | Split mean (%) | Split SD (pp) | Failure rate (%) |
 |---|---|---:|---:|---:|---:|---:|
-| extraction | E0 | 64 | 21.88 | 22.98 | 21.16 | 0.00 |
-| extraction | E2 | 64 | 6.25 | 7.58 | 8.44 | 0.00 |
-| agent | A0 | 50 | 80.00 | 79.63 | 8.02 | 6.00 |
-| agent | A1 | 50 | 78.00 | 77.78 | 4.81 | 6.00 |
+| extraction | E0 | 98 | 25.51 | 26.09 | 13.29 | 0.00 |
+| extraction | E2 | 98 | 11.22 | 12.15 | 5.92 | 0.00 |
+| agent | A0 | 72 | 79.17 | 78.43 | 4.83 | 4.17 |
+| agent | A1 | 72 | 77.78 | 77.32 | 3.26 | 4.17 |
 
 The split SD describes different case composition, not repeated generation-seed variation. Translations stay in one scenario group; paired intervals resample groups. Invalid outputs and failures remain in denominators. The authoritative scorer corrects an omitted derived reminder timestamp from recorded predictions without changing keys or raw observations.
 
@@ -48,5 +48,6 @@ The shared public demo requires a private code and uses a separate fictional wor
 - Split SD is case-mix variation, not generation-seed uncertainty
 - Structured field errors do not measure free-text factual hallucination
 - Local CPU timings are not public-deployment load timings
+- Expanded acceptance was recorded after the original results; original predictions are reused once and identified by source hashes
 
 No independent two-person ratings of generated outputs exist. Reference checks on different items are not that agreement. No calibrated LLM judge, independent reader signoff, new member contribution or completed long-memory study is invented.

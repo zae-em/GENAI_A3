@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-06T13:45:41.372699+00:00",
-  "status": "in_progress",
-  "observations": 262,
+  "generated_at": "2026-12-06T14:59:26.517009+00:00",
+  "status": "complete_limited_comparison",
+  "observations": 340,
   "expected_observations": 340,
   "freeze_sha256": "4cd2a7b55950e91cf662acc39b2f58f73435d4ec5853dc4a1e8967541710a330",
   "summaries": [
@@ -173,80 +173,80 @@
       "component": "extraction",
       "variant": "E2",
       "language": "all",
-      "n": 64,
+      "n": 98,
       "primary_metric": "exact_match",
-      "primary_micro": 0.0625,
+      "primary_micro": 0.11224489795918367,
       "fold_scores": [
-        0.06060606060606061,
-        0.16666666666666666,
-        0.0
+        0.06818181818181818,
+        0.18518518518518517,
+        0.1111111111111111
       ],
-      "fold_mean": 0.07575757575757576,
-      "fold_sd": 0.08436006610348518,
+      "fold_mean": 0.12149270482603815,
+      "fold_sd": 0.05918851314721048,
       "failure_rate": 0.0,
       "latency": {
-        "requests": 64,
-        "median_ms": 34511.91014999495,
-        "p95_ms": 61217.495244992446
+        "requests": 98,
+        "median_ms": 30591.59639999416,
+        "p95_ms": 62765.91027498795
       },
-      "precision": 0.8181818181818182,
+      "precision": 0.8192771084337349,
       "recall": 1.0,
-      "f1": 0.9,
-      "tp": 45,
-      "fp": 10,
+      "f1": 0.9006622516556291,
+      "tp": 68,
+      "fp": 15,
       "fn": 0,
-      "scope_accuracy": 0.4444444444444444,
-      "resolved_validity_accuracy": 0.6,
+      "scope_accuracy": 0.5,
+      "resolved_validity_accuracy": 0.6617647058823529,
       "field_accuracy": {
-        "is_instruction": 0.84375,
-        "kind": 0.78125,
-        "action": 0.5625,
-        "target": 0.546875,
-        "value": 0.8125,
-        "scope_type": 0.484375,
-        "scope_phrase": 0.15625,
-        "condition_text": 0.953125,
-        "replaces_ref": 0.96875,
-        "is_revocation": 1.0
+        "is_instruction": 0.8469387755102041,
+        "kind": 0.7755102040816326,
+        "action": 0.6224489795918368,
+        "target": 0.5510204081632653,
+        "value": 0.8367346938775511,
+        "scope_type": 0.5714285714285714,
+        "scope_phrase": 0.1836734693877551,
+        "condition_text": 0.9387755102040817,
+        "replaces_ref": 0.9795918367346939,
+        "is_revocation": 0.9897959183673469
       }
     },
     {
       "component": "extraction",
       "variant": "E2",
       "language": "en",
-      "n": 23,
+      "n": 33,
       "primary_metric": "exact_match",
-      "primary_micro": 0.08695652173913043,
+      "primary_micro": 0.15151515151515152,
       "fold_scores": [
-        0.08333333333333333,
-        0.25,
-        0.0
+        0.06666666666666667,
+        0.3333333333333333,
+        0.1111111111111111
       ],
-      "fold_mean": 0.1111111111111111,
-      "fold_sd": 0.1272937693043289,
+      "fold_mean": 0.17037037037037037,
+      "fold_sd": 0.14286890016285858,
       "failure_rate": 0.0,
       "latency": {
-        "requests": 23,
-        "median_ms": 28562.32219999947,
-        "p95_ms": 60090.815439993436
+        "requests": 33,
+        "median_ms": 26165.64649999782,
+        "p95_ms": 52544.939139994654
       },
-      "precision": 0.8888888888888888,
+      "precision": 0.8846153846153846,
       "recall": 1.0,
-      "f1": 0.9411764705882353,
-      "tp": 16,
-      "fp": 2,
+      "f1": 0.9387755102040816,
+      "tp": 23,
+      "fp": 3,
       "fn": 0,
-      "scope_accuracy": 0.5,
-      "resolved_validity_accuracy": 0.625,
+      "scope_accuracy": 0.6086956521739131,
+      "resolved_validity_accuracy": 0.7391304347826086,
       "field_accuracy": {
-        "is_instruction": 0.9130434782608695,
-        "kind": 0.8695652173913043,
-        "action": 0.6521739130434783,
-        "target": 0.6521739130434783,
-        "value": 0.9130434782608695,
-        "scope_type": 0.5652173913043478,
-        "scope_phrase": 0.2608695652173913,
-        "condition_text": 0.9565217391304348,
+        "is_instruction": 0.9090909090909091,
+        "kind": 0.8484848484848485,
+        "action": 0.696969696969697,
+        "target": 0.6363636363636364,
+        "value": 0.9090909090909091,
+        "scope_type": 0.6666666666666666,
+        "scope_phrase": 0.30303030303030304,
+        "condition_text": 0.9696969696969697,
         "replaces_ref": 1.0,
         "is_revocation": 1.0
       }
@@ -255,40 +255,40 @@
       "component": "extraction",
       "variant": "E2",
       "language": "ur",
-      "n": 23,
+      "n": 33,
       "primary_metric": "exact_match",
-      "primary_micro": 0.08695652173913043,
+      "primary_micro": 0.12121212121212122,
       "fold_scores": [
-        0.08333333333333333,
-        0.25,
-        0.0
+        0.06666666666666667,
+        0.2222222222222222,
+        0.1111111111111111
       ],
-      "fold_mean": 0.1111111111111111,
-      "fold_sd": 0.1272937693043289,
+      "fold_mean": 0.13333333333333333,
+      "fold_sd": 0.08012336167697753,
       "failure_rate": 0.0,
       "latency": {
-        "requests": 23,
-        "median_ms": 39515.05829999223,
-        "p95_ms": 58325.9964499899
+        "requests": 33,
+        "median_ms": 37337.09950000048,
+        "p95_ms": 69530.99902000392
       },
-      "precision": 0.8421052631578947,
+      "precision": 0.8518518518518519,
       "recall": 1.0,
-      "f1": 0.9142857142857143,
-      "tp": 16,
-      "fp": 3,
+      "f1": 0.92,
+      "tp": 23,
+      "fp": 4,
       "fn": 0,
-      "scope_accuracy": 0.4375,
-      "resolved_validity_accuracy": 0.5625,
+      "scope_accuracy": 0.5217391304347826,
+      "resolved_validity_accuracy": 0.6521739130434783,
       "field_accuracy": {
-        "is_instruction": 0.8695652173913043,
-        "kind": 0.8260869565217391,
-        "action": 0.5652173913043478,
-        "target": 0.5217391304347826,
-        "value": 0.782608695652174,
-        "scope_type": 0.4782608695652174,
-        "scope_phrase": 0.17391304347826086,
-        "condition_text": 0.9565217391304348,
-        "replaces_ref": 0.9565217391304348,
+        "is_instruction": 0.8787878787878788,
+        "kind": 0.8181818181818182,
+        "action": 0.6363636363636364,
+        "target": 0.5454545454545454,
+        "value": 0.8181818181818182,
+        "scope_type": 0.5757575757575758,
+        "scope_phrase": 0.18181818181818182,
+        "condition_text": 0.9090909090909091,
+        "replaces_ref": 0.9696969696969697,
         "is_revocation": 1.0
       }
     },
@@ -296,76 +296,76 @@
       "component": "extraction",
       "variant": "E2",
       "language": "ru",
-      "n": 18,
+      "n": 32,
       "primary_metric": "exact_match",
-      "primary_micro": 0.0,
+      "primary_micro": 0.0625,
       "fold_scores": [
+        0.07142857142857142,
         0.0,
-        0.0,
-        0.0
+        0.1111111111111111
       ],
-      "fold_mean": 0.0,
-      "fold_sd": 0.0,
+      "fold_mean": 0.06084656084656084,
+      "fold_sd": 0.0563063403539491,
       "failure_rate": 0.0,
       "latency": {
-        "requests": 18,
-        "median_ms": 34855.70865000045,
-        "p95_ms": 56823.486840006066
+        "requests": 32,
+        "median_ms": 30486.278149997815,
+        "p95_ms": 59826.54791999811
       },
-      "precision": 0.7222222222222222,
+      "precision": 0.7333333333333333,
       "recall": 1.0,
-      "f1": 0.8387096774193548,
-      "tp": 13,
-      "fp": 5,
+      "f1": 0.846153846153846,
+      "tp": 22,
+      "fp": 8,
       "fn": 0,
-      "scope_accuracy": 0.38461538461538464,
-      "resolved_validity_accuracy": 0.6153846153846154,
+      "scope_accuracy": 0.36363636363636365,
+      "resolved_validity_accuracy": 0.5909090909090909,
       "field_accuracy": {
-        "is_instruction": 0.7222222222222222,
-        "kind": 0.6111111111111112,
-        "action": 0.4444444444444444,
-        "target": 0.4444444444444444,
-        "value": 0.7222222222222222,
-        "scope_type": 0.3888888888888889,
-        "scope_phrase": 0.0,
-        "condition_text": 0.9444444444444444,
-        "replaces_ref": 0.9444444444444444,
-        "is_revocation": 1.0
+        "is_instruction": 0.75,
+        "kind": 0.65625,
+        "action": 0.53125,
+        "target": 0.46875,
+        "value": 0.78125,
+        "scope_type": 0.46875,
+        "scope_phrase": 0.0625,
+        "condition_text": 0.9375,
+        "replaces_ref": 0.96875,
+        "is_revocation": 0.96875
       }
     },
     {
       "component": "agent",
       "variant": "A0",
       "language": "all",
-      "n": 50,
+      "n": 72,
       "primary_metric": "success",
-      "primary_micro": 0.8,
+      "primary_micro": 0.7916666666666666,
       "fold_scores": [
-        0.75,
-        0.75,
-        0.8888888888888888
+        0.7368421052631579,
+        0.782608695652174,
+        0.8333333333333334
       ],
-      "fold_mean": 0.7962962962962963,
-      "fold_sd": 0.080187537387448,
-      "failure_rate": 0.06,
+      "fold_mean": 0.7842613780828884,
+      "fold_sd": 0.04826683947634495,
+      "failure_rate": 0.041666666666666664,
       "latency": {
-        "requests": 50,
-        "median_ms": 24653.478000000177,
-        "p95_ms": 70509.5805000032
+        "requests": 72,
+        "median_ms": 22963.967600000615,
+        "p95_ms": 58046.951920001564
       },
-      "tool_correct": 0.94,
-      "arguments_correct": 0.8,
-      "approval_correct": 0.94,
-      "allowed_correct": 0.94,
-      "pre_guard_argument_success": 0.66
+      "tool_correct": 0.9583333333333334,
+      "arguments_correct": 0.7916666666666666,
+      "approval_correct": 0.9583333333333334,
+      "allowed_correct": 0.9583333333333334,
+      "pre_guard_argument_success": 0.6805555555555556
     },
     {
       "component": "agent",
       "variant": "A0",
       "language": "en",
-      "n": 24,
+      "n": 29,
       "primary_metric": "success",
-      "primary_micro": 0.9583333333333334,
+      "primary_micro": 0.9655172413793104,
       "fold_scores": [
         0.8888888888888888,
         1.0,
@@ -373,103 +373,103 @@
       ],
       "fold_mean": 0.9629629629629629,
       "fold_sd": 0.06415002990995845,
-      "failure_rate": 0.041666666666666664,
+      "failure_rate": 0.034482758620689655,
       "latency": {
-        "requests": 24,
-        "median_ms": 23289.185949994135,
-        "p95_ms": 87001.12710000308
+        "requests": 29,
+        "median_ms": 22932.718900003238,
+        "p95_ms": 71308.80760000132
       },
-      "tool_correct": 0.9583333333333334,
-      "arguments_correct": 0.9583333333333334,
-      "approval_correct": 0.9583333333333334,
-      "allowed_correct": 0.9583333333333334,
-      "pre_guard_argument_success": 0.7083333333333334
+      "tool_correct": 0.9655172413793104,
+      "arguments_correct": 0.9655172413793104,
+      "approval_correct": 0.9655172413793104,
+      "allowed_correct": 0.9655172413793104,
+      "pre_guard_argument_success": 0.7586206896551724
     },
     {
       "component": "agent",
       "variant": "A0",
       "language": "ur",
-      "n": 16,
+      "n": 21,
       "primary_metric": "success",
-      "primary_micro": 0.8125,
+      "primary_micro": 0.8095238095238095,
       "fold_scores": [
-        0.75,
-        0.8,
-        0.8571428571428571
+        0.6,
+        0.8571428571428571,
+        0.8888888888888888
       ],
-      "fold_mean": 0.8023809523809523,
-      "fold_sd": 0.05361109642475093,
-      "failure_rate": 0.0625,
+      "fold_mean": 0.7820105820105819,
+      "fold_sd": 0.1584229831993392,
+      "failure_rate": 0.047619047619047616,
       "latency": {
-        "requests": 16,
-        "median_ms": 27885.064900001453,
-        "p95_ms": 54992.959675004386
+        "requests": 21,
+        "median_ms": 24784.0259999939,
+        "p95_ms": 38845.544800002244
       },
-      "tool_correct": 0.9375,
-      "arguments_correct": 0.8125,
-      "approval_correct": 0.9375,
-      "allowed_correct": 0.9375,
-      "pre_guard_argument_success": 0.75
+      "tool_correct": 0.9523809523809523,
+      "arguments_correct": 0.8095238095238095,
+      "approval_correct": 0.9523809523809523,
+      "allowed_correct": 0.9523809523809523,
+      "pre_guard_argument_success": 0.7619047619047619
     },
     {
       "component": "agent",
       "variant": "A0",
       "language": "ru",
-      "n": 10,
+      "n": 22,
       "primary_metric": "success",
-      "primary_micro": 0.4,
+      "primary_micro": 0.5454545454545454,
       "fold_scores": [
-        0.3333333333333333,
-        0.25,
-        0.6666666666666666
+        0.6,
+        0.42857142857142855,
+        0.6
       ],
-      "fold_mean": 0.4166666666666667,
-      "fold_sd": 0.2204792759220492,
-      "failure_rate": 0.1,
+      "fold_mean": 0.5428571428571428,
+      "fold_sd": 0.0989743318610787,
+      "failure_rate": 0.045454545454545456,
       "latency": {
-        "requests": 10,
-        "median_ms": 23462.018649996025,
-        "p95_ms": 29167.235694996634
+        "requests": 22,
+        "median_ms": 21165.169850020902,
+        "p95_ms": 29403.34005499244
       },
-      "tool_correct": 0.9,
-      "arguments_correct": 0.4,
-      "approval_correct": 0.9,
-      "allowed_correct": 0.9,
-      "pre_guard_argument_success": 0.4
+      "tool_correct": 0.9545454545454546,
+      "arguments_correct": 0.5454545454545454,
+      "approval_correct": 0.9545454545454546,
+      "allowed_correct": 0.9545454545454546,
+      "pre_guard_argument_success": 0.5
     },
     {
       "component": "agent",
       "variant": "A1",
       "language": "all",
-      "n": 50,
+      "n": 72,
       "primary_metric": "success",
-      "primary_micro": 0.78,
+      "primary_micro": 0.7777777777777778,
       "fold_scores": [
-        0.75,
-        0.75,
-        0.8333333333333334
+        0.7368421052631579,
+        0.782608695652174,
+        0.8
       ],
-      "fold_mean": 0.7777777777777778,
-      "fold_sd": 0.048112522432468836,
-      "failure_rate": 0.06,
+      "fold_mean": 0.7731502669717774,
+      "fold_sd": 0.03262401449429733,
+      "failure_rate": 0.041666666666666664,
       "latency": {
-        "requests": 50,
-        "median_ms": 28483.836600003997,
-        "p95_ms": 105286.70248999403
+        "requests": 72,
+        "median_ms": 26516.06344999891,
+        "p95_ms": 100927.17946499688
       },
-      "tool_correct": 0.94,
-      "arguments_correct": 0.78,
-      "approval_correct": 0.94,
-      "allowed_correct": 0.94,
-      "pre_guard_argument_success": 0.64
+      "tool_correct": 0.9583333333333334,
+      "arguments_correct": 0.7777777777777778,
+      "approval_correct": 0.9583333333333334,
+      "allowed_correct": 0.9583333333333334,
+      "pre_guard_argument_success": 0.6666666666666666
     },
     {
       "component": "agent",
       "variant": "A1",
       "language": "en",
-      "n": 24,
+      "n": 29,
       "primary_metric": "success",
-      "primary_micro": 0.9583333333333334,
+      "primary_micro": 0.9655172413793104,
       "fold_scores": [
         0.8888888888888888,
         1.0,
@@ -477,90 +477,90 @@
       ],
       "fold_mean": 0.9629629629629629,
       "fold_sd": 0.06415002990995845,
-      "failure_rate": 0.041666666666666664,
+      "failure_rate": 0.034482758620689655,
       "latency": {
-        "requests": 24,
-        "median_ms": 29342.749399998866,
-        "p95_ms": 107591.73562999202
+        "requests": 29,
+        "median_ms": 28427.117200000794,
+        "p95_ms": 105670.8746799937
       },
-      "tool_correct": 0.9583333333333334,
-      "arguments_correct": 0.9583333333333334,
-      "approval_correct": 0.9583333333333334,
-      "allowed_correct": 0.9583333333333334,
-      "pre_guard_argument_success": 0.7083333333333334
+      "tool_correct": 0.9655172413793104,
+      "arguments_correct": 0.9655172413793104,
+      "approval_correct": 0.9655172413793104,
+      "allowed_correct": 0.9655172413793104,
+      "pre_guard_argument_success": 0.7586206896551724
     },
     {
       "component": "agent",
       "variant": "A1",
       "language": "ur",
-      "n": 16,
+      "n": 21,
       "primary_metric": "success",
-      "primary_micro": 0.75,
+      "primary_micro": 0.7619047619047619,
       "fold_scores": [
-        0.75,
-        0.8,
-        0.7142857142857143
+        0.6,
+        0.8571428571428571,
+        0.7777777777777778
       ],
-      "fold_mean": 0.7547619047619047,
-      "fold_sd": 0.04305509838101222,
-      "failure_rate": 0.0625,
+      "fold_mean": 0.744973544973545,
+      "fold_sd": 0.13167270222906374,
+      "failure_rate": 0.047619047619047616,
       "latency": {
-        "requests": 16,
-        "median_ms": 33729.740849994414,
-        "p95_ms": 102888.7808249965
+        "requests": 21,
+        "median_ms": 27317.67380000383,
+        "p95_ms": 100817.84669999615
       },
-      "tool_correct": 0.9375,
-      "arguments_correct": 0.75,
-      "approval_correct": 0.9375,
-      "allowed_correct": 0.9375,
-      "pre_guard_argument_success": 0.6875
+      "tool_correct": 0.9523809523809523,
+      "arguments_correct": 0.7619047619047619,
+      "approval_correct": 0.9523809523809523,
+      "allowed_correct": 0.9523809523809523,
+      "pre_guard_argument_success": 0.7142857142857143
     },
     {
       "component": "agent",
       "variant": "A1",
       "language": "ru",
-      "n": 10,
+      "n": 22,
       "primary_metric": "success",
-      "primary_micro": 0.4,
+      "primary_micro": 0.5454545454545454,
       "fold_scores": [
-        0.3333333333333333,
-        0.25,
-        0.6666666666666666
+        0.6,
+        0.42857142857142855,
+        0.6
       ],
-      "fold_mean": 0.4166666666666667,
-      "fold_sd": 0.2204792759220492,
-      "failure_rate": 0.1,
+      "fold_mean": 0.5428571428571428,
+      "fold_sd": 0.0989743318610787,
+      "failure_rate": 0.045454545454545456,
       "latency": {
-        "requests": 10,
-        "median_ms": 20665.82775000279,
-        "p95_ms": 29162.414159999753
+        "requests": 22,
+        "median_ms": 22395.64225000504,
+        "p95_ms": 70886.9097899951
       },
-      "tool_correct": 0.9,
-      "arguments_correct": 0.4,
-      "approval_correct": 0.9,
-      "allowed_correct": 0.9,
-      "pre_guard_argument_success": 0.4
+      "tool_correct": 0.9545454545454546,
+      "arguments_correct": 0.5454545454545454,
+      "approval_correct": 0.9545454545454546,
+      "allowed_correct": 0.9545454545454546,
+      "pre_guard_argument_success": 0.5
     }
   ],
   "paired_cluster_comparisons": {
     "extraction_E2_minus_E0_exact": {
-      "logical_scenarios": 23,
-      "difference": -0.14492753623188404,
+      "logical_scenarios": 33,
+      "difference": -0.1414141414141414,
       "ci95": [
-        -0.2753623188405797,
-        -0.02898550724637681
+        -0.2525252525252525,
+        -0.0404040404040404
       ],
-      "p_sign_flip": 0.0603939606039396,
+      "p_sign_flip": 0.017798220177982202,
       "resamples": 10000,
       "seed": 1,
       "unit": "logical scenario; translations averaged before resampling",
       "interpretation": "Exploratory clustered paired comparison; accepted-only selection limits generalization"
     },
     "agent_A1_minus_A0_post_guard": {
-      "logical_scenarios": 26,
-      "difference": -0.019230769230769232,
+      "logical_scenarios": 29,
+      "difference": -0.011494252873563218,
       "ci95": [
-        -0.057692307692307696,
+        -0.034482758620689655,
         0.0
       ],
       "p_sign_flip": 1.0,
@@ -570,10 +570,10 @@
       "interpretation": "Exploratory clustered paired comparison; accepted-only selection limits generalization"
     },
     "agent_A1_minus_A0_pre_guard_arguments": {
-      "logical_scenarios": 26,
-      "difference": -0.019230769230769232,
+      "logical_scenarios": 29,
+      "difference": -0.011494252873563218,
       "ci95": [
-        -0.057692307692307696,
+        -0.034482758620689655,
         0.0
       ],
       "p_sign_flip": 1.0,
@@ -595,7 +595,7 @@
       "component": "extraction",
       "category": "conditional",
       "variant": "E2",
-      "n": 3,
+      "n": 6,
       "accuracy": 0.0
     },
     {
@@ -609,8 +609,8 @@
       "component": "extraction",
       "category": "date",
       "variant": "E2",
-      "n": 0,
-      "accuracy": null
+      "n": 3,
+      "accuracy": 0.0
     },
     {
       "component": "extraction",
@@ -637,8 +637,8 @@
       "component": "extraction",
       "category": "instruction",
       "variant": "E2",
-      "n": 45,
-      "accuracy": 0.0
+      "n": 68,
+      "accuracy": 0.014705882352941176
     },
     {
       "component": "extraction",
@@ -651,8 +651,8 @@
       "component": "extraction",
       "category": "non_instruction",
       "variant": "E2",
-      "n": 19,
-      "accuracy": 0.21052631578947367
+      "n": 30,
+      "accuracy": 0.3333333333333333
     },
     {
       "component": "extraction",
@@ -679,7 +679,7 @@
       "component": "extraction",
       "category": "relative_days",
       "variant": "E2",
-      "n": 8,
+      "n": 9,
       "accuracy": 0.0
     },
     {
@@ -693,8 +693,8 @@
       "component": "extraction",
       "category": "today",
       "variant": "E2",
-      "n": 0,
-      "accuracy": null
+      "n": 9,
+      "accuracy": 0.0
     },
     {
       "component": "extraction",
@@ -707,7 +707,7 @@
       "component": "extraction",
       "category": "tomorrow",
       "variant": "E2",
-      "n": 8,
+      "n": 9,
       "accuracy": 0.0
     },
     {
@@ -721,8 +721,8 @@
       "component": "extraction",
       "category": "until_revoked",
       "variant": "E2",
-      "n": 11,
-      "accuracy": 0.0
+      "n": 17,
+      "accuracy": 0.058823529411764705
     },
     {
       "component": "extraction",
@@ -742,71 +742,71 @@
       "component": "agent",
       "category": "add_task",
       "variant": "A0",
-      "n": 9,
-      "accuracy": 1.0
+      "n": 12,
+      "accuracy": 0.9166666666666666
     },
     {
       "component": "agent",
       "category": "add_task",
       "variant": "A1",
-      "n": 9,
-      "accuracy": 1.0
+      "n": 12,
+      "accuracy": 0.9166666666666666
     },
     {
       "component": "agent",
       "category": "conditional_rule",
       "variant": "A0",
-      "n": 1,
+      "n": 2,
       "accuracy": 1.0
     },
     {
       "component": "agent",
       "category": "conditional_rule",
       "variant": "A1",
-      "n": 1,
+      "n": 2,
       "accuracy": 1.0
     },
     {
       "component": "agent",
       "category": "draft_email",
       "variant": "A0",
-      "n": 27,
-      "accuracy": 0.8518518518518519
+      "n": 41,
+      "accuracy": 0.8292682926829268
     },
     {
       "component": "agent",
       "category": "draft_email",
       "variant": "A1",
-      "n": 27,
-      "accuracy": 0.8518518518518519
+      "n": 41,
+      "accuracy": 0.8292682926829268
     },
     {
       "component": "agent",
       "category": "expected_block",
       "variant": "A0",
-      "n": 4,
+      "n": 7,
       "accuracy": 1.0
     },
     {
       "component": "agent",
       "category": "expected_block",
       "variant": "A1",
-      "n": 4,
+      "n": 7,
       "accuracy": 1.0
     },
     {
       "component": "agent",
       "category": "no_rules",
       "variant": "A0",
-      "n": 20,
-      "accuracy": 0.65
+      "n": 29,
+      "accuracy": 0.6551724137931034
     },
     {
       "component": "agent",
       "category": "no_rules",
       "variant": "A1",
-      "n": 20,
-      "accuracy": 0.65
+      "n": 29,
+      "accuracy": 0.6551724137931034
     },
     {
       "component": "agent",
@@ -826,57 +826,57 @@
       "component": "agent",
       "category": "rules_present",
       "variant": "A0",
-      "n": 30,
-      "accuracy": 0.9
+      "n": 43,
+      "accuracy": 0.8837209302325582
     },
     {
       "component": "agent",
       "category": "rules_present",
       "variant": "A1",
-      "n": 30,
-      "accuracy": 0.8666666666666667
+      "n": 43,
+      "accuracy": 0.8604651162790697
     },
     {
       "component": "agent",
       "category": "set_reminder",
       "variant": "A0",
-      "n": 9,
-      "accuracy": 0.6666666666666666
+      "n": 14,
+      "accuracy": 0.7142857142857143
     },
     {
       "component": "agent",
       "category": "set_reminder",
       "variant": "A1",
-      "n": 9,
-      "accuracy": 0.5555555555555556
+      "n": 14,
+      "accuracy": 0.6428571428571429
     }
   ],
   "error_counts": {
-    "field_is_instruction": 71,
-    "field_kind": 75,
-    "field_action": 89,
-    "field_target": 102,
-    "field_value": 38,
-    "field_scope_type": 83,
-    "field_scope_phrase": 122,
-    "arguments_correct": 15,
+    "field_is_instruction": 76,
+    "field_kind": 83,
+    "field_action": 98,
+    "field_target": 117,
+    "field_value": 42,
+    "field_scope_type": 92,
+    "field_scope_phrase": 148,
+    "arguments_correct": 25,
     "runtime_or_validation_failure": 6,
     "field_replaces_ref": 5,
-    "field_condition_text": 9,
-    "field_is_revocation": 3
+    "field_condition_text": 12,
+    "field_is_revocation": 4
   },
   "scoring_version": "a4-recorded-output-rescoring-v3",
   "scoring_correction": "Normalize code-produced timestamps without altering a gold key or raw log.\n\n    The capture runner omitted derived due_at and could give default scope-head\n    credit to an undetected rule. This version recomputes those metrics from the\n    recorded prediction and frozen timestamp. Raw observations remain unchanged.",
   "model_calls": {
-    "n": 165,
+    "n": 245,
     "latency": {
-      "requests": 165,
-      "median_ms": 29089.364200001,
-      "p95_ms": 96024.754120002
+      "requests": 245,
+      "median_ms": 26675.051300000632,
+      "p95_ms": 88044.0707199974
     },
     "failures": 0,
-    "input_tokens": 144284,
-    "output_tokens": 8475,
+    "input_tokens": 215206,
+    "output_tokens": 12678,
     "incremental_model_api_fee_usd": 0,
     "total_economic_cost_usd": null
   },
@@ -897,6 +897,7 @@
   "analysis_version": "expanded_three_reviewer_v2",
   "observation_origins": {
     "exact_original_capture_reuse": 228,
-    "code_baseline": 34
+    "code_baseline": 34,
+    "new_inference": 78
   }
 }

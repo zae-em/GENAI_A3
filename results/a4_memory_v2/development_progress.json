@@ -1,0 +1,78 @@
+{
+  "status": "incomplete_development",
+  "selected_model": null,
+  "models": {
+    "qwen": {
+      "languages": {
+        "en": {
+          "accepted_scenarios": 5,
+          "expected_accepted_probes": 45,
+          "observed_probes": 0,
+          "correct": 0,
+          "errors": 0,
+          "observed_accuracy": null
+        },
+        "ur": {
+          "accepted_scenarios": 2,
+          "expected_accepted_probes": 18,
+          "observed_probes": 0,
+          "correct": 0,
+          "errors": 0,
+          "observed_accuracy": null
+        },
+        "ru": {
+          "accepted_scenarios": 5,
+          "expected_accepted_probes": 45,
+          "observed_probes": 0,
+          "correct": 0,
+          "errors": 0,
+          "observed_accuracy": null
+        }
+      },
+      "complete_matched_development": false,
+      "eligible": null,
+      "macro_accuracy": null,
+      "observed_errors": {}
+    },
+    "alif": {
+      "languages": {
+        "en": {
+          "accepted_scenarios": 5,
+          "expected_accepted_probes": 45,
+          "observed_probes": 0,
+          "correct": 0,
+          "errors": 0,
+          "observed_accuracy": null
+        },
+        "ur": {
+          "accepted_scenarios": 2,
+          "expected_accepted_probes": 18,
+          "observed_probes": 0,
+          "correct": 0,
+          "errors": 0,
+          "observed_accuracy": null
+        },
+        "ru": {
+          "accepted_scenarios": 5,
+          "expected_accepted_probes": 45,
+          "observed_probes": 0,
+          "correct": 0,
+          "errors": 0,
+          "observed_accuracy": null
+        }
+      },
+      "complete_matched_development": false,
+      "eligible": null,
+      "macro_accuracy": null,
+      "observed_errors": {}
+    }
+  },
+  "five_matched_scenarios_per_language": false,
+  "minimum_accuracy_per_language": 0.85,
+  "held_out_results": false,
+  "version": "timed_development_v2",
+  "study_sha256": "f1f0023db5bff3685f46d969e19bb7256694d7c79af0c3d100ac1a3be1bff330",
+  "checked_at": "2026-12-06T14:52:26.046031+00:00",
+  "legacy_scores_not_used_for_selection": true,
+  "context_window": 16384
+}

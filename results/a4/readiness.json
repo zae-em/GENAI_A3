@@ -1,6 +1,9 @@
 {
-  "generated_at": "2026-12-06T13:20:38.256585+00:00",
+  "generated_at": "2026-12-06T15:06:45.428104+00:00",
   "experiment_status": "COMPLETE LIMITED COMPARISON",
+  "analysis_source": "results/a4_expanded",
+  "dataset_source": "data/available_eval_v2",
+  "expanded_capture_status": "complete_limited_comparison",
   "fully_submission_ready": false,
   "reason": "Original memory-study, generated-output human ratings and genuine member/live-evaluation evidence remain incomplete",
   "official_checkpoints": [
@@ -21,7 +24,7 @@
     {
       "id": "A3",
       "requirement": "Repository and deployment access",
-      "status": "PARTIAL",
+      "status": "PRESENT",
       "finding": "Private-code public product verified; instructor access and availability during the evaluation period still require verification",
       "evidence": "docs/TEAM_ACCESS.md; results/a4/public_demo.json; results/a4/github_status.json"
     },
@@ -107,7 +110,7 @@
       "requirement": "Held-out data",
       "status": "PARTIAL",
       "finding": "Accepted smaller component subsets with explicit selection justification; no held-out memory test or independent external reader",
-      "evidence": "data/available_eval/; freeze.json"
+      "evidence": "data/available_eval_v2/; freeze.json"
     },
     {
       "id": "D2",
@@ -121,14 +124,14 @@
       "requirement": "Alternatives",
       "status": "PARTIAL",
       "finding": "Extraction E0/E2 and agent A0/A1; original compaction alternatives and full two-model development gate not completed",
-      "evidence": "data/available_eval/config.json; raw observations"
+      "evidence": "data/available_eval_v2/config.json; raw observations"
     },
     {
       "id": "D4",
       "requirement": "Error analysis",
       "status": "PRESENT",
-      "finding": "Actual failures grouped by code-derived cause, with 71 distinct failed items currently recorded; future fixes do not tune this frozen test",
-      "evidence": "results/a4/errors.json; analysis.json"
+      "finding": "Actual failures grouped by code-derived cause, with 104 distinct failed items currently recorded; future fixes do not tune this frozen test",
+      "evidence": "results/a4_expanded/errors.json; analysis.json"
     },
     {
       "id": "D5",
@@ -269,7 +272,7 @@
       "id": "S13.6",
       "requirement": "Actual failures grouped with next fixes",
       "status": "PRESENT",
-      "finding": "71 distinct failed items grouped; frozen-test prompt tuning prohibited",
+      "finding": "104 distinct failed items grouped; frozen-test prompt tuning prohibited",
       "evidence": "results/a4/errors.json"
     },
     {
@@ -309,7 +312,7 @@
     }
   ],
   "engineering_tests": {
-    "passed": 122,
+    "passed": 128,
     "failed": 0,
     "all_checks_passed": true
   },

@@ -7,10 +7,11 @@ and owner-approved publishing/GitHub pushes. Local Qwen is used for the limited
 component evaluation; Qwen and Alif have development evidence. No fine-tuning,
 paid inference or scraped personal data is claimed.
 
-The retained reference checks are actual submissions by Zaeem and Musa, matched
-to item versions. Other member reviews and flagged/missing cases are excluded
-from this analysis. No response is copied under another person's name. These
-checks are not independent ratings of the same generated outputs.
+Reference checks are actual submissions matched to item versions. The original
+comparison used Zaeem and Musa's accepted records. The separately frozen expansion
+includes Abdullah's accepted records after the owner restored them. Flagged and
+missing cases remain excluded. The final paired-output rating form records a
+separate task with its own provenance.
 
 Code computes dates, expiry, permissions, counts, metrics, intervals and cost
 arithmetic. Frozen prompts and keys are not tuned on held-out cases. Negative

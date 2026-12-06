@@ -25,7 +25,8 @@ def main():
     stop = read("results/a4_closeout/STOP_STATUS.json", {})
     resumed = authorization.get("finalization_resumed_on_main", False)
     final_reviews = read("results/a4_closeout/final_review_sync.json", {})
-    development = read("results/a4_closeout/development_progress.json", {})
+    timed_study = read("data/memory_development_v3/study.json", {})
+    development = read("results/a4_memory_v3/development_progress.json", {})
     rows_path = ROOT / results_directory / "reviewed_rows.jsonl"
     rows = read_jsonl(rows_path) if rows_path.exists() else []
     branch = subprocess.check_output(["git", "branch", "--show-current"], cwd=ROOT, text=True).strip()
@@ -43,7 +44,10 @@ def main():
              "active_component_inference_complete": analysis.get("status") == "complete_limited_comparison",
              "original_component_inference_complete": read("results/a4/analysis.json", {}).get("status") == "complete_limited_comparison",
              "analysis_status": analysis.get("status", "not_generated"),
-             "memory_development_status": development.get("status"),
+             "memory_development_status": development.get("status", "corrected_study_registered" if timed_study else "not_started"),
+             "memory_development_version": timed_study.get("version"),
+             "legacy_memory_scores_used_for_selection": False,
+             "legacy_memory_audit": "results/a4_closeout/memory_time_context_audit.json",
              "final_review_status": {key: final_reviews.get(key) for key in (
                  "accepted_dev_items", "protocol_decisions_received", "paired_output_count", "all_output_ratings_received")},
              "analysis_observations": analysis.get("observations"), "local_product_url": "http://127.0.0.1:8502",

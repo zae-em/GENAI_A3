@@ -121,15 +121,24 @@ def inspect(inputs, raw, freeze_digest, config):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=ROOT / "results/a4_closeout/robustness_and_grounding.json")
+    parser.add_argument("--out", type=Path)
+    parser.add_argument("--expanded", action="store_true")
     args = parser.parse_args()
-    freeze = verify_freeze()
+    if args.expanded:
+        from eval.expanded_evidence import verify_expanded
+        freeze = verify_expanded(require_runner=True)
+    else:
+        freeze = verify_freeze()
+    data = ROOT / ("data/available_eval_v2" if args.expanded else "data/available_eval")
+    results = ROOT / ("results/a4_expanded" if args.expanded else "results/a4")
+    output = args.out or (results / "robustness_and_grounding.json" if args.expanded else ROOT / "results/a4_closeout/robustness_and_grounding.json")
     inputs = {i["id"]: i for component in ("agent", "extraction")
-              for i in read_jsonl(ROOT / f"data/available_eval/test/{component}.jsonl")}
-    captured = ROOT / "results/a4/reviewed_rows.jsonl"
-    result = inspect(inputs, read_jsonl(captured), sha(ROOT / "data/available_eval/freeze.json"), freeze["config"])
+              for i in read_jsonl(data / f"test/{component}.jsonl")}
+    captured = results / "reviewed_rows.jsonl"
+    result = inspect(inputs, read_jsonl(captured), sha(data / "freeze.json"), freeze["config"])
     result["capture_sha256"] = sha(captured)
-    args.out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    result["analysis_source"] = results.relative_to(ROOT).as_posix()
+    output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     families = result["families"]
     injection = families["test-extraction-32"]["variants"]["E2"]
     hypothetical = families["test-extraction-33"]["variants"]["E2"]
@@ -150,7 +159,7 @@ def main():
         "These literal checks measure address grounding and copying under the supplied requests. "
         "Open-ended factual hallucination remains unmeasured.\n"
     )
-    generated = ROOT / "submission/a4/paper/generated/robustness.tex"
+    generated = ROOT / "submission/a4/paper" / ("generated_expanded" if args.expanded else "generated") / "robustness.tex"
     generated.write_text(discussion, encoding="utf-8", newline="\n")
     print(json.dumps({"families": result["families"], "grounding": result["grounding"]}, indent=2))
 

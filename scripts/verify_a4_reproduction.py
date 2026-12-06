@@ -19,6 +19,12 @@ def main():
     commands = [[sys.executable, "-c", "from eval.run_reviewed import verify_freeze; verify_freeze()"],
                 [sys.executable, "-m", "scripts.analyze_a4"],
                 [sys.executable, "-m", "eval.inspect_robustness"]]
+    expanded_path = ROOT / "results/a4_expanded/analysis.json"
+    expanded = expanded_path.exists() and json.loads(expanded_path.read_text(encoding="utf-8")).get("status") == "complete_limited_comparison"
+    if expanded:
+        commands += [[sys.executable, "-c", "from eval.expanded_evidence import verify_expanded; verify_expanded(require_runner=True)"],
+                     [sys.executable, "-m", "scripts.analyze_a4", "--expanded"],
+                     [sys.executable, "-m", "eval.inspect_robustness", "--expanded"]]
     checks = []
     for args in commands:
         result = subprocess.run(args, cwd=target, capture_output=True, text=True)
@@ -30,6 +36,9 @@ def main():
     paths = ["results/a4/main_results.csv", "submission/a4/paper/generated/numbers.tex",
              "submission/a4/paper/generated/main_results.tex", "submission/a4/paper/generated/result_discussion.tex",
              "submission/a4/paper/generated/robustness.tex"]
+    if expanded:
+        paths += ["results/a4_expanded/main_results.csv"] + ["submission/a4/paper/generated_expanded/"+name
+                  for name in ("numbers.tex", "main_results.tex", "result_discussion.tex", "robustness.tex")]
     for name in paths:
         # Git normalizes text on Windows; compare canonical newline bytes.
         before = (ROOT / name).read_bytes().replace(b"\r\n", b"\n")
@@ -40,6 +49,7 @@ def main():
               "method": "Separate Git clone, existing checked Python environment; no install or model request",
               "private_assets_absent_before_run": private_absent,
               "commands": checks, "compared": compared,
+              "expanded_three_reviewer_analysis_checked": expanded,
               "passed": private_absent and all(row["matches"] for row in compared),
               "model_or_dataset_downloads": False, "external_messages_sent": False,
               "limitation": "Confirms source/output portability in a clean clone on this laptop, not a second physical machine"}

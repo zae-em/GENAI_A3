@@ -1,0 +1,64 @@
+"""Generate a bounded development table without treating it as held-out memory evidence."""
+import argparse
+import json
+from datetime import datetime, timezone
+
+from app.core.config import ROOT
+from eval.common import read_jsonl, sha
+from eval.memory_gate import accepted_items, selection
+from eval.timed_development_cached import OUT, STUDY, verify
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--require-available-complete", action="store_true")
+    args = parser.parse_args()
+    study = verify()
+    for path in OUT.glob("dev_*_full_history.jsonl"):
+        if any(row.get("study_sha256") != sha(STUDY) or row.get("context_version") != "timed_v2"
+               for row in read_jsonl(path)):
+            raise ValueError("Development table would mix incompatible context versions")
+    progress = selection(accepted_items(), OUT)
+    rows = [{"model": model, "language": language, **values}
+            for model, result in progress["models"].items()
+            for language, values in result["languages"].items()]
+    complete = all(row["observed_probes"] == row["expected_accepted_probes"] for row in rows)
+    if args.require_available_complete and not complete:
+        raise SystemExit("Accepted development probes are still running; no final development table emitted")
+    result = {"generated_at": datetime.now(timezone.utc).isoformat(),
+              "study_sha256": sha(STUDY), "version": study["version"],
+              "all_currently_accepted_probes_completed": complete,
+              "matched_development_gate_complete": progress["five_matched_scenarios_per_language"] and complete,
+              "selected_model": progress["selected_model"], "held_out_memory_results": False,
+              "minimum_accuracy_per_language": progress["minimum_accuracy_per_language"],
+              "rows": rows,
+              "legacy_scores_used_for_selection": False}
+    OUT.mkdir(exist_ok=True)
+    (OUT / "paper_summary.json").write_text(json.dumps(result, indent=2)+"\n", encoding="utf-8", newline="\n")
+    end_row = chr(92) * 2
+    tex = ["\\begin{table}[t]", "\\centering",
+           "\\caption{Clock-corrected full-history development probes only. The denominator contains accepted development versions, not held-out conversations.}",
+           "\\begin{tabular}{llrrr}", "\\toprule",
+           "Model & Language & Stories & Probes & Exact (\\%) "+end_row, "\\midrule"]
+    for row in rows:
+        accuracy = "--" if row["observed_accuracy"] is None else f"{100*row['observed_accuracy']:.2f}"
+        tex.append(f"{row['model'].capitalize()} & {row['language']} & {row['accepted_scenarios']} & "
+                   f"{row['observed_probes']}/{row['expected_accepted_probes']} & {accuracy} "+end_row)
+    tex += ["\\bottomrule", "\\end{tabular}", "\\end{table}",
+            "This development version includes source clocks and code-resolved literal day periods. "
+            "It uses the same registered request construction for both candidates. "
+            "Its context capacity and timeout differ from the historical capture. "
+            "The table therefore cannot isolate a causal effect of clock wording."]
+    if not progress["five_matched_scenarios_per_language"]:
+        tex.append("Missing accepted Urdu versions prevent the original matched per-language model gate. "
+                   "No held-out memory study or complete model selection is claimed.")
+    if not complete:
+        tex.append("\\textbf{Development capture is still running; these are progress counts.}")
+    target = ROOT / "submission/a4/paper/generated_memory"
+    target.mkdir(parents=True, exist_ok=True)
+    (target / "development.tex").write_text("\n".join(tex)+"\n", encoding="utf-8", newline="\n")
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()

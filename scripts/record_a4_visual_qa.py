@@ -17,8 +17,9 @@ def main():
     if not args.confirm_agent_inspection:
         raise SystemExit("Inspect every final rendered page first")
     reports = []
+    pitch = json.loads((ROOT / "results/a4/pitch_build.json").read_text(encoding="utf-8"))
     for name, prefix in [("Anchor_Research_Paper.pdf", "tmp/pdfs/a4-final/page-"),
-                         ("Anchor_Investor_Pitch.pdf", "tmp/pdfs/a4-pitch-final/slide-")]:
+                         (pitch.get("pdf_file", "Anchor_Investor_Pitch.pdf"), "tmp/pdfs/a4-pitch-final/slide-")]:
         document = ROOT / "submission/a4" / name
         count = len(PdfReader(document).pages)
         padding = 2 if "Pitch" in name else 1
@@ -30,9 +31,9 @@ def main():
                         "pages_visually_inspected_by_agent": list(range(1, count + 1)),
                         "render_sha256": [hashlib.sha256(path.read_bytes()).hexdigest() for path in renders],
                         "finding": "Readable complete pages; no visible clipping or overlaps. Pitch screenshot embedded and chart/Canvas checked."})
-    receipt = ROOT / "tmp/a4-pitch/validation.json"
+    receipt = ROOT / pitch.get("validation_receipt", "tmp/a4-pitch/validation.json")
     validation = json.loads(receipt.read_text(encoding="utf-8"))
-    pptx = ROOT / "submission/a4/Anchor_Investor_Pitch.pptx"
+    pptx = ROOT / "submission/a4" / pitch.get("file", "Anchor_Investor_Pitch.pptx")
     if hashlib.sha256(pptx.read_bytes()).hexdigest() != validation["finalSha256"]:
         raise ValueError("PPTX differs from its finalizer receipt")
     (ROOT / "results/a4/pitch_validation.json").write_text(receipt.read_text(encoding="utf-8"), encoding="utf-8")

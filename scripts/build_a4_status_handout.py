@@ -38,8 +38,9 @@ def read(name):
 
 def main():
     now = datetime.now(ZoneInfo("Asia/Karachi"))
-    analysis = read("results/a4/analysis.json")
     state = read("knowledge/STATE.json")
+    analysis_source = state.get("active_results", "results/a4")
+    analysis = read(analysis_source+"/analysis.json")
     tests = read("results/verification.json")
     paper = read("results/a4/paper_build.json")
     pitch = read("results/a4/pitch_build.json")
@@ -55,7 +56,7 @@ def main():
     accepted = sum(state["accepted_item_counts"].values())
     extraction = next(r["n"] for r in analysis["summaries"] if r["variant"] == "E2" and r["language"] == "all")
     agent = next(r["n"] for r in analysis["summaries"] if r["variant"] == "A1" and r["language"] == "all")
-    failed_items = len({row["id"] for row in read("results/a4/errors.json")})
+    failed_items = len({row["id"] for row in read(analysis_source+"/errors.json")})
     sections = [
         {"title": "Work completed", "subtitle": "Working product, engineering and team access", "groups": [
             ("Product delivered", [
@@ -76,8 +77,8 @@ def main():
         ]},
         {"title": "Evidence and files completed", "subtitle": "The available component experiment is complete; the original memory study is not", "groups": [
             ("Data and evaluation delivered", [
-                ("Actual accepted reviews", f"{accepted} accepted development/test items retained from Zaeem and Musa. Flagged/unreviewed items and Abdullah's reviews are excluded; historical records remain."),
-                ("Frozen held-out subset", f"{extraction} extraction cases and {agent} agent cases were frozen with review, prompt and inference-source hashes before the scored run."),
+                ("Actual accepted reviews", f"{accepted} accepted development/test items retained from Zaeem, Musa and Abdullah. Flagged and unreviewed items remain excluded; both freeze versions and historical records are preserved."),
+                ("Frozen component subset", f"{extraction} extraction cases and {agent} agent cases are pinned with review, prompt and inference-source hashes. The expansion identifies reused original predictions and separately captures additional accepted cases."),
                 ("Real inference completed", f"All {analysis['observations']} of {analysis['expected_observations']} planned condition/item observations are saved: keyword versus model extraction, and agent planning without/with ledger context."),
                 ("Metrics and failures", f"Re-runnable exact-field, detection, scope, validity, tool/argument/permission metrics; grouped splits, paired uncertainty and error analysis covering {failed_items} distinct failed items."),
                 ("Performance evidence", "Measured local CPU latency, token counts and failures; model/API fee distinguished from unmeasured equipment, electricity and internet cost. Funding budget is a planning estimate."),
@@ -113,7 +114,7 @@ def main():
               "completed_sections": sections, "remaining": remaining,
               "original_submission_zip": package["archive"], "original_submission_zip_sha256": package["sha256"],
               "evidence_sources": ["docs/A4_CHECKLIST.md", "docs/A4_SCOPE_AUDIT.md", "knowledge/STATE.json",
-                                   "results/a4/analysis.json", "results/verification.json", "results/a4/compose_verification.json",
+                                   analysis_source+"/analysis.json", "results/verification.json", "results/a4/compose_verification.json",
                                    "results/a4/reproduction_check.json", "results/a4/visual_qa.json",
                                    "dist/assignment4_package_verification.json", "dist/assignment4_final_ci.json"]}
 

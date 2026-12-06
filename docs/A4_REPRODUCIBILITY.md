@@ -1,9 +1,11 @@
 # Reproduce the available Assignment 4 evidence
 
-The authoritative scope is `data/available_eval/config.json`. Only hash-matching
-accepted reviews by Zaeem and Musa are used. Abdullah's records remain historical
-and are excluded. Flagged and unreviewed items remain unresolved. No further
-review round is scheduled or required to reproduce this package.
+The expanded scope is `data/available_eval_v2/config.json`. It includes genuine,
+hash-matching accepted reviews by Zaeem, Musa and Abdullah, following the owner's
+latest authorization. Flagged and unreviewed items remain unresolved. The original
+two-reviewer freeze and results remain unchanged in `data/available_eval/` and
+`results/a4/`. Reference validation and independent ratings of AI answers are
+different evidence. Completing the original forms does not complete the latter.
 
 ## Regenerate results without inference
 
@@ -14,14 +16,22 @@ python -m pip install -r requirements.lock
 python -m pip install --no-deps -e .
 python -m scripts.analyze_a4
 python -m eval.inspect_robustness
+python -m scripts.analyze_a4 --expanded
+python -m eval.inspect_robustness --expanded
 ```
 
-This checks the expected observation keys and regenerates
-`results/a4/analysis.json`, `main_results.csv`, `errors.json` and the paper's
-generated tables. It refuses an incomplete comparison. `--allow-partial` is only
-for progress inspection and must never be represented as final results.
+These commands check expected observation keys and regenerate each version's
+analysis, main CSV, errors and paper tables. The expanded command writes to
+`results/a4_expanded/` and `submission/a4/paper/generated_expanded/`. It refuses
+an incomplete comparison. `--allow-partial` is only for progress inspection and
+must never be represented as final results.
 
-The included `results/a4/reviewed_rows.jsonl` is the immutable inference record.
+The included `results/a4/reviewed_rows.jsonl` and
+`results/a4_expanded/reviewed_rows.jsonl` are append-only inference records.
+The expansion reuses exact matching original observations with explicit row and
+freeze hashes, then captures the additional accepted items. It never substitutes
+a new prediction for an old failure. `data/available_eval_v2/runner_freeze.json`
+separately pins the expanded capture implementation before its new model calls.
 The analysis explicitly recomputes reminder timestamps in code. Its normalized
 date scoring corrects the capture runner's omitted derived timestamp; the
 captured cached success flags are not the authoritative final metrics. No
@@ -44,10 +54,13 @@ reuse the old output path.
 ```powershell
 python -c "from eval.run_reviewed import verify_freeze; verify_freeze()"
 python -m eval.run_reviewed --out results/a4/reproduction_rows.jsonl
+python -c "from eval.expanded_evidence import verify_expanded; verify_expanded(require_runner=True)"
+python -m eval.run_expanded
 ```
 
-Use a fresh output for a new measurement. The default runner resumes its saved
-condition/item pairs and does not overwrite a completed result. Same prompts,
+The original runner permits a fresh output for a new measurement. The expanded
+runner resumes its sealed capture and never overwrites a completed result. Any
+new study needs its own version and registered output. Same prompts,
 tokenizer, model weights, quantization, seed, decoding, context and output limits
 are required for comparable results. Runtime versions and CPU load can affect
 outputs and timing even with the same seed. No evaluation action is executed.
@@ -78,12 +91,35 @@ the owner's laptop. `--reproduce` rechecks saved shareable evidence offline when
 Use `python -m scripts.check_memory_scenarios --audit-development` to check source
 alignment and measure the approved tokenizers' actual input lengths.
 
-`python -m eval.memory_gate` checks each candidate's saved probes in all three
-languages. On the inference laptop, `python -m eval.memory_gate --export-calls
---out results/a4_closeout/development_progress.json` also refreshes measured timing.
+The historical full-history helper omitted source-message timestamps. This made
+relative expiry ambiguous. Its saved outputs remain in `results/a4_closeout/`
+for audit and are not used for model selection. The model-free request audit is
+`python -m scripts.audit_memory_time_context`.
+
+The separate corrected development version is registered in
+`data/memory_development_v3/study.json`. It displays source and question times,
+uses code to resolve literal day periods, and never reads gold labels to construct
+the model request. Its context capacity and transport timeout also differ from
+the historical capture, so their score difference is not an isolated prompt effect.
+The first timed layout was cancelled before any completed observation because question-specific facts preceded the complete history. Version 3 puts those facts beside the final question, allowing reuse of the unchanged history prefix. The earlier registration and cancellation audit are preserved.
+Run candidates sequentially on the inference laptop after verifying the committed
+registration and approved local model digests.
+
+```powershell
+python -m eval.timed_development_cached run --model qwen
+python -m eval.timed_development_cached run --model alif
+python -m eval.timed_development_cached report
+```
+
+New rows and call logs live in `results/a4_memory_v3/`, separately from the old
+captures. The report checks the original per-language model gate. Only actually
+accepted development versions can run. Missing human checks cannot be filled by
+the runner, and development probes are not held-out memory results.
+
 `python -m eval.run_memory_pilot` performs preflight. Add `--run` only after
 the model, student plan decisions, checked held-out scenarios and committed freeze
-meet the original protocol. Failed requests remain in the observations.
+meet the original protocol, and the pilot's retained-context time representation
+has been registered and verified. Failed requests remain in the observations.
 
 ### Engineering and deployment
 

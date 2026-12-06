@@ -22,17 +22,24 @@ def digest(data):
 def main():
     if git("status", "--porcelain").strip():
         raise SystemExit("Commit the final source and evidence before creating the archive")
-    analysis = json.loads((ROOT / "results/a4/analysis.json").read_text(encoding="utf-8"))
+    authorization = json.loads((ROOT / "docs/authorizations.json").read_text(encoding="utf-8"))
+    analysis_source = "results/a4_expanded" if authorization.get("include_abdullah_actual_reviews", {}).get("approved") else "results/a4"
+    analysis = json.loads((ROOT / analysis_source / "analysis.json").read_text(encoding="utf-8"))
     paper = json.loads((ROOT / "results/a4/paper_build.json").read_text(encoding="utf-8"))
     pitch = json.loads((ROOT / "results/a4/pitch_build.json").read_text(encoding="utf-8"))
     if analysis["status"] != "complete_limited_comparison" or paper["preview"] or not pitch["final"]:
         raise SystemExit("Final packaging refused: comparison/paper/pitch is not final")
+    for artifact in (paper, pitch):
+        if artifact.get("analysis_source", "results/a4") != analysis_source or artifact.get("freeze_sha256", analysis["freeze_sha256"]) != analysis["freeze_sha256"]:
+            raise SystemExit("Paper or pitch does not match the active frozen analysis")
     if not paper["within_official_page_range"]:
         raise SystemExit("Paper page range is not met")
     visual = json.loads((ROOT / "results/a4/visual_qa.json").read_text(encoding="utf-8"))
     reproduction = json.loads((ROOT / "results/a4/reproduction_check.json").read_text(encoding="utf-8"))
     if not reproduction.get("passed"):
         raise SystemExit("Clean-source rescoring is not verified")
+    if analysis_source == "results/a4_expanded" and not reproduction.get("expanded_three_reviewer_analysis_checked"):
+        raise SystemExit("Expanded clean-source rescoring is not verified")
     for document in visual["documents"]:
         if digest((ROOT / document["file"]).read_bytes()) != document["sha256"]:
             raise SystemExit("Visually inspected document changed: " + document["file"])
@@ -60,7 +67,7 @@ def main():
             raise SystemExit(f"Prohibited release path: {name}")
         if any(secret in data for secret in secrets):
             raise SystemExit(f"Actual local secret in release file: {name}")
-    required = ["Anchor_Research_Paper.pdf", "Anchor_Investor_Pitch.pptx", "Anchor_Investor_Pitch.pdf",
+    required = ["Anchor_Research_Paper.pdf", pitch.get("file", "Anchor_Investor_Pitch.pptx"), pitch.get("pdf_file", "Anchor_Investor_Pitch.pdf"),
                 "AI_CARD.md", "AI_TOOLS_DECLARATION.md", "EVIDENCE_CHECKLIST.md", "OpenAPI.json", "START_HERE.html"]
     for name in required:
         if "submission/a4/"+name not in source:
@@ -78,7 +85,7 @@ def main():
     files["README.txt"] = ("Anchor / AI-4009 Assignment 4 / R&D Product\n\n"
         "Open START_HERE.html. The root contains the paper, editable pitch, AI card and evidence checklist.\n"
         "Complete committed source and the teammate/agent knowledge base are under source/.\n"
-        "For model-free rescoring: cd source, install requirements.lock, then python -m scripts.analyze_a4.\n"
+        "For model-free rescoring: cd source, install requirements.lock, then python -m scripts.analyze_a4 --expanded.\n"
         "For Git-backed reproduction: git clone repository.bundle restored-repository\n"
         "Use the documented branch and asset permissions; no weights, private codes, API keys or local databases are included.\n\n"
         "The limited component comparison is complete. The original held-out long-memory study and separate\n"
@@ -96,6 +103,7 @@ def main():
     manifest = {"created_at": datetime.now(timezone.utc).isoformat(), "git_head": head, "branch": branch,
                 "repository": "https://github.com/zae-em/GENAI_A3", "remote_head": remote_head,
                 "packaged_commit_published": remote_head == head, "experiment_status": analysis["status"],
+                "analysis_source": analysis_source, "freeze_sha256": analysis["freeze_sha256"],
                 "observations": analysis["observations"], "expected_observations": analysis["expected_observations"],
                 "fully_submission_ready": False, "evidence_checklist": "EVIDENCE_CHECKLIST.md",
                 "secret_audit": security, "old_assignment3_zip_sha256": old_digest,

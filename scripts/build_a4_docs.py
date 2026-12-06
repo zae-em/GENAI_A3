@@ -33,7 +33,7 @@ def main():
     github = read("results/a4/github_status.json", {})
     compose = read("results/a4/compose_verification.json", {})
     reproduction = read("results/a4/reproduction_check.json", {})
-    errors = read("results/a4/errors.json", [])
+    errors = read(analysis_source+"/errors.json", [])
     final_reviews = read("results/a4_closeout/final_review_sync.json", {})
     full = analysis.get("status") == "complete_limited_comparison"
     distinct_failures = len({e["id"] for e in errors})
@@ -99,10 +99,10 @@ def main():
         ("C4", "Automated testing and build", "PRESENT" if github.get("ci_conclusion") == "success" else "PARTIAL", "Pipeline defined; local lint/tests passed; only an actual remote success can certify the hosted pipeline", ".github/workflows/ci.yml; results/verification.json; github_status.json"),
         ("C5", "Public product", "PARTIAL", "Protected public UI and saved-task access verified; temporary hostname and host-awake requirement limit availability", "results/a4/public_demo.json; docs/TEAM_ACCESS.md"),
         ("C6", "AI observability", "PRESENT", "Actual model/prompt hashes, config, tokens, latency/errors, guard/approval outcomes; zero API fee separated from unknown economic cost", "app/llm/client.py; app/api/main.py; results/a4/model_calls.json"),
-        ("D1", "Held-out data", "PARTIAL", "Accepted smaller component subsets with explicit selection justification; no held-out memory test or independent external reader", "data/available_eval/; freeze.json"),
+        ("D1", "Held-out data", "PARTIAL", "Accepted smaller component subsets with explicit selection justification; no held-out memory test or independent external reader", data_source+"/; freeze.json"),
         ("D2", "Metrics", "PRESENT" if full else "IN PROGRESS", "Code-computed exact fields, F1, validity, tool/argument/approval/permission, failure, latency and clustered comparisons", "scripts/analyze_a4.py; main_results.csv; analysis.json"),
-        ("D3", "Alternatives", "PARTIAL", "Extraction E0/E2 and agent A0/A1; original compaction alternatives and full two-model development gate not completed", "data/available_eval/config.json; raw observations"),
-        ("D4", "Error analysis", "PRESENT" if distinct_failures else "IN PROGRESS", f"Actual failures grouped by code-derived cause, with {distinct_failures} distinct failed items currently recorded; future fixes do not tune this frozen test", "results/a4/errors.json; analysis.json"),
+        ("D3", "Alternatives", "PARTIAL", "Extraction E0/E2 and agent A0/A1; original compaction alternatives and full two-model development gate not completed", data_source+"/config.json; raw observations"),
+        ("D4", "Error analysis", "PRESENT" if distinct_failures else "IN PROGRESS", f"Actual failures grouped by code-derived cause, with {distinct_failures} distinct failed items currently recorded; future fixes do not tune this frozen test", analysis_source+"/errors.json; analysis.json"),
         ("D5", "Safety and hallucination", "PARTIAL", "Frozen quoted-injection, hypothetical, informal-wording and ambiguous-time slices plus literal email/address grounding. Open-ended factual quality remains unmeasured.", "eval/inspect_robustness.py; results/a4_closeout/robustness_and_grounding.json"),
         ("D6", "Two-person generated-output ratings", "PRESENT" if final_reviews.get("all_output_ratings_received") else "PENDING",
          f"Final-round paired outputs received: {final_reviews.get('paired_output_count', 0)}. Each reviewer rates the same drafts privately; agreement is computed after both finish.",
@@ -184,15 +184,18 @@ portal submission or paid service is performed by this declaration.
                  "runtime_version": environment.get("ollama"), "additional_review_rounds_requested": read("docs/authorizations.json", {}).get("final_review_reopened", {}).get("approved", False)}
     write("results/a4/readiness.json", json.dumps(readiness, indent=2)+"\n")
     links = [("Research paper", "Anchor_Research_Paper.pdf"), ("Paper source", "paper/main.tex"),
-             ("Investor pitch", "Anchor_Investor_Pitch.pptx"), ("Pitch PDF", "Anchor_Investor_Pitch.pdf"),
+             ("Investor pitch", pitch.get("file", "Anchor_Investor_Pitch.pptx")), ("Pitch PDF", pitch.get("pdf_file", "Anchor_Investor_Pitch.pdf")),
              ("AI card", "AI_CARD.md"), ("Every requirement and Section 13 line", "EVIDENCE_CHECKLIST.md"),
              ("AI tools declaration", "AI_TOOLS_DECLARATION.md"), ("Architecture", "../../docs/A4_ARCHITECTURE.md"),
              ("Reproduction", "../../docs/A4_REPRODUCIBILITY.md"), ("Teammate / agent knowledge base", "../../knowledge/README.md"),
-             ("Datasets and freeze", "../../data/available_eval/freeze.json"), ("Main results", "../../results/a4/main_results.csv"),
-             ("Raw observations", "../../results/a4/reviewed_rows.jsonl"), ("API schema", "OpenAPI.json")]
+             ("Datasets and freeze", "../../"+data_source+"/freeze.json"), ("Main results", "../../"+analysis_source+"/main_results.csv"),
+             ("Raw observations", "../../"+analysis_source+"/reviewed_rows.jsonl"), ("API schema", "OpenAPI.json")]
     items = "".join(f"<li><a href='{html.escape(url)}'>{html.escape(label)}</a></li>" for label, url in links)
     public_link = html.escape(public.get("url", ""))
-    page = f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anchor Assignment 4</title><style>body{{font:17px/1.6 Arial,sans-serif;background:#f6faf7;color:#173e35;margin:0}}main{{max-width:980px;margin:40px auto;padding:30px}}h1{{font-size:46px}}.status{{border-left:5px solid #b67b36;background:#fff3df;padding:18px}}a{{color:#146e5c}}li{{margin:10px 0}}</style><main><h1>Anchor</h1><p>AI-4009 Assignment 4 · R&amp;D Product</p><p class="status"><b>{status}</b><br>Available work and evidence are packaged honestly. The original held-out memory study, separate two-person ratings of generated outputs, and actual individual contribution/live-evaluation requirements remain incomplete. This is not certification that every rubric checkpoint is met.</p><p>Shared repository: <a href="https://github.com/zae-em/GENAI_A3/tree/main">Assignment 4 branch</a><br>Published demo: <a href="{public_link}">{public_link}</a><br>The demo requires the private code supplied by Zaeem and the host laptop to remain on.</p><ul>{items}</ul><p>The accepted subset uses Zaeem and Musa's actual records only. Flagged cases and other member reviews are excluded. The reopened final review is reported separately from the frozen experiment. Older Assignment 3 artifacts in the source repository are historical.</p></main></html>"""
+    cohort = ("The expanded subset includes genuine accepted reference checks by Zaeem, Musa and Abdullah. "
+              "The original two-reviewer freeze remains intact. " if analysis_source.endswith("a4_expanded") else
+              "The displayed original comparison uses Zaeem and Musa's accepted records. The separate Abdullah expansion is still being completed. ")
+    page = f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anchor Assignment 4</title><style>body{{font:17px/1.6 Arial,sans-serif;background:#f6faf7;color:#173e35;margin:0}}main{{max-width:980px;margin:40px auto;padding:30px}}h1{{font-size:46px}}.status{{border-left:5px solid #b67b36;background:#fff3df;padding:18px}}a{{color:#146e5c}}li{{margin:10px 0}}</style><main><h1>Anchor</h1><p>AI-4009 Assignment 4 · R&amp;D Product</p><p class="status"><b>{status}</b><br>Available work and evidence are packaged honestly. The original held-out memory study, separate two-person ratings of generated outputs, and actual individual contribution/live-evaluation requirements remain incomplete. This is not certification that every rubric checkpoint is met.</p><p>Shared repository: <a href="https://github.com/zae-em/GENAI_A3/tree/main">Assignment 4 branch</a><br>Published demo: <a href="{public_link}">{public_link}</a><br>The demo requires the private code supplied by Zaeem and the host laptop to remain on.</p><ul>{items}</ul><p>{cohort}Flagged and unreviewed cases remain excluded. The reopened final review is reported separately from the frozen experiment. Older Assignment 3 artifacts in the source repository are historical.</p></main></html>"""
     write("submission/a4/START_HERE.html", page)
     print(json.dumps({"status": status, "official_checkpoints": len(rows), "section13_lines": len(section13),
                       "distinct_failed_items": distinct_failures, "fully_submission_ready": False}))

@@ -1,0 +1,17 @@
+{
+  "recorded_at": "2026-12-06T15:04:17.831885+00:00",
+  "status": "cancelled_for_request_prefix_layout",
+  "reason": "Per-question clock facts precede the complete history and invalidate reusable context. No scored output was inspected. Register a separate cache-compatible layout without changing the v2 sources or settings.",
+  "before": {
+    "exists": false,
+    "completed_rows": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "after": {
+    "exists": false,
+    "completed_rows": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "completed_bytes_preserved": true,
+  "replacement_requires_separate_registration": true
+}

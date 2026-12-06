@@ -31,12 +31,19 @@ jobs:
       - name: Lint and engineering tests without model downloads or external sends
         run: python -m scripts.verify
       - name: Verify accepted data freeze
-        run: python -c "from eval.run_reviewed import verify_freeze; verify_freeze()"
+        run: |
+          python -c "from eval.run_reviewed import verify_freeze; verify_freeze()"
+          python -c "from eval.expanded_evidence import verify_expanded; verify_expanded(require_runner=True)"
+          python -c "from eval.timed_development import verify; verify()"
+          python -c "from eval.timed_development_cached import verify; verify()"
       - name: Recalculate the completed limited comparison without model access
         run: |
           python -m scripts.analyze_a4
           python -m eval.inspect_robustness
+          python -m scripts.analyze_a4 --expanded
+          python -m eval.inspect_robustness --expanded
           git diff --exit-code -- results/a4/main_results.csv submission/a4/paper/generated
+          git diff --exit-code -- results/a4_expanded/main_results.csv submission/a4/paper/generated_expanded
       - name: Build application image
         run: docker build --tag anchor-ci .
       - name: Archive engineering evidence

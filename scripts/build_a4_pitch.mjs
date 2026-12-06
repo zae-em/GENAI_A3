@@ -11,6 +11,9 @@ const modules=option('--modules');
 const skill=option('--skill');
 const runtimePython=option('--python');
 const final=args.includes('--final');
+const analysisSource=args.includes('--expanded')?'results/a4_expanded':'results/a4';
+const outputStem=option('--output-stem')??(args.includes('--expanded')?'Anchor_Investor_Pitch_Expanded':'Anchor_Investor_Pitch');
+if(!/^[A-Za-z0-9_-]+$/.test(outputStem)) throw new Error('Use a plain filename for --output-stem');
 if(!modules || !skill || !runtimePython) throw new Error('Supply --modules, --skill and --python from the configured artifact runtime');
 process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES=modules;
 const {Presentation,PresentationFile,registerPdfFontFace}=await import(pathToFileURL(path.join(modules,'@oai/artifact-tool/dist/artifact_tool.mjs')).href);
@@ -18,7 +21,7 @@ const fontDir=option('--font-dir')??'C:/Windows/Fonts';
 for (const [file,weight,style] of [['arial.ttf',400,'normal'],['arialbd.ttf',700,'normal'],['ariali.ttf',400,'italic'],['arialbi.ttf',700,'italic']]) {
  registerPdfFontFace({family:'Arial',weight,style,source:new Uint8Array(await fs.readFile(path.join(fontDir,file)))});
 }
-const analysis=JSON.parse(await fs.readFile(path.join(root,'results/a4/analysis.json'),'utf8'));
+const analysis=JSON.parse(await fs.readFile(path.join(root,analysisSource,'analysis.json'),'utf8'));
 const costs=JSON.parse(await fs.readFile(path.join(root,'results/a4/cost_plan.json'),'utf8'));
 if(final && analysis.status!=='complete_limited_comparison') throw new Error('Final deck requires complete observations');
 const tmp=path.join(root,'tmp/a4-pitch'); const out=path.join(root,'submission/a4');
@@ -77,9 +80,12 @@ const durations=[15,35,35,40,40,35,25,45,30,0];
  paras(s,['Read the saved source and expiry.','Request an action explicitly.','Review recipients before approval.','Inspect the actual call log.'],{x:72,y:185,w:520,gap:105,size:'22pt'});
 }
 {
- const s=page('Measured component evidence','Source: results/a4/analysis.json and scripts/analyze_a4.py. Bars are exact accuracy on accepted short cases. A0 omits ledger context and A1 includes it; both retain the same guard. These data do not establish retention after conversation compaction. Split SD is case variation, not repeated generation seeds.',durations[4]);
+ const s=page('Measured component evidence',`Source: ${analysisSource}/analysis.json and scripts/analyze_a4.py. Bars are exact accuracy on accepted short cases. A0 omits ledger context and A1 includes it; both retain the same guard. These data do not establish retention after conversation compaction. Split SD is case variation, not repeated generation seeds.`,durations[4]);
  const main=analysis.summaries.filter(r=>r.language==='all');
- const values=['E0','E2','A0','A1'].map(v=>main.find(r=>r.variant===v)?.primary_micro??0);
+ // A chart workbook stores Excel numbers. Keep full scores in the CSV and
+ // round only this display snapshot so repeating fractions remain portable.
+ const values=['E0','E2','A0','A1'].map(v=>Number((main.find(r=>r.variant===v)?.primary_micro??0).toFixed(6)));
+ s.speakerNotes.text+='\nChart workbook values are rounded to six decimal places. Full precision remains in the cited analysis CSV.';
  s.charts.add('bar',{position:{left:72,top:175,width:725,height:380},categories:['Extractor E0','Extractor E2','Agent A0','Agent A1'],
   series:[{name:'Exact accuracy',values,fill:teal}],barOptions:{direction:'column',grouping:'clustered'},hasLegend:false,
   xAxis:{textStyle:{typeface:'Arial',fontSize:'17pt',fill:ink},majorGridlines:null},
@@ -87,7 +93,7 @@ const durations=[15,35,35,40,40,35,25,45,30,0];
   dataLabels:{showValue:true,position:'outEnd',numberFormatCode:'0.0%',textStyle:{typeface:'Arial',fontSize:'17pt',fill:ink,bold:true}},chartFill:paper,plotAreaFill:paper});
  const extraction=main.find(r=>r.component==='extraction'&&r.variant==='E2');
  const agent=main.find(r=>r.component==='agent'&&r.variant==='A1');
- text(s,`${extraction?.n??0} extraction cases\n${agent?.n??0} agent cases\n\nActual accepted checks by Zaeem and Musa`,845,185,345,275,'23pt',true);
+ text(s,`${extraction?.n??0} extraction cases\n${agent?.n??0} agent cases\n\n${args.includes('--expanded')?'Actual accepted checks by all three members':'Actual accepted checks by Zaeem and Musa'}`,845,185,345,275,'23pt',true);
  text(s,final?'Limited accepted subset; held-out memory study and two-person output ratings are missing.':'BUILD PREVIEW: inference is still running; these bars are incomplete.',72,595,1136,62,'18pt',false,gold);
 }
 {
@@ -109,9 +115,9 @@ const durations=[15,35,35,40,40,35,25,45,30,0];
   'A planning request only. Paid resources require explicit approval.'],{y:375,gap:68,size:'20pt'});
 }
 {
- const s=page('Team and evidence gates','The registered group follows Assignment 3. Only Zaeem and Musa supplied the retained accepted reviews. Implementation and writing were Codex-assisted; contribution percentages and student-authored commits are not invented. The remaining research evidence and public deployment requirements must be disclosed.',durations[8]);
+ const s=page('Team and evidence gates','The registered group follows Assignment 3. Genuine accepted reference checks by all three members are included in the expanded analysis. Implementation and writing were Codex-assisted; contribution percentages and student-authored commits are not invented. The remaining research evidence and public deployment requirements must be disclosed.',durations[8]);
  paras(s,['Muhammad Zaeem · 23i-0684','Muhammad Abdullah Masood · 23i-0756','Muhammad Musa Khan · 23i-0526'],{y:170,gap:60,size:'23pt'});
- text(s,'Recorded data checks: Zaeem and Musa. Code and writing: AI assistance declared.',72,395,1136,72,'20pt');
+ text(s,'Recorded data checks: Zaeem, Abdullah and Musa. Code and writing: AI assistance declared.',72,395,1136,72,'20pt');
  text(s,'Evaluation gates: public product access, actual member contributions, and missing research/human-output evidence.',72,510,1136,100,'23pt',true);
 }
 {
@@ -132,20 +138,22 @@ const candidate=path.join(tmp,'candidate.pptx');
 await(await PresentationFile.exportPptx(deck)).save(candidate);
 if(final) {
  const {finalizePresentation}=await import(pathToFileURL(path.join(skill,'container_tools/artifact_tool_utils.mjs')).href);
- await finalizePresentation({workspaceDir:root,candidatePath:candidate,finalPath:path.join(out,'Anchor_Investor_Pitch.pptx'),
+ await finalizePresentation({workspaceDir:root,candidatePath:candidate,finalPath:path.join(out,`${outputStem}.pptx`),
   explicitTotalSlideCount:10,pythonExecutable:runtimePython,
   integrityValidatorPath:path.join(skill,'container_tools/inspect_presentation_package_integrity.py'),
   layoutValidatorPath:path.join(skill,'container_tools/inspect_presentation_layout_geometry.py'),
   layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-heading-fit',
    '--require-native-table-slide','3','--require-native-table-slide','7','--require-native-table-slide','10'],
   requiredNativeTableOwnerSlides:[3,7,10],requiredNativeChartOwnerSlides:[5],materializeLiteralChartWorkbooks:true,
-  fontPolicy:{basis:'design',families:['Arial']},verifyArtifactToolImport:true,receiptPath:path.join(tmp,'validation.json')});
+  fontPolicy:{basis:'design',families:['Arial']},verifyArtifactToolImport:true,receiptPath:path.join(tmp,`${outputStem}.validation.json`)});
  const pdf=spawnSync(runtimePython,[path.join(root,'scripts/export_a4_pitch_pdf.py'),
-  '--input-dir',tmp,'--output',path.join(out,'Anchor_Investor_Pitch.pdf')],{encoding:'utf8'});
+  '--input-dir',tmp,'--output',path.join(out,`${outputStem}.pdf`)],{encoding:'utf8'});
  if(pdf.status!==0) throw new Error(`PDF snapshot export failed: ${pdf.stdout}\n${pdf.stderr}`);
 }
 await fs.writeFile(path.join(root,'results/a4/pitch_build.json'),JSON.stringify({slide_count:deck.slides.items.length,
- planned_speaking_seconds:expectedSeconds,analysis_status:analysis.status,final,delivery_route:'Local PPTX fallback: Spaces presentation creation/connect tools were unavailable',
+ planned_speaking_seconds:expectedSeconds,analysis_status:analysis.status,analysis_source:analysisSource,freeze_sha256:analysis.freeze_sha256,final,delivery_route:'Local PPTX fallback: Spaces presentation creation/connect tools were unavailable',
+ file:`${outputStem}.pptx`,pdf_file:`${outputStem}.pdf`,
+ validation_receipt:`tmp/a4-pitch/${outputStem}.validation.json`,
  screenshot_is_actual_ui:true,canvas_slide:10,source:'scripts/build_a4_pitch.mjs',
  pdf_format:'Raster snapshots of first-party rendered slides; editable native objects remain in PPTX',
  pdf_fallback_reason:'Bundled vector exporter required an unavailable browser Worker when embedding the screenshot'},null,2)+'\n');

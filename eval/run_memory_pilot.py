@@ -229,6 +229,8 @@ def main():
     parser.add_argument("--out", type=Path, default=DIRECTORY / "memory_pilot")
     args = parser.parse_args()
     dev = accepted_items()
+    if (ROOT / "results/a4_closeout/legacy_time_context_stop.json").exists():
+        raise SystemExit("Held-out pilot blocked: the historical interface omits source clocks. Register and verify a corrected retained-context pilot before use. Timed development alone does not validate summary-only or ledger conditions.")
     gate = selection(dev, DIRECTORY)
     if not gate["selected_model"]:
         raise SystemExit(f"Held-out pilot blocked: {gate['status']}. See python -m eval.memory_gate")
