@@ -7,6 +7,8 @@ from pathlib import Path
 
 from pypdf import PdfReader
 
+from scripts.paper_inputs import verify_paper_inputs
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -16,6 +18,9 @@ def main():
     args = parser.parse_args()
     if not args.confirm_agent_inspection:
         raise SystemExit("Inspect every final rendered page first")
+    paper_path = ROOT / "results/a4/paper_build.json"
+    paper = json.loads(paper_path.read_text(encoding="utf-8"))
+    verify_paper_inputs(ROOT, paper)
     reports = []
     pitch = json.loads((ROOT / "results/a4/pitch_build.json").read_text(encoding="utf-8"))
     for name, prefix in [("Anchor_Research_Paper.pdf", "tmp/pdfs/a4-final/page-"),
@@ -41,8 +46,6 @@ def main():
               "human_acceptance_or_contribution_signoff": False, "documents": reports,
               "pptx_finalizer": "results/a4/pitch_validation.json"}
     (ROOT / "results/a4/visual_qa.json").write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
-    paper_path = ROOT / "results/a4/paper_build.json"
-    paper = json.loads(paper_path.read_text(encoding="utf-8"))
     paper["visual_inspection"] = "Agent inspected every final rendered page; see results/a4/visual_qa.json"
     paper_path.write_text(json.dumps(paper, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"documents": len(reports), "pages_inspected": sum(row["pages"] for row in reports),

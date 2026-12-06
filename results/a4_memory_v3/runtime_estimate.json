@@ -1,6 +1,8 @@
 {
-  "checked_at": "2026-12-06T18:01:20.979403+00:00",
+  "checked_at": "2026-12-06T19:55:17.731310+00:00",
   "remaining_cold_requests": 21,
+  "version": "v3",
+  "estimate_as_of": "2026-12-06T23:01:20.979403+05:00",
   "remaining_cached_requests": 168,
   "measured_latency": {
     "cold": {

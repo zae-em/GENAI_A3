@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-12-06T19:27:18.812867+00:00",
+  "study_sha256": "cac02e68ee3d64093af70ff6629d7d439784073cba2a70ce5de28b6a898532ca",
+  "purpose": "Fictional transport echo, not benchmark accuracy or student label validation",
+  "expected_echo": "yes",
+  "response": {
+    "answer": "yes"
+  },
+  "passed": true,
+  "input_tokens": 62,
+  "output_tokens": 10,
+  "research_items_used": 0,
+  "external_actions_executed": 0
+}

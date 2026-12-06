@@ -260,28 +260,37 @@ Urdu/Roman Urdu additionally need the agreed independent fluent reader. Record o
 double labels for the deterministic quarter-sample before showing the proposed keys; retain
 disagreements and their resolution. Review hashes make old approvals stale after any correction.
 
-The spec's first model check uses the development scenarios with full history:
+The active model check uses accepted development scenarios with full history,
+source clocks and the registered model-specific input formats:
 
 ```powershell
-.\.venv\Scripts\python.exe -m eval.run_pilot --data data/dev/memory.jsonl --development --full-history-only --out results/dev_qwen_full_history.json
-# For Alif, also set ANCHOR_PROMPT_FORMAT=plain_roles and ANCHOR_TOOL_MODE=json,
-# with ANCHOR_MODEL=anchor-alif and ANCHOR_TOKENIZER_PATH=models/alif/tokenizer, then repeat.
+.\.venv\Scripts\python.exe -m eval.development_author_format run --model qwen
+.\.venv\Scripts\python.exe -m eval.development_author_format run --model alif
+.\.venv\Scripts\python.exe -m scripts.report_timed_development --require-available-complete
 ```
 
-Only after the development check and required human decisions should remaining held-out data
-be authored. Test items cannot be used to revise prompts. Students must approve the protocol,
-choose the smallest worthwhile difference in advance, and record an agreed anonymous independent
-reviewer ID in `data/protocol.json`. No personal reader name is required in the public package. Before final runs:
+Run the candidates sequentially. First check for an already active job; do not
+start a duplicate. Earlier captures remain preserved and are not substitutes for
+this registered comparison. The final human round accepted the remaining Urdu
+development versions and confirmed the plan in
+`data/final_closeout/protocol_confirmed.json`. The older `data/protocol.json` is
+historical. Withdrawn anonymous-reader entries do not establish a real check.
+
+Only after the development gate and required human decisions should remaining
+held-out data be authored. Test items cannot be used to revise prompts. No
+held-out memory conversations currently exist. The historical compacted pilot
+omitted source clocks and is blocked. Its replacement needs a registered,
+development-checked retained-clock method and genuinely checked frozen data;
+see `docs/MEMORY_CLOCK_METHOD.md`. Do not run the old pilot commands as if these
+requirements were already satisfied.
+
+The completed frozen component comparison can be rescored without inference:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/freeze_data.py
-# Review and commit the data, prompts, reviewer records and freeze manifest; never invent signoffs.
-.\.venv\Scripts\python.exe -m eval.run_extraction --data data/test/extraction.jsonl --out results/extraction.json
-.\.venv\Scripts\python.exe -m eval.run_agent --data data/test/agent.jsonl --out results/agent.json
-.\.venv\Scripts\python.exe -m eval.run_pilot --data data/test/memory.jsonl --out results/pilot.json
-.\.venv\Scripts\python.exe -m eval.latency --data data/test/agent.jsonl --out results/latency.json
-.\.venv\Scripts\python.exe -m eval.error_analysis results/extraction.json results/agent.json results/pilot.json --out results/error_analysis.json
-.\.venv\Scripts\python.exe -m eval.agreement --labels data/double_labels.jsonl --out results/agreement.json
+.\.venv\Scripts\python.exe -m scripts.analyze_a4 --expanded
+.\.venv\Scripts\python.exe -m eval.inspect_robustness --expanded
+.\.venv\Scripts\python.exe -m scripts.sync_final_reviews --reproduce
+.\.venv\Scripts\python.exe -m scripts.report_final_human_evaluation
 ```
 
 Final runners refuse uncommitted, changed or unfrozen protected inputs. Pilot intervals resample

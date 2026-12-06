@@ -165,3 +165,9 @@ The pitch PDF contains snapshots of Artifact Tool's rendered slides. The PPTX
 retains editable text, tables and a chart with an embedded data workbook. This
 viewing-PDF fallback avoids the local vector exporter's missing browser Worker;
 it does not replace the editable presentation.
+
+The paper builder records hashes of the LaTeX source, template, generated tables
+and local assets in `results/a4/paper_build.json`. Text hashes use canonical LF
+newlines so a Windows checkout is portable. Visual-QA recording and ZIP packaging
+refuse a changed source tree or PDF. After changing a result table, rebuild the
+paper and inspect its newly rendered pages before packaging.

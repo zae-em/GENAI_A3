@@ -1,5 +1,11 @@
 # Next student review step
 
+**Historical instructions for the earlier queue.** The final-round cards are now
+complete; do not reopen or resubmit them. Current evidence is in
+`knowledge/REVIEW_STATUS.md` and `results/a4_closeout/human_evaluation.json`.
+The model checks and missing held-out memory study are separate remaining work.
+The following text preserves how the earlier reference checks were collected.
+
 Open your existing personal cloud link and refresh. Choose cards marked **Needs review** or **Flagged**. Completed, unchanged cards retain their acceptance. Original answers and previous concerns remain in the history; a corrected draft does not inherit an old acceptance.
 
 The updated selector distinguishes **Not submitted**, **Answer saved · review pending**, and **Submitted · Accepted/Flagged**. Returning to a submitted card shows the saved answer and verdict. Use **Change my saved review** only for an intentional revision, or **Continue to unfinished cards** to resume. Unsubmitted selections are kept on the same device; confirmed submissions remain in the cloud.

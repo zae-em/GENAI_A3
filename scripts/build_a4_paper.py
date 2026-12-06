@@ -8,6 +8,8 @@ from pathlib import Path
 
 from pypdf import PdfReader
 
+from scripts.paper_inputs import source_snapshot
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -27,11 +29,14 @@ def main():
     table_directory = "generated_expanded" if args.expanded else "generated"
     if "\\input{"+table_directory+"/numbers.tex}" not in (directory / "main.tex").read_text(encoding="utf-8"):
         raise SystemExit("Paper source and requested analysis version disagree")
+    inputs = source_snapshot(ROOT)
     process = subprocess.run([args.engine, "--keep-logs", "main.tex"], cwd=directory, capture_output=True, text=True)
     (ROOT / "runtime/a4-paper-build.log").write_text(process.stdout+process.stderr, encoding="utf-8")
     if process.returncode:
         print((process.stdout+process.stderr)[-5000:])
         raise SystemExit(process.returncode)
+    if source_snapshot(ROOT) != inputs:
+        raise SystemExit("Paper source changed while the compiler ran; rebuild the stable source")
     pdf = directory / "main.pdf"
     pages = len(PdfReader(pdf).pages)
     if not args.preview and not 6 <= pages <= 10:
@@ -42,6 +47,7 @@ def main():
               "analysis_status": result["status"], "analysis_source": analysis_source,
               "freeze_sha256": result["freeze_sha256"], "file": destination.relative_to(ROOT).as_posix(),
               "sha256": hashlib.sha256(destination.read_bytes()).hexdigest(),
+              "source_snapshot": inputs,
               "within_official_page_range": 6 <= pages <= 10,
               "visual_inspection": "Pending separate rendered-page inspection"}
     (ROOT / "results/a4/paper_build.json").write_text(json.dumps(report, indent=2)+"\n", encoding="utf-8")

@@ -1,0 +1,73 @@
+{
+  "generated_at": "2026-12-06T20:42:39.118393+00:00",
+  "study_sha256": "cac02e68ee3d64093af70ff6629d7d439784073cba2a70ce5de28b6a898532ca",
+  "version": "timed_development_author_format_v4",
+  "all_currently_accepted_probes_completed": false,
+  "matched_development_gate_complete": false,
+  "selected_model": null,
+  "held_out_memory_results": false,
+  "minimum_accuracy_per_language": 0.85,
+  "rows": [
+    {
+      "model": "qwen",
+      "language": "en",
+      "accepted_scenarios": 5,
+      "expected_accepted_probes": 45,
+      "observed_probes": 45,
+      "correct": 30,
+      "errors": 0,
+      "observed_accuracy": 0.6666666666666666
+    },
+    {
+      "model": "qwen",
+      "language": "ur",
+      "accepted_scenarios": 5,
+      "expected_accepted_probes": 45,
+      "observed_probes": 18,
+      "correct": 11,
+      "errors": 1,
+      "observed_accuracy": 0.6111111111111112
+    },
+    {
+      "model": "qwen",
+      "language": "ru",
+      "accepted_scenarios": 5,
+      "expected_accepted_probes": 45,
+      "observed_probes": 45,
+      "correct": 30,
+      "errors": 0,
+      "observed_accuracy": 0.6666666666666666
+    },
+    {
+      "model": "alif",
+      "language": "en",
+      "accepted_scenarios": 5,
+      "expected_accepted_probes": 45,
+      "observed_probes": 18,
+      "correct": 10,
+      "errors": 0,
+      "observed_accuracy": 0.5555555555555556
+    },
+    {
+      "model": "alif",
+      "language": "ur",
+      "accepted_scenarios": 5,
+      "expected_accepted_probes": 45,
+      "observed_probes": 9,
+      "correct": 4,
+      "errors": 0,
+      "observed_accuracy": 0.4444444444444444
+    },
+    {
+      "model": "alif",
+      "language": "ru",
+      "accepted_scenarios": 5,
+      "expected_accepted_probes": 45,
+      "observed_probes": 18,
+      "correct": 8,
+      "errors": 0,
+      "observed_accuracy": 0.4444444444444444
+    }
+  ],
+  "legacy_scores_used_for_selection": false
+}

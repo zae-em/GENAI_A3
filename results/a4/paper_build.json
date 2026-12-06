@@ -6,7 +6,25 @@
   "analysis_source": "results/a4_expanded",
   "freeze_sha256": "4cd2a7b55950e91cf662acc39b2f58f73435d4ec5853dc4a1e8967541710a330",
   "file": "submission/a4/Anchor_Research_Paper.pdf",
-  "sha256": "02fa66160fbb1ba9ed051a4199a3b8d12da73d3ddb5359837ea13a23215b5155",
+  "sha256": "62ed747c7c064e16a61aa257519a08dbc357b7708c9394af38aeda537d495513",
+  "source_snapshot": {
+    "schema": "paper_source_v1",
+    "text_line_endings": "canonical LF",
+    "files": {
+      "submission/a4/paper/generated/main_results.tex": "6ccc5ad435dc9352111a1ce0d8b1f994e5a78a1d742025b54303fb29cf477bdf",
+      "submission/a4/paper/generated/numbers.tex": "4b28bbd205f1e549e0978a42c07d08a1b517a411485ccf1ba1dfccc4d860b3c7",
+      "submission/a4/paper/generated/result_discussion.tex": "5dc2f28fab30fb9b12896eec93143bb14d05c916d1bb3546893749c734c7ca74",
+      "submission/a4/paper/generated/robustness.tex": "8990d3aba5169d8cdc8b9f4990c5eed5461ef7c679a8e50f870bb5864f8a086a",
+      "submission/a4/paper/generated_expanded/main_results.tex": "0c07180716c84ed5f1a97659ca99418af786163824c3e6394a5201896aa565ec",
+      "submission/a4/paper/generated_expanded/numbers.tex": "1e0a4490aec4d2ddeb4faeb3c8000d8ba5165e122671a194d78b6977f59bc3a2",
+      "submission/a4/paper/generated_expanded/result_discussion.tex": "da7679816ec2de47331161c4b0d31798176d9907262c97fbe9b60bf86aabc901",
+      "submission/a4/paper/generated_expanded/robustness.tex": "185b38d70700732bec651ae4b496c4a76115fbcfd57c816c52a33aaa457904a1",
+      "submission/a4/paper/generated_human/evaluation.tex": "e308ed63c99a6fb441ab49a1c8f49ada06766acde7b46bf692c0eddcebf06cbe",
+      "submission/a4/paper/generated_memory/development.tex": "616fe606f705e081585be5ababad25772f05b3f23de10c071cbe7e8fa8968a8c",
+      "submission/a4/paper/IEEEtran.cls": "da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7",
+      "submission/a4/paper/main.tex": "e0dd5f79dd71b43008ff43d0910b89b0241ed00f67d5c9ffb30b068a464f09d2"
+    }
+  },
   "within_official_page_range": true,
   "visual_inspection": "Agent inspected every final rendered page; see results/a4/visual_qa.json"
 }

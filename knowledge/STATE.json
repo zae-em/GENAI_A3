@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T19:22:25.526526+00:00",
+  "generated_at": "2026-12-06T20:42:41.145094+00:00",
   "project": "Anchor",
   "assignment": "AI-4009 Assignment 4",
   "work_state": "finalization_resumed",
@@ -39,8 +39,45 @@
   "active_component_inference_complete": true,
   "original_component_inference_complete": true,
   "analysis_status": "complete_limited_comparison",
-  "memory_development_status": "corrected_study_registered",
-  "memory_development_observations": [],
+  "memory_development_status": "capture_in_progress",
+  "memory_development_observations": [
+    {
+      "model": "qwen",
+      "language": "en",
+      "observed_probes": 45,
+      "expected_accepted_probes": 45
+    },
+    {
+      "model": "qwen",
+      "language": "ur",
+      "observed_probes": 18,
+      "expected_accepted_probes": 45
+    },
+    {
+      "model": "qwen",
+      "language": "ru",
+      "observed_probes": 45,
+      "expected_accepted_probes": 45
+    },
+    {
+      "model": "alif",
+      "language": "en",
+      "observed_probes": 18,
+      "expected_accepted_probes": 45
+    },
+    {
+      "model": "alif",
+      "language": "ur",
+      "observed_probes": 9,
+      "expected_accepted_probes": 45
+    },
+    {
+      "model": "alif",
+      "language": "ru",
+      "observed_probes": 18,
+      "expected_accepted_probes": 45
+    }
+  ],
   "memory_development_version": "timed_development_author_format_v4",
   "memory_development_study": "data/memory_development_v4/study.json",
   "memory_development_results": "results/a4_memory_v4",
@@ -54,9 +91,9 @@
     "all_assigned_cards_submitted": true
   },
   "accepted_memory_development_by_language": {
-    "en": 0,
-    "ur": 0,
-    "ru": 0
+    "en": 5,
+    "ur": 5,
+    "ru": 5
   },
   "analysis_observations": 340,
   "local_product_url": "http://127.0.0.1:8502",
@@ -65,8 +102,8 @@
   "public_access_code_in_repository": false,
   "public_access_instruction": "Ask Zaeem privately for the demo access code",
   "local_engineering_test_result": {
-    "checked_at": "2026-12-06T17:59:24.734822+00:00",
-    "passed": 137,
+    "checked_at": "2026-12-06T20:38:17.400652+00:00",
+    "passed": 143,
     "failed": 0,
     "all_checks_passed": true
   },

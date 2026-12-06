@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from app.core.config import ROOT
+from scripts.paper_inputs import verify_paper_inputs
 from scripts.scan_shared_source import check, local_secrets
 
 
@@ -36,6 +37,7 @@ def main():
             raise SystemExit("Paper or pitch does not match the active frozen analysis")
     if not paper["within_official_page_range"]:
         raise SystemExit("Paper page range is not met")
+    verify_paper_inputs(ROOT, paper)
     visual = json.loads((ROOT / "results/a4/visual_qa.json").read_text(encoding="utf-8"))
     reproduction = json.loads((ROOT / "results/a4/reproduction_check.json").read_text(encoding="utf-8"))
     if not reproduction.get("passed"):

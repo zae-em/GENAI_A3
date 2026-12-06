@@ -1,5 +1,13 @@
 # Outstanding work
 
+**Historical Assignment 3 planning list.** The owner has since resumed Assignment
+4, included Abdullah's genuine reviews and completed the necessary final forms.
+Do not use the old supervisor-contact, deferred-evaluation or unapproved-plan
+lines below as current instructions. See `knowledge/HANDOFF.md`,
+`knowledge/STATE.json` and `docs/A4_CHECKLIST.md` for the current task and evidence.
+The owner forbids supervisor contact and has deferred live email/Calendar setup
+to onsite. The earlier checklist is retained here as history.
+
 - Inspect results/model_downloads.json and the actual smoke reports for the model setup state.
   Real-model smoke checks are separate from the required full-history model comparison.
   Do not confuse successful calls or functional model doubles with accepted-label AI accuracy.

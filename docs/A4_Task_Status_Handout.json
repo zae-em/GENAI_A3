@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-06T23:03:11.627747+05:00",
+  "generated_at": "2026-12-07T01:41:15.438783+05:00",
   "timezone": "Asia/Karachi",
-  "source_commit": "e2e0d96d1f698c466244fac46616cadfe6732ac1",
+  "source_commit": "2a260ed4f61479a4617b1a6a1e7e9f186938ac08",
   "experiment_status": "complete_limited_comparison",
   "full_assignment_complete": false,
   "review_collection_closed": false,
@@ -11,7 +11,7 @@
     "agent_test_cases": 72,
     "observations": 340,
     "expected_observations": 340,
-    "engineering_tests_passed": 137,
+    "engineering_tests_passed": 143,
     "paper_pages": 7,
     "pitch_slides": 10,
     "distinct_failed_items": 104,
@@ -60,7 +60,7 @@
             ],
             [
               "Software checks",
-              "137 engineering tests and lint passed. Hosted GitHub tests, model-free rescoring and image build succeeded at the recorded commit."
+              "143 engineering tests and lint passed. Hosted GitHub tests, model-free rescoring and image build succeeded at the recorded commit."
             ],
             [
               "Logs and access control",
@@ -198,12 +198,18 @@
   "pdf": {
     "path": "docs/Anchor_Task_Status_Handout.pdf",
     "pages": 3,
-    "sha256": "c221fa3c293406fad78fcddf80e4e86357161ba3aed656a83a8c5fbd0ff37481",
-    "visual_inspection": "Codex agent inspected all final rendered pages; readable with no visible clipping or overlap",
+    "sha256": "83654312cb67ea8ab7dc999033f667278a9f0673b9749f98d98138b519329d5e",
+    "visual_inspection": "Codex agent inspected every rendered page: readable and no visible clipping or overlap; no human acceptance claimed",
+    "agent_inspected_at": "2026-12-06T20:42:24.417889+00:00",
+    "pages_visually_inspected_by_agent": [
+      1,
+      2,
+      3
+    ],
     "render_sha256": [
-      "e0a6379d564f742ace89001f12dfc3b1bfa6576a6110e6a7521cf1f60c57f43a",
-      "0a93bef38a8d9a915242eb71ea5f3ac5e7bead6b24d09d64d1a5a4ac6f5dd3ba",
-      "cb4be94ef964520302e8735305b169a694d82b2e63149cbc8768c1ac54cafd15"
+      "8a765eeb92d635298714b2c5fbf3684ea0a93f3a1d2ad45bf58f615c67ca036f",
+      "c43bf3d0182feec750eba16939306a83e7007f47d6a40aeb890e884fab3e2076",
+      "178b200b77ebd00ef036aff2f00b504f3a4dac8e4ef389ee5101e0e91307ad3f"
     ]
   }
 }

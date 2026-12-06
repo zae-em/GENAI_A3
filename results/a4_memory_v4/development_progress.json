@@ -1,0 +1,100 @@
+{
+  "status": "incomplete_development",
+  "selected_model": null,
+  "models": {
+    "qwen": {
+      "languages": {
+        "en": {
+          "accepted_scenarios": 5,
+          "expected_accepted_probes": 45,
+          "observed_probes": 45,
+          "correct": 30,
+          "errors": 0,
+          "observed_accuracy": 0.6666666666666666
+        },
+        "ur": {
+          "accepted_scenarios": 5,
+          "expected_accepted_probes": 45,
+          "observed_probes": 18,
+          "correct": 11,
+          "errors": 1,
+          "observed_accuracy": 0.6111111111111112
+        },
+        "ru": {
+          "accepted_scenarios": 5,
+          "expected_accepted_probes": 45,
+          "observed_probes": 45,
+          "correct": 30,
+          "errors": 0,
+          "observed_accuracy": 0.6666666666666666
+        }
+      },
+      "complete_matched_development": false,
+      "eligible": null,
+      "macro_accuracy": null,
+      "observed_errors": {
+        "ModelUnavailable": 1
+      }
+    },
+    "alif": {
+      "languages": {
+        "en": {
+          "accepted_scenarios": 5,
+          "expected_accepted_probes": 45,
+          "observed_probes": 18,
+          "correct": 10,
+          "errors": 0,
+          "observed_accuracy": 0.5555555555555556
+        },
+        "ur": {
+          "accepted_scenarios": 5,
+          "expected_accepted_probes": 45,
+          "observed_probes": 9,
+          "correct": 4,
+          "errors": 0,
+          "observed_accuracy": 0.4444444444444444
+        },
+        "ru": {
+          "accepted_scenarios": 5,
+          "expected_accepted_probes": 45,
+          "observed_probes": 15,
+          "correct": 7,
+          "errors": 0,
+          "observed_accuracy": 0.4666666666666667
+        }
+      },
+      "complete_matched_development": false,
+      "eligible": null,
+      "macro_accuracy": null,
+      "observed_errors": {}
+    }
+  },
+  "five_matched_scenarios_per_language": true,
+  "minimum_accuracy_per_language": 0.85,
+  "held_out_results": false,
+  "version": "timed_development_author_format_v4",
+  "study_sha256": "cac02e68ee3d64093af70ff6629d7d439784073cba2a70ce5de28b6a898532ca",
+  "checked_at": "2026-12-06T20:41:16.601702+00:00",
+  "call_timings": {
+    "qwen": {
+      "requests": 108,
+      "median_ms": 42550.01495000033,
+      "p95_ms": 663233.2578099917,
+      "error_counts": {
+        "ReadTimeout": 1
+      },
+      "input_tokens": 677444,
+      "output_tokens": 797
+    },
+    "alif": {
+      "requests": 42,
+      "median_ms": 29811.87014999159,
+      "p95_ms": 533970.444184984,
+      "error_counts": {},
+      "input_tokens": 234946,
+      "output_tokens": 323
+    }
+  },
+  "qwen_reused_observations": 108,
+  "prior_alif_format_scores_not_used_for_selection": true
+}

@@ -45,6 +45,8 @@ jobs:
           python -m eval.inspect_robustness --expanded
           git diff --exit-code -- results/a4/main_results.csv submission/a4/paper/generated
           git diff --exit-code -- results/a4_expanded/main_results.csv submission/a4/paper/generated_expanded
+      - name: Check paper PDF against its recorded source and generated tables
+        run: python -c "import json; from pathlib import Path; from scripts.paper_inputs import verify_paper_inputs; verify_paper_inputs(Path('.'), json.loads(Path('results/a4/paper_build.json').read_text(encoding='utf-8')))"
       - name: Build application image
         run: docker build --tag anchor-ci .
       - name: Archive engineering evidence
