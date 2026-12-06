@@ -24,6 +24,22 @@ items and `python -m scripts.analyze_a4 --expanded` to score the complete captur
 Every reused original observation retains its old row and freeze hashes. No failed
 prediction is replaced by a better run.
 
+The expanded component capture is complete. The corrected memory development
+capture uses `eval.timed_development_cached`, registered in
+`data/memory_development_v3/study.json`, with outputs under `results/a4_memory_v3/`.
+It may still be running on the owner's laptop. Check actual processes and saved
+rows before starting another job. A SQLite lock prevents duplicate development
+runners. Run Qwen and Alif sequentially. Earlier omitted-clock captures and the
+cancelled first timed layout are preserved separately. Do not change registered
+source after seeing outputs.
+
+The historical held-out pilot is explicitly blocked because it also omitted
+source clocks. A corrected, registered representation for retained summaries and
+ledger context is still needed before a legitimate full pilot. Development
+results alone do not supply it. Actual final ratings, remaining Urdu acceptance,
+student plan decisions and held-out conversations are also absent. The final
+phone links remain in the owner's private file, outside GitHub.
+
 The limited run uses the committed `data/available_eval/freeze.json`. Do not
 change its pinned prompts or inference files. The limited checkpoint is complete;
 the authoritative analysis and final artifacts use the full available coverage.

@@ -27,6 +27,11 @@ def main():
     final_reviews = read("results/a4_closeout/final_review_sync.json", {})
     timed_study = read("data/memory_development_v3/study.json", {})
     development = read("results/a4_memory_v3/development_progress.json", {})
+    development_snapshot = read("results/a4_memory_v3/paper_summary.json", {})
+    development_state = development.get("status", "corrected_study_registered" if timed_study else "not_started")
+    if development_snapshot.get("rows") and any(r["observed_probes"] for r in development_snapshot["rows"]):
+        development_state = ("completed_currently_accepted_development_only" if development_snapshot.get("all_currently_accepted_probes_completed")
+                             else "capture_in_progress")
     rows_path = ROOT / results_directory / "reviewed_rows.jsonl"
     rows = read_jsonl(rows_path) if rows_path.exists() else []
     branch = subprocess.check_output(["git", "branch", "--show-current"], cwd=ROOT, text=True).strip()
@@ -44,7 +49,9 @@ def main():
              "active_component_inference_complete": analysis.get("status") == "complete_limited_comparison",
              "original_component_inference_complete": read("results/a4/analysis.json", {}).get("status") == "complete_limited_comparison",
              "analysis_status": analysis.get("status", "not_generated"),
-             "memory_development_status": development.get("status", "corrected_study_registered" if timed_study else "not_started"),
+             "memory_development_status": development_state,
+             "memory_development_observations": [{k: r[k] for k in ("model", "language", "observed_probes", "expected_accepted_probes")}
+                                                 for r in development_snapshot.get("rows", [])],
              "memory_development_version": timed_study.get("version"),
              "legacy_memory_scores_used_for_selection": False,
              "legacy_memory_audit": "results/a4_closeout/memory_time_context_audit.json",
@@ -69,6 +76,25 @@ def main():
     access += "For another laptop or agent, start at [the knowledge base](../knowledge/README.md). "
     access += "Clone the indicated branch, create your own local configuration, and read the model-download permission requirements.\n"
     (ROOT / "docs/TEAM_ACCESS.md").write_text(access, encoding="utf-8")
+    progress = read("results/team_review_progress.json", {})
+    review_text = ["# What the review records establish", "",
+                   "The expanded analysis uses genuine accepted checks from all three members. "
+                   "The earlier frozen comparison remains available separately.", "",
+                   "| Member | Assigned | Accepted | Flagged | Awaiting |", "|---|---:|---:|---:|---:|"]
+    for member in progress.get("members", {}).values():
+        review_text.append(f"| {member['name']} | {member['assigned']} | {member['accepted']} | {member['flagged']} | {member['awaiting_review']} |")
+    review_text += ["", "These are checks of authored examples and proposed reference answers. "
+                    "A submitted issue remains flagged. It is not an accepted reference, and it is not a model failure.", "",
+                    "The separate final form asks people to rate the same actual AI drafts, check the remaining development stories, "
+                    "and choose the research plan. Existing answers on different examples cannot replace this evidence.", "",
+                    f"Paired outputs currently received: {final_reviews.get('paired_output_count', 0)}. "
+                    f"Final development acceptances received: {final_reviews.get('accepted_dev_items', 0)}. "
+                    f"Research-plan decisions received: {final_reviews.get('protocol_decisions_received', 0)}.", "",
+                    "The owner keeps personal final-review links in `private/Final_Review_Links.txt`. "
+                    "The keys stay outside GitHub. Choose your own answers; do not copy another member's ratings.", "",
+                    "Sources: `results/team_review_progress.json`, `results/a4_closeout/final_review_sync.json`, "
+                    "and the two versioned dataset freezes. Run `python -m scripts.update_knowledge` to refresh this page.", ""]
+    (ROOT / "knowledge/REVIEW_STATUS.md").write_text("\n".join(review_text), encoding="utf-8", newline="\n")
     print(json.dumps({"branch": branch, "observations": len(rows), "expected": expected,
                       "public_product_url": public.get("url"), "knowledge_base_written": True}))
 

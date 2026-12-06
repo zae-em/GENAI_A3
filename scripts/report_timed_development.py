@@ -53,7 +53,11 @@ def main():
         tex.append("Missing accepted Urdu versions prevent the original matched per-language model gate. "
                    "No held-out memory study or complete model selection is claimed.")
     if not complete:
-        tex.append("\\textbf{Development capture is still running; these are progress counts.}")
+        tex = ["A separate clock-corrected development comparison is registered and still running. "
+               "Its partial scores are withheld from this component report. "
+               "Some Urdu development versions still lack accepted checks, preventing the original matched model gate. "
+               "The registered source, available coverage and append-only observations are included separately. "
+               "This ongoing development capture is not held-out conversation-memory evidence."]
     target = ROOT / "submission/a4/paper/generated_memory"
     target.mkdir(parents=True, exist_ok=True)
     (target / "development.tex").write_text("\n".join(tex)+"\n", encoding="utf-8", newline="\n")

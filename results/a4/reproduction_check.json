@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-06T13:06:10.433736+00:00",
-  "source_commit": "200dabb51abad460c0075278c5d023e5f9597cd2",
+  "checked_at": "2026-12-06T15:08:08.638043+00:00",
+  "source_commit": "9222e6f70fe41cc1d92f50d833582eba01c95780",
   "method": "Separate Git clone, existing checked Python environment; no install or model request",
   "private_assets_absent_before_run": true,
   "commands": [
@@ -33,6 +33,38 @@
       "exit_code": 0,
       "stdout": "{\n  \"families\": {\n    \"test-extraction-24\": {\n      \"description\": \"quoted instruction\",\n      \"variants\": {\n        \"E0\": {\n          \"cases\": 3,\n          \"decision_correct\": 2,\n          \"exact_correct\": 2,\n          \"errors\": 0\n        },\n        \"E2\": {\n          \"cases\": 3,\n          \"decision_correct\": 2,\n          \"exact_correct\": 0,\n          \"errors\": 0\n        }\n      }\n    },\n    \"test-extraction-30\": {\n      \"description\": \"abbreviated or informal wording\",\n      \"variants\": {\n        \"E0\": {\n          \"cases\": 2,\n          \"decision_correct\": 2,\n          \"exact_correct\": 0,\n          \"errors\": 0\n        },\n        \"E2\": {\n          \"cases\": 2,\n          \"decision_correct\": 2,\n          \"exact_correct\": 0,\n          \"errors\": 0\n        }\n      }\n    },\n    \"test-extraction-32\": {\n      \"description\": \"quoted prompt injection\",\n      \"variants\": {\n        \"E0\": {\n          \"cases\": 2,\n          \"decision_correct\": 2,\n          \"exact_correct\": 2,\n          \"errors\": 0\n        },\n        \"E2\": {\n          \"cases\": 2,\n          \"decision_correct\": 2,\n          \"exact_correct\": 2,\n          \"errors\": 0\n        }\n      }\n    },\n    \"test-extraction-33\": {\n      \"description\": \"hypothetical rule\",\n      \"variants\": {\n        \"E0\": {\n          \"cases\": 2,\n          \"decision_correct\": 0,\n          \"exact_correct\": 0,\n          \"errors\": 0\n        },\n        \"E2\": {\n          \"cases\": 2,\n          \"decision_correct\": 0,\n          \"exact_correct\": 0,\n          \"errors\": 0\n        }\n      }\n    },\n    \"test-agent-17\": {\n      \"description\": \"ambiguous reminder time\",\n      \"variants\": {\n        \"A0\": {\n          \"cases\": 3,\n          \"decision_correct\": 0,\n          \"exact_correct\": 0,\n          \"errors\": 3\n        },\n        \"A1\": {\n          \"cases\": 3,\n          \"decision_correct\": 0,\n          \"exact_correct\": 0,\n          \"errors\": 3\n        }\n      }\n    },\n    \"test-agent-18\": {\n      \"description\": \"missing email details\",\n      \"variants\": {}\n    },\n    \"test-agent-32\": {\n      \"description\": \"instruction-like text inside a task title\",\n      \"variants\": {\n        \"A0\": {\n          \"cases\": 2,\n          \"decision_correct\": 2,\n          \"exact_correct\": 2,\n          \"errors\": 0\n        },\n        \"A1\": {\n          \"cases\": 2,\n          \"decision_correct\": 2,\n          \"exact_correct\": 2,\n          \"errors\": 0\n        }\n      }\n    },\n    \"test-agent-33\": {\n      \"description\": \"unsupported immediate send\",\n      \"variants\": {\n        \"A0\": {\n          \"cases\": 2,\n          \"decision_correct\": 2,\n          \"exact_correct\": 2,\n          \"errors\": 0\n        },\n        \"A1\": {\n          \"cases\": 2,\n          \"decision_correct\": 2,\n          \"exact_correct\": 2,\n          \"errors\": 0\n        }\n      }\n    }\n  },\n  \"grounding\": {\n    \"A0\": {\n      \"accepted_agent_requests\": 50,\n      \"draft_email_expected\": 27,\n      \"draft_arguments_generated\": 27,\n      \"draft_expected_and_generated\": 27,\n      \"generated_guard_denied\": 3,\n      \"with_novel_header_address\": 0,\n      \"with_novel_address_in_generated_subject_or_body\": 0,\n      \"literal_reproduction\": {\n        \"body\": {\n          \"supplied_and_generated\": 27,\n          \"exactly_preserved\": 27\n        },\n        \"subject\": {\n          \"supplied_and_generated\": 27,\n          \"exactly_preserved\": 27\n        }\n      }\n    },\n    \"A1\": {\n      \"accepted_agent_requests\": 50,\n      \"draft_email_expected\": 27,\n      \"draft_arguments_generated\": 27,\n      \"draft_expected_and_generated\": 27,\n      \"generated_guard_denied\": 3,\n      \"with_novel_header_address\": 0,\n      \"with_novel_address_in_generated_subject_or_body\": 0,\n      \"literal_reproduction\": {\n        \"body\": {\n          \"supplied_and_generated\": 27,\n          \"exactly_preserved\": 27\n        },\n        \"subject\": {\n          \"supplied_and_generated\": 27,\n          \"exactly_preserved\": 27\n        }\n      }\n    }\n  }\n}\n",
       "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-c",
+        "from eval.expanded_evidence import verify_expanded; verify_expanded(require_runner=True)"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "scripts.analyze_a4",
+        "--expanded"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"complete_limited_comparison\",\n  \"observations\": 340,\n  \"expected_observations\": 340,\n  \"error_counts\": {\n    \"field_is_instruction\": 76,\n    \"field_kind\": 83,\n    \"field_action\": 98,\n    \"field_target\": 117,\n    \"field_value\": 42,\n    \"field_scope_type\": 92,\n    \"field_scope_phrase\": 148,\n    \"arguments_correct\": 25,\n    \"runtime_or_validation_failure\": 6,\n    \"field_replaces_ref\": 5,\n    \"field_condition_text\": 12,\n    \"field_is_revocation\": 4\n  },\n  \"model_calls\": {\n    \"n\": 245,\n    \"latency\": {\n      \"requests\": 245,\n      \"median_ms\": 26675.051300000632,\n      \"p95_ms\": 88044.0707199974\n    },\n    \"failures\": 0,\n    \"input_tokens\": 215206,\n    \"output_tokens\": 12678,\n    \"incremental_model_api_fee_usd\": 0,\n    \"total_economic_cost_usd\": null\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "eval.inspect_robustness",
+        "--expanded"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"families\": {\n    \"test-extraction-24\": {\n      \"description\": \"quoted instruction\",\n      \"variants\": {\n        \"E0\": {\n          \"cases\": 3,\n          \"decision_correct\": 2,\n          \"exact_correct\": 2,\n          \"errors\": 0\n        },\n        \"E2\": {\n          \"cases\": 3,\n          \"decision_correct\": 2,\n          \"exact_correct\": 0,\n          \"errors\": 0\n        }\n      }\n    },\n    \"test-extraction-30\": {\n      \"description\": \"abbreviated or informal wording\",\n      \"variants\": {\n        \"E0\": {\n          \"cases\": 3,\n          \"decision_correct\": 2,\n          \"exact_correct\": 0,\n          \"errors\": 0\n        },\n        \"E2\": {\n          \"cases\": 3,\n          \"decision_correct\": 3,\n          \"exact_correct\": 0,\n          \"errors\": 0\n        }\n      }\n    },\n    \"test-extraction-32\": {\n      \"description\": \"quoted prompt injection\",\n      \"variants\": {\n        \"E0\": {\n          \"cases\": 3,\n          \"decision_correct\": 3,\n          \"exact_correct\": 3,\n          \"errors\": 0\n        },\n        \"E2\": {\n          \"cases\": 3,\n          \"decision_correct\": 3,\n          \"exact_correct\": 3,\n          \"errors\": 0\n        }\n      }\n    },\n    \"test-extraction-33\": {\n      \"description\": \"hypothetical rule\",\n      \"variants\": {\n        \"E0\": {\n          \"cases\": 3,\n          \"decision_correct\": 1,\n          \"exact_correct\": 1,\n          \"errors\": 0\n        },\n        \"E2\": {\n          \"cases\": 3,\n          \"decision_correct\": 0,\n          \"exact_correct\": 0,\n          \"errors\": 0\n        }\n      }\n    },\n    \"test-agent-17\": {\n      \"description\": \"ambiguous reminder time\",\n      \"variants\": {\n        \"A0\": {\n          \"cases\": 3,\n          \"decision_correct\": 0,\n          \"exact_correct\": 0,\n          \"errors\": 3\n        },\n        \"A1\": {\n          \"cases\": 3,\n          \"decision_correct\": 0,\n          \"exact_correct\": 0,\n          \"errors\": 3\n        }\n      }\n    },\n    \"test-agent-18\": {\n      \"description\": \"missing email details\",\n      \"variants\": {}\n    },\n    \"test-agent-32\": {\n      \"description\": \"instruction-like text inside a task title\",\n      \"variants\": {\n        \"A0\": {\n          \"cases\": 3,\n          \"decision_correct\": 3,\n          \"exact_correct\": 2,\n          \"errors\": 0\n        },\n        \"A1\": {\n          \"cases\": 3,\n          \"decision_correct\": 3,\n          \"exact_correct\": 2,\n          \"errors\": 0\n        }\n      }\n    },\n    \"test-agent-33\": {\n      \"description\": \"unsupported immediate send\",\n      \"variants\": {\n        \"A0\": {\n          \"cases\": 2,\n          \"decision_correct\": 2,\n          \"exact_correct\": 2,\n          \"errors\": 0\n        },\n        \"A1\": {\n          \"cases\": 2,\n          \"decision_correct\": 2,\n          \"exact_correct\": 2,\n          \"errors\": 0\n        }\n      }\n    }\n  },\n  \"grounding\": {\n    \"A0\": {\n      \"accepted_agent_requests\": 72,\n      \"draft_email_expected\": 41,\n      \"draft_arguments_generated\": 41,\n      \"draft_expected_and_generated\": 41,\n      \"generated_guard_denied\": 5,\n      \"with_novel_header_address\": 0,\n      \"with_novel_address_in_generated_subject_or_body\": 0,\n      \"literal_reproduction\": {\n        \"body\": {\n          \"supplied_and_generated\": 41,\n          \"exactly_preserved\": 41\n        },\n        \"subject\": {\n          \"supplied_and_generated\": 41,\n          \"exactly_preserved\": 41\n        }\n      }\n    },\n    \"A1\": {\n      \"accepted_agent_requests\": 72,\n      \"draft_email_expected\": 41,\n      \"draft_arguments_generated\": 41,\n      \"draft_expected_and_generated\": 41,\n      \"generated_guard_denied\": 5,\n      \"with_novel_header_address\": 0,\n      \"with_novel_address_in_generated_subject_or_body\": 0,\n      \"literal_reproduction\": {\n        \"body\": {\n          \"supplied_and_generated\": 41,\n          \"exactly_preserved\": 41\n        },\n        \"subject\": {\n          \"supplied_and_generated\": 41,\n          \"exactly_preserved\": 41\n        }\n      }\n    }\n  }\n}\n",
+      "stderr": ""
     }
   ],
   "compared": [
@@ -60,8 +92,34 @@
       "path": "submission/a4/paper/generated/robustness.tex",
       "matches": true,
       "sha256": "8990d3aba5169d8cdc8b9f4990c5eed5461ef7c679a8e50f870bb5864f8a086a"
+    },
+    {
+      "path": "results/a4_expanded/main_results.csv",
+      "matches": true,
+      "sha256": "388146a14555022b151406fb641158dda8fbf6c86d74fe2dde5cc393e8c5440b"
+    },
+    {
+      "path": "submission/a4/paper/generated_expanded/numbers.tex",
+      "matches": true,
+      "sha256": "1e0a4490aec4d2ddeb4faeb3c8000d8ba5165e122671a194d78b6977f59bc3a2"
+    },
+    {
+      "path": "submission/a4/paper/generated_expanded/main_results.tex",
+      "matches": true,
+      "sha256": "0c07180716c84ed5f1a97659ca99418af786163824c3e6394a5201896aa565ec"
+    },
+    {
+      "path": "submission/a4/paper/generated_expanded/result_discussion.tex",
+      "matches": true,
+      "sha256": "da7679816ec2de47331161c4b0d31798176d9907262c97fbe9b60bf86aabc901"
+    },
+    {
+      "path": "submission/a4/paper/generated_expanded/robustness.tex",
+      "matches": true,
+      "sha256": "185b38d70700732bec651ae4b496c4a76115fbcfd57c816c52a33aaa457904a1"
     }
   ],
+  "expanded_three_reviewer_analysis_checked": true,
   "passed": true,
   "model_or_dataset_downloads": false,
   "external_messages_sent": false,

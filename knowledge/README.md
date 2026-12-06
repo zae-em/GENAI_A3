@@ -8,6 +8,7 @@ and the [team access guide](../docs/TEAM_ACCESS.md) for outstanding decisions.
 
 1. Read [the simple overview](PROJECT_OVERVIEW.md).
 2. Read [data and evidence rules](DATA_AND_EVIDENCE.md).
+   The [review status](REVIEW_STATUS.md) explains completed reference checks and the separate final ratings.
 3. Read [the handoff](HANDOFF.md) and the generated [current state](STATE.json).
 4. Use [teammate setup](TEAM_SETUP.md), then the [reproduction guide](../docs/A4_REPRODUCIBILITY.md).
 5. Try the [simple demo walkthrough](DEMO_QUICKSTART.md) and read the

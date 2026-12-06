@@ -1,0 +1,96 @@
+{
+  "status": "incomplete_development",
+  "selected_model": null,
+  "models": {
+    "qwen": {
+      "languages": {
+        "en": {
+          "accepted_scenarios": 5,
+          "expected_accepted_probes": 45,
+          "observed_probes": 9,
+          "correct": 6,
+          "errors": 0,
+          "observed_accuracy": 0.6666666666666666
+        },
+        "ur": {
+          "accepted_scenarios": 2,
+          "expected_accepted_probes": 18,
+          "observed_probes": 0,
+          "correct": 0,
+          "errors": 0,
+          "observed_accuracy": null
+        },
+        "ru": {
+          "accepted_scenarios": 5,
+          "expected_accepted_probes": 45,
+          "observed_probes": 0,
+          "correct": 0,
+          "errors": 0,
+          "observed_accuracy": null
+        }
+      },
+      "complete_matched_development": false,
+      "eligible": null,
+      "macro_accuracy": null,
+      "observed_errors": {}
+    },
+    "alif": {
+      "languages": {
+        "en": {
+          "accepted_scenarios": 5,
+          "expected_accepted_probes": 45,
+          "observed_probes": 0,
+          "correct": 0,
+          "errors": 0,
+          "observed_accuracy": null
+        },
+        "ur": {
+          "accepted_scenarios": 2,
+          "expected_accepted_probes": 18,
+          "observed_probes": 0,
+          "correct": 0,
+          "errors": 0,
+          "observed_accuracy": null
+        },
+        "ru": {
+          "accepted_scenarios": 5,
+          "expected_accepted_probes": 45,
+          "observed_probes": 0,
+          "correct": 0,
+          "errors": 0,
+          "observed_accuracy": null
+        }
+      },
+      "complete_matched_development": false,
+      "eligible": null,
+      "macro_accuracy": null,
+      "observed_errors": {}
+    }
+  },
+  "five_matched_scenarios_per_language": false,
+  "minimum_accuracy_per_language": 0.85,
+  "held_out_results": false,
+  "call_timings": {
+    "qwen": {
+      "requests": 9,
+      "median_ms": 39132.274000003235,
+      "p95_ms": 300853.10589999415,
+      "error_counts": {},
+      "input_tokens": 42246,
+      "output_tokens": 67
+    },
+    "alif": {
+      "requests": 0,
+      "median_ms": null,
+      "p95_ms": null,
+      "error_counts": {},
+      "input_tokens": 0,
+      "output_tokens": 0
+    }
+  },
+  "version": "timed_development_cached_v3",
+  "study_sha256": "aab9b4de83795a8d443940b74fb352c9f44bccb862cf821e8f90ba15550495d9",
+  "checked_at": "2026-12-06T15:22:50.627011+00:00",
+  "legacy_scores_not_used_for_selection": true,
+  "context_window": 16384
+}

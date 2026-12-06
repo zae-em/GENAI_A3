@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T15:06:57.228153+00:00",
+  "generated_at": "2026-12-06T15:23:12.965662+00:00",
   "project": "Anchor",
   "assignment": "AI-4009 Assignment 4",
   "work_state": "finalization_resumed",
@@ -39,7 +39,45 @@
   "active_component_inference_complete": true,
   "original_component_inference_complete": true,
   "analysis_status": "complete_limited_comparison",
-  "memory_development_status": "corrected_study_registered",
+  "memory_development_status": "capture_in_progress",
+  "memory_development_observations": [
+    {
+      "model": "qwen",
+      "language": "en",
+      "observed_probes": 9,
+      "expected_accepted_probes": 45
+    },
+    {
+      "model": "qwen",
+      "language": "ur",
+      "observed_probes": 0,
+      "expected_accepted_probes": 18
+    },
+    {
+      "model": "qwen",
+      "language": "ru",
+      "observed_probes": 0,
+      "expected_accepted_probes": 45
+    },
+    {
+      "model": "alif",
+      "language": "en",
+      "observed_probes": 0,
+      "expected_accepted_probes": 45
+    },
+    {
+      "model": "alif",
+      "language": "ur",
+      "observed_probes": 0,
+      "expected_accepted_probes": 18
+    },
+    {
+      "model": "alif",
+      "language": "ru",
+      "observed_probes": 0,
+      "expected_accepted_probes": 45
+    }
+  ],
   "memory_development_version": "timed_development_cached_v3",
   "legacy_memory_scores_used_for_selection": false,
   "legacy_memory_audit": "results/a4_closeout/memory_time_context_audit.json",

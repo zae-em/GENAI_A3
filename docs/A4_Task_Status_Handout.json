@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-06T18:02:29.743549+05:00",
+  "generated_at": "2026-12-06T20:11:29.679304+05:00",
   "timezone": "Asia/Karachi",
-  "source_commit": "077154b44261cddbcdcfd6b31657878e228f7bc5",
+  "source_commit": "9222e6f70fe41cc1d92f50d833582eba01c95780",
   "experiment_status": "complete_limited_comparison",
   "full_assignment_complete": false,
   "review_collection_closed": false,
   "counts_from_saved_evidence": {
-    "accepted_items": 147,
-    "extraction_test_cases": 64,
-    "agent_test_cases": 50,
-    "observations": 228,
-    "expected_observations": 228,
-    "engineering_tests_passed": 122,
-    "paper_pages": 6,
+    "accepted_items": 221,
+    "extraction_test_cases": 98,
+    "agent_test_cases": 72,
+    "observations": 340,
+    "expected_observations": 340,
+    "engineering_tests_passed": 128,
+    "paper_pages": 7,
     "pitch_slides": 10,
-    "distinct_failed_items": 71,
+    "distinct_failed_items": 104,
     "hosted_ci_success_recorded": true
   },
   "completed_sections": [
@@ -60,7 +60,7 @@
             ],
             [
               "Software checks",
-              "122 engineering tests and lint passed. Hosted GitHub tests, model-free rescoring and image build succeeded at the recorded commit."
+              "128 engineering tests and lint passed. Hosted GitHub tests, model-free rescoring and image build succeeded at the recorded commit."
             ],
             [
               "Logs and access control",
@@ -87,19 +87,19 @@
           [
             [
               "Actual accepted reviews",
-              "147 accepted development/test items retained from Zaeem and Musa. Flagged/unreviewed items and Abdullah's reviews are excluded; historical records remain."
+              "221 accepted development/test items retained from Zaeem, Musa and Abdullah. Flagged and unreviewed items remain excluded; both freeze versions and historical records are preserved."
             ],
             [
-              "Frozen held-out subset",
-              "64 extraction cases and 50 agent cases were frozen with review, prompt and inference-source hashes before the scored run."
+              "Frozen component subset",
+              "98 extraction cases and 72 agent cases are pinned with review, prompt and inference-source hashes. The expansion identifies reused original predictions and separately captures additional accepted cases."
             ],
             [
               "Real inference completed",
-              "All 228 of 228 planned condition/item observations are saved: keyword versus model extraction, and agent planning without/with ledger context."
+              "All 340 of 340 planned condition/item observations are saved: keyword versus model extraction, and agent planning without/with ledger context."
             ],
             [
               "Metrics and failures",
-              "Re-runnable exact-field, detection, scope, validity, tool/argument/permission metrics; grouped splits, paired uncertainty and error analysis covering 71 distinct failed items."
+              "Re-runnable exact-field, detection, scope, validity, tool/argument/permission metrics; grouped splits, paired uncertainty and error analysis covering 104 distinct failed items."
             ],
             [
               "Performance evidence",
@@ -116,7 +116,7 @@
           [
             [
               "Research paper",
-              "6-page IEEE-format paper, editable LaTeX source, checked primary references, generated results, weak/negative findings and explicit limitations."
+              "7-page IEEE-format paper, editable LaTeX source, checked primary references, generated results, weak/negative findings and explicit limitations."
             ],
             [
               "Pitch and Canvas",
@@ -188,7 +188,7 @@
     "docs/A4_CHECKLIST.md",
     "docs/A4_SCOPE_AUDIT.md",
     "knowledge/STATE.json",
-    "results/a4/analysis.json",
+    "results/a4_expanded/analysis.json",
     "results/verification.json",
     "results/a4/compose_verification.json",
     "results/a4/reproduction_check.json",
@@ -199,12 +199,13 @@
   "pdf": {
     "path": "docs/Anchor_Task_Status_Handout.pdf",
     "pages": 3,
-    "sha256": "928721e05b640fa72f305391f84220cdad804296e0d6df10b1465f9e38ce3f1b",
-    "visual_inspection": "Codex inspected all rendered pages; readable tables with no visible clipping or overlap",
+    "sha256": "5dbd02b34d5da5f1e59c7b86232e6e3c7f80ea9e839474fc7b0ff097f68e600b",
+    "visual_inspection": "Codex inspected every rendered page. No clipping or overlap observed. This is not student acceptance.",
+    "visual_checked_at": "2026-12-06T15:14:55.691500+00:00",
     "render_sha256": [
-      "79e4b452c3ba4f2dcd0b3bdda78690ec2b84c173bd5168d2794f41d1ed059d82",
-      "ac0f9baf4668ea7aa5a85d6ec3e065a9adccf8bf25e83ac30f651ff66cc6a15e",
-      "9325dc12903090546c47f8a0653779d0431e8410796a8b0595f30830b5a76be3"
+      "9cd6671016941487cbc0a138f56f8580710a214f6800a1548ce3bd39877efc73",
+      "fc43828cf8b7e0e351bcbb2b040467239c5e6eab7e34233801e5174dee04a35d",
+      "fd7bdb9f701de358ae390e9e1ef1ba32fb1e17f6eb4c0870ab2cdda2f109edf7"
     ]
   }
 }

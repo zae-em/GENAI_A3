@@ -39,6 +39,11 @@ plain language and preserve honest evidence.
   `data/available_eval/freeze.json` pins inputs; `eval/run_reviewed.py` verifies Git
   blobs. Never overwrite completed observation rows. New studies need a separate
   version and legitimate data authorization.
+- The expanded capture has its own `data/available_eval_v2/runner_freeze.json`.
+  Corrected development is separately pinned by `data/memory_development_v3/study.json`.
+  Preserve both registrations and every completed row. The historical memory
+  pilot remains blocked until its retained-context clock representation is repaired
+  and registered. The corrected development run does not approve that pilot.
 - `scripts/analyze_a4.py` is the authoritative scorer. It corrects the capture
   runner's omitted derived reminder timestamp using code, without altering raw
   output or gold keys. Do not use the raw runner's cached agent success flags.
