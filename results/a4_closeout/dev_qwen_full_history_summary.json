@@ -1,0 +1,25 @@
+{
+  "stage": "development_only",
+  "model": "anchor-qwen",
+  "languages": {
+    "en": {
+      "probes": 45,
+      "scenario_versions": 5,
+      "accuracy": 0.7555555555555555
+    },
+    "ur": {
+      "probes": 18,
+      "scenario_versions": 2,
+      "accuracy": 0.4444444444444444
+    },
+    "ru": {
+      "probes": 0,
+      "scenario_versions": 0,
+      "accuracy": null
+    }
+  },
+  "five_scenarios_in_each_language": false,
+  "eligible_at_original_gate": null,
+  "missing_data_is_not_a_model_failure": true,
+  "full_study_or_test_results": false
+}

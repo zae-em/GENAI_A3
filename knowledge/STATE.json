@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T13:02:02.141340+00:00",
+  "generated_at": "2026-12-06T13:52:10.848068+00:00",
   "project": "Anchor",
   "assignment": "AI-4009 Assignment 4",
   "work_state": "finalization_resumed",
@@ -9,33 +9,36 @@
   "repository": "https://github.com/zae-em/GENAI_A3",
   "actual_reviewers_used": [
     "Muhammad Zaeem",
-    "Muhammad Musa Khan"
+    "Muhammad Musa Khan",
+    "Muhammad Abdullah Masood"
   ],
-  "excluded_reviewer_ids": [
-    "23i-0756"
-  ],
+  "excluded_reviewer_ids": [],
   "review_collection_closed": false,
-  "current_review_scope": "Only required final memory-example validation and independent ratings of the same actual AI outputs by Zaeem and Musa, with real Urdu/Roman Urdu checking",
+  "current_review_scope": "Required final checks and independent output ratings. The owner now includes Abdullah's actual submissions alongside Zaeem and Musa. Preserve prior frozen analyses.",
   "accepted_item_counts": {
-    "agent/dev/ur": 2,
-    "agent/dev/en": 3,
-    "agent/dev/ru": 2,
-    "extraction/dev/en": 6,
-    "extraction/dev/ru": 6,
-    "extraction/dev/ur": 7,
+    "agent/dev/ur": 3,
+    "agent/dev/en": 4,
+    "agent/dev/ru": 3,
+    "extraction/dev/en": 9,
+    "extraction/dev/ru": 10,
+    "extraction/dev/ur": 10,
     "memory/dev/ur": 2,
-    "agent/test/ru": 10,
-    "agent/test/ur": 16,
-    "agent/test/en": 24,
-    "extraction/test/en": 23,
-    "extraction/test/ru": 18,
-    "extraction/test/ur": 23,
-    "memory/dev/en": 5
+    "agent/test/ru": 22,
+    "agent/test/ur": 21,
+    "agent/test/en": 29,
+    "extraction/test/en": 33,
+    "extraction/test/ru": 32,
+    "extraction/test/ur": 33,
+    "memory/dev/en": 5,
+    "memory/dev/ru": 5
   },
-  "checkpoint_observations": 228,
-  "expected_observations": 228,
-  "limited_component_inference_complete": true,
-  "analysis_status": "complete_limited_comparison",
+  "checkpoint_observations": 262,
+  "expected_observations": 340,
+  "active_dataset": "data/available_eval_v2",
+  "active_results": "results/a4_expanded",
+  "active_component_inference_complete": false,
+  "original_component_inference_complete": true,
+  "analysis_status": "in_progress",
   "memory_development_status": "incomplete_development",
   "final_review_status": {
     "accepted_dev_items": 0,
@@ -43,14 +46,14 @@
     "paired_output_count": 0,
     "all_output_ratings_received": false
   },
-  "analysis_observations": 228,
+  "analysis_observations": 262,
   "local_product_url": "http://127.0.0.1:8502",
   "public_product_url": "https://hampton-languages-syntax-connected.trycloudflare.com",
   "public_link_is_temporary": true,
   "public_access_code_in_repository": false,
   "public_access_instruction": "Ask Zaeem privately for the demo access code",
   "local_engineering_test_result": {
-    "checked_at": "2026-12-06T12:57:21.566785+00:00",
+    "checked_at": "2026-12-06T13:14:59.762383+00:00",
     "passed": 122,
     "failed": 0,
     "all_checks_passed": true

@@ -19,6 +19,12 @@ def write(name, content):
 def main():
     analysis = read("results/a4/analysis.json", {})
     freeze = read("data/available_eval/freeze.json")
+    expanded = read("results/a4_expanded/analysis.json", {})
+    analysis_source = "results/a4"
+    data_source = "data/available_eval"
+    if expanded.get("status") == "complete_limited_comparison":
+        analysis, freeze = expanded, read("data/available_eval_v2/freeze.json")
+        analysis_source, data_source = "results/a4_expanded", "data/available_eval_v2"
     environment = read("results/a4/environment.json", {})
     verification = read("results/verification.json", {})
     paper = read("results/a4/paper_build.json", {})
@@ -38,8 +44,10 @@ def main():
             "`results/model_downloads.json` pins official repositories, revisions, file sizes and hashes. "
             "`results/a4/environment.json` records the actual runtime, model digests, CPU and dependency versions. "
             "No model training or paid inference is claimed. Alif is a development candidate, not a second model in the limited held-out comparison.", "",
-            "All examples are fictional and authored. Only actual hash-matching accepted checks by Zaeem and Musa enter "
-            "`data/available_eval/`. Other reviews, flags and missing checks are excluded from this analysis without erasing history. "
+            "All examples are fictional and authored. The original dataset uses actual checks by Zaeem and Musa. "
+            "The expanded `data/available_eval_v2/` adds Abdullah's actual accepted checks. "
+            f"The metrics on this card come from `{analysis_source}/` and `{data_source}/`. "
+            "Flags and missing checks are excluded from each analysis without erasing history. "
             "Draft metadata remains on source rows; actual review evidence establishes acceptance of the selected subset.", "",
             "## Components", "",
             "| Component | Purpose and AI behavior | Code and human safeguards | Evidence |",
@@ -147,10 +155,11 @@ and owner-approved publishing/GitHub pushes. Local Qwen is used for the limited
 component evaluation; Qwen and Alif have development evidence. No fine-tuning,
 paid inference or scraped personal data is claimed.
 
-The retained reference checks are actual submissions by Zaeem and Musa, matched
-to item versions. Other member reviews and flagged/missing cases are excluded
-from this analysis. No response is copied under another person's name. These
-checks are not independent ratings of the same generated outputs.
+Reference checks are actual submissions matched to item versions. The original
+comparison used Zaeem and Musa's accepted records. The separately frozen expansion
+includes Abdullah's accepted records after the owner restored them. Flagged and
+missing cases remain excluded. The final paired-output rating form records a
+separate task with its own provenance.
 
 Code computes dates, expiry, permissions, counts, metrics, intervals and cost
 arithmetic. Frozen prompts and keys are not tuned on held-out cases. Negative
@@ -166,6 +175,8 @@ portal submission or paid service is performed by this declaration.
 """
     write("submission/a4/AI_TOOLS_DECLARATION.md", declaration)
     readiness = {"generated_at": datetime.now(timezone.utc).isoformat(), "experiment_status": status,
+                 "analysis_source": analysis_source, "dataset_source": data_source,
+                 "expanded_capture_status": expanded.get("status", "not_started"),
                  "fully_submission_ready": False, "reason": "Original memory-study, generated-output human ratings and genuine member/live-evaluation evidence remain incomplete",
                  "official_checkpoints": [dict(zip(("id", "requirement", "status", "finding", "evidence"), row, strict=True)) for row in rows],
                  "section13": [dict(zip(("id", "requirement", "status", "finding", "evidence"), row, strict=True)) for row in section13],

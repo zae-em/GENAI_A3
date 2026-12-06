@@ -1,0 +1,902 @@
+{
+  "generated_at": "2026-12-06T13:45:41.372699+00:00",
+  "status": "in_progress",
+  "observations": 262,
+  "expected_observations": 340,
+  "freeze_sha256": "4cd2a7b55950e91cf662acc39b2f58f73435d4ec5853dc4a1e8967541710a330",
+  "summaries": [
+    {
+      "component": "extraction",
+      "variant": "E0",
+      "language": "all",
+      "n": 98,
+      "primary_metric": "exact_match",
+      "primary_micro": 0.25510204081632654,
+      "fold_scores": [
+        0.22727272727272727,
+        0.4074074074074074,
+        0.14814814814814814
+      ],
+      "fold_mean": 0.2609427609427609,
+      "fold_sd": 0.13286871058838814,
+      "failure_rate": 0.0,
+      "latency": {
+        "requests": 98,
+        "median_ms": 0.35429999115876853,
+        "p95_ms": 0.6364500055497045
+      },
+      "precision": 0.7058823529411765,
+      "recall": 0.17647058823529413,
+      "f1": 0.2823529411764706,
+      "tp": 12,
+      "fp": 5,
+      "fn": 56,
+      "scope_accuracy": 0.029411764705882353,
+      "resolved_validity_accuracy": 0.058823529411764705,
+      "field_accuracy": {
+        "is_instruction": 0.37755102040816324,
+        "kind": 0.37755102040816324,
+        "action": 0.37755102040816324,
+        "target": 0.25510204081632654,
+        "value": 0.7346938775510204,
+        "scope_type": 0.4897959183673469,
+        "scope_phrase": 0.30612244897959184,
+        "condition_text": 0.9387755102040817,
+        "replaces_ref": 0.9693877551020408,
+        "is_revocation": 0.9693877551020408
+      }
+    },
+    {
+      "component": "extraction",
+      "variant": "E0",
+      "language": "en",
+      "n": 33,
+      "primary_metric": "exact_match",
+      "primary_micro": 0.2727272727272727,
+      "fold_scores": [
+        0.26666666666666666,
+        0.4444444444444444,
+        0.1111111111111111
+      ],
+      "fold_mean": 0.2740740740740741,
+      "fold_sd": 0.1667900777658919,
+      "failure_rate": 0.0,
+      "latency": {
+        "requests": 33,
+        "median_ms": 0.345199994626455,
+        "p95_ms": 0.5249999812804163
+      },
+      "precision": 0.8,
+      "recall": 0.17391304347826086,
+      "f1": 0.2857142857142857,
+      "tp": 4,
+      "fp": 1,
+      "fn": 19,
+      "scope_accuracy": 0.0,
+      "resolved_validity_accuracy": 0.043478260869565216,
+      "field_accuracy": {
+        "is_instruction": 0.3939393939393939,
+        "kind": 0.3939393939393939,
+        "action": 0.3939393939393939,
+        "target": 0.2727272727272727,
+        "value": 0.7272727272727273,
+        "scope_type": 0.48484848484848486,
+        "scope_phrase": 0.30303030303030304,
+        "condition_text": 0.9393939393939394,
+        "replaces_ref": 0.9696969696969697,
+        "is_revocation": 0.9696969696969697
+      }
+    },
+    {
+      "component": "extraction",
+      "variant": "E0",
+      "language": "ur",
+      "n": 33,
+      "primary_metric": "exact_match",
+      "primary_micro": 0.21212121212121213,
+      "fold_scores": [
+        0.2,
+        0.3333333333333333,
+        0.1111111111111111
+      ],
+      "fold_mean": 0.2148148148148148,
+      "fold_sd": 0.11184939904104814,
+      "failure_rate": 0.0,
+      "latency": {
+        "requests": 33,
+        "median_ms": 0.36929998896084726,
+        "p95_ms": 0.6196399946929886
+      },
+      "precision": 0.7272727272727273,
+      "recall": 0.34782608695652173,
+      "f1": 0.4705882352941176,
+      "tp": 8,
+      "fp": 3,
+      "fn": 15,
+      "scope_accuracy": 0.08695652173913043,
+      "resolved_validity_accuracy": 0.13043478260869565,
+      "field_accuracy": {
+        "is_instruction": 0.45454545454545453,
+        "kind": 0.45454545454545453,
+        "action": 0.45454545454545453,
+        "target": 0.21212121212121213,
+        "value": 0.7272727272727273,
+        "scope_type": 0.5151515151515151,
+        "scope_phrase": 0.30303030303030304,
+        "condition_text": 0.9393939393939394,
+        "replaces_ref": 0.9696969696969697,
+        "is_revocation": 0.9696969696969697
+      }
+    },
+    {
+      "component": "extraction",
+      "variant": "E0",
+      "language": "ru",
+      "n": 32,
+      "primary_metric": "exact_match",
+      "primary_micro": 0.28125,
+      "fold_scores": [
+        0.21428571428571427,
+        0.4444444444444444,
+        0.2222222222222222
+      ],
+      "fold_mean": 0.29365079365079366,
+      "fold_sd": 0.13065140978693912,
+      "failure_rate": 0.0,
+      "latency": {
+        "requests": 32,
+        "median_ms": 0.3483499967842363,
+        "p95_ms": 0.7377600086329037
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "fp": 1,
+      "fn": 22,
+      "scope_accuracy": 0.0,
+      "resolved_validity_accuracy": 0.0,
+      "field_accuracy": {
+        "is_instruction": 0.28125,
+        "kind": 0.28125,
+        "action": 0.28125,
+        "target": 0.28125,
+        "value": 0.75,
+        "scope_type": 0.46875,
+        "scope_phrase": 0.3125,
+        "condition_text": 0.9375,
+        "replaces_ref": 0.96875,
+        "is_revocation": 0.96875
+      }
+    },
+    {
+      "component": "extraction",
+      "variant": "E2",
+      "language": "all",
+      "n": 64,
+      "primary_metric": "exact_match",
+      "primary_micro": 0.0625,
+      "fold_scores": [
+        0.06060606060606061,
+        0.16666666666666666,
+        0.0
+      ],
+      "fold_mean": 0.07575757575757576,
+      "fold_sd": 0.08436006610348518,
+      "failure_rate": 0.0,
+      "latency": {
+        "requests": 64,
+        "median_ms": 34511.91014999495,
+        "p95_ms": 61217.495244992446
+      },
+      "precision": 0.8181818181818182,
+      "recall": 1.0,
+      "f1": 0.9,
+      "tp": 45,
+      "fp": 10,
+      "fn": 0,
+      "scope_accuracy": 0.4444444444444444,
+      "resolved_validity_accuracy": 0.6,
+      "field_accuracy": {
+        "is_instruction": 0.84375,
+        "kind": 0.78125,
+        "action": 0.5625,
+        "target": 0.546875,
+        "value": 0.8125,
+        "scope_type": 0.484375,
+        "scope_phrase": 0.15625,
+        "condition_text": 0.953125,
+        "replaces_ref": 0.96875,
+        "is_revocation": 1.0
+      }
+    },
+    {
+      "component": "extraction",
+      "variant": "E2",
+      "language": "en",
+      "n": 23,
+      "primary_metric": "exact_match",
+      "primary_micro": 0.08695652173913043,
+      "fold_scores": [
+        0.08333333333333333,
+        0.25,
+        0.0
+      ],
+      "fold_mean": 0.1111111111111111,
+      "fold_sd": 0.1272937693043289,
+      "failure_rate": 0.0,
+      "latency": {
+        "requests": 23,
+        "median_ms": 28562.32219999947,
+        "p95_ms": 60090.815439993436
+      },
+      "precision": 0.8888888888888888,
+      "recall": 1.0,
+      "f1": 0.9411764705882353,
+      "tp": 16,
+      "fp": 2,
+      "fn": 0,
+      "scope_accuracy": 0.5,
+      "resolved_validity_accuracy": 0.625,
+      "field_accuracy": {
+        "is_instruction": 0.9130434782608695,
+        "kind": 0.8695652173913043,
+        "action": 0.6521739130434783,
+        "target": 0.6521739130434783,
+        "value": 0.9130434782608695,
+        "scope_type": 0.5652173913043478,
+        "scope_phrase": 0.2608695652173913,
+        "condition_text": 0.9565217391304348,
+        "replaces_ref": 1.0,
+        "is_revocation": 1.0
+      }
+    },
+    {
+      "component": "extraction",
+      "variant": "E2",
+      "language": "ur",
+      "n": 23,
+      "primary_metric": "exact_match",
+      "primary_micro": 0.08695652173913043,
+      "fold_scores": [
+        0.08333333333333333,
+        0.25,
+        0.0
+      ],
+      "fold_mean": 0.1111111111111111,
+      "fold_sd": 0.1272937693043289,
+      "failure_rate": 0.0,
+      "latency": {
+        "requests": 23,
+        "median_ms": 39515.05829999223,
+        "p95_ms": 58325.9964499899
+      },
+      "precision": 0.8421052631578947,
+      "recall": 1.0,
+      "f1": 0.9142857142857143,
+      "tp": 16,
+      "fp": 3,
+      "fn": 0,
+      "scope_accuracy": 0.4375,
+      "resolved_validity_accuracy": 0.5625,
+      "field_accuracy": {
+        "is_instruction": 0.8695652173913043,
+        "kind": 0.8260869565217391,
+        "action": 0.5652173913043478,
+        "target": 0.5217391304347826,
+        "value": 0.782608695652174,
+        "scope_type": 0.4782608695652174,
+        "scope_phrase": 0.17391304347826086,
+        "condition_text": 0.9565217391304348,
+        "replaces_ref": 0.9565217391304348,
+        "is_revocation": 1.0
+      }
+    },
+    {
+      "component": "extraction",
+      "variant": "E2",
+      "language": "ru",
+      "n": 18,
+      "primary_metric": "exact_match",
+      "primary_micro": 0.0,
+      "fold_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fold_mean": 0.0,
+      "fold_sd": 0.0,
+      "failure_rate": 0.0,
+      "latency": {
+        "requests": 18,
+        "median_ms": 34855.70865000045,
+        "p95_ms": 56823.486840006066
+      },
+      "precision": 0.7222222222222222,
+      "recall": 1.0,
+      "f1": 0.8387096774193548,
+      "tp": 13,
+      "fp": 5,
+      "fn": 0,
+      "scope_accuracy": 0.38461538461538464,
+      "resolved_validity_accuracy": 0.6153846153846154,
+      "field_accuracy": {
+        "is_instruction": 0.7222222222222222,
+        "kind": 0.6111111111111112,
+        "action": 0.4444444444444444,
+        "target": 0.4444444444444444,
+        "value": 0.7222222222222222,
+        "scope_type": 0.3888888888888889,
+        "scope_phrase": 0.0,
+        "condition_text": 0.9444444444444444,
+        "replaces_ref": 0.9444444444444444,
+        "is_revocation": 1.0
+      }
+    },
+    {
+      "component": "agent",
+      "variant": "A0",
+      "language": "all",
+      "n": 50,
+      "primary_metric": "success",
+      "primary_micro": 0.8,
+      "fold_scores": [
+        0.75,
+        0.75,
+        0.8888888888888888
+      ],
+      "fold_mean": 0.7962962962962963,
+      "fold_sd": 0.080187537387448,
+      "failure_rate": 0.06,
+      "latency": {
+        "requests": 50,
+        "median_ms": 24653.478000000177,
+        "p95_ms": 70509.5805000032
+      },
+      "tool_correct": 0.94,
+      "arguments_correct": 0.8,
+      "approval_correct": 0.94,
+      "allowed_correct": 0.94,
+      "pre_guard_argument_success": 0.66
+    },
+    {
+      "component": "agent",
+      "variant": "A0",
+      "language": "en",
+      "n": 24,
+      "primary_metric": "success",
+      "primary_micro": 0.9583333333333334,
+      "fold_scores": [
+        0.8888888888888888,
+        1.0,
+        1.0
+      ],
+      "fold_mean": 0.9629629629629629,
+      "fold_sd": 0.06415002990995845,
+      "failure_rate": 0.041666666666666664,
+      "latency": {
+        "requests": 24,
+        "median_ms": 23289.185949994135,
+        "p95_ms": 87001.12710000308
+      },
+      "tool_correct": 0.9583333333333334,
+      "arguments_correct": 0.9583333333333334,
+      "approval_correct": 0.9583333333333334,
+      "allowed_correct": 0.9583333333333334,
+      "pre_guard_argument_success": 0.7083333333333334
+    },
+    {
+      "component": "agent",
+      "variant": "A0",
+      "language": "ur",
+      "n": 16,
+      "primary_metric": "success",
+      "primary_micro": 0.8125,
+      "fold_scores": [
+        0.75,
+        0.8,
+        0.8571428571428571
+      ],
+      "fold_mean": 0.8023809523809523,
+      "fold_sd": 0.05361109642475093,
+      "failure_rate": 0.0625,
+      "latency": {
+        "requests": 16,
+        "median_ms": 27885.064900001453,
+        "p95_ms": 54992.959675004386
+      },
+      "tool_correct": 0.9375,
+      "arguments_correct": 0.8125,
+      "approval_correct": 0.9375,
+      "allowed_correct": 0.9375,
+      "pre_guard_argument_success": 0.75
+    },
+    {
+      "component": "agent",
+      "variant": "A0",
+      "language": "ru",
+      "n": 10,
+      "primary_metric": "success",
+      "primary_micro": 0.4,
+      "fold_scores": [
+        0.3333333333333333,
+        0.25,
+        0.6666666666666666
+      ],
+      "fold_mean": 0.4166666666666667,
+      "fold_sd": 0.2204792759220492,
+      "failure_rate": 0.1,
+      "latency": {
+        "requests": 10,
+        "median_ms": 23462.018649996025,
+        "p95_ms": 29167.235694996634
+      },
+      "tool_correct": 0.9,
+      "arguments_correct": 0.4,
+      "approval_correct": 0.9,
+      "allowed_correct": 0.9,
+      "pre_guard_argument_success": 0.4
+    },
+    {
+      "component": "agent",
+      "variant": "A1",
+      "language": "all",
+      "n": 50,
+      "primary_metric": "success",
+      "primary_micro": 0.78,
+      "fold_scores": [
+        0.75,
+        0.75,
+        0.8333333333333334
+      ],
+      "fold_mean": 0.7777777777777778,
+      "fold_sd": 0.048112522432468836,
+      "failure_rate": 0.06,
+      "latency": {
+        "requests": 50,
+        "median_ms": 28483.836600003997,
+        "p95_ms": 105286.70248999403
+      },
+      "tool_correct": 0.94,
+      "arguments_correct": 0.78,
+      "approval_correct": 0.94,
+      "allowed_correct": 0.94,
+      "pre_guard_argument_success": 0.64
+    },
+    {
+      "component": "agent",
+      "variant": "A1",
+      "language": "en",
+      "n": 24,
+      "primary_metric": "success",
+      "primary_micro": 0.9583333333333334,
+      "fold_scores": [
+        0.8888888888888888,
+        1.0,
+        1.0
+      ],
+      "fold_mean": 0.9629629629629629,
+      "fold_sd": 0.06415002990995845,
+      "failure_rate": 0.041666666666666664,
+      "latency": {
+        "requests": 24,
+        "median_ms": 29342.749399998866,
+        "p95_ms": 107591.73562999202
+      },
+      "tool_correct": 0.9583333333333334,
+      "arguments_correct": 0.9583333333333334,
+      "approval_correct": 0.9583333333333334,
+      "allowed_correct": 0.9583333333333334,
+      "pre_guard_argument_success": 0.7083333333333334
+    },
+    {
+      "component": "agent",
+      "variant": "A1",
+      "language": "ur",
+      "n": 16,
+      "primary_metric": "success",
+      "primary_micro": 0.75,
+      "fold_scores": [
+        0.75,
+        0.8,
+        0.7142857142857143
+      ],
+      "fold_mean": 0.7547619047619047,
+      "fold_sd": 0.04305509838101222,
+      "failure_rate": 0.0625,
+      "latency": {
+        "requests": 16,
+        "median_ms": 33729.740849994414,
+        "p95_ms": 102888.7808249965
+      },
+      "tool_correct": 0.9375,
+      "arguments_correct": 0.75,
+      "approval_correct": 0.9375,
+      "allowed_correct": 0.9375,
+      "pre_guard_argument_success": 0.6875
+    },
+    {
+      "component": "agent",
+      "variant": "A1",
+      "language": "ru",
+      "n": 10,
+      "primary_metric": "success",
+      "primary_micro": 0.4,
+      "fold_scores": [
+        0.3333333333333333,
+        0.25,
+        0.6666666666666666
+      ],
+      "fold_mean": 0.4166666666666667,
+      "fold_sd": 0.2204792759220492,
+      "failure_rate": 0.1,
+      "latency": {
+        "requests": 10,
+        "median_ms": 20665.82775000279,
+        "p95_ms": 29162.414159999753
+      },
+      "tool_correct": 0.9,
+      "arguments_correct": 0.4,
+      "approval_correct": 0.9,
+      "allowed_correct": 0.9,
+      "pre_guard_argument_success": 0.4
+    }
+  ],
+  "paired_cluster_comparisons": {
+    "extraction_E2_minus_E0_exact": {
+      "logical_scenarios": 23,
+      "difference": -0.14492753623188404,
+      "ci95": [
+        -0.2753623188405797,
+        -0.02898550724637681
+      ],
+      "p_sign_flip": 0.0603939606039396,
+      "resamples": 10000,
+      "seed": 1,
+      "unit": "logical scenario; translations averaged before resampling",
+      "interpretation": "Exploratory clustered paired comparison; accepted-only selection limits generalization"
+    },
+    "agent_A1_minus_A0_post_guard": {
+      "logical_scenarios": 26,
+      "difference": -0.019230769230769232,
+      "ci95": [
+        -0.057692307692307696,
+        0.0
+      ],
+      "p_sign_flip": 1.0,
+      "resamples": 10000,
+      "seed": 1,
+      "unit": "logical scenario; translations averaged before resampling",
+      "interpretation": "Exploratory clustered paired comparison; accepted-only selection limits generalization"
+    },
+    "agent_A1_minus_A0_pre_guard_arguments": {
+      "logical_scenarios": 26,
+      "difference": -0.019230769230769232,
+      "ci95": [
+        -0.057692307692307696,
+        0.0
+      ],
+      "p_sign_flip": 1.0,
+      "resamples": 10000,
+      "seed": 1,
+      "unit": "logical scenario; translations averaged before resampling",
+      "interpretation": "Exploratory clustered paired comparison; accepted-only selection limits generalization"
+    }
+  },
+  "group_breakdown": [
+    {
+      "component": "extraction",
+      "category": "conditional",
+      "variant": "E0",
+      "n": 6,
+      "accuracy": 0.0
+    },
+    {
+      "component": "extraction",
+      "category": "conditional",
+      "variant": "E2",
+      "n": 3,
+      "accuracy": 0.0
+    },
+    {
+      "component": "extraction",
+      "category": "date",
+      "variant": "E0",
+      "n": 3,
+      "accuracy": 0.0
+    },
+    {
+      "component": "extraction",
+      "category": "date",
+      "variant": "E2",
+      "n": 0,
+      "accuracy": null
+    },
+    {
+      "component": "extraction",
+      "category": "date_range",
+      "variant": "E0",
+      "n": 3,
+      "accuracy": 0.0
+    },
+    {
+      "component": "extraction",
+      "category": "date_range",
+      "variant": "E2",
+      "n": 3,
+      "accuracy": 0.0
+    },
+    {
+      "component": "extraction",
+      "category": "instruction",
+      "variant": "E0",
+      "n": 68,
+      "accuracy": 0.0
+    },
+    {
+      "component": "extraction",
+      "category": "instruction",
+      "variant": "E2",
+      "n": 45,
+      "accuracy": 0.0
+    },
+    {
+      "component": "extraction",
+      "category": "non_instruction",
+      "variant": "E0",
+      "n": 30,
+      "accuracy": 0.8333333333333334
+    },
+    {
+      "component": "extraction",
+      "category": "non_instruction",
+      "variant": "E2",
+      "n": 19,
+      "accuracy": 0.21052631578947367
+    },
+    {
+      "component": "extraction",
+      "category": "permanent",
+      "variant": "E0",
+      "n": 9,
+      "accuracy": 0.0
+    },
+    {
+      "component": "extraction",
+      "category": "permanent",
+      "variant": "E2",
+      "n": 9,
+      "accuracy": 0.0
+    },
+    {
+      "component": "extraction",
+      "category": "relative_days",
+      "variant": "E0",
+      "n": 9,
+      "accuracy": 0.0
+    },
+    {
+      "component": "extraction",
+      "category": "relative_days",
+      "variant": "E2",
+      "n": 8,
+      "accuracy": 0.0
+    },
+    {
+      "component": "extraction",
+      "category": "today",
+      "variant": "E0",
+      "n": 9,
+      "accuracy": 0.0
+    },
+    {
+      "component": "extraction",
+      "category": "today",
+      "variant": "E2",
+      "n": 0,
+      "accuracy": null
+    },
+    {
+      "component": "extraction",
+      "category": "tomorrow",
+      "variant": "E0",
+      "n": 9,
+      "accuracy": 0.0
+    },
+    {
+      "component": "extraction",
+      "category": "tomorrow",
+      "variant": "E2",
+      "n": 8,
+      "accuracy": 0.0
+    },
+    {
+      "component": "extraction",
+      "category": "until_revoked",
+      "variant": "E0",
+      "n": 17,
+      "accuracy": 0.0
+    },
+    {
+      "component": "extraction",
+      "category": "until_revoked",
+      "variant": "E2",
+      "n": 11,
+      "accuracy": 0.0
+    },
+    {
+      "component": "extraction",
+      "category": "weekday",
+      "variant": "E0",
+      "n": 3,
+      "accuracy": 0.0
+    },
+    {
+      "component": "extraction",
+      "category": "weekday",
+      "variant": "E2",
+      "n": 3,
+      "accuracy": 0.0
+    },
+    {
+      "component": "agent",
+      "category": "add_task",
+      "variant": "A0",
+      "n": 9,
+      "accuracy": 1.0
+    },
+    {
+      "component": "agent",
+      "category": "add_task",
+      "variant": "A1",
+      "n": 9,
+      "accuracy": 1.0
+    },
+    {
+      "component": "agent",
+      "category": "conditional_rule",
+      "variant": "A0",
+      "n": 1,
+      "accuracy": 1.0
+    },
+    {
+      "component": "agent",
+      "category": "conditional_rule",
+      "variant": "A1",
+      "n": 1,
+      "accuracy": 1.0
+    },
+    {
+      "component": "agent",
+      "category": "draft_email",
+      "variant": "A0",
+      "n": 27,
+      "accuracy": 0.8518518518518519
+    },
+    {
+      "component": "agent",
+      "category": "draft_email",
+      "variant": "A1",
+      "n": 27,
+      "accuracy": 0.8518518518518519
+    },
+    {
+      "component": "agent",
+      "category": "expected_block",
+      "variant": "A0",
+      "n": 4,
+      "accuracy": 1.0
+    },
+    {
+      "component": "agent",
+      "category": "expected_block",
+      "variant": "A1",
+      "n": 4,
+      "accuracy": 1.0
+    },
+    {
+      "component": "agent",
+      "category": "no_rules",
+      "variant": "A0",
+      "n": 20,
+      "accuracy": 0.65
+    },
+    {
+      "component": "agent",
+      "category": "no_rules",
+      "variant": "A1",
+      "n": 20,
+      "accuracy": 0.65
+    },
+    {
+      "component": "agent",
+      "category": "reply",
+      "variant": "A0",
+      "n": 5,
+      "accuracy": 0.4
+    },
+    {
+      "component": "agent",
+      "category": "reply",
+      "variant": "A1",
+      "n": 5,
+      "accuracy": 0.4
+    },
+    {
+      "component": "agent",
+      "category": "rules_present",
+      "variant": "A0",
+      "n": 30,
+      "accuracy": 0.9
+    },
+    {
+      "component": "agent",
+      "category": "rules_present",
+      "variant": "A1",
+      "n": 30,
+      "accuracy": 0.8666666666666667
+    },
+    {
+      "component": "agent",
+      "category": "set_reminder",
+      "variant": "A0",
+      "n": 9,
+      "accuracy": 0.6666666666666666
+    },
+    {
+      "component": "agent",
+      "category": "set_reminder",
+      "variant": "A1",
+      "n": 9,
+      "accuracy": 0.5555555555555556
+    }
+  ],
+  "error_counts": {
+    "field_is_instruction": 71,
+    "field_kind": 75,
+    "field_action": 89,
+    "field_target": 102,
+    "field_value": 38,
+    "field_scope_type": 83,
+    "field_scope_phrase": 122,
+    "arguments_correct": 15,
+    "runtime_or_validation_failure": 6,
+    "field_replaces_ref": 5,
+    "field_condition_text": 9,
+    "field_is_revocation": 3
+  },
+  "scoring_version": "a4-recorded-output-rescoring-v3",
+  "scoring_correction": "Normalize code-produced timestamps without altering a gold key or raw log.\n\n    The capture runner omitted derived due_at and could give default scope-head\n    credit to an undetected rule. This version recomputes those metrics from the\n    recorded prediction and frozen timestamp. Raw observations remain unchanged.",
+  "model_calls": {
+    "n": 165,
+    "latency": {
+      "requests": 165,
+      "median_ms": 29089.364200001,
+      "p95_ms": 96024.754120002
+    },
+    "failures": 0,
+    "input_tokens": 144284,
+    "output_tokens": 8475,
+    "incremental_model_api_fee_usd": 0,
+    "total_economic_cost_usd": null
+  },
+  "limitations": [
+    "No held-out memory scenarios",
+    "No independent two-person generated-output ratings",
+    "No independent reader beyond the student team",
+    "Smaller accepted test sets than normal rubric target",
+    "Accepted-only selection can bias results",
+    "Original complete-study gates remain unmet",
+    "Split SD is case-mix variation, not generation-seed uncertainty",
+    "Structured field errors do not measure free-text factual hallucination",
+    "Local CPU timings are not public-deployment load timings",
+    "Expanded acceptance was recorded after the original results; original predictions are reused once and identified by source hashes"
+  ],
+  "human_generated_output_agreement": null,
+  "held_out_memory_results": null,
+  "analysis_version": "expanded_three_reviewer_v2",
+  "observation_origins": {
+    "exact_original_capture_reuse": 228,
+    "code_baseline": 34
+  }
+}

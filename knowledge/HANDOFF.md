@@ -16,6 +16,14 @@ actual author identity. The code and evidence are AI-assisted, as declared. A
 student's data review is not a student-authored code commit or an independent
 rating by another person.
 
+The owner later restored Abdullah's genuine reviews. The expanded dataset is
+`data/available_eval_v2/`, with a separately sealed capture at
+`results/a4_expanded/`. The original two-reviewer observations remain in
+`results/a4/`. Use `python -m eval.run_expanded` to resume the extra component
+items and `python -m scripts.analyze_a4 --expanded` to score the complete capture.
+Every reused original observation retains its old row and freeze hashes. No failed
+prediction is replaced by a better run.
+
 The limited run uses the committed `data/available_eval/freeze.json`. Do not
 change its pinned prompts or inference files. The limited checkpoint is complete;
 the authoritative analysis and final artifacts use the full available coverage.

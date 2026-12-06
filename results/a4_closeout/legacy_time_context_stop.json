@@ -1,0 +1,28 @@
+{
+  "recorded_at": "2026-12-06T14:21:51.014207+00:00",
+  "status": "stopped_for_source_time_context_repair",
+  "reason": "Legacy answer() serializes history role/content without source timestamps, so relative-scope onset is absent. Question timestamps are present in the question text.",
+  "before": {
+    "results\\a4_closeout\\dev_alif_full_history.jsonl": {
+      "sha256": "24c92650a507db00a4f888090ecc729fc4e959cad62159c35ef874a121e0e10a",
+      "completed_rows": 22
+    },
+    "results\\a4_closeout\\dev_qwen_full_history.jsonl": {
+      "sha256": "e898e7f67996e92b756b712fc20e5bdad10a1fadde8a5df695ba941e2a3f4699",
+      "completed_rows": 63
+    }
+  },
+  "after": {
+    "results\\a4_closeout\\dev_alif_full_history.jsonl": {
+      "sha256": "24c92650a507db00a4f888090ecc729fc4e959cad62159c35ef874a121e0e10a",
+      "completed_rows": 22
+    },
+    "results\\a4_closeout\\dev_qwen_full_history.jsonl": {
+      "sha256": "e898e7f67996e92b756b712fc20e5bdad10a1fadde8a5df695ba941e2a3f4699",
+      "completed_rows": 63
+    }
+  },
+  "completed_rows_all_parse": true,
+  "earlier_outputs_preserved": true,
+  "replacement_run_requires_separate_version": true
+}

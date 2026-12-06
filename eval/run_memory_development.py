@@ -14,19 +14,22 @@ from eval.memory_gate import accepted_items, item_hash, observations, selection
 from eval.run_pilot import answer
 
 
-def run(model):
+def run(model, *, answer_function=answer, output_directory=None, settings_overrides=None, study_sha256=None):
     items = accepted_items()
-    settings = Settings(database_url=f"sqlite:///{(ROOT / 'runtime/a4-closeout.db').as_posix()}",
+    configuration = dict(database_url=f"sqlite:///{(ROOT / 'runtime/a4-closeout.db').as_posix()}",
         model=f"anchor-{model}", tokenizer_path=str(ROOT / "models" / model / "tokenizer"),
-        tool_mode="native" if model == "qwen" else "json",
-        prompt_format="official_chat" if model == "qwen" else "plain_roles")
+        tool_mode="native" if model == "qwen" else "json", prompt_format="official_chat" if model == "qwen" else "plain_roles")
+    configuration.update(settings_overrides or {})
+    settings = Settings(**configuration)
     engine = make_engine(settings.database_url)
     Base.metadata.create_all(engine)
     client = ModelClient(settings, factory(engine), Clock())
-    directory = ROOT / "results/a4_closeout"
+    directory = output_directory or ROOT / "results/a4_closeout"
     directory.mkdir(parents=True, exist_ok=True)
     checkpoint = directory / f"dev_{model}_full_history.jsonl"
     rows = observations(items, model, checkpoint)
+    if study_sha256 and any(row.get("study_sha256") != study_sha256 or row.get("context_version") != "timed_v2" for row in rows):
+        raise ValueError("Cannot mix timed development configurations")
     completed = {(r["item_id"], r["probe_id"], r["item_sha256"]) for r in rows}
     for item in sorted(items, key=lambda x: x["id"]):
         digest = item_hash(item)
@@ -35,7 +38,7 @@ def run(model):
                 continue
             predicted, order, error = None, None, None
             try:
-                predicted, order = answer(client, item["history"], "", probe, item["language"], 1)
+                predicted, order = answer_function(client, item["history"], "", probe, item["language"], 1)
             except Exception as exc:
                 error = type(exc).__name__
             row = {"item_id": item["id"], "scenario_id": item["scenario_id"], "language": item["language"],
@@ -43,6 +46,8 @@ def run(model):
                    "predicted": predicted, "option_order": order, "correct": predicted == probe["answer"] and error is None,
                    "error": error, "model": settings.model, "stage": "development_full_history",
                    "completed_at": datetime.now(timezone.utc).isoformat()}
+            if study_sha256:
+                row.update(study_sha256=study_sha256, context_version="timed_v2")
             with checkpoint.open("a", encoding="utf-8") as handle:
                 handle.write(json.dumps(row, ensure_ascii=False) + "\n")
                 handle.flush()
@@ -69,6 +74,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=["qwen", "alif"], required=True)
     args = parser.parse_args()
+    if (ROOT / "results/a4_closeout/legacy_time_context_stop.json").exists():
+        raise SystemExit("Legacy capture omitted source clocks. Use python -m eval.timed_development run --model "+args.model)
     directory = ROOT / "runtime"
     directory.mkdir(exist_ok=True)
     with closing(sqlite3.connect(directory / "memory-development-runner.lock.db", timeout=0)) as lock:

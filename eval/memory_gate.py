@@ -115,9 +115,9 @@ def selection(items, directory):
             "held_out_results": False}
 
 
-def export_calls(target):
+def export_calls(target, database=None):
     """Export the dedicated development database's timing records without private paths or input text."""
-    database = ROOT / "runtime/a4-closeout.db"
+    database = database or ROOT / "runtime/a4-closeout.db"
     with closing(sqlite3.connect(database.as_uri() + "?mode=ro", uri=True)) as db:
         db.row_factory = sqlite3.Row
         records = db.execute("""

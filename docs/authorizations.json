@@ -31,7 +31,7 @@
   "official_connector_download_approved": true,
   "private_review_access_key_approved": true,
   "rubric_completion": "Manual student completion on demo day, as stated by the user; no AI-filled scores",
-  "final_evaluations": "Use genuine accepted Zaeem and Musa records. The owner reopened the necessary final checks and resumed work on main.",
+  "final_evaluations": "Use authentic accepted records from Zaeem, Musa and Abdullah. Preserve the original two-reviewer freeze and keep the expansion separately versioned.",
   "review_records": "Retain actual submitted reviews; administrative decisions may be recorded from user statements, but unperformed human checks must not be recorded as complete",
   "personal_member_review_links_requested": true,
   "dropdown_review_controls_requested": true,
@@ -47,6 +47,8 @@
   "named_external_language_reader_confirmed": false,
   "remote_push_scope": "Latest user explicitly authorized ongoing pushes of all shared A4 code, evidence and teammate knowledge base to the existing GitHub repository. Private keys, credentials, databases and weights remain excluded.",
   "a4_reviewer_exclusion": {
+    "historical": true,
+    "superseded_by": "include_abdullah_actual_reviews",
     "excluded_id": "23i-0756",
     "history_preserved": true,
     "recorded_from": "latest user message",

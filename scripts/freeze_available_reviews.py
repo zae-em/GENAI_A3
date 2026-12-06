@@ -72,7 +72,8 @@ def main():
     review_path.write_text("".join(json.dumps(r, ensure_ascii=False)+"\n" for r in evidence), encoding="utf-8", newline="\n")
     protected.append(review_path)
     config = {
-        "purpose": "Limited held-out component evaluation after human collection closed",
+        "purpose": ("Expanded component evaluation with all three actual reviewers"
+                    if args.include_abdullah else "Original limited component evaluation"),
         "reviewers": names, "excluded_reviewer_ids": [] if args.include_abdullah else ["23i-0756"],
         "authorization": ("Owner explicitly restored Abdullah's actual reviews for a versioned expanded analysis"
                           if args.include_abdullah else "Original instruction restricted this freeze to Zaeem and Musa"),

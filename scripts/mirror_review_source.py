@@ -10,7 +10,8 @@ from app.core.config import ROOT
 def main():
     source = ROOT / "cloud-review"
     destination = ROOT / "review_cloud"
-    names = subprocess.check_output(["git", "ls-files", "-z"], cwd=source).decode().split("\0")
+    head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=source, text=True).strip()
+    names = subprocess.check_output(["git", "ls-tree", "-r", "--name-only", "-z", head], cwd=source).decode().split("\0")
     copied = []
     excluded = {".npmrc", "README.md", "scripts/verify-review-ui.mjs"}
     for name in names:
@@ -19,7 +20,7 @@ def main():
         relative = destination / name
         if not relative.resolve().is_relative_to(destination.resolve()):
             raise ValueError("Source path escaped the mirror")
-        data = subprocess.check_output(["git", "show", "HEAD:"+name], cwd=source)
+        data = subprocess.check_output(["git", "show", head+":"+name], cwd=source)
         relative.parent.mkdir(parents=True, exist_ok=True)
         relative.write_bytes(data)
         copied.append({"path": name, "sha256": hashlib.sha256(data).hexdigest()})
@@ -54,8 +55,7 @@ credentials. For the actual AI product, use the main repository's Python/Compose
 setup and knowledge base rather than this ancillary review UI.
 """
     (destination / "README.md").write_text(notice, encoding="utf-8", newline="\n")
-    result = {"mirrored_at": datetime.now(timezone.utc).isoformat(), "source_commit": subprocess.check_output(
-        ["git", "rev-parse", "HEAD"], cwd=source, text=True).strip(), "files": copied,
+    result = {"mirrored_at": datetime.now(timezone.utc).isoformat(), "source_commit": head, "files": copied,
         "excluded": [*sorted(excluded), ".openai/", "untracked/ignored provider and private state"],
         "live_site_changed": False, "human_records_created": False}
     (ROOT / "results/a4/review_source_mirror.json").write_text(json.dumps(result, indent=2)+"\n", encoding="utf-8")

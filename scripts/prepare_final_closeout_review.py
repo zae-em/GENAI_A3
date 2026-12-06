@@ -25,6 +25,9 @@ def main():
         raise SystemExit("The required final human review has not been reopened")
     directory = ROOT / "data/final_closeout"
     directory.mkdir(parents=True, exist_ok=True)
+    prior_path = directory / "review_batch.json"
+    prior = json.loads(prior_path.read_text(encoding="utf-8")) if prior_path.exists() else {}
+    owners = {card["id"]: card["members"][0] for card in prior.get("cards", []) if card["kind"] == "memory"}
     protocol = {"status": "proposed_not_approved", "research_question": "Scope-aware instruction handling after compaction across matched English, Urdu and Roman Urdu",
                 "study_plan": {"scenarios": 20, "languages": ["en", "ur", "ru"], "probes_per_language_version": 9,
                     "conditions": ["full_history", "summary_only", "summary_plus_ledger"], "summary_seeds": [1, 2, 3],
@@ -43,12 +46,13 @@ def main():
     cards = [{"id": "final-protocol-choice", "kind": "protocol", "members": list(MEMBERS),
               "language": "en", "title": "Choose the research plan before its results", "protocol": protocol,
               "source_sha256": digest(protocol)}]
-    existing = {item["id"] for item in read_rows("data/available_eval/dev/memory.jsonl")}
+    active_data = "available_eval_v2" if auth.get("include_abdullah_actual_reviews", {}).get("approved") else "available_eval"
+    existing = {item["id"] for item in read_rows(f"data/{active_data}/dev/memory.jsonl")}
     originals = read_rows("data/dev/memory.jsonl")
     english = {item["scenario_id"]: item for item in originals if item["language"] == "en"}
     missing = sorted((item for item in originals if item["id"] not in existing), key=lambda x: digest(x))
     for i, item in enumerate(missing):
-        owner = list(MEMBERS)[i % len(MEMBERS)]
+        owner = owners.get(item["id"], list(MEMBERS)[i % len(MEMBERS)])
         cards.append({"id": item["id"], "kind": "memory", "members": [owner], "language": item["language"],
                       "title": "Check a development story and its answers", "source_sha256": item_hash(item),
                       "source_item": item, "history": item["history"], "rules": item["gold_items"],
@@ -74,6 +78,18 @@ def main():
     export = {"round_id": "a4-final-closeout-02", "members": MEMBERS, "cards": cards,
               "scope": "Necessary final human review only. Existing completed reviews and old frozen results are unchanged.",
               "later_stage": "Held-out memory stories can be prepared only after the development gate and agreed protocol decision. Same links retain the real progress."}
+    if prior and prior != export:
+        archive = directory / ("review_batch_previous_" + digest(prior)[:12] + ".json")
+        if not archive.exists():
+            archive.write_text(json.dumps(prior, indent=2, ensure_ascii=False)+"\n", encoding="utf-8")
+    progress = ROOT / "results/a4_closeout/final_review_sync.json"
+    if progress.exists():
+        snapshot = json.loads(progress.read_text(encoding="utf-8"))
+        if snapshot["batch_sha256"] != digest(export):
+            archived = [json.loads(path.read_text(encoding="utf-8")) for path in directory.glob("review_batch_previous_*.json")]
+            if snapshot["event_fingerprints"] or not any(digest(value) == snapshot["batch_sha256"] for value in archived):
+                raise ValueError("A changed batch has recorded responses or lacks its prior source archive")
+            progress.rename(progress.with_name("review_sync_previous_" + digest(snapshot) + ".json"))
     for name in ("data/final_closeout/review_batch.json", "cloud-review/app/data/final-review-batch.json"):
         (ROOT / name).write_text(json.dumps(export, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     report = {"cards_by_kind": dict(Counter(card["kind"] for card in cards)),

@@ -13,6 +13,13 @@ the limited analysis configuration and a committed freeze. Abdullah's records,
 flagged cases and unreviewed cases are excluded. The historical records are not
 erased. The original full-study freeze has not been manufactured.
 
+The owner subsequently restored Abdullah's genuine completed reviews.
+`data/available_eval_v2/` contains the expanded cohort. Its observations and
+analysis live in `results/a4_expanded/`. The runner reuses exact old predictions
+with explicit provenance and runs only the newly accepted component items.
+This expansion supplies additional checked development stories. It does not
+create held-out memory conversations or independent AI-output ratings.
+
 The model run appends observations to `results/a4/reviewed_rows.jsonl`. Resuming
 skips completed item/condition pairs. Never delete failures or replace an output
 with a better rerun. `scripts/analyze_a4.py` checks observation coverage and

@@ -1,0 +1,25 @@
+{
+  "round_id": "a4-final-closeout-02",
+  "batch_sha256": "7e1b31b9fe7f6165c71ad26d1b833e35d54b546b67f35c19dbe7f7b98aa85e88",
+  "origin": "https://anchor-review-team23i.lastingheather512.chatgpt.site",
+  "exported_at": "2026-12-06T13:32:27.402Z",
+  "event_fingerprints": {},
+  "event_counts": {},
+  "memory_flags": [],
+  "accepted_dev_items": 0,
+  "protocol_decisions_received": 0,
+  "protocol_source_sha256": "89f1362ebdfaa25a0dc381651d21445a8ccfcb8b7e281eafde4354eb126c5051",
+  "both_confirm_original_plan": false,
+  "protocol_decisions": {},
+  "paired_output_count": 0,
+  "pending_ratings_by_member": {
+    "23i-0684": 6,
+    "23i-0526": 6
+  },
+  "all_output_ratings_received": false,
+  "all_assigned_cards_submitted": false,
+  "paired_outputs": [],
+  "agreement_by_criterion": null,
+  "groundedness_rating_counts": null,
+  "interpretation": "Individual ratings and agreement appear after both reviewers finish the full sample. An undefined kappa is null. The reviewers are members of the student team."
+}

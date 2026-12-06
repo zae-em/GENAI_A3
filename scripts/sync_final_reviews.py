@@ -43,7 +43,8 @@ def check_batch(root):
     require(len(cards) == len(batch["cards"]), "Duplicate card ID")
     originals = {x["id"]: x for x in read_records(root / "data/dev/memory.jsonl")}
     english = {x["scenario_id"]: x for x in originals.values() if x["language"] == "en"}
-    accepted_ids = {x["id"] for x in read_records(root / "data/available_eval/dev/memory.jsonl")}
+    active = "available_eval_v2" if (root / "data/available_eval_v2/freeze.json").exists() else "available_eval"
+    accepted_ids = {x["id"] for x in read_records(root / f"data/{active}/dev/memory.jsonl")}
     requests = {x["id"]: x for x in read_records(root / "data/available_eval/test/agent.jsonl")}
     observations = {(x["id"], x["variant"]): x for x in read_records(root / "results/a4/reviewed_rows.jsonl")
                     if x["component"] == "agent"}

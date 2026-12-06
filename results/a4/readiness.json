@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T13:02:03.488916+00:00",
+  "generated_at": "2026-12-06T13:20:38.256585+00:00",
   "experiment_status": "COMPLETE LIMITED COMPARISON",
   "fully_submission_ready": false,
   "reason": "Original memory-study, generated-output human ratings and genuine member/live-evaluation evidence remain incomplete",
@@ -21,7 +21,7 @@
     {
       "id": "A3",
       "requirement": "Repository and deployment access",
-      "status": "PRESENT",
+      "status": "PARTIAL",
       "finding": "Private-code public product verified; instructor access and availability during the evaluation period still require verification",
       "evidence": "docs/TEAM_ACCESS.md; results/a4/public_demo.json; results/a4/github_status.json"
     },

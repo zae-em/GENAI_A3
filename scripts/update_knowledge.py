@@ -13,16 +13,20 @@ def read(path, default=None):
 
 
 def main():
-    freeze = read("data/available_eval/freeze.json")
-    analysis = read("results/a4/analysis.json", {})
+    authorization = read("docs/authorizations.json", {})
+    expanded = authorization.get("include_abdullah_actual_reviews", {}).get("approved", False)
+    data_directory = "data/available_eval_v2" if expanded else "data/available_eval"
+    results_directory = "results/a4_expanded" if expanded else "results/a4"
+    freeze = read(data_directory+"/freeze.json")
+    analysis = read(results_directory+"/analysis.json", {})
     public = read("results/a4/public_demo.json", {})
     verification = read("results/verification.json", {})
     policy = read("data/review_collection_policy.json", {})
     stop = read("results/a4_closeout/STOP_STATUS.json", {})
-    resumed = read("docs/authorizations.json", {}).get("finalization_resumed_on_main", False)
+    resumed = authorization.get("finalization_resumed_on_main", False)
     final_reviews = read("results/a4_closeout/final_review_sync.json", {})
     development = read("results/a4_closeout/development_progress.json", {})
-    rows_path = ROOT / "results/a4/reviewed_rows.jsonl"
+    rows_path = ROOT / results_directory / "reviewed_rows.jsonl"
     rows = read_jsonl(rows_path) if rows_path.exists() else []
     branch = subprocess.check_output(["git", "branch", "--show-current"], cwd=ROOT, text=True).strip()
     expected = sum(value*len(freeze["config"][f"{key.split('/')[0]}_alternatives"])
@@ -35,7 +39,9 @@ def main():
              "current_review_scope": policy.get("reopened_scope", "Original collection closed"),
              "accepted_item_counts": freeze["counts"],
              "checkpoint_observations": len(rows), "expected_observations": expected,
-             "limited_component_inference_complete": analysis.get("status") == "complete_limited_comparison",
+             "active_dataset": data_directory, "active_results": results_directory,
+             "active_component_inference_complete": analysis.get("status") == "complete_limited_comparison",
+             "original_component_inference_complete": read("results/a4/analysis.json", {}).get("status") == "complete_limited_comparison",
              "analysis_status": analysis.get("status", "not_generated"),
              "memory_development_status": development.get("status"),
              "final_review_status": {key: final_reviews.get(key) for key in (

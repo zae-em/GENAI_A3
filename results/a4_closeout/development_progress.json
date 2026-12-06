@@ -7,16 +7,16 @@
         "en": {
           "accepted_scenarios": 5,
           "expected_accepted_probes": 45,
-          "observed_probes": 9,
-          "correct": 6,
-          "observed_accuracy": 0.6666666666666666
+          "observed_probes": 18,
+          "correct": 13,
+          "observed_accuracy": 0.7222222222222222
         },
         "ur": {
           "accepted_scenarios": 2,
           "expected_accepted_probes": 18,
-          "observed_probes": 3,
-          "correct": 0,
-          "observed_accuracy": 0.0
+          "observed_probes": 10,
+          "correct": 4,
+          "observed_accuracy": 0.4
         },
         "ru": {
           "accepted_scenarios": 0,
@@ -30,7 +30,7 @@
       "eligible": null,
       "macro_accuracy": null,
       "observed_errors": {
-        "ModelUnavailable": 3
+        "ModelUnavailable": 4
       }
     },
     "alif": {
@@ -68,14 +68,14 @@
   "held_out_results": false,
   "exported_call_timings": {
     "qwen": {
-      "requests": 12,
-      "median_ms": 20610.993799986318,
-      "p95_ms": 362862.8860649915,
+      "requests": 28,
+      "median_ms": 19362.301500004833,
+      "p95_ms": 361874.5585349985,
       "error_counts": {
-        "ReadTimeout": 3
+        "ReadTimeout": 4
       },
-      "input_tokens": 44543,
-      "output_tokens": 67
+      "input_tokens": 117547,
+      "output_tokens": 180
     },
     "alif": {
       "requests": 0,
@@ -87,5 +87,5 @@
     }
   },
   "timing_scope": "Saved development calls, including failures. Token counts on a timeout are client estimates.",
-  "checked_at": "2026-12-06T12:59:24.832876+00:00"
+  "checked_at": "2026-12-06T13:17:58.024119+00:00"
 }

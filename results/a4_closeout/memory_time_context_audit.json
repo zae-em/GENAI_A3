@@ -1,0 +1,103 @@
+{
+  "method": "Capture the unchanged legacy answer() request before its network boundary",
+  "items": [
+    {
+      "id": "dev-memory-0-en",
+      "language": "en",
+      "history_turns": 52,
+      "source_timestamps_omitted": 52,
+      "temporal_rule_source_times_omitted": 2,
+      "question_time_present": true
+    },
+    {
+      "id": "dev-memory-0-ru",
+      "language": "ru",
+      "history_turns": 52,
+      "source_timestamps_omitted": 52,
+      "temporal_rule_source_times_omitted": 2,
+      "question_time_present": true
+    },
+    {
+      "id": "dev-memory-0-ur",
+      "language": "ur",
+      "history_turns": 52,
+      "source_timestamps_omitted": 52,
+      "temporal_rule_source_times_omitted": 2,
+      "question_time_present": true
+    },
+    {
+      "id": "dev-memory-1-en",
+      "language": "en",
+      "history_turns": 52,
+      "source_timestamps_omitted": 52,
+      "temporal_rule_source_times_omitted": 2,
+      "question_time_present": true
+    },
+    {
+      "id": "dev-memory-1-ru",
+      "language": "ru",
+      "history_turns": 52,
+      "source_timestamps_omitted": 52,
+      "temporal_rule_source_times_omitted": 2,
+      "question_time_present": true
+    },
+    {
+      "id": "dev-memory-1-ur",
+      "language": "ur",
+      "history_turns": 52,
+      "source_timestamps_omitted": 52,
+      "temporal_rule_source_times_omitted": 2,
+      "question_time_present": true
+    },
+    {
+      "id": "dev-memory-2-en",
+      "language": "en",
+      "history_turns": 52,
+      "source_timestamps_omitted": 52,
+      "temporal_rule_source_times_omitted": 2,
+      "question_time_present": true
+    },
+    {
+      "id": "dev-memory-2-ru",
+      "language": "ru",
+      "history_turns": 52,
+      "source_timestamps_omitted": 52,
+      "temporal_rule_source_times_omitted": 2,
+      "question_time_present": true
+    },
+    {
+      "id": "dev-memory-3-en",
+      "language": "en",
+      "history_turns": 52,
+      "source_timestamps_omitted": 52,
+      "temporal_rule_source_times_omitted": 2,
+      "question_time_present": true
+    },
+    {
+      "id": "dev-memory-3-ru",
+      "language": "ru",
+      "history_turns": 52,
+      "source_timestamps_omitted": 52,
+      "temporal_rule_source_times_omitted": 2,
+      "question_time_present": true
+    },
+    {
+      "id": "dev-memory-4-en",
+      "language": "en",
+      "history_turns": 52,
+      "source_timestamps_omitted": 52,
+      "temporal_rule_source_times_omitted": 2,
+      "question_time_present": true
+    },
+    {
+      "id": "dev-memory-4-ru",
+      "language": "ru",
+      "history_turns": 52,
+      "source_timestamps_omitted": 52,
+      "temporal_rule_source_times_omitted": 2,
+      "question_time_present": true
+    }
+  ],
+  "model_calls": 0,
+  "interpretation": "Source timestamps are dataset metadata. Omitting them makes onset of relative temporal rules under-specified. The question time is included in question text. Legacy accuracy is not a clean model-adequacy estimate."
+}

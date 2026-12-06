@@ -4,8 +4,9 @@ An English, Urdu-script and Roman Urdu assistant with a visible instruction ledg
 AI-4009 Assignments 3 and 4 · **R&D Product** · auditable local product and limited evaluation.
 
 Assignment 4 material is under `submission/a4/` and `results/a4/`. The authoritative
-two-reviewer subset is `data/available_eval/`: only actual accepted checks by
-Zaeem and Musa are used; Abdullah's records are excluded from this analysis.
+original two-reviewer subset is `data/available_eval/`. The owner subsequently
+included Abdullah's completed checks. `data/available_eval_v2/` is the expanded,
+separately frozen dataset containing actual accepted records from all three members.
 Flagged items are not automatically accepted. The limited component run is complete;
 its results include weak and negative findings. The original long-memory study,
 two-person ratings of generated outputs and durable evaluation-period availability

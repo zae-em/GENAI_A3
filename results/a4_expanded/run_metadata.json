@@ -1,0 +1,11 @@
+{
+  "freeze_sha256": "4cd2a7b55950e91cf662acc39b2f58f73435d4ec5853dc4a1e8967541710a330",
+  "runner_freeze_sha256": "72cadc6e147ec395ab186ad434f830b6c2243f62bc4a96cd2e978a7b6f36a09b",
+  "started_or_resumed_at": "2026-12-06T14:22:03.968124+00:00",
+  "completed": 262,
+  "remaining": 78,
+  "expected": 340,
+  "reused": 228,
+  "original_results_changed": false,
+  "external_actions_executed": false
+}

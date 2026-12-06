@@ -1,0 +1,64 @@
+{
+  "registered_at": "2026-12-06T14:33:23.759410+00:00",
+  "version": "timed_development_v2",
+  "purpose": "Check full-history language understanding with source clocks present; development only",
+  "context_window": 16384,
+  "context_rule": "Next power of two covering the largest candidate development request plus the planned summary budget and client reserve",
+  "maximum_input_tokens": {
+    "qwen": 9244,
+    "alif": 8181
+  },
+  "planned_summary_budget": 1024,
+  "client_reserve": 64,
+  "model_timeout_seconds": 1200,
+  "max_output_tokens": 32,
+  "temperature": 0,
+  "seed": 1,
+  "model_digests": {
+    "qwen": "333b508559ddec646eea4717d7e59ca14fbb0e6d0d235b45141b9122f184fc61",
+    "alif": "613e9582642b04a501778155229a9be2c09276af9734d0285ab3b226368ba13a"
+  },
+  "files": {
+    "eval/timed_development.py": "dbde028a5fb149aad7c7c8381f2d7a2c6fc791091ae99decbeaab1281b1eb6e9",
+    "eval/timed_probe.py": "2ea7d9bed15fb789595a231b50c7a7f39cf6e08a9009f99131c65bcdc857df28",
+    "eval/run_memory_development.py": "689651d16189ee2ab7062ac5a6952fa8b3bad08498d884ccc77335305dc5c75c",
+    "eval/memory_gate.py": "2000b7721a3181cd72216c7c37f5cc80e74d013c4b929d06d0fc505446456ed6",
+    "app/llm/prompts/probe_timed_v2.md": "859810252ec42de3ac22f06e252f853ef416cfea018266f2172e51ccae5f5a78",
+    "data/dev/memory.jsonl": "d374fbc3156ba5bd3a5d7c5261c32ee9eefce270ec6a7fd1235a4b984558e21f"
+  },
+  "registered_items": {
+    "dev-memory-0-en": "7653d714c4acb52b10c5b87a1d796eb78c9830e7cefa5ad2868851d8083dd9fa",
+    "dev-memory-0-ur": "3bea5d83e751e5b871e6b3acaa93c082bda6f6425209a022806c07bc3f0a4681",
+    "dev-memory-0-ru": "da10a0b6152bb7e7b59f862f80306037105e507d17f2c96f5e59cb83eedbe04d",
+    "dev-memory-1-en": "38d949ac89bdbe2588814b033fa24189a033f26b7d9d6f3605701de013664ac7",
+    "dev-memory-1-ur": "ce11d0b4dca011e6a8f3b80494e39710cb7541e4c050b03760a1c051c19c5d6b",
+    "dev-memory-1-ru": "78aa1d2e94bacd50e818f712a46daef63af27836cfb42e078011ddd5e19ec4b1",
+    "dev-memory-2-en": "35f3f50398afeba7fc9d9bbbcb1c31abcadcbc9bb3e8b288fd7348c87509f83c",
+    "dev-memory-2-ur": "b3b343cb618865f11bdaaef402f2d76a5ad152c815d2649b689cfb45070cf256",
+    "dev-memory-2-ru": "7d07a11ad39d8d1e63d7c56f1952353381e8e05192ac88efcc5bbd7e1127d0d2",
+    "dev-memory-3-en": "fd99625416fe322c79e30c87dc01c9459ba0e47fe790df4d8d6031a56cf54bf0",
+    "dev-memory-3-ur": "4c8b36e9f933613fdf412ad90f0c5d8281a0b598ff4c877fb69bdd1ce7af2796",
+    "dev-memory-3-ru": "e4806dac29abf5b92817f690a93d0185f50e0d7d657d2ecc88a2433cf12b2656",
+    "dev-memory-4-en": "3b505e577f38e17374c14aa95fa0d0fd35d2fb38e8fa0faabccd7c3bed85cf37",
+    "dev-memory-4-ur": "c53ef5d46de643260029e370d2402ab0a14de51a0299e90164e697b2635f8aae",
+    "dev-memory-4-ru": "d3672f6972b0afdc046ed27bbc85f261d40b0d3fb7319d2f3af0bd19ae931d5e"
+  },
+  "initial_accepted_items": [
+    "dev-memory-0-en",
+    "dev-memory-0-ru",
+    "dev-memory-0-ur",
+    "dev-memory-1-en",
+    "dev-memory-1-ru",
+    "dev-memory-1-ur",
+    "dev-memory-2-en",
+    "dev-memory-2-ru",
+    "dev-memory-3-en",
+    "dev-memory-3-ru",
+    "dev-memory-4-en",
+    "dev-memory-4-ru"
+  ],
+  "generation_requires_actual_acceptance": true,
+  "test_data": false,
+  "legacy_comparison": "Historical captures omitted source timestamps and used a shorter request timeout. The new run changes time representation, context capacity and transport deadline; no causal prompt-effect claim is supported.",
+  "clock_method": "The model receives every source timestamp and code-resolved status of literal today/next-N-days periods. The code never reads a gold label to construct the request."
+}
