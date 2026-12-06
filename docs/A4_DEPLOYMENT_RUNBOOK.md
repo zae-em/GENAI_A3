@@ -59,6 +59,12 @@ message silently. A browser popup remains a separate user permission.
 
 ## Operations and recovery
 
+The Docker build defaults to `python:3.12-slim`. A local rebuild can use
+`--build-arg ANCHOR_BASE_IMAGE=<existing-checked-image>` after comparing that
+image's `/app/requirements.lock` hash with this checkout. The Dockerfile still
+installs the checked requirements and current source. This avoids downloading
+already installed dependencies on the original laptop. CI builds from the default.
+
 Call log shows model/prompt versions, tokens, measured latency, errors and guard
 outcomes. `/observability` summarizes only the authenticated user's calls.
 Keep the model runtime private. Run a single backend worker and a single

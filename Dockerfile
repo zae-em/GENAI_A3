@@ -1,4 +1,5 @@
-FROM python:3.12-slim
+ARG ANCHOR_BASE_IMAGE=python:3.12-slim
+FROM ${ANCHOR_BASE_IMAGE}
 WORKDIR /app
 COPY pyproject.toml requirements.lock ./
 COPY app ./app

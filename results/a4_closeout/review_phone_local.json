@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-12-06T13:13:53.670515+00:00",
+  "origin": "http://127.0.0.1:8790",
+  "viewport": [
+    390,
+    844
+  ],
+  "cards_seen": {
+    "memory": {
+      "title": "Check a development story and its answers",
+      "horizontal_overflow": false
+    },
+    "output": {
+      "title": "Rate this actual AI draft independently",
+      "horizontal_overflow": false
+    },
+    "protocol": {
+      "title": "Choose the research plan before its results",
+      "horizontal_overflow": false
+    }
+  },
+  "reload_restored_access": true,
+  "review_writes": 0
+}
