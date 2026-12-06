@@ -106,7 +106,7 @@ def perform(sessions, user_id, source_id, kind, confirmation, clock, provider):
             if kind == "gmail_send":
                 source = session.get(ToolCall, source_id)
                 source.approval_status = "sent"
-                source.result = {"status": "accepted_by_gmail", "sent": True, "receipt": receipt,
+                source.result = {"status": receipt["status"], "sent": True, "receipt": receipt,
                                  "recipient_delivery_confirmed": False}
             else:
                 session.get(CalendarProposal, source_id).status = "published"

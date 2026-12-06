@@ -26,7 +26,8 @@ from app.features.contracts import CalendarRequest, ExternalConfirmation, Instru
 from app.features.editing import ConflictError, decide_edit, list_instructions, owned_instruction, update_task
 from app.features.exports import calendar_file, email_file
 from app.features.external_actions import calendar_payload, perform, prepare_calendar, review_hash
-from app.integrations.google_workspace import GoogleUnavailable, GoogleWorkspace
+from app.integrations.apps_script import configured_workspace
+from app.integrations.google_workspace import GoogleUnavailable
 from app.llm.client import ContextBudgetError, ModelClient, ModelUnavailable
 from app.memory import ledger
 from app.memory.compactor import Compactor
@@ -67,7 +68,7 @@ def create_app(settings=None, model_client=None, clock=None, notification_client
     extractor = Extractor(client)
     agent = Agent(client, settings, compactor, clock)
     notifier = notification_client or NtfyClient()
-    workspace = google_client or GoogleWorkspace(settings)
+    workspace = google_client or configured_workspace(settings)
     locks = defaultdict(threading.Lock)
 
     @asynccontextmanager

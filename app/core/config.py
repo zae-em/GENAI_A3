@@ -1,5 +1,6 @@
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -34,6 +35,8 @@ class Settings(BaseSettings):
     google_user_id: str = "demo"
     google_client_path: str = str(ROOT / "private/google/client.json")
     google_token_path: str = str(ROOT / "private/google/tokens.json")
+    google_transport: Literal["oauth", "apps_script"] = "oauth"
+    google_bridge_path: str = str(ROOT / "private/google/bridge.json")
 
     def permits_user(self, user_id: str) -> bool:
         return user_id in {x.strip() for x in self.allowed_web_users.split(",") if x.strip()}
