@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T15:23:12.965662+00:00",
+  "generated_at": "2026-12-06T15:58:51.762741+00:00",
   "project": "Anchor",
   "assignment": "AI-4009 Assignment 4",
   "work_state": "finalization_resumed",
@@ -50,13 +50,13 @@
     {
       "model": "qwen",
       "language": "ur",
-      "observed_probes": 0,
+      "observed_probes": 6,
       "expected_accepted_probes": 18
     },
     {
       "model": "qwen",
       "language": "ru",
-      "observed_probes": 0,
+      "observed_probes": 9,
       "expected_accepted_probes": 45
     },
     {
@@ -94,8 +94,8 @@
   "public_access_code_in_repository": false,
   "public_access_instruction": "Ask Zaeem privately for the demo access code",
   "local_engineering_test_result": {
-    "checked_at": "2026-12-06T15:06:29.297533+00:00",
-    "passed": 128,
+    "checked_at": "2026-12-06T15:35:48.937989+00:00",
+    "passed": 130,
     "failed": 0,
     "all_checks_passed": true
   },
