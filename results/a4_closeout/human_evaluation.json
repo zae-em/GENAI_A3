@@ -1,0 +1,75 @@
+{
+  "recorded_export_at": "2026-12-06T16:50:02.459Z",
+  "source_export_sha256": "d8589c3c686dcdfd06133385f19eb7fb3cd33608f23d4b0213b9148b0fd01fd5",
+  "reviewers": {
+    "23i-0684": {
+      "name": "Muhammad Zaeem",
+      "short_name": "Zaeem"
+    },
+    "23i-0526": {
+      "name": "Muhammad Musa Khan",
+      "short_name": "Musa"
+    }
+  },
+  "outputs": 6,
+  "rating_records": 12,
+  "languages": {
+    "en": 2,
+    "ur": 2,
+    "ru": 2
+  },
+  "unique_source_items": 5,
+  "rating_counts": {
+    "correctness": {
+      "23i-0684": {
+        "0": 1,
+        "1": 1,
+        "2": 4
+      },
+      "23i-0526": {
+        "2": 6
+      }
+    },
+    "groundedness": {
+      "23i-0684": {
+        "1": 2,
+        "2": 4
+      },
+      "23i-0526": {
+        "2": 6
+      }
+    },
+    "clarity": {
+      "23i-0684": {
+        "1": 1,
+        "2": 5
+      },
+      "23i-0526": {
+        "2": 6
+      }
+    }
+  },
+  "agreement": {
+    "correctness": {
+      "n": 6,
+      "agreement": 0.6666666666666666,
+      "kappa": 0.0
+    },
+    "groundedness": {
+      "n": 6,
+      "agreement": 0.6666666666666666,
+      "kappa": 0.0
+    },
+    "clarity": {
+      "n": 6,
+      "agreement": 0.8333333333333334,
+      "kappa": 0.0
+    }
+  },
+  "selection": "Fixed hash selection of two captured email drafts per language before ratings; condition labels hidden",
+  "limits": [
+    "Small selected sample of email drafts, not general generated text",
+    "Same source cases or translated scenarios can recur across outputs",
+    "Project members provided the ratings; ordinal groundedness is not a general factual hallucination rate"
+  ]
+}

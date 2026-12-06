@@ -25,6 +25,9 @@ def main():
     stop = read("results/a4_closeout/STOP_STATUS.json", {})
     resumed = authorization.get("finalization_resumed_on_main", False)
     final_reviews = read("results/a4_closeout/final_review_sync.json", {})
+    known_gaps = freeze["config"]["known_gaps"]
+    if final_reviews.get("all_output_ratings_received"):
+        known_gaps = [g for g in known_gaps if "No independent two-person generated-output ratings" not in g]
     timed_study = read("data/memory_development_v3/study.json", {})
     development = read("results/a4_memory_v3/development_progress.json", {})
     development_snapshot = read("results/a4_memory_v3/paper_summary.json", {})
@@ -56,12 +59,16 @@ def main():
              "legacy_memory_scores_used_for_selection": False,
              "legacy_memory_audit": "results/a4_closeout/memory_time_context_audit.json",
              "final_review_status": {key: final_reviews.get(key) for key in (
-                 "accepted_dev_items", "protocol_decisions_received", "paired_output_count", "all_output_ratings_received")},
+                 "accepted_dev_items", "protocol_decisions_received", "paired_output_count", "all_output_ratings_received", "all_assigned_cards_submitted")},
+             "accepted_memory_development_by_language": {lang: next((r["accepted_scenarios"] for r in development_snapshot.get("rows", [])
+                                                                           if r["language"] == lang), 0) for lang in ("en", "ur", "ru")},
              "analysis_observations": analysis.get("observations"), "local_product_url": "http://127.0.0.1:8502",
              "public_product_url": public.get("url"), "public_link_is_temporary": True,
              "public_access_code_in_repository": False, "public_access_instruction": "Ask Zaeem privately for the demo access code",
              "local_engineering_test_result": {k: verification.get(k) for k in ("checked_at", "passed", "failed", "all_checks_passed")},
-             "known_gaps": freeze["config"]["known_gaps"], "full_original_study_complete": False,
+             "known_gaps": known_gaps, "full_original_study_complete": False,
+             "original_research_plan_confirmed": final_reviews.get("both_confirm_original_plan", False),
+             "confirmed_plan": "data/final_closeout/protocol_confirmed.json" if final_reviews.get("both_confirm_original_plan") else None,
              "next_agent_reads": ["AGENTS.md", "knowledge/README.md", "knowledge/HANDOFF.md", "docs/A4_REPRODUCIBILITY.md"],
              "private_local_state_excluded": [".env", "private/", "runtime/", "models/"],
              "warning": "A snapshot is not a standing monitor. Verify current files and live deployment before making claims."}
@@ -94,6 +101,10 @@ def main():
                     "The keys stay outside GitHub. Choose your own answers; do not copy another member's ratings.", "",
                     "Sources: `results/team_review_progress.json`, `results/a4_closeout/final_review_sync.json`, "
                     "and the two versioned dataset freezes. Run `python -m scripts.update_knowledge` to refresh this page.", ""]
+    if final_reviews.get("all_assigned_cards_submitted"):
+        review_text += ["The final round is now complete. Both reviewers' actual output ratings, the remaining development "
+                        "acceptances and the original-plan decisions are saved. No resubmission of these cards is needed. "
+                        "See `results/a4_closeout/human_evaluation.json` for agreement and rating distributions.", ""]
     (ROOT / "knowledge/REVIEW_STATUS.md").write_text("\n".join(review_text), encoding="utf-8", newline="\n")
     print(json.dumps({"branch": branch, "observations": len(rows), "expected": expected,
                       "public_product_url": public.get("url"), "knowledge_base_written": True}))

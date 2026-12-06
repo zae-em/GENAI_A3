@@ -34,11 +34,25 @@ cancelled first timed layout are preserved separately. Do not change registered
 source after seeing outputs.
 
 The historical held-out pilot is explicitly blocked because it also omitted
-source clocks. A corrected, registered representation for retained summaries and
-ledger context is still needed before a legitimate full pilot. Development
-results alone do not supply it. Actual final ratings, remaining Urdu acceptance,
-student plan decisions and held-out conversations are also absent. The final
-phone links remain in the owner's private file, outside GitHub.
+source clocks. A separate retained-clock helper is prepared in
+`eval/retained_clock.py` with controlled boundary/budget/no-restoration tests.
+It has no model observations or registered pilot yet; see
+`docs/MEMORY_CLOCK_METHOD.md`. A corrected registered runner and development
+calibration remain needed before a legitimate full pilot. Development
+results alone do not supply it. The final ratings, remaining Urdu development
+acceptances and both original-plan decisions are now complete. Their actual
+events are in `results/a4_closeout/final_review_events.json`; the derived plan is
+`data/final_closeout/protocol_confirmed.json`. Held-out memory conversations are
+still absent. The final phone links stay private and their submitted cards must
+not be reopened or overwritten. New test conversations still need actual checks.
+
+The owner chose local laptop evaluation instead of the prepared optional GPU
+setup. `scripts.finish_local_development` is waiting for the existing driver to
+exit, then resumes missing accepted probes in each candidate and reports final
+development coverage. Its status/logs stay in `runtime/`; check them before
+launching a second job. It requests awake time during work and never starts a
+held-out study. The runtime estimator is `scripts.estimate_local_development`;
+its estimate excludes the missing held-out work and is not a finish deadline.
 
 The limited run uses the committed `data/available_eval/freeze.json`. Do not
 change its pinned prompts or inference files. The limited checkpoint is complete;

@@ -28,8 +28,8 @@ newly accepted cases receive additional observations under the same settings.
 Results are regenerated from observations, including validation failures, with
 paired scenario-level comparisons and variation across disjoint evaluation
 splits. This is a limited component study: the planned held-out conversation
-compaction experiment and independent human ratings of generated outputs are
-absent. The model improves instruction detection but yields lower complete-schema
+compaction experiment remains unfinished. Paired human judgments on a selected
+sample of actual drafts complement the automatic scores. The model improves instruction detection but yields lower complete-schema
 exact match than the narrow keyword baseline. Adding ledger context does not
 improve guarded action accuracy on this sample. Consequently, the work does not establish a multilingual long-term
 memory improvement or a production safety guarantee. It provides an inspectable
@@ -81,6 +81,24 @@ long-context retrieval and question answering. This motivates testing use of
 context instead of assuming that fitting a conversation into a model window
 means all of it will be used reliably. Their tasks differ from permission
 enforcement and do not establish that Anchor's ledger improves action safety.
+
+Wang et al.~\cite{conpact} study side constraints lost during compaction and
+preserve them in a separate per-turn registry. This is the closest architectural
+prior. Anchor adds visible confirmation and code-resolved temporal state for its
+restricted tools. Our component comparison does not replicate their retention
+and downstream-compliance experiments or establish an equivalent memory benefit.
+
+Compact-Bench~\cite{compactbench} compares full-history and summary-only
+continuations from shared repository states. It distinguishes retained details
+from successful task continuation. Its coding-agent setting differs from our
+multilingual coordination domain, but the distinction reinforces why guarded
+success on short requests cannot substitute for a compaction experiment.
+
+Chu~\cite{handoff} audits unsupported policy in model-written handoffs and uses
+same-snapshot replay to study its consequences. Its controlled comparisons
+motivate keeping authorization outside generated memory. Anchor follows that
+separation in its execution path; the present data do not measure whether its
+summaries introduce unsupported policy or reproduce those causal effects.
 
 LongMemEval~\cite{longmem} separates extraction, temporal reasoning, updates,
 multi-session reasoning and abstention when evaluating assistant memory. Its
@@ -275,9 +293,9 @@ the original results and the newly completed reference checks existed. It
 retains identical prompts and settings, and reuses original predictions once
 with their source-row and freeze hashes. It does not rerun failures or provide
 an independent replication. This timing limits claims of prospective selection
-for the expanded cohort. The original
-full-study protocol remains unapproved in its own record; the limited manifest
-does not silently override missing human approval or conversation-test gates.
+for the expanded cohort. The original full-study draft remained unapproved at
+component-freeze time; actual later plan decisions are recorded separately.
+The limited manifest does not override the missing conversation-test gates.
 Data rows retain their original draft metadata, while hash-matching actual
 review records establish the selected subset's acceptance.
 
@@ -411,10 +429,9 @@ The structured evaluation measures unsupported or mismatching fields against
 accepted keys. It does not measure factual hallucination in arbitrary generated
 prose. Email body correctness is strict equality where the request supplies
 text; open-ended style and factual quality require a different evaluation.
-There is no calibrated LLM judge. Nor is there a sample of generated outputs
-independently rated by two people: the members reviewed different reference
-items, which cannot be used to compute that agreement. A missing agreement is
-reported as missing, not converted into agreement with an AI-authored key.
+There is no calibrated LLM judge. The earlier reference checks on disjoint items
+remain distinct from the subsequent paired judgments of actual generated drafts.
+\input{generated_human/evaluation.tex}
 
 The review collection interface remains distinct from the AI product. The
 product is now reachable through an owner-approved temporary Cloudflare gateway
@@ -441,9 +458,9 @@ and model weights are excluded from the submission archive.
 \section{Limitations and Reproducibility}
 The main limitation is the gap between the original research plan and available
 evidence. Accepted short extraction and agent cases do not establish retention
-after compaction. The held-out memory scenarios do not exist, accepted memory
-development coverage is incomplete, and the planned matched full-history gate
-was not completed. A request-level audit found that the historical development
+after compaction. The held-out memory scenarios do not exist. Matched development
+language checks are now accepted, but the full-history candidate comparison is
+still running. A request-level audit found that the historical development
 helper omitted source-message timestamps, making relative expiry ambiguous.
 Those captures are preserved but excluded from model selection. A separately
 registered correction supplies source clocks and code-resolved literal day
@@ -451,8 +468,9 @@ periods without consulting gold labels. It also changes context capacity and
 transport timeout, precluding an isolated causal claim about prompt wording.
 Its accepted development probes do not replace missing held-out conversations.
 The original smallest worthwhile language-effect threshold
-therefore cannot be tested here. A subsequent review round collects development
-checks and paired output ratings separately from this frozen comparison.
+therefore cannot be tested here. The subsequent completed review round supplies
+development checks, actual study-plan decisions and paired output ratings,
+separately from the frozen component comparison.
 
 Additional limitations are small uneven language groups, project-member review,
 candidate-key exposure, repeated scenario templates, strict exact-match
@@ -500,6 +518,9 @@ of that revision and instructor access require separate verification.
 
 \begin{thebibliography}{00}
 \bibitem{lost} N. F. Liu et al., ``Lost in the Middle: How Language Models Use Long Contexts,'' \emph{Transactions of the Association for Computational Linguistics}, vol. 12, pp. 157--173, 2024, doi: 10.1162/tacl\_a\_00638.
+\bibitem{conpact} Z. Wang, Y. Zhang, D. Lee, N. Baracaldo, and Y. Yang, ``Lost in Context Compaction: When LLM Systems Drop Side Constraints,'' arXiv:2608.11242v2, 2026. \url{https://arxiv.org/abs/2608.11242}.
+\bibitem{compactbench} R. Sun, J. Cai, K. Zhao, W. Zhou, and H. Li, ``Compact-Bench: Measuring What Context Compaction Costs Long-Horizon Coding Agents,'' arXiv:2610.31710v2, 2026. \url{https://arxiv.org/abs/2610.31710}.
+\bibitem{handoff} W. Chu, ``When Do Summaries Become Instructions? Unsupported Policy in LLM Agents' Self-Written Handoff Summaries,'' arXiv:2611.06545, 2026. \url{https://arxiv.org/abs/2611.06545}.
 \bibitem{longmem} D. Wu, H. Wang, W. Yu, Y. Zhang, K.-W. Chang, and D. Yu, ``LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory,'' ICLR, 2025. \url{https://arxiv.org/abs/2410.10813}.
 \bibitem{multiif} Y. He et al., ``Multi-IF: Benchmarking LLMs on Multi-Turn and Multilingual Instructions Following,'' arXiv:2410.15553, 2024.
 \bibitem{alif} M. A. Shafique, K. Mehreen, M. Arham, M. Amjad, S. Butt, and H. Farooq, ``Alif: Advancing Urdu Large Language Models via Multilingual Synthetic Data Distillation,'' arXiv:2510.09051, 2025.

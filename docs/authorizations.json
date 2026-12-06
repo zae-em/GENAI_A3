@@ -82,5 +82,11 @@
     "scope_reduction_approved": false,
     "contact_supervisor": false,
     "paid_services": false
+  },
+  "evaluation_hardware_decision": {
+    "choice": "local_laptop_only",
+    "owner_reply": "Keep evaluation on this laptop",
+    "kaggle_setup_executed": false,
+    "remote_model_downloads_authorized": false
   }
 }

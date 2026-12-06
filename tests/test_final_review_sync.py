@@ -118,3 +118,16 @@ def test_only_complete_final_round_can_be_reproduced_from_shared_events(tmp_path
     sync.persist(tmp_path, batch, export(other_round, *events))
     recorded = json.loads(path.read_text())
     assert recorded["events"] == events and sync.analyze(batch, recorded)[2]["all_assigned_cards_submitted"]
+
+
+def test_completed_export_clock_does_not_rewrite_frozen_human_evidence(tmp_path, batch):
+    for name in ("data/final_closeout", "results/a4_closeout", "private"):
+        (tmp_path / name).mkdir(parents=True)
+    events = [initial(), accept(), event("plan", FIRST, "protocol", plan="original_plan"),
+              event("plan", SECOND, "protocol", plan="original_plan"),
+              *[rate(c, m, 2) for c in ("one", "two") for m in (FIRST, SECOND)]]
+    sync.persist(tmp_path, batch, export(*events))
+    paths = [tmp_path / "results/a4_closeout" / name for name in ("final_review_events.json", "final_review_sync.json")]
+    before = [path.read_bytes() for path in paths]
+    sync.persist(tmp_path, batch, {"events": events, "generated_at": "2026-01-02T12:00:00+00:00"})
+    assert [path.read_bytes() for path in paths] == before

@@ -1,0 +1,71 @@
+{
+  "track": "R&D Product",
+  "status": "approved_from_actual_final_review_events",
+  "research_question": "Does a scope-aware ledger improve correct instruction handling after compaction similarly in Roman Urdu, Urdu script and matched English?",
+  "primary_measure": "correct_action_rate",
+  "primary_contrast": "mean over paired scenarios of (M2-M1 in ru) minus (M2-M1 in en)",
+  "hypothesis": "Ledger gain is positive in each language, and Roman Urdu gain differs from English; the pilot only estimates this difference.",
+  "smallest_worthwhile_difference": 0.1,
+  "delta_chosen_by": "Student group, explicitly communicated by the user in this chat before pilot results",
+  "languages": [
+    "en",
+    "ur",
+    "ru"
+  ],
+  "conditions": [
+    "M0",
+    "M1",
+    "M2"
+  ],
+  "summary_seeds": [
+    1,
+    2,
+    3
+  ],
+  "summary_temperature": 0.7,
+  "extraction_and_probe_temperature": 0,
+  "bootstrap_resamples": 10000,
+  "memory_budget_tokens": 1024,
+  "keep_last_turns": 4,
+  "pilot_scenarios": 20,
+  "independent_reader": null,
+  "approved_by_students": true,
+  "fallback_requires_documented_decision": true,
+  "choice_provenance": {
+    "difference_as_stated": "10 percentage points",
+    "protocol_approval_and_item_acceptance_are_separate": true,
+    "reader_correction": "User withdrew the earlier anonymous reader ID as randomly filled and requested the three named students only."
+  },
+  "label_review_mode": "student_team",
+  "label_review_members": [
+    "Muhammad Zaeem",
+    "Muhammad Abdullah Masood",
+    "Muhammad Musa Khan"
+  ],
+  "review_round": "a4-team-batch-01",
+  "external_language_validation": false,
+  "assignment": 4,
+  "minimum_test_examples_per_component": 100,
+  "approval_source": "results/a4_closeout/final_review_events.json",
+  "approval_source_sha256": "d8589c3c686dcdfd06133385f19eb7fb3cd33608f23d4b0213b9148b0fd01fd5",
+  "approval_proposal_sha256": "89f1362ebdfaa25a0dc381651d21445a8ccfcb8b7e281eafde4354eb126c5051",
+  "approval_decisions": {
+    "23i-0684": {
+      "cloud_event_id": "1b8c8286-da63-4486-82cf-231944154b88",
+      "checked_at": "2026-12-06T16:31:51.717Z",
+      "data": {
+        "plan": "original_plan",
+        "own_work": true
+      }
+    },
+    "23i-0526": {
+      "cloud_event_id": "f9bf2282-febd-408e-9373-748a2e6950e1",
+      "checked_at": "2026-12-06T16:32:01.200Z",
+      "data": {
+        "plan": "original_plan",
+        "own_work": true
+      }
+    }
+  },
+  "approved_at": "2026-12-06T16:32:01.200000+00:00"
+}

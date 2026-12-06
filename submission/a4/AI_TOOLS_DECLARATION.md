@@ -15,8 +15,7 @@ separate task with its own provenance.
 
 Code computes dates, expiry, permissions, counts, metrics, intervals and cost
 arithmetic. Frozen prompts and keys are not tuned on held-out cases. Negative
-and incomplete evidence is reported. The original held-out memory study and
-two-person generated-output ratings are missing. No signatures, supervisor
+and incomplete evidence is reported. Actual paired output ratings are included with their source events. The original held-out memory study remains unfinished. No signatures, supervisor
 emails, member contribution percentages or student-authored code commits are
 invented. The registered group remains the original group.
 

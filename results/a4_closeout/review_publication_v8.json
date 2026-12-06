@@ -1,0 +1,18 @@
+{
+  "id": "appgdep_6b15967db0288191af772a6beb2da2bf",
+  "project_id": "appgprj_6b12a6b0d324819181fe21e415bc0520",
+  "title": "Anchor — Team Review",
+  "version_id": "appgprj_6b12a6b0d324819181fe21e415bc0520~appgver_a9f8f4bd76ac819186eca8c6b88b4294",
+  "type": "publish",
+  "status": "succeeded",
+  "url": "https://anchor-review-team23i.lastingheather512.chatgpt.site",
+  "has_mcp": false,
+  "screenshot_asset_pointer": null,
+  "provider_deployment_id": "release---6b12aa6aebc08191b68b1ee2cf0a66ad",
+  "failure_message": null,
+  "env_set_revision": 1,
+  "updated_at": "2026-12-06T17:08:32.555683+00:00",
+  "source_commit": "1a860aa7937981f41a2978f1d6cb6fe03aeee7b8",
+  "regression_evidence": "results/a4_closeout/review_submit_regression.json",
+  "actual_review_records_unchanged": true
+}

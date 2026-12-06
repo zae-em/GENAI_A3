@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-06T20:11:29.679304+05:00",
+  "generated_at": "2026-12-06T23:03:11.627747+05:00",
   "timezone": "Asia/Karachi",
-  "source_commit": "9222e6f70fe41cc1d92f50d833582eba01c95780",
+  "source_commit": "e2e0d96d1f698c466244fac46616cadfe6732ac1",
   "experiment_status": "complete_limited_comparison",
   "full_assignment_complete": false,
   "review_collection_closed": false,
@@ -11,7 +11,7 @@
     "agent_test_cases": 72,
     "observations": 340,
     "expected_observations": 340,
-    "engineering_tests_passed": 128,
+    "engineering_tests_passed": 137,
     "paper_pages": 7,
     "pitch_slides": 10,
     "distinct_failed_items": 104,
@@ -60,7 +60,7 @@
             ],
             [
               "Software checks",
-              "128 engineering tests and lint passed. Hosted GitHub tests, model-free rescoring and image build succeeded at the recorded commit."
+              "137 engineering tests and lint passed. Hosted GitHub tests, model-free rescoring and image build succeeded at the recorded commit."
             ],
             [
               "Logs and access control",
@@ -72,7 +72,7 @@
             ],
             [
               "Team handoff",
-              "Knowledge base, setup/runbook, viva guide, agent onboarding prompt, sanitized review-app source and verified GitHub ZIP download."
+              "Knowledge base, setup/runbook, viva guide, agent onboarding prompt, sanitized review-app source and a GitHub release with a matching asset digest."
             ]
           ]
         ]
@@ -88,6 +88,10 @@
             [
               "Actual accepted reviews",
               "221 accepted development/test items retained from Zaeem, Musa and Abdullah. Flagged and unreviewed items remain excluded; both freeze versions and historical records are preserved."
+            ],
+            [
+              "Final human round",
+              "3 additional Urdu development stories accepted. Two students rated the same 6 actual drafts. Correctness agreement 66.7%, kappa 0.00. Small sample and concentrated ratings limit reliability claims."
             ],
             [
               "Frozen component subset",
@@ -128,7 +132,7 @@
             ],
             [
               "Archive and history",
-              "Verified submission ZIP with source, observations, data/configs, documents and Git bundle. Published download matches local bytes. Original Assignment 3 ZIP preserved."
+              "Submission ZIP with source, observations, data/configs, documents and Git bundle. GitHub asset digest matches local bytes. Separate full download was not verified. Original Assignment 3 ZIP preserved."
             ]
           ]
         ]
@@ -143,18 +147,13 @@
     ],
     [
       "Prepare memory-study data",
-      "Complete the development checks and plan decision. Then author, check and freeze matched held-out conversations before inference.",
+      "Development labels and both plan decisions are complete. After the model gate, author, check and freeze new matched held-out conversations before inference.",
       "Researchers and actual readers"
     ],
     [
       "Complete original study",
-      "Agree the protocol; finish full-history model/language checks, memory pilot, sample planning, full-history/summary/ledger comparisons and planned ablations.",
-      "Research work after valid data/approval"
-    ],
-    [
-      "Rate actual AI outputs",
-      "Independent people judge the same generated answers; calculate real agreement. Existing example-label forms do not provide this evidence.",
-      "Human participation; collection decision"
+      "Finish the running full-history model/language checks. Then a valid retained-clock memory pilot, sample planning, summary/ledger comparisons and planned ablations.",
+      "Research work after model/data gates"
     ],
     [
       "Broaden AI evaluation",
@@ -183,7 +182,7 @@
     ]
   ],
   "original_submission_zip": "D:\\Sem7\\GENAI A3\\dist\\Anchor_Assignment4_Package.zip",
-  "original_submission_zip_sha256": "351abc1bf198c7f64ee79b16bb9bc76b26b781da38b79062caaca8a6a1602388",
+  "original_submission_zip_sha256": "76c3c84f33d993f6b48a1a4543c7ac3f5a8320e1d54c94120870d8058c4f5678",
   "evidence_sources": [
     "docs/A4_CHECKLIST.md",
     "docs/A4_SCOPE_AUDIT.md",
@@ -199,13 +198,12 @@
   "pdf": {
     "path": "docs/Anchor_Task_Status_Handout.pdf",
     "pages": 3,
-    "sha256": "5dbd02b34d5da5f1e59c7b86232e6e3c7f80ea9e839474fc7b0ff097f68e600b",
-    "visual_inspection": "Codex inspected every rendered page. No clipping or overlap observed. This is not student acceptance.",
-    "visual_checked_at": "2026-12-06T15:14:55.691500+00:00",
+    "sha256": "c221fa3c293406fad78fcddf80e4e86357161ba3aed656a83a8c5fbd0ff37481",
+    "visual_inspection": "Codex agent inspected all final rendered pages; readable with no visible clipping or overlap",
     "render_sha256": [
-      "9cd6671016941487cbc0a138f56f8580710a214f6800a1548ce3bd39877efc73",
-      "fc43828cf8b7e0e351bcbb2b040467239c5e6eab7e34233801e5174dee04a35d",
-      "fd7bdb9f701de358ae390e9e1ef1ba32fb1e17f6eb4c0870ab2cdda2f109edf7"
+      "e0a6379d564f742ace89001f12dfc3b1bfa6576a6110e6a7521cf1f60c57f43a",
+      "0a93bef38a8d9a915242eb71ea5f3ac5e7bead6b24d09d64d1a5a4ac6f5dd3ba",
+      "cb4be94ef964520302e8735305b169a694d82b2e63149cbc8768c1ac54cafd15"
     ]
   }
 }

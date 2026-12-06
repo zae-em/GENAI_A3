@@ -1,5 +1,6 @@
 """Fetch the cited primary pages and record reproducible availability evidence."""
 import hashlib
+import html
 import json
 from datetime import datetime, timezone
 
@@ -8,6 +9,12 @@ import httpx
 from app.core.config import ROOT
 
 SOURCES = [
+    ("conpact", "Lost in Context Compaction: When LLM Systems Drop Side Constraints", "https://arxiv.org/abs/2608.11242",
+     "Separate per-turn constraint registry; source method read, not replicated or used as Anchor scores"),
+    ("compactbench", "Compact-Bench: Measuring What Context Compaction Costs Long-Horizon Coding Agents", "https://arxiv.org/abs/2610.31710",
+     "Shared-state full versus compacted continuations distinguish retained details from task success"),
+    ("handoff", "When Do Summaries Become Instructions? Unsupported Policy in LLM Agents' Self-Written Handoff Summaries", "https://arxiv.org/abs/2611.06545",
+     "Unsupported policy in handoffs and controlled replay; motivates external authorization, not an Anchor causal result"),
     ("lost", "Lost in the Middle: How Language Models Use Long Contexts", "https://aclanthology.org/2024.tacl-1.9/",
      "Position of relevant information affects the studied long-context tasks; not an action-safety result"),
     ("longmem", "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory", "https://arxiv.org/abs/2410.10813",
@@ -31,7 +38,9 @@ def main():
             response.raise_for_status()
             # Title availability is a check on the fetched source, not fabricated
             # evidence of a student's reading or a supervisor's approval.
-            title_present = title.casefold() in response.text.casefold() or (key == "qwen" and "Qwen3-8B-GGUF" in response.text)
+            normalized_page = " ".join(html.unescape(response.text).replace("\u2019", "'").casefold().split())
+            normalized_title = " ".join(title.replace("\u2019", "'").casefold().split())
+            title_present = normalized_title in normalized_page
             if not title_present:
                 raise ValueError(f"Unexpected cited source title: {key}")
             observations.append({"key": key, "title": title, "url": url, "resolved_url": str(response.url),

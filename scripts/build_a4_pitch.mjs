@@ -22,6 +22,7 @@ for (const [file,weight,style] of [['arial.ttf',400,'normal'],['arialbd.ttf',700
  registerPdfFontFace({family:'Arial',weight,style,source:new Uint8Array(await fs.readFile(path.join(fontDir,file)))});
 }
 const analysis=JSON.parse(await fs.readFile(path.join(root,analysisSource,'analysis.json'),'utf8'));
+const human=JSON.parse(await fs.readFile(path.join(root,'results/a4_closeout/human_evaluation.json'),'utf8'));
 const costs=JSON.parse(await fs.readFile(path.join(root,'results/a4/cost_plan.json'),'utf8'));
 if(final && analysis.status!=='complete_limited_comparison') throw new Error('Final deck requires complete observations');
 const tmp=path.join(root,'tmp/a4-pitch'); const out=path.join(root,'submission/a4');
@@ -94,7 +95,7 @@ const durations=[15,35,35,40,40,35,25,45,30,0];
  const extraction=main.find(r=>r.component==='extraction'&&r.variant==='E2');
  const agent=main.find(r=>r.component==='agent'&&r.variant==='A1');
  text(s,`${extraction?.n??0} extraction cases\n${agent?.n??0} agent cases\n\n${args.includes('--expanded')?'Actual accepted checks by all three members':'Actual accepted checks by Zaeem and Musa'}`,845,185,345,275,'23pt',true);
- text(s,final?'Limited accepted subset; held-out memory study and two-person output ratings are missing.':'BUILD PREVIEW: inference is still running; these bars are incomplete.',72,595,1136,62,'18pt',false,gold);
+ text(s,final?`Limited accepted subset. Two reviewers rated ${human.outputs} actual drafts; held-out memory study unfinished.`:'BUILD PREVIEW: inference is still running; these bars are incomplete.',72,595,1136,62,'18pt',false,gold);
 }
 {
  const s=page('First users and business model','Market and adoption statements are hypotheses, not measured demand or sales. A paid offer depends on validated usefulness and support/inference costs. No TAM or paying-customer number is invented.',durations[5]);
@@ -117,8 +118,9 @@ const durations=[15,35,35,40,40,35,25,45,30,0];
 {
  const s=page('Team and evidence gates','The registered group follows Assignment 3. Genuine accepted reference checks by all three members are included in the expanded analysis. Implementation and writing were Codex-assisted; contribution percentages and student-authored commits are not invented. The remaining research evidence and public deployment requirements must be disclosed.',durations[8]);
  paras(s,['Muhammad Zaeem · 23i-0684','Muhammad Abdullah Masood · 23i-0756','Muhammad Musa Khan · 23i-0526'],{y:170,gap:60,size:'23pt'});
- text(s,'Recorded data checks: Zaeem, Abdullah and Musa. Code and writing: AI assistance declared.',72,395,1136,72,'20pt');
- text(s,'Evaluation gates: public product access, actual member contributions, and missing research/human-output evidence.',72,510,1136,100,'23pt',true);
+ text(s,`Data checks: all three. Zaeem and Musa rated ${human.outputs} drafts. Correctness agreement: ${(100*human.agreement.correctness.agreement).toFixed(1)}%; kappa ${human.agreement.correctness.kappa.toFixed(2)}.`,72,395,1136,88,'20pt');
+ text(s,'Remaining: held-out memory research, assessment access and genuine member code review/viva.',72,515,1136,100,'23pt',true);
+ s.speakerNotes.text+=`\nSource: results/a4_closeout/human_evaluation.json. Exact correctness/groundedness/clarity agreement is ${Object.values(human.agreement).map(x=>(100*x.agreement).toFixed(1)+'%').join(', ')}. Concentrated ratings give zero chance-corrected kappa; this small selected sample does not establish general reliability. Actual events are preserved.`;
 }
 {
  const s=page('Lean Canvas · updated appendix','Hypotheses are explicitly distinguished from implemented features and measured evidence. This appendix is not an additional human review form.',0);

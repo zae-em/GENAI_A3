@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-06T15:22:23.139304+00:00",
+  "checked_at": "2026-12-06T18:12:50.844775+00:00",
   "reviewer": "Codex agent",
   "human_acceptance_or_contribution_signoff": false,
   "documents": [
     {
       "file": "submission/a4/Anchor_Research_Paper.pdf",
       "pages": 7,
-      "sha256": "07044c99317b352b6b70a4f32cba98e16d1d44bdf020833cf1bc81c3e70c3e76",
+      "sha256": "02fa66160fbb1ba9ed051a4199a3b8d12da73d3ddb5359837ea13a23215b5155",
       "pages_visually_inspected_by_agent": [
         1,
         2,
@@ -17,20 +17,20 @@
         7
       ],
       "render_sha256": [
-        "443f47a8aa577ed658b766ecd13f335419d771c1733d4c40771cc653ccb0d1a9",
-        "d7aed020c1f1c197a6789feea7353b01e9a3c6f11dae62f0783edc19bbf88fd2",
-        "5d3b94e56f20ed91393914a79f1af2311e2df83ef9f80bad29f58355d10e058f",
-        "faf0988fa6b9e3e1e1d93bba4f49f8573061456bd31872972127f539e2b9f53f",
-        "0217c0414d8bda66623c8807971289c666e16fb54cf956143f95a6776088a1d8",
-        "d239ce0e95b84bb7baa46783c2a141c79abf2fc46b508c7779d6b99f421db504",
-        "f464cb872210dbbb430b658c0a404c3ac8a747fc318904459d06bf41481b51a9"
+        "6bcba944025360764c53953a039325115961bd685e287b92bdb60c028d8e9e8b",
+        "417a693418d7246aad4cb651bc5c7d87680d7ab8d07b5ba506d4c0036e5c6fd8",
+        "c8fbb9cca8ae22ddbac055b9f93637e7168c9b119676770e7777b3ca03b2d5b8",
+        "2b699283a9dec2a650285632a3ad81b325b3b2746b2a8a33bdd39df992c20b68",
+        "38f7d733a6a270ed7c2feac546db8cc6c8d6b5e27fd2181d6a5f42075c9249b1",
+        "443a8283b8a334e5ce49eb49ca24010f896cc40dd587c8149728b6df763f09f8",
+        "93e12224940bb892214e4cadd657bf0cbbadefc8b2a97f10ade79046e5270ddb"
       ],
       "finding": "Readable complete pages; no visible clipping or overlaps. Pitch screenshot embedded and chart/Canvas checked."
     },
     {
-      "file": "submission/a4/Anchor_Investor_Pitch_Expanded_v2.pdf",
+      "file": "submission/a4/Anchor_Investor_Pitch_Expanded_v3.pdf",
       "pages": 10,
-      "sha256": "db1d8c131214b2c13b2b1eff85d2253028df3e5f66d6528739ad4a6d10b60112",
+      "sha256": "e36b9725660ee05bef55a1225a47b6fcabe7ba2bcb87ade1e7ae8e82544fa7f9",
       "pages_visually_inspected_by_agent": [
         1,
         2,
@@ -44,16 +44,16 @@
         10
       ],
       "render_sha256": [
-        "cd8eef66f521e6a52ecb5e1aea93e793597a9a1c48eb4d6cb2dda9da8e2eca3f",
-        "b73804d914ce3c2e9b0fd2484b3f492dcc593246b9997bbae97dc03572d1b320",
-        "b386aa716c2457c3e5586053c8a534c8c38bc93b34bcd44b9dadb308efb66674",
-        "1d4997a955cf60a5fa7c1ff6b6eb0d0738ad0d7e153e461db45e2007c5f726ef",
-        "5125555489e393855b50aaf0d739db7df18a4373178243665e981b9b2825ec82",
-        "bbac5f14a7a10b460c0076f0682f87ceaf91861ec3b3a78bb1efb1f2e09d1e24",
-        "46a7058e70e98a8db3b5dd3199955d55756e9baa83721bbfbc9d363a769fdf91",
-        "95dc23b6e6706757b6627379378201a7d7bafdbb2aa55caf6c71a72d484a5abe",
-        "c7125d3696fe4784eea679d8f3a339637f3daa73ebde5447d400f5c5cc26d3ef",
-        "d2f064c0329a554845b22e1b2bf47966e81dd6118555cf96a8ecf353f402dfbc"
+        "3681751911f614f249af4653c3c402b83447dc9f12ca65c6a037deab62d62c07",
+        "4846c0ceb7682ddba4b8452369757813035494596e263dca0f082a06d1cd088b",
+        "4b733bbc9be1dab8e71b8b323f5e166c1cda459ad452a3b14fd69e438eeffde1",
+        "f66f31741129271046ebaa87ce38a2390336bf8962d442aa79343d43dcf6f4da",
+        "8012be4ead50034ef48ba00c6f3b848e2fe4eec4c94f4b90bf81b9d4c2ff5fb9",
+        "5689cdd406e1a34df70d50197870b788ea950b474893a592b347c5b7f0d5b75e",
+        "01ff6a28135ea9b73d3f96022ffc1da7d6739208e2ea80ba7fd0742193551b1b",
+        "0a46c0f0e0da0e703149d26a29cf31eeb22418f5c77d22b0d0d090cbaab2838d",
+        "0bcf4437633e3acf0b0762174e77a7c3b196c8f7bc550f02f9ae751c5e60a91d",
+        "bea2c47d5dfef3dec3535e4b57cbce0f997dd501583e3141437cbf1368e0fc16"
       ],
       "finding": "Readable complete pages; no visible clipping or overlaps. Pitch screenshot embedded and chart/Canvas checked."
     }

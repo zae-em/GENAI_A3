@@ -74,11 +74,16 @@ scenario before resampling. Every failed/invalid model request stays in the
 task denominator. Cost reports distinguish the local metered API fee from
 unmeasured equipment/electricity/internet cost.
 
-The original full-study gate remains in `scripts/freeze_data.py`. The limited
-study does not approve `data/protocol.json` or fabricate the missing held-out
-memory conversations. The forms collected reference checks on disjoint items;
-they do not meet the separate two-person generated-output rating requirement.
-There is no human agreement estimate or calibrated LLM judge for those outputs.
+The original full-study gate remains in `scripts/freeze_data.py`. The historical
+`data/protocol.json` draft is preserved. Actual subsequent plan decisions are
+derived into `data/final_closeout/protocol_confirmed.json`; neither record
+fabricates missing held-out conversations. The original reference checks on
+disjoint items are separate from paired generated-output judgments.
+The completed final round separately provides paired actual-output ratings.
+`python -m scripts.sync_final_reviews --reproduce` verifies their shared events;
+`python -m scripts.report_final_human_evaluation` regenerates agreement, rating
+counts, the paper table and the confirmed-plan record. No calibrated LLM judge
+is claimed.
 
 ## Other reproducible checks
 

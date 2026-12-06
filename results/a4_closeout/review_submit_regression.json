@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-12-06T17:27:06.798442+00:00",
+  "origin": "https://anchor-review-team23i.lastingheather512.chatgpt.site",
+  "fixture_questions": 9,
+  "missing_reader_choice_explained": true,
+  "original_selections_preserved": true,
+  "valid_fixture_save_confirmed": true,
+  "production_review_writes": 0,
+  "method": "Every review GET/POST intercepted with fictional software fixtures"
+}

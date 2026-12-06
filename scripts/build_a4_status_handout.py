@@ -48,6 +48,8 @@ def main():
     ci = read("dist/assignment4_final_ci.json")
     reproduction = read("results/a4/reproduction_check.json")
     compose = read("results/a4/compose_verification.json")
+    human = read("results/a4_closeout/human_evaluation.json")
+    final_review = read("results/a4_closeout/final_review_sync.json")
     if analysis["status"] != "complete_limited_comparison" or not reproduction["passed"]:
         raise ValueError("The completed-work evidence is not present")
     if not tests["all_checks_passed"] or compose["status"] != "passed":
@@ -72,12 +74,13 @@ def main():
                 ("Software checks", f"{tests['passed']} engineering tests and lint passed. Hosted GitHub tests, model-free rescoring and image build succeeded at the recorded commit."),
                 ("Logs and access control", "User-scoped access, protected fictional demo, rule/task audit chain, model/prompt versions, tokens, latency, errors, guard decisions and approval outcomes."),
                 ("Portable source", "Shared source on GitHub main; dependencies, configuration examples, secret checks and genuine agent-authored history. Private state and weights excluded."),
-                ("Team handoff", "Knowledge base, setup/runbook, viva guide, agent onboarding prompt, sanitized review-app source and verified GitHub ZIP download."),
+                ("Team handoff", "Knowledge base, setup/runbook, viva guide, agent onboarding prompt, sanitized review-app source and a GitHub release with a matching asset digest."),
             ]),
         ]},
         {"title": "Evidence and files completed", "subtitle": "The available component experiment is complete; the original memory study is not", "groups": [
             ("Data and evaluation delivered", [
                 ("Actual accepted reviews", f"{accepted} accepted development/test items retained from Zaeem, Musa and Abdullah. Flagged and unreviewed items remain excluded; both freeze versions and historical records are preserved."),
+                ("Final human round", f"{final_review['accepted_dev_items']} additional Urdu development stories accepted. Two students rated the same {human['outputs']} actual drafts. Correctness agreement {100*human['agreement']['correctness']['agreement']:.1f}%, kappa {human['agreement']['correctness']['kappa']:.2f}. Small sample and concentrated ratings limit reliability claims."),
                 ("Frozen component subset", f"{extraction} extraction cases and {agent} agent cases are pinned with review, prompt and inference-source hashes. The expansion identifies reused original predictions and separately captures additional accepted cases."),
                 ("Real inference completed", f"All {analysis['observations']} of {analysis['expected_observations']} planned condition/item observations are saved: keyword versus model extraction, and agent planning without/with ledger context."),
                 ("Metrics and failures", f"Re-runnable exact-field, detection, scope, validity, tool/argument/permission metrics; grouped splits, paired uncertainty and error analysis covering {failed_items} distinct failed items."),
@@ -88,15 +91,14 @@ def main():
                 ("Research paper", f"{paper['pages']}-page IEEE-format paper, editable LaTeX source, checked primary references, generated results, weak/negative findings and explicit limitations."),
                 ("Pitch and Canvas", f"Editable {pitch['slide_count']}-slide pitch, viewing PDF, updated Lean Canvas appendix and a script-calculated cost/funding plan."),
                 ("Technical documents", "README, architecture/data model, AI-versus-code explanation, AI card, AI tools declaration, deployment/reproduction guides and evidence checklist."),
-                ("Archive and history", "Verified submission ZIP with source, observations, data/configs, documents and Git bundle. Published download matches local bytes. Original Assignment 3 ZIP preserved."),
+                ("Archive and history", "Submission ZIP with source, observations, data/configs, documents and Git bundle. GitHub asset digest matches local bytes. Separate full download was not verified. Original Assignment 3 ZIP preserved."),
             ]),
         ]},
     ]
     remaining = [
         ("Connect email and Calendar", "The team deferred live connection and delivery verification to onsite. Approved exports and account adapters are available.", "Owner at the demonstration"),
-        ("Prepare memory-study data", "Complete the development checks and plan decision. Then author, check and freeze matched held-out conversations before inference.", "Researchers and actual readers"),
-        ("Complete original study", "Agree the protocol; finish full-history model/language checks, memory pilot, sample planning, full-history/summary/ledger comparisons and planned ablations.", "Research work after valid data/approval"),
-        ("Rate actual AI outputs", "Independent people judge the same generated answers; calculate real agreement. Existing example-label forms do not provide this evidence.", "Human participation; collection decision"),
+        ("Prepare memory-study data", "Development labels and both plan decisions are complete. After the model gate, author, check and freeze new matched held-out conversations before inference.", "Researchers and actual readers"),
+        ("Complete original study", "Finish the running full-history model/language checks. Then a valid retained-clock memory pilot, sample planning, summary/ledger comparisons and planned ablations.", "Research work after model/data gates"),
         ("Broaden AI evaluation", "Finish open-ended output/hallucination and robustness evidence; address weak interpretation using new development material, preserving the current frozen test.", "Engineering + legitimate evaluation data"),
         ("Finish deployment evidence", "Ensure access during assessment and instructor receipt of the private code. Current temporary demo requires the host awake; no durable uptime is established.", "Hosting decision + access check"),
         ("Finish operating-cost evidence", "If claiming full running cost or public-load performance, measure equipment/electricity/internet and realistic public-load latency/reliability.", "Measurements; no spending without approval"),
@@ -176,8 +178,8 @@ def main():
     story += [PageBreak(), para("Anchor | Work remaining", "title"),
               para("What must still be implemented, measured, agreed or performed by people", "sub")]
     story += [grid(["Remaining task", "Next action / evidence needed", "Needs"], remaining, [108, width - 216, 108]), Spacer(1, 10),
-              para("The final review is open to Zaeem and Musa. Each person checks assigned memory examples and rates the same AI drafts independently.", "small"),
-              Spacer(1, 6), para("Complete the personal checks first. Use accepted items to compare development models, then follow the agreed research plan. Rehearse the live workflows and submit the verified package.", "small"),
+              para("Both final forms are complete: development checks, plan decisions and paired AI-output ratings are recorded. No response is attributed to another person.", "small"),
+              Spacer(1, 6), para("Finish comparing development models, then follow the confirmed research plan. New held-out data still requires actual human acceptance. Rehearse the live workflows and submit the verified package.", "small"),
               Spacer(1, 6), para("Audit sources: docs/A4_CHECKLIST.md, docs/A4_SCOPE_AUDIT.md and the results/a4 evidence files. Full readiness remains false. Manual rubric completion and live attendance are student/evaluator tasks.", "small")]
     output = ROOT / "output/pdf/Anchor_Task_Status_Handout.pdf"
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -188,7 +190,7 @@ def main():
     if pages != 3:
         raise ValueError(f"Handout should be three readable pages; layout produced {pages}")
     text = " ".join("\n".join(page.extract_text() for page in PdfReader(output).pages).split())
-    for needle in ("Work completed", "Work remaining", "Connect email and Calendar", "Rate actual AI outputs"):
+    for needle in ("Work completed", "Work remaining", "Connect email and Calendar", "Final human round"):
         if needle not in text:
             raise ValueError("Missing handout section: " + needle)
     shared_pdf = ROOT / "docs/Anchor_Task_Status_Handout.pdf"
@@ -207,7 +209,7 @@ def main():
             body += ["</tbody></table>"]
         html_sections.append("".join(body) + "</section>")
     pending = "".join("<tr>" + "".join(f"<td>{escaped(cell)}</td>" for cell in row) + "</tr>" for row in remaining)
-    html_sections.append("<section><h1>Work remaining</h1><table><thead><tr><th>Task</th><th>Next action</th><th>Needs</th></tr></thead><tbody>" + pending + "</tbody></table><p>The final memory and paired-output checks are open. Full assignment readiness is incomplete.</p></section>")
+    html_sections.append("<section><h1>Work remaining</h1><table><thead><tr><th>Task</th><th>Next action</th><th>Needs</th></tr></thead><tbody>" + pending + "</tbody></table><p>Both final forms are complete. The original held-out memory study remains unfinished.</p></section>")
     page = """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anchor task status handout</title><style>body{font:16px/1.5 Arial,sans-serif;color:#173e35;background:#f5f9f6;margin:0}main{max-width:1050px;margin:auto;padding:30px}h1{font-size:30px}h2{font-size:21px}section{background:white;padding:24px;margin:20px 0}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #d5e2da}th{color:white;background:#173e35}tr:nth-child(even){background:#eef5f1}.status{background:#fff2db;padding:18px}@media print{body{background:white}main{padding:0}section{page-break-after:always;margin:0;padding:0}table{font-size:10pt}td,th{padding:6pt}}a{color:#167a63}</style><main><h1>Anchor - Completed and remaining tasks</h1>"""
     page += f"<p>{escaped(stamp)} | Evidence snapshot from {escaped(head[:12])}</p><p class='status'><b>Limited component evaluation complete. Full assignment scope incomplete.</b> This is a task handout, not a filled marking rubric or human signoff.</p>"
     page += "".join(html_sections) + "<p>Sources: <a href='A4_CHECKLIST.md'>evidence checklist</a> and <a href='A4_SCOPE_AUDIT.md'>original-scope audit</a>. The original ZIP is unchanged by this handout.</p></main></html>"

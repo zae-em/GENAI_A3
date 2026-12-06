@@ -6,7 +6,7 @@
   "analysis_source": "results/a4_expanded",
   "freeze_sha256": "4cd2a7b55950e91cf662acc39b2f58f73435d4ec5853dc4a1e8967541710a330",
   "file": "submission/a4/Anchor_Research_Paper.pdf",
-  "sha256": "07044c99317b352b6b70a4f32cba98e16d1d44bdf020833cf1bc81c3e70c3e76",
+  "sha256": "02fa66160fbb1ba9ed051a4199a3b8d12da73d3ddb5359837ea13a23215b5155",
   "within_official_page_range": true,
   "visual_inspection": "Agent inspected every final rendered page; see results/a4/visual_qa.json"
 }

@@ -1,6 +1,6 @@
 {
-  "mirrored_at": "2026-12-06T14:01:21.781131+00:00",
-  "source_commit": "4b554cdd2d8cd4d3ccbdc66079482e358406b908",
+  "mirrored_at": "2026-12-06T17:27:22.335453+00:00",
+  "source_commit": "1a860aa7937981f41a2978f1d6cb6fe03aeee7b8",
   "files": [
     {
       "path": ".gitignore",
@@ -36,7 +36,7 @@
     },
     {
       "path": "app/final/review-app.tsx",
-      "sha256": "59eb9311297f5cfc0c7390efe228578767b5414cbbfb9b728f1e5a54b76bcaed"
+      "sha256": "64b07f7c6c348d4612ede727a458eb9166f16c8e2ec284d637d2a9002f6d6b49"
     },
     {
       "path": "app/final/style.css",
@@ -395,6 +395,10 @@
       "sha256": "bd92b93adab0757f630ef79171e616fa838eb621f8e18a29f56a489093f4631f"
     },
     {
+      "path": "lib/final-ui-state.ts",
+      "sha256": "1d892f3a8f31633f32592f2eb36d9fb232ba42436c8e0a568534997d80ea3ecb"
+    },
+    {
       "path": "lib/review-contracts.ts",
       "sha256": "f3037d28cab223dcfb0bc93e3bb93825e45e72b34f3f55732b4019e6ed2b36b9"
     },
@@ -509,6 +513,10 @@
     {
       "path": "tests/final-review.test.ts",
       "sha256": "f23ac8f851cff33f3214342928bc410a47f5671ab8f5300a5296c259607a14b6"
+    },
+    {
+      "path": "tests/final-ui-state.test.ts",
+      "sha256": "f08e4735c0738c8c7438a3cfc87a3a4a80a6d2e4a99b3db5c149339a12e4a12b"
     },
     {
       "path": "tests/review-service.test.ts",

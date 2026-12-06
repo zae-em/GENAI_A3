@@ -1,0 +1,113 @@
+{
+  "round_id": "a4-final-closeout-02",
+  "items": {
+    "dev-memory-3-ur": {
+      "accepted": true,
+      "item_sha256": "4c8b36e9f933613fdf412ad90f0c5d8281a0b598ff4c877fb69bdd1ce7af2796",
+      "member_id": "23i-0684",
+      "cloud_event_id": "3f598818-466b-4ec4-a1fc-d31ea205e9bf",
+      "verdict": {
+        "cloud_event_id": "3f598818-466b-4ec4-a1fc-d31ea205e9bf",
+        "checked_at": "2026-12-06T16:35:50.632Z",
+        "data": {
+          "decision": "accept",
+          "reason": "",
+          "language_match": "all_match",
+          "wording": 3,
+          "own_work": true
+        }
+      },
+      "initial": {
+        "cloud_event_id": "db54625f-3c34-4485-b33f-69e0fa2add87",
+        "checked_at": "2026-12-06T16:35:35.468Z",
+        "data": {
+          "answers": {
+            "probe-0": "no",
+            "probe-1": "yes",
+            "probe-2": "no",
+            "probe-3": "yes",
+            "probe-4": "no",
+            "probe-5": "yes",
+            "probe-6": "16:00",
+            "probe-7": "no",
+            "probe-8": "yes"
+          },
+          "can_read_language": true,
+          "own_work": true
+        }
+      }
+    },
+    "dev-memory-2-ur": {
+      "accepted": true,
+      "item_sha256": "b3b343cb618865f11bdaaef402f2d76a5ad152c815d2649b689cfb45070cf256",
+      "member_id": "23i-0526",
+      "cloud_event_id": "9f79aa82-d6a0-41e5-9b69-1ed43adecc48",
+      "verdict": {
+        "cloud_event_id": "9f79aa82-d6a0-41e5-9b69-1ed43adecc48",
+        "checked_at": "2026-12-06T16:39:37.355Z",
+        "data": {
+          "decision": "accept",
+          "reason": "",
+          "language_match": "all_match",
+          "wording": 3,
+          "own_work": true
+        }
+      },
+      "initial": {
+        "cloud_event_id": "b1916904-0ba3-45f5-84c2-5fa69169a98d",
+        "checked_at": "2026-12-06T16:39:20.912Z",
+        "data": {
+          "answers": {
+            "probe-0": "no",
+            "probe-1": "yes",
+            "probe-2": "no",
+            "probe-3": "yes",
+            "probe-4": "no",
+            "probe-5": "yes",
+            "probe-6": "16:00",
+            "probe-7": "no",
+            "probe-8": "yes"
+          },
+          "can_read_language": true,
+          "own_work": true
+        }
+      }
+    },
+    "dev-memory-4-ur": {
+      "accepted": true,
+      "item_sha256": "c53ef5d46de643260029e370d2402ab0a14de51a0299e90164e697b2635f8aae",
+      "member_id": "23i-0684",
+      "cloud_event_id": "91184664-bebf-48c6-96fe-433f7affafc9",
+      "verdict": {
+        "cloud_event_id": "91184664-bebf-48c6-96fe-433f7affafc9",
+        "checked_at": "2026-12-06T16:46:30.848Z",
+        "data": {
+          "decision": "accept",
+          "reason": "",
+          "language_match": "all_match",
+          "wording": 3,
+          "own_work": true
+        }
+      },
+      "initial": {
+        "cloud_event_id": "da33085d-ebce-4db3-bdd3-74931fae8b8d",
+        "checked_at": "2026-12-06T16:46:17.257Z",
+        "data": {
+          "answers": {
+            "probe-0": "no",
+            "probe-1": "yes",
+            "probe-2": "no",
+            "probe-3": "yes",
+            "probe-4": "no",
+            "probe-5": "yes",
+            "probe-6": "16:00",
+            "probe-7": "no",
+            "probe-8": "yes"
+          },
+          "can_read_language": true,
+          "own_work": true
+        }
+      }
+    }
+  }
+}

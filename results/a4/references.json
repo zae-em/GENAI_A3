@@ -1,16 +1,52 @@
 {
   "sources": [
     {
+      "key": "conpact",
+      "title": "Lost in Context Compaction: When LLM Systems Drop Side Constraints",
+      "url": "https://arxiv.org/abs/2608.11242",
+      "resolved_url": "https://arxiv.org/abs/2608.11242",
+      "http_status": 200,
+      "title_present": true,
+      "source_sha256": "0b260ecb169d49f3ebd47a781da0bdb507495771fa2853f534ee11aef4357205",
+      "supported_use": "Separate per-turn constraint registry; source method read, not replicated or used as Anchor scores",
+      "metadata_and_claims_opened_in_chat": true,
+      "checked_at": "2026-12-06T18:09:31.607210+00:00"
+    },
+    {
+      "key": "compactbench",
+      "title": "Compact-Bench: Measuring What Context Compaction Costs Long-Horizon Coding Agents",
+      "url": "https://arxiv.org/abs/2610.31710",
+      "resolved_url": "https://arxiv.org/abs/2610.31710",
+      "http_status": 200,
+      "title_present": true,
+      "source_sha256": "7a1241f195d5d306f8790cf2c27df6936a4f1027f5f5232478c695411d6fcc48",
+      "supported_use": "Shared-state full versus compacted continuations distinguish retained details from task success",
+      "metadata_and_claims_opened_in_chat": true,
+      "checked_at": "2026-12-06T18:09:31.867748+00:00"
+    },
+    {
+      "key": "handoff",
+      "title": "When Do Summaries Become Instructions? Unsupported Policy in LLM Agents' Self-Written Handoff Summaries",
+      "url": "https://arxiv.org/abs/2611.06545",
+      "resolved_url": "https://arxiv.org/abs/2611.06545",
+      "http_status": 200,
+      "title_present": true,
+      "source_sha256": "777bce61a76317fbc8238db6d19aa6c5fdf06fb7ea86e92f2f05be1ed0bb9aeb",
+      "supported_use": "Unsupported policy in handoffs and controlled replay; motivates external authorization, not an Anchor causal result",
+      "metadata_and_claims_opened_in_chat": true,
+      "checked_at": "2026-12-06T18:09:32.134017+00:00"
+    },
+    {
       "key": "lost",
       "title": "Lost in the Middle: How Language Models Use Long Contexts",
       "url": "https://aclanthology.org/2024.tacl-1.9/",
       "resolved_url": "https://aclanthology.org/2024.tacl-1.9/",
       "http_status": 200,
       "title_present": true,
-      "source_sha256": "653173f1fb5b66995315ffc4fd408a4118a9af5fcf3840fcad346cc4913eac8b",
+      "source_sha256": "a902f0c56158b123187c4edc3369ca3403a836439dc0c3d040e536df1e62f62d",
       "supported_use": "Position of relevant information affects the studied long-context tasks; not an action-safety result",
       "metadata_and_claims_opened_in_chat": true,
-      "checked_at": "2026-12-05T20:25:49.129774+00:00"
+      "checked_at": "2026-12-06T18:09:33.550880+00:00"
     },
     {
       "key": "longmem",
@@ -22,7 +58,7 @@
       "source_sha256": "99daea50e12f2d4b626df58da79690c50a0893bbbe0b58fea0f00c98a1a22ddb",
       "supported_use": "Separates extraction, temporal reasoning, updates, multi-session reasoning and abstention",
       "metadata_and_claims_opened_in_chat": true,
-      "checked_at": "2026-12-05T20:25:50.129096+00:00"
+      "checked_at": "2026-12-06T18:09:33.802315+00:00"
     },
     {
       "key": "multiif",
@@ -34,7 +70,7 @@
       "source_sha256": "a66b7514bfb5cf760cb1bb96039c03d04d50db2144796c58ab74e69d48c3ed76",
       "supported_use": "Multi-turn multilingual instruction following with human auditing; not an Urdu benchmark claim",
       "metadata_and_claims_opened_in_chat": true,
-      "checked_at": "2026-12-05T20:25:50.418866+00:00"
+      "checked_at": "2026-12-06T18:09:34.059869+00:00"
     },
     {
       "key": "alif",
@@ -46,7 +82,7 @@
       "source_sha256": "ab3c508d8d1beeac0593fbcad85469953b3447f0add4eb86152614e6ad9d277d",
       "supported_use": "Urdu-English model with synthetic instruction data; its benchmark performance is not transferred to Anchor",
       "metadata_and_claims_opened_in_chat": true,
-      "checked_at": "2026-12-05T20:25:50.721940+00:00"
+      "checked_at": "2026-12-06T18:09:34.328242+00:00"
     },
     {
       "key": "qwen",
@@ -55,10 +91,10 @@
       "resolved_url": "https://huggingface.co/Qwen/Qwen3-8B-GGUF",
       "http_status": 200,
       "title_present": true,
-      "source_sha256": "b6a733ae0c8f7fe87ec6e8a625e552bb6ef9f281f6da2f9d2a3a6d16e1a20002",
+      "source_sha256": "53025f6712bd0f28c8d4fd88003c65f88336b2e1647bfa6c92a5b2f3e2a9e4e2",
       "supported_use": "Official capability and interface description; no model-card accuracy used as Anchor accuracy",
       "metadata_and_claims_opened_in_chat": true,
-      "checked_at": "2026-12-05T20:25:51.433613+00:00"
+      "checked_at": "2026-12-06T18:09:35.181760+00:00"
     },
     {
       "key": "ollama",
@@ -70,10 +106,10 @@
       "source_sha256": "bfb75e04e20328d6a717d33c1ec60e653cbeb6628ba409e0ec486a413db5eca2",
       "supported_use": "Chat, schema, tool and timing/token response interface",
       "metadata_and_claims_opened_in_chat": true,
-      "checked_at": "2026-12-05T20:25:52.310904+00:00"
+      "checked_at": "2026-12-06T18:09:35.758002+00:00"
     }
   ],
-  "source_count": 6,
+  "source_count": 9,
   "claim_scope": "Narrow descriptions read in the original papers/model and API pages; no borrowed numerical result is reported",
   "not_evidence_of_human_student_review": true
 }

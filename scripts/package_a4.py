@@ -27,6 +27,7 @@ def main():
     analysis = json.loads((ROOT / analysis_source / "analysis.json").read_text(encoding="utf-8"))
     paper = json.loads((ROOT / "results/a4/paper_build.json").read_text(encoding="utf-8"))
     pitch = json.loads((ROOT / "results/a4/pitch_build.json").read_text(encoding="utf-8"))
+    human = json.loads((ROOT / "results/a4_closeout/human_evaluation.json").read_text(encoding="utf-8"))
     if analysis["status"] != "complete_limited_comparison" or paper["preview"] or not pitch["final"]:
         raise SystemExit("Final packaging refused: comparison/paper/pitch is not final")
     for artifact in (paper, pitch):
@@ -88,8 +89,8 @@ def main():
         "For model-free rescoring: cd source, install requirements.lock, then python -m scripts.analyze_a4 --expanded.\n"
         "For Git-backed reproduction: git clone repository.bundle restored-repository\n"
         "Use the documented branch and asset permissions; no weights, private codes, API keys or local databases are included.\n\n"
-        "The limited component comparison is complete. The original held-out long-memory study and separate\n"
-        "two-person generated-output ratings are still subject to human review. Task completion, rule editing,\n"
+        "The limited component comparison is complete. The original held-out long-memory study remains unfinished. Actual\n"
+        f"two-person judgments on {human['outputs']} actual generated drafts are included in source/results/a4_closeout/. Task completion, rule editing,\n"
         "audit history and file exports are implemented. Live account verification is deferred to the team onsite. See source/docs/A4_SCOPE_AUDIT.md. Genuine contribution/live-evaluation requirements\n"
         "remain human matters; the checklist does not invent their completion.\n\n"
         "The protected public demo link requires the host laptop and connector to stay on. Ask Zaeem\n"

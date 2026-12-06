@@ -40,7 +40,6 @@ The shared public demo requires a private code and uses a separate fictional wor
 ## Missing evidence
 
 - No held-out memory scenarios
-- No independent two-person generated-output ratings
 - No independent reader beyond the student team
 - Smaller accepted test sets than normal rubric target
 - Accepted-only selection can bias results
@@ -50,4 +49,16 @@ The shared public demo requires a private code and uses a separate fictional wor
 - Local CPU timings are not public-deployment load timings
 - Expanded acceptance was recorded after the original results; original predictions are reused once and identified by source hashes
 
-No independent two-person ratings of generated outputs exist. Reference checks on different items are not that agreement. No calibrated LLM judge, independent reader signoff, new member contribution or completed long-memory study is invented.
+## Actual paired human judgments
+
+Zaeem and Musa independently rated the same 6 captured email drafts. This is a small selected sample of actual outputs, separate from reference validation.
+
+| Criterion | Exact agreement (%) | Cohen's kappa |
+|---|---:|---:|
+| correctness | 66.67 | 0.000 |
+| groundedness | 66.67 | 0.000 |
+| clarity | 83.33 | 0.000 |
+
+Counts, individual ratings and provenance are in `results/a4_closeout/human_evaluation.json` and `final_review_events.json`. Concentrated rating distributions and the small sample limit reliability claims.
+
+Actual two-person output ratings are now present. No calibrated LLM judge, independent reader signoff, new member contribution or completed long-memory study is invented.

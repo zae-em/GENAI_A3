@@ -55,7 +55,9 @@ def main():
     if not complete:
         tex = ["A separate clock-corrected development comparison is registered and still running. "
                "Its partial scores are withheld from this component report. "
-               "Some Urdu development versions still lack accepted checks, preventing the original matched model gate. "
+               + ("The matched development versions now have accepted checks; both candidate captures must finish before model selection. "
+                  if progress["five_matched_scenarios_per_language"] else
+                  "Some Urdu development versions still lack accepted checks, preventing the original matched model gate. ") +
                "The registered source, available coverage and append-only observations are included separately. "
                "This ongoing development capture is not held-out conversation-memory evidence."]
     target = ROOT / "submission/a4/paper/generated_memory"

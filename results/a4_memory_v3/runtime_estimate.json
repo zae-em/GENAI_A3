@@ -1,0 +1,29 @@
+{
+  "checked_at": "2026-12-06T18:01:20.979403+00:00",
+  "remaining_cold_requests": 21,
+  "remaining_cached_requests": 168,
+  "measured_latency": {
+    "cold": {
+      "n": 9,
+      "median_seconds": 569.60166819999,
+      "p95_seconds": 1092.3420898600073
+    },
+    "cached": {
+      "n": 72,
+      "median_seconds": 39.74901699999464,
+      "p95_seconds": 82.0038057799844
+    }
+  },
+  "remaining_compute_hours_using_medians": 5.177630524499691,
+  "remaining_compute_hours_using_p95": 10.198839793915981,
+  "rounded_hours_range": [
+    5,
+    11
+  ],
+  "limitations": [
+    "Heuristic, not a confidence interval or deadline",
+    "Unmeasured candidate speed is approximated by observed local speed",
+    "An in-flight request is conservatively counted in full",
+    "Excludes held-out memory study, new data checks and final artifact work"
+  ]
+}

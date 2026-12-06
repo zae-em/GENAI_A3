@@ -1,6 +1,7 @@
 "use client";
 import {useCallback,useEffect,useRef,useState} from "react";
 import type {FinalCard} from "@/lib/final-review";
+import {memoryStepIssue} from "@/lib/final-ui-state";
 import "./style.css";
 
 type ObjectValue=Record<string,unknown>;
@@ -17,6 +18,7 @@ export default function FinalReviewApp(){
   const [state,setState]=useState<State|null>(null),[error,setError]=useState(""),[index,setIndex]=useState(0),[busy,setBusy]=useState(false);
   const [form,setForm]=useState<Record<string,string>>({}),[answers,setAnswers]=useState<Record<string,string>>({}),[question,setQuestion]=useState(0);
   const [loadedKey,setLoadedKey]=useState("");
+  const [notice,setNotice]=useState("");
   const credentials=useRef({member:"",token:""});
   const card=state?.cards[index];
   const protocol=card?.protocol as Protocol|undefined;
@@ -34,7 +36,7 @@ export default function FinalReviewApp(){
     history.replaceState(null,"",`${location.pathname}?member=${encodeURIComponent(member)}`);
     request().then(data=>{setState(data);const i=data.cards.findIndex(c=>c.status!=="submitted");setIndex(i<0?0:i);}).catch(cause=>setError(cause.message));
   },[request]);
-  useEffect(()=>{setForm({});setAnswers({});setQuestion(0);if(!card)return;
+  useEffect(()=>{setForm({});setAnswers({});setQuestion(0);setNotice("");if(!card)return;
     const key=`anchor-final-draft:${credentials.current.member}:${card.id}:${card.source_sha256}`;
     const saved=localStorage.getItem(key);
     if(saved&&!card.saved){try{const value=JSON.parse(saved);setForm(value.form??{});setAnswers(value.answers??{});setQuestion(value.question??0);}catch{}}
@@ -51,6 +53,12 @@ export default function FinalReviewApp(){
     }}catch(cause){setError(cause instanceof Error?cause.message:"Not confirmed saved.");}finally{setBusy(false);}
   }
   const probes=(card?.probes??[]) as Probe[],probe=probes[Math.min(question,probes.length-1)];
+  async function saveMemoryAnswers(){
+    const issue=memoryStepIssue(probes,answers,form.reader??"");
+    if(issue){setNotice(issue.message);if(issue.question===null){document.getElementById("final-language-choice")?.scrollIntoView({block:"center"});}
+      else{setQuestion(issue.question);requestAnimationFrame(()=>document.getElementById("final-memory-question")?.scrollIntoView({block:"start"}));}return;}
+    setNotice("");await save("memory_initial",{answers,can_read_language:form.reader==="yes",own_work:true});
+  }
   return <main className="final-app"><header><a href="/">anchor.</a><p>Final required review</p>{state&&<h1>{state.person.short_name}'s workspace</h1>}<p>Your answers are your own. The other reviewer cannot see them.</p></header>
     {error&&<div className="final-error" role="alert"><p>{error}</p><button onClick={()=>request().then(data=>{setState(data);setError("");}).catch(cause=>setError(cause.message))}>Reload saved cloud progress</button></div>}
     {!state?<p>Opening the secure review workspace...</p>:<>
@@ -75,13 +83,15 @@ export default function FinalReviewApp(){
         </section>}
         {card.kind==="memory"&&<section>{!card.initial?<>
           <p>Answer from the nearby source facts. You do not need to memorise the full story. Proposed answers appear only after your own answers are saved.</p>
-          <Pick label="Can you personally read this example's language?" value={form.reader??""} onChange={v=>update("reader",v)} options={[["yes","Yes, I can read it myself"],["no","No, I cannot validate this language"]]}/>
-          {probe&&<section className="final-question"><strong>Question {question+1} of {probes.length}</strong><h3 dir={card.language==="ur"?"rtl":"ltr"}>{probe.question}</h3>
+          <div id="final-language-choice"><Pick label="Can you personally read this example's language?" value={form.reader??""} onChange={v=>update("reader",v)} options={[["yes","Yes, I can read it myself"],["no","No, I cannot validate this language"]]}/></div>
+          {probe&&<section className="final-question" id="final-memory-question"><strong>Question {question+1} of {probes.length}</strong><h3 dir={card.language==="ur"?"rtl":"ltr"}>{probe.question}</h3>
             {probe.facts.map((fact,i)=><div className="final-context" key={i}><p dir={card.language==="ur"?"rtl":"ltr"}>{fact.content}</p><small>Source time: {fact.timestamp}</small>{card.language!=="en"&&<p>English comparison: {fact.english}</p>}</div>)}
             <Pick label="Your answer" value={answers[probe.id]??""} onChange={v=>setAnswers(current=>({...current,[probe.id]:v}))} options={probe.options.map(o=>[o.id,o.text+(o.english_text&&o.english_text!==o.text?` (${o.english_text})`:"")])}/>
             <div className="final-actions"><button disabled={question===0} onClick={()=>setQuestion(i=>i-1)}>Previous question</button><button disabled={question===probes.length-1} onClick={()=>setQuestion(i=>i+1)}>Next question</button></div>
           </section>}
-          <button className="final-primary" disabled={busy||!form.reader||probes.some(p=>!answers[p.id])} onClick={()=>save("memory_initial",{answers,can_read_language:form.reader==="yes",own_work:true})}>Save my answers and check the proposed key</button>
+          <p role="status">{probes.filter(p=>p.options.some(o=>o.id===answers[p.id])).length} of {probes.length} questions answered.{!form.reader&&" Language reading choice still needed above the questions."}</p>
+          {notice&&<p className="final-error" role="alert">{notice}</p>}
+          <button className="final-primary" disabled={busy} onClick={saveMemoryAnswers}>Save my answers and check the proposed key</button>
         </>:<><p>Your original answers are saved. Check the proposed key and saved-rule interpretations before deciding.</p>
           <table><thead><tr><th>Question</th><th>Your answer</th><th>Proposed key</th></tr></thead><tbody>{probes.map((p,i)=><tr key={p.id}><td>{i+1}. {p.question}</td><td>{String((card.initial!.answers as Record<string,string>)[p.id])}</td><td>{card.proposed_answers?.[p.id]}</td></tr>)}</tbody></table>
           <details><summary>Check every proposed saved rule</summary>{(card.rules as {source_turn:number;gold:ObjectValue;resolved_gold:ObjectValue}[]).map((rule,i)=>{const turn=(card.history as {content:string}[])[rule.source_turn];return <div key={i} className="final-context"><p>{turn?.content}</p><p>{String(rule.gold.kind)} / {String(rule.gold.action)} / {String(rule.gold.target)} / {String(rule.gold.value??"")}</p><p>Scope: {String(rule.gold.scope_type)}. Starts: {String(rule.resolved_gold.valid_from)}. Ends before: {String(rule.resolved_gold.valid_until??"No fixed end")}</p></div>;})}</details>

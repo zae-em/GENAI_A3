@@ -35,6 +35,8 @@ def main():
     reproduction = read("results/a4/reproduction_check.json", {})
     errors = read(analysis_source+"/errors.json", [])
     final_reviews = read("results/a4_closeout/final_review_sync.json", {})
+    human = read("results/a4_closeout/human_evaluation.json", {})
+    human_complete = final_reviews.get("all_output_ratings_received") and human.get("outputs") == final_reviews.get("paired_output_count")
     full = analysis.get("status") == "complete_limited_comparison"
     distinct_failures = len({e["id"] for e in errors})
     status = "COMPLETE LIMITED COMPARISON" if full else "INFERENCE IN PROGRESS"
@@ -79,8 +81,20 @@ def main():
              "The shared public demo requires a private code and uses a separate fictional workspace with admin controls hidden. "
              "The temporary link requires the host laptop and connector to remain running; it has no uptime guarantee.", "",
              "## Missing evidence", ""]
-    card += ["- "+gap for gap in analysis.get("limitations", freeze["config"]["known_gaps"])]
-    card += ["", "No independent two-person ratings of generated outputs exist. Reference checks on different items are not that agreement. "
+    card += ["- "+gap for gap in analysis.get("limitations", freeze["config"]["known_gaps"])
+             if not (human_complete and "No independent two-person generated-output ratings" in gap)]
+    if human_complete:
+        card += ["", "## Actual paired human judgments", "",
+                 f"Zaeem and Musa independently rated the same {human['outputs']} captured email drafts. "
+                 "This is a small selected sample of actual outputs, separate from reference validation.", "",
+                 "| Criterion | Exact agreement (%) | Cohen's kappa |", "|---|---:|---:|"]
+        for criterion, values in human["agreement"].items():
+            kappa = "undefined" if values["kappa"] is None else f"{values['kappa']:.3f}"
+            card.append(f"| {criterion} | {100*values['agreement']:.2f} | {kappa} |")
+        card += ["", "Counts, individual ratings and provenance are in `results/a4_closeout/human_evaluation.json` "
+                  "and `final_review_events.json`. Concentrated rating distributions and the small sample limit reliability claims."]
+    card += ["", ("Actual two-person output ratings are now present. " if human_complete else
+                    "No independent two-person ratings of generated outputs exist. Reference checks on different items are not that agreement. ")+
              "No calibrated LLM judge, independent reader signoff, new member contribution or completed long-memory study is invented.", ""]
     write("docs/A4_AI_CARD.md", "\n".join(card))
     write("submission/a4/AI_CARD.md", "\n".join(card))
@@ -105,8 +119,10 @@ def main():
         ("D4", "Error analysis", "PRESENT" if distinct_failures else "IN PROGRESS", f"Actual failures grouped by code-derived cause, with {distinct_failures} distinct failed items currently recorded; future fixes do not tune this frozen test", analysis_source+"/errors.json; analysis.json"),
         ("D5", "Safety and hallucination", "PARTIAL", "Frozen quoted-injection, hypothetical, informal-wording and ambiguous-time slices plus literal email/address grounding. Open-ended factual quality remains unmeasured.", "eval/inspect_robustness.py; results/a4_closeout/robustness_and_grounding.json"),
         ("D6", "Two-person generated-output ratings", "PRESENT" if final_reviews.get("all_output_ratings_received") else "PENDING",
-         f"Final-round paired outputs received: {final_reviews.get('paired_output_count', 0)}. Each reviewer rates the same drafts privately; agreement is computed after both finish.",
-         "scripts/sync_final_reviews.py; results/a4_closeout/final_review_sync.json"),
+         f"Final-round paired outputs received: {final_reviews.get('paired_output_count', 0)}. "
+         + ("Actual agreement and ordinal rating distributions are computed from the completed private responses." if human_complete else
+            "Each reviewer rates the same drafts privately; agreement is computed after both finish."),
+         "scripts/report_final_human_evaluation.py; results/a4_closeout/human_evaluation.json; final_review_sync.json"),
         ("D7", "Latency and cost", "PARTIAL", "Actual local CPU median/percentile/failure logs and metered API fee; total economic cost and public-load benchmark unmeasured", "analysis.json; model_calls.json; cost_plan.json"),
         ("E1", "Question and related work", "PARTIAL", "Focused limited component question and verified narrow primary-source claims; original memory question remains unanswered", "paper/main.tex; results/a4/references.json"),
         ("E2", "Experimental design", "PARTIAL", "Committed freeze, alternatives and grouped disjoint splits; these are not repeated generation seeds or the missing original conversation pilot", "freeze.json; config.json; eval/run_reviewed.py"),
@@ -124,10 +140,10 @@ def main():
         ("S13.1", "Original proposal structure and required content", "HISTORICAL EVIDENCE", "Original built proposal and heading/visual audits retained; this does not certify current human approvals", "submission/Anchor_Proposal.pdf; results/proposal_build.json; proposal_visual_qa.json"),
         ("S13.2", "Every cited reference checked", "PARTIAL", "New paper primary references opened and audited; original proposal is a separate historical document", "results/a4/references.json; proposal/references.json"),
         ("S13.3", "Real integrated chat/ledger/compaction/guard/approval/reminder", "PARTIAL", "Earlier real-model workflow plus current public task/forwarded checks; ntfy replaces Telegram by user instruction", "workflow_check.json; notification_integration.json; product_check.json"),
-        ("S13.4", "Frozen checked test set for every AI component", "MISSING", "Smaller extraction/agent subsets exist; held-out memory scenarios do not", "data/available_eval/freeze.json; original full-study gate unchanged"),
+        ("S13.4", "Frozen checked test set for every AI component", "MISSING", "Smaller extraction/agent subsets exist; held-out memory scenarios do not", data_source+"/freeze.json; original full-study gate unchanged"),
         ("S13.5", "All reported numbers from reproducible code", "PRESENT" if full else "IN PROGRESS", "Scoring, intervals, latency and cost arithmetic are scripts; planning inputs explicitly distinguished", "scripts/analyze_a4.py; capture_a4_environment.py"),
-        ("S13.6", "Actual failures grouped with next fixes", "PRESENT" if distinct_failures >= 10 else "PARTIAL", f"{distinct_failures} distinct failed items grouped; frozen-test prompt tuning prohibited", "results/a4/errors.json"),
-        ("S13.7", "Memory pilot interval and main-study size", "MISSING", "No held-out conversation pilot or language-effect/sample-size claim manufactured", "data/protocol.json; paper limitations"),
+        ("S13.6", "Actual failures grouped with next fixes", "PRESENT" if distinct_failures >= 10 else "PARTIAL", f"{distinct_failures} distinct failed items grouped; frozen-test prompt tuning prohibited", analysis_source+"/errors.json"),
+        ("S13.7", "Memory pilot interval and main-study size", "MISSING", "No held-out conversation pilot or language-effect/sample-size claim manufactured", "data/final_closeout/protocol_confirmed.json; paper limitations"),
         ("S13.8", "Dates/counts/permissions computed in code", "PRESENT", "Scope, guard, statistical and scoring code with independent fixture checks", "app/memory/scope.py; app/agent/guard.py; tests/"),
         ("S13.9", "Clean setup and passing tests", "PRESENT" if reproduction.get("passed") and compose.get("status") == "passed" and github.get("ci_conclusion") == "success" else "PARTIAL", "Actual local tests, hosted CI, isolated container startup and separate-clone rescoring are distinguished; clone reuses the checked Python environment", "results/verification.json; github_status.json; compose_verification.json; reproduction_check.json"),
         ("S13.10", "Every member's genuine commits and AI declaration", "PARTIAL", "AI declaration present; actual member-authored code history is not invented", "declarations/AI_TOOLS.md; Git history"),
@@ -173,11 +189,15 @@ private-code fictional product demo. Credentials, private links/codes, personal
 runtime databases and model weights remain outside GitHub and the ZIP. No course
 portal submission or paid service is performed by this declaration.
 """
+    if human_complete:
+        declaration = declaration.replace("The original held-out memory study and\ntwo-person generated-output ratings are missing.",
+                                          "Actual paired output ratings are included with their source events. The original held-out memory study remains unfinished.")
     write("submission/a4/AI_TOOLS_DECLARATION.md", declaration)
     readiness = {"generated_at": datetime.now(timezone.utc).isoformat(), "experiment_status": status,
                  "analysis_source": analysis_source, "dataset_source": data_source,
                  "expanded_capture_status": expanded.get("status", "not_started"),
-                 "fully_submission_ready": False, "reason": "Original memory-study, generated-output human ratings and genuine member/live-evaluation evidence remain incomplete",
+                 "fully_submission_ready": False, "reason": "Original memory-study and genuine member/live-evaluation evidence remain incomplete" if human_complete else
+                     "Original memory-study, generated-output human ratings and genuine member/live-evaluation evidence remain incomplete",
                  "official_checkpoints": [dict(zip(("id", "requirement", "status", "finding", "evidence"), row, strict=True)) for row in rows],
                  "section13": [dict(zip(("id", "requirement", "status", "finding", "evidence"), row, strict=True)) for row in section13],
                  "engineering_tests": {k: verification.get(k) for k in ("passed", "failed", "all_checks_passed")},
@@ -195,7 +215,9 @@ portal submission or paid service is performed by this declaration.
     cohort = ("The expanded subset includes genuine accepted reference checks by Zaeem, Musa and Abdullah. "
               "The original two-reviewer freeze remains intact. " if analysis_source.endswith("a4_expanded") else
               "The displayed original comparison uses Zaeem and Musa's accepted records. The separate Abdullah expansion is still being completed. ")
-    page = f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anchor Assignment 4</title><style>body{{font:17px/1.6 Arial,sans-serif;background:#f6faf7;color:#173e35;margin:0}}main{{max-width:980px;margin:40px auto;padding:30px}}h1{{font-size:46px}}.status{{border-left:5px solid #b67b36;background:#fff3df;padding:18px}}a{{color:#146e5c}}li{{margin:10px 0}}</style><main><h1>Anchor</h1><p>AI-4009 Assignment 4 · R&amp;D Product</p><p class="status"><b>{status}</b><br>Available work and evidence are packaged honestly. The original held-out memory study, separate two-person ratings of generated outputs, and actual individual contribution/live-evaluation requirements remain incomplete. This is not certification that every rubric checkpoint is met.</p><p>Shared repository: <a href="https://github.com/zae-em/GENAI_A3/tree/main">Assignment 4 branch</a><br>Published demo: <a href="{public_link}">{public_link}</a><br>The demo requires the private code supplied by Zaeem and the host laptop to remain on.</p><ul>{items}</ul><p>{cohort}Flagged and unreviewed cases remain excluded. The reopened final review is reported separately from the frozen experiment. Older Assignment 3 artifacts in the source repository are historical.</p></main></html>"""
+    outstanding = ("The paired output ratings and final development checks are complete. The original held-out memory study and actual individual contribution/live-evaluation requirements remain incomplete."
+                   if human_complete else "The original held-out memory study, separate two-person ratings of generated outputs, and actual individual contribution/live-evaluation requirements remain incomplete.")
+    page = f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anchor Assignment 4</title><style>body{{font:17px/1.6 Arial,sans-serif;background:#f6faf7;color:#173e35;margin:0}}main{{max-width:980px;margin:40px auto;padding:30px}}h1{{font-size:46px}}.status{{border-left:5px solid #b67b36;background:#fff3df;padding:18px}}a{{color:#146e5c}}li{{margin:10px 0}}</style><main><h1>Anchor</h1><p>AI-4009 Assignment 4 · R&amp;D Product</p><p class="status"><b>{status}</b><br>Available work and evidence are packaged honestly. {outstanding} This is not certification that every rubric checkpoint is met.</p><p>Shared repository: <a href="https://github.com/zae-em/GENAI_A3/tree/main">Assignment 4 branch</a><br>Published demo: <a href="{public_link}">{public_link}</a><br>The demo requires the private code supplied by Zaeem and the host laptop to remain on.</p><ul>{items}</ul><p>{cohort}Flagged and unreviewed cases remain excluded. The reopened final review is reported separately from the frozen experiment. Older Assignment 3 artifacts in the source repository are historical.</p></main></html>"""
     write("submission/a4/START_HERE.html", page)
     print(json.dumps({"status": status, "official_checkpoints": len(rows), "section13_lines": len(section13),
                       "distinct_failed_items": distinct_failures, "fully_submission_ready": False}))

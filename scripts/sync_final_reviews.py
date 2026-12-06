@@ -227,6 +227,12 @@ def persist(root, batch, exported):
             require(previous["batch_sha256"] == report["batch_sha256"] and
                     previous["event_fingerprints"].items() <= report["event_fingerprints"].items(),
                     "Previously synced event missing or changed, or batch changed")
+            completed_export = report_path.with_name("final_review_events.json")
+            if (previous.get("all_assigned_cards_submitted") and completed_export.exists()
+                    and previous["event_fingerprints"] == report["event_fingerprints"]):
+                # A later export clock must not rewrite an already completed evidence version.
+                accepted, evidence, report = analyze(batch, read_json(completed_export))
+                require(json.loads(json.dumps(report)) == previous, "Completed review evidence changed")
         # Record the full set first. A retry following an interrupted derived-file write can
         # repair it from the identical or newer export, but cannot publish an older subset.
         replace_text(report_path, json.dumps(report, indent=2, ensure_ascii=False) + "\n")

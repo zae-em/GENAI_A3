@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T15:58:51.762741+00:00",
+  "generated_at": "2026-12-06T18:03:04.079219+00:00",
   "project": "Anchor",
   "assignment": "AI-4009 Assignment 4",
   "work_state": "finalization_resumed",
@@ -44,19 +44,19 @@
     {
       "model": "qwen",
       "language": "en",
-      "observed_probes": 9,
+      "observed_probes": 36,
       "expected_accepted_probes": 45
     },
     {
       "model": "qwen",
       "language": "ur",
-      "observed_probes": 6,
-      "expected_accepted_probes": 18
+      "observed_probes": 18,
+      "expected_accepted_probes": 45
     },
     {
       "model": "qwen",
       "language": "ru",
-      "observed_probes": 9,
+      "observed_probes": 27,
       "expected_accepted_probes": 45
     },
     {
@@ -69,7 +69,7 @@
       "model": "alif",
       "language": "ur",
       "observed_probes": 0,
-      "expected_accepted_probes": 18
+      "expected_accepted_probes": 45
     },
     {
       "model": "alif",
@@ -82,10 +82,16 @@
   "legacy_memory_scores_used_for_selection": false,
   "legacy_memory_audit": "results/a4_closeout/memory_time_context_audit.json",
   "final_review_status": {
-    "accepted_dev_items": 0,
-    "protocol_decisions_received": 0,
-    "paired_output_count": 0,
-    "all_output_ratings_received": false
+    "accepted_dev_items": 3,
+    "protocol_decisions_received": 2,
+    "paired_output_count": 6,
+    "all_output_ratings_received": true,
+    "all_assigned_cards_submitted": true
+  },
+  "accepted_memory_development_by_language": {
+    "en": 5,
+    "ur": 5,
+    "ru": 5
   },
   "analysis_observations": 340,
   "local_product_url": "http://127.0.0.1:8502",
@@ -94,20 +100,21 @@
   "public_access_code_in_repository": false,
   "public_access_instruction": "Ask Zaeem privately for the demo access code",
   "local_engineering_test_result": {
-    "checked_at": "2026-12-06T15:35:48.937989+00:00",
-    "passed": 130,
+    "checked_at": "2026-12-06T17:59:24.734822+00:00",
+    "passed": 137,
     "failed": 0,
     "all_checks_passed": true
   },
   "known_gaps": [
     "No held-out memory scenarios",
-    "No independent two-person generated-output ratings",
     "No independent reader beyond the student team",
     "Smaller accepted test sets than normal rubric target",
     "Accepted-only selection can bias results",
     "Original complete-study gates remain unmet"
   ],
   "full_original_study_complete": false,
+  "original_research_plan_confirmed": true,
+  "confirmed_plan": "data/final_closeout/protocol_confirmed.json",
   "next_agent_reads": [
     "AGENTS.md",
     "knowledge/README.md",

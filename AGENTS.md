@@ -22,8 +22,10 @@ plain language and preserve honest evidence.
   the student reviewers, including real Urdu/Roman Urdu checking. Do not reuse answers
   under another person's name or count draft items as accepted. The earlier
   collection-closed instruction is superseded only for this final required work.
-- The original full-study protocol is not approved. The limited frozen component
-  comparison does not approve it or manufacture held-out memory scenarios.
+- Zaeem and Musa have now confirmed the original research plan in actual final
+  review events. The derived active plan is `data/final_closeout/protocol_confirmed.json`.
+  Preserve the earlier unapproved draft in `data/protocol.json` as history.
+  Plan approval does not supply held-out memory scenarios or waive model gates.
 - New model/dataset downloads, paid services, accounts/tokens, external sends and
   submissions require explicit user approval. The current owner authorized the
   two documented local model/tokenizer downloads, local commits, the private-code

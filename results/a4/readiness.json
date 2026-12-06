@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-06T15:23:14.124497+00:00",
+  "generated_at": "2026-12-06T18:09:29.640298+00:00",
   "experiment_status": "COMPLETE LIMITED COMPARISON",
   "analysis_source": "results/a4_expanded",
   "dataset_source": "data/available_eval_v2",
   "expanded_capture_status": "complete_limited_comparison",
   "fully_submission_ready": false,
-  "reason": "Original memory-study, generated-output human ratings and genuine member/live-evaluation evidence remain incomplete",
+  "reason": "Original memory-study and genuine member/live-evaluation evidence remain incomplete",
   "official_checkpoints": [
     {
       "id": "A1",
@@ -143,9 +143,9 @@
     {
       "id": "D6",
       "requirement": "Two-person generated-output ratings",
-      "status": "PENDING",
-      "finding": "Final-round paired outputs received: 0. Each reviewer rates the same drafts privately; agreement is computed after both finish.",
-      "evidence": "scripts/sync_final_reviews.py; results/a4_closeout/final_review_sync.json"
+      "status": "PRESENT",
+      "finding": "Final-round paired outputs received: 6. Actual agreement and ordinal rating distributions are computed from the completed private responses.",
+      "evidence": "scripts/report_final_human_evaluation.py; results/a4_closeout/human_evaluation.json; final_review_sync.json"
     },
     {
       "id": "D7",
@@ -259,7 +259,7 @@
       "requirement": "Frozen checked test set for every AI component",
       "status": "MISSING",
       "finding": "Smaller extraction/agent subsets exist; held-out memory scenarios do not",
-      "evidence": "data/available_eval/freeze.json; original full-study gate unchanged"
+      "evidence": "data/available_eval_v2/freeze.json; original full-study gate unchanged"
     },
     {
       "id": "S13.5",
@@ -273,14 +273,14 @@
       "requirement": "Actual failures grouped with next fixes",
       "status": "PRESENT",
       "finding": "104 distinct failed items grouped; frozen-test prompt tuning prohibited",
-      "evidence": "results/a4/errors.json"
+      "evidence": "results/a4_expanded/errors.json"
     },
     {
       "id": "S13.7",
       "requirement": "Memory pilot interval and main-study size",
       "status": "MISSING",
       "finding": "No held-out conversation pilot or language-effect/sample-size claim manufactured",
-      "evidence": "data/protocol.json; paper limitations"
+      "evidence": "data/final_closeout/protocol_confirmed.json; paper limitations"
     },
     {
       "id": "S13.8",
@@ -312,7 +312,7 @@
     }
   ],
   "engineering_tests": {
-    "passed": 128,
+    "passed": 137,
     "failed": 0,
     "all_checks_passed": true
   },
