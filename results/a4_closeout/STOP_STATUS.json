@@ -1,0 +1,24 @@
+{
+  "status": "stopped_by_owner_for_musa_handoff",
+  "stopped_at": "2026-12-06T14:00:05.841283+05:00",
+  "completed_development_probe_rows": 10,
+  "by_language": {
+    "en": 9,
+    "ur": 1,
+    "ru": 0
+  },
+  "checkpoint": "results\\a4_closeout\\dev_qwen_full_history.jsonl",
+  "checkpoint_all_rows_parse": true,
+  "model_check_complete": false,
+  "test_or_full_study_complete": false,
+  "review_app_published": false,
+  "human_records_created": false,
+  "google_cloud_setup_cancelled": true,
+  "paid_services_enabled": false,
+  "handoff": "MUSA_TO_DO.md",
+  "recorded_row_errors": {
+    "ModelUnavailable": 1
+  },
+  "failed_rows_are_preserved": true,
+  "raw_private_model_log_database": "runtime/a4-closeout.db"
+}

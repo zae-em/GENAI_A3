@@ -2,6 +2,9 @@
 
 Start here on another laptop or with another coding agent.
 
+**Current owner stop/handoff:** Musa should first read [MUSA_TO_DO.md](../MUSA_TO_DO.md).
+The latest finalization is unfinished; inference and the review preview were stopped.
+
 1. Read [the simple overview](PROJECT_OVERVIEW.md).
 2. Read [data and evidence rules](DATA_AND_EVIDENCE.md).
 3. Read [the handoff](HANDOFF.md) and the generated [current state](STATE.json).

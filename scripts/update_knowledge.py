@@ -18,12 +18,14 @@ def main():
     public = read("results/a4/public_demo.json", {})
     verification = read("results/verification.json", {})
     policy = read("data/review_collection_policy.json", {})
+    stop = read("results/a4_closeout/STOP_STATUS.json", {})
     rows_path = ROOT / "results/a4/reviewed_rows.jsonl"
     rows = read_jsonl(rows_path) if rows_path.exists() else []
     branch = subprocess.check_output(["git", "branch", "--show-current"], cwd=ROOT, text=True).strip()
     expected = sum(value*len(freeze["config"][f"{key.split('/')[0]}_alternatives"])
                    for key, value in freeze["counts"].items() if "/test/" in key)
     state = {"generated_at": datetime.now(timezone.utc).isoformat(), "project": "Anchor", "assignment": "AI-4009 Assignment 4",
+             "work_state": stop.get("status", "active"), "handoff_file": stop.get("handoff"),
              "track": "R&D Product", "branch": branch, "repository": "https://github.com/zae-em/GENAI_A3",
              "actual_reviewers_used": freeze["config"]["reviewers"], "excluded_reviewer_ids": freeze["config"]["excluded_reviewer_ids"],
              "review_collection_closed": not policy.get("additional_review_rounds_allowed", False),

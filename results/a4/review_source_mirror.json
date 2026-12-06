@@ -1,6 +1,6 @@
 {
-  "mirrored_at": "2026-12-05T21:06:23.647944+00:00",
-  "source_commit": "567df6469c5d4094db36dccb2773114d55cc7f98",
+  "mirrored_at": "2026-12-06T09:04:02.564392+00:00",
+  "source_commit": "72dcc2c4d4924baa2fdc36a1ab64133ee1379845",
   "files": [
     {
       "path": ".gitignore",
@@ -11,6 +11,10 @@
       "sha256": "37591f69b1702897d170135fcfb74c1aa040fbb4bb3afbee3965a8f11ebb2cac"
     },
     {
+      "path": "app/api/final-review/route.ts",
+      "sha256": "4d7f5cf1de928fad3fd806494226c63ece893c93e72dd6888ed8f7dbfe48404f"
+    },
+    {
       "path": "app/api/review/route.ts",
       "sha256": "71c35506cdb033562a1906db28123a5b518991adf8eda7f0e86a6db7705c368b"
     },
@@ -19,8 +23,24 @@
       "sha256": "4265a2e7c2dcb3a6f4b7026f762bf5b6e4caec76cc13c0a45987ee9a9f2e42cc"
     },
     {
+      "path": "app/data/final-review-batch.json",
+      "sha256": "0904a25146c4f92696ee35c408dc35f65bbcd65a747799a657fa06c34ab1afd5"
+    },
+    {
       "path": "app/data/review-batch.json",
       "sha256": "f4e6c449fe21fecbf7743470e671152e1b31a8972527167ac704a150032d3c69"
+    },
+    {
+      "path": "app/final/page.tsx",
+      "sha256": "ed753febdc91181c3532a471e6cbb7c2b19024893fdaadf5613ba175cbf1c1bd"
+    },
+    {
+      "path": "app/final/review-app.tsx",
+      "sha256": "69c032a45e6130f44471a2857faa09c373d8d394efda9b6d18a9f047f6efe5f3"
+    },
+    {
+      "path": "app/final/style.css",
+      "sha256": "75c291f145da3f78763a21efdb7dfe17286581caac68f5f3026093978086b8a3"
     },
     {
       "path": "app/globals.css",
@@ -308,7 +328,7 @@
     },
     {
       "path": "db/schema.ts",
-      "sha256": "412b7fb031dab96285012300daec4b9b956fadda1007b33bdde3e5d1b7b80351"
+      "sha256": "0d400a379dd229d6381c04d35d92ea32e365c05ef84677e03e6687346a85a2b0"
     },
     {
       "path": "drizzle.config.ts",
@@ -319,12 +339,20 @@
       "sha256": "20bce06dd5fe822cb988f450df21e7e0b73a2e9bf3a02d9545da660d91231556"
     },
     {
+      "path": "drizzle/0001_sharp_rage.sql",
+      "sha256": "886766e3fe85dad7a7d88939db84e9ce697d2aaef7b354c8ab3a6d836d726015"
+    },
+    {
       "path": "drizzle/meta/0000_snapshot.json",
       "sha256": "1e56a232f1853967fb78fcdc9fce368a5615f103f5a8ad8fcf4d7db5a6e8a8b1"
     },
     {
+      "path": "drizzle/meta/0001_snapshot.json",
+      "sha256": "9a75c7fb3318bc7b320c8d82f9e3fd2e7474f77e3017d7504de41bd28614f88c"
+    },
+    {
       "path": "drizzle/meta/_journal.json",
-      "sha256": "b3f4ef10caa58021a474db61583fc24c8f9b000973f9795c563f8adcd71b6add"
+      "sha256": "9ac360acc2954ce15ac887cb6c2f98c01bbba348604ede48c87f933cfdf34f32"
     },
     {
       "path": "eslint.config.mjs",
@@ -361,6 +389,10 @@
     {
       "path": "lib/connectors.ts",
       "sha256": "1c93d747e384c8e17e3e3dd5361b24412babf5eba2a11d2ae7a75f4e0924112c"
+    },
+    {
+      "path": "lib/final-review.ts",
+      "sha256": "d0f4dd47071ce00f265f6b72b8cb7112235835a3273951e6ef38789aa055a7d0"
     },
     {
       "path": "lib/review-contracts.ts",
@@ -473,6 +505,10 @@
     {
       "path": "scripts/vite/sites-vite-plugin.ts",
       "sha256": "07af20e7097d9ed1d76f7c446d02997550b8fc5ca89668b249e25eabd62c6834"
+    },
+    {
+      "path": "tests/final-review.test.ts",
+      "sha256": "a52934643573f687f09e794e8eba62641a7a9b7e8cb776c39faf00c540457a87"
     },
     {
       "path": "tests/review-service.test.ts",

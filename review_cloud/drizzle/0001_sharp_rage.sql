@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX `review_events_final_phase_once` ON `review_events` (`round_id`,`member_id`,`case_id`,`source_sha256`,`phase`) WHERE "review_events"."round_id" = 'a4-final-closeout-02';

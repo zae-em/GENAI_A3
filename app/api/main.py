@@ -24,6 +24,7 @@ from app.core.config import ROOT, get_settings
 from app.features.audit import audit_coverage
 from app.features.contracts import CalendarRequest, ExternalConfirmation, InstructionEdit, TaskUpdate
 from app.features.editing import ConflictError, decide_edit, list_instructions, owned_instruction, update_task
+from app.features.exports import calendar_file, email_file
 from app.features.external_actions import calendar_payload, perform, prepare_calendar, review_hash
 from app.integrations.google_workspace import GoogleUnavailable, GoogleWorkspace
 from app.llm.client import ContextBudgetError, ModelClient, ModelUnavailable
@@ -253,6 +254,22 @@ def create_app(settings=None, model_client=None, clock=None, notification_client
         with locks[user_id]:
             return perform(sessions, user_id, call_id, "gmail_send", body, clock, workspace)
 
+    @app.get("/approvals/{call_id}/export")
+    def export_email(call_id: int, user_id=Depends(user)):
+        from app.agent.guard import check
+        with sessions() as session:
+            item = session.scalar(select(ToolCall).where(ToolCall.id == call_id, ToolCall.user_id == user_id,
+                                                         ToolCall.tool == "draft_email"))
+            if item is None:
+                raise LookupError("Draft not found")
+            if item.approval_status != "approved_not_sent":
+                raise ValueError("Approve the draft before exporting it")
+            guard = check("draft_email", item.arguments_json, ledger.active(session, user_id, clock.now()), clock.now())
+            if not guard.allowed or guard.arguments != item.arguments_json:
+                raise ConflictError("Current rules changed. Prepare and review the draft again")
+            return {"filename": f"anchor-draft-{item.id}.eml", "content": email_file(item.arguments_json),
+                    "mime": "message/rfc822", "sent": False}
+
     @app.get("/calendar")
     def calendar_items(user_id=Depends(user)):
         with sessions() as session:
@@ -269,6 +286,16 @@ def create_app(settings=None, model_client=None, clock=None, notification_client
     def publish_calendar(item_id: int, body: ExternalConfirmation, user_id=Depends(user)):
         with locks[user_id]:
             return perform(sessions, user_id, item_id, "calendar_publish", body, clock, workspace)
+
+    @app.get("/calendar/{item_id}/export")
+    def export_calendar(item_id: int, user_id=Depends(user)):
+        with sessions() as session:
+            item = session.scalar(select(CalendarProposal).where(CalendarProposal.id == item_id,
+                                                                  CalendarProposal.user_id == user_id))
+            if item is None:
+                raise LookupError("Calendar proposal not found")
+            return {"filename": f"anchor-event-{item.id}.ics", "content": calendar_file(item, clock.now()),
+                    "mime": "text/calendar", "published": False}
 
     @app.get("/reminders")
     def reminders(user_id=Depends(user)):

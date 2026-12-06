@@ -7,6 +7,11 @@ plain language and preserve honest evidence.
 
 ## Current authority and scope
 
+- Latest instruction: stop current work, preserve it, create `MUSA_TO_DO.md` and
+  push shared source/evidence to GitHub for Musa. Do not resume experiments or
+  account setup until explicitly asked to continue. Original scope is unchanged;
+  the owner instructed not to involve the supervisor.
+
 - Follow the official Assignment 4 brief/rubric. This is the R&D Product track:
   working product, AI evaluation, research paper, reproducibility and pitch.
 - Use only actual accepted reviews by Muhammad Zaeem and Muhammad Musa Khan in
@@ -26,6 +31,9 @@ plain language and preserve honest evidence.
   two documented local model/tokenizer downloads, local commits, the private-code
   temporary Cloudflare demo, and ongoing GitHub pushes of shared project work.
   That does not authorize uploading secrets, model weights or private databases.
+- The owner stopped standard Google Cloud setup after seeing a payment prompt.
+  Do not resume it, enable billing or enter payment details. Existing Google
+  adapters stay disabled until an explicitly agreed free setup or scope decision.
 
 ## Evidence and implementation rules
 

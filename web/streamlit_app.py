@@ -173,6 +173,13 @@ elif page == "Draft approvals":
             for reason in item["guard_result"].get("reasons", []):
                 st.info(reason)
             st.caption(item["approval_status"].replace("_", " ").upper())
+            if item["approval_status"] == "approved_not_sent":
+                if st.button("Prepare free email file", key=f"export-mail-{item['id']}"):
+                    exported = request("GET", f"/approvals/{item['id']}/export")
+                    if exported:
+                        st.download_button("Download email draft (.eml)", data=exported["content"],
+                            file_name=exported["filename"], mime=exported["mime"], key=f"eml-{item['id']}")
+                        st.caption("Download only. Open it in a compatible mail app and decide there whether to send.")
             if item["approval_status"] == "pending":
                 a, b = st.columns(2)
                 for column, decision, label in [(a, "approve", "Approve draft"), (b, "reject", "Reject")]:
@@ -273,6 +280,12 @@ elif page == "Calendar":
             st.subheader(item["summary"])
             st.caption(f"{item['start_at']} to {item['end_at']} | {item['status'].upper()}")
             st.write(item["description"])
+            if st.button("Prepare free calendar file", key=f"export-event-{item['id']}"):
+                exported = request("GET", f"/calendar/{item['id']}/export")
+                if exported:
+                    st.download_button("Download calendar event (.ics)", data=exported["content"].encode("utf-8"),
+                        file_name=exported["filename"], mime=exported["mime"], key=f"ics-{item['id']}")
+                    st.caption("Download only. Import this file into your calendar yourself. No payment or account connection is needed in Anchor.")
             if item["status"] == "pending" and google.get("external_actions_enabled") and google.get("calendar_authorized"):
                 if st.button("Confirm and publish to my Google Calendar", key=f"publish-event-{item['id']}"):
                     result = request("POST", f"/calendar/{item['id']}/publish", {

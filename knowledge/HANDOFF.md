@@ -1,9 +1,16 @@
 # Handoff to another agent
 
+The owner has now explicitly stopped work and handed continuation to Musa. Read
+`MUSA_TO_DO.md` and `results/a4_closeout/STOP_STATUS.json` first. Do not restart
+inference, publish unfinished review work or resume account setup merely as part
+of handing off. The original scope is unchanged, and no supervisor contact is wanted.
+
 The owner requested local and published product access, ongoing GitHub pushes,
 and this shared knowledge base. The owner has now explicitly reopened only the
-necessary final human reviews and approved Google credential setup (no external
-test send/event yet). Complete the finalization work. Read `AGENTS.md` and verify `knowledge/STATE.json`
+necessary final human reviews. Standard Google Cloud setup was stopped at the
+owner's instruction after a billing prompt; no payment or external test send/event
+is authorized. Free integration versus reduced scope is pending. Complete the
+finalization work. Read `AGENTS.md` and verify `knowledge/STATE.json`
 against current files.
 
 The working branch is `codex/a4-finalization`. Commit only real work under its

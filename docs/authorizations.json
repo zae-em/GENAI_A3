@@ -64,6 +64,14 @@
     "approval_text": "Approve the Google credential setup",
     "scope": "Free Desktop OAuth client, Gmail/Calendar API enablement and local consent flow; owner handles sign-in",
     "billing_enabled": false,
-    "external_test_send_or_event_approved": false
+    "external_test_send_or_event_approved": false,
+    "standard_cloud_console_cancelled": true,
+    "cancellation_reason": "Owner stopped Google Cloud setup after seeing a payment prompt; no payment, billing activation or standard Cloud setup is authorized"
+  },
+  "original_scope_reaffirmed": {
+    "recorded_from": "User: the scope is not reduced it is same as previous; do not involve supervisor",
+    "scope_reduction_approved": false,
+    "contact_supervisor": false,
+    "paid_services": false
   }
 }

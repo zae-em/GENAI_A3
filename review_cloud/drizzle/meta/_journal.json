@@ -8,6 +8,13 @@
       "when": 1796382898078,
       "tag": "0000_uneven_warbound",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796547118541,
+      "tag": "0001_sharp_rage",
+      "breakpoints": true
     }
   ]
 }

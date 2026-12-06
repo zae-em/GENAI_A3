@@ -1,0 +1,42 @@
+{
+  "status": "proposed_not_approved",
+  "research_question": "Scope-aware instruction handling after compaction across matched English, Urdu and Roman Urdu",
+  "study_plan": {
+    "scenarios": 20,
+    "languages": [
+      "en",
+      "ur",
+      "ru"
+    ],
+    "probes_per_language_version": 9,
+    "conditions": [
+      "full_history",
+      "summary_only",
+      "summary_plus_ledger"
+    ],
+    "summary_seeds": [
+      1,
+      2,
+      3
+    ],
+    "scenario_splits": 3,
+    "summary_temperature": 0.7,
+    "other_temperature": 0,
+    "memory_budget_tokens": 1024,
+    "keep_last_turns": 4,
+    "scope_authority": "Owner explicitly reaffirmed the original scope and instructed not to involve the supervisor. No reduced-scope decision is inferred."
+  },
+  "development_gate": {
+    "scenarios_per_language": 5,
+    "models": [
+      "anchor-qwen",
+      "anchor-alif"
+    ],
+    "accuracy_per_language": 0.85
+  },
+  "smallest_worthwhile_difference": 0.1,
+  "difference_choice": "Previously chosen by the student group before pilot results",
+  "claims": "Pilot estimates only; no powered language-difference or population claim",
+  "data_rules": "Fictional authored examples, actual student language checks, new held-out scenarios, freeze before runs, no test prompt tuning",
+  "human_rating_rules": "Both named reviewers independently rate the same actual outputs; no copied ratings or automatic acceptance"
+}

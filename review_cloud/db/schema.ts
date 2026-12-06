@@ -14,4 +14,6 @@ export const reviewEvents = sqliteTable("review_events", {
   index("review_events_member_round").on(table.memberId, table.roundId, table.createdAt),
   uniqueIndex("review_events_first_answer").on(table.roundId, table.memberId, table.caseId, table.sourceSha)
     .where(sql`${table.phase} = 'answer'`),
+  uniqueIndex("review_events_final_phase_once").on(table.roundId, table.memberId, table.caseId, table.sourceSha, table.phase)
+    .where(sql`${table.roundId} = 'a4-final-closeout-02'`),
 ]);

@@ -1,0 +1,14 @@
+{
+  "cards_by_kind": {
+    "protocol": 1,
+    "memory": 8,
+    "output": 6
+  },
+  "cards_per_person": {
+    "23i-0684": 11,
+    "23i-0526": 11
+  },
+  "human_records_created": false,
+  "human_ratings_copied": false,
+  "published": false
+}
