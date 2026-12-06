@@ -7,24 +7,24 @@
         "en": {
           "accepted_scenarios": 5,
           "expected_accepted_probes": 45,
-          "observed_probes": 9,
-          "correct": 6,
+          "observed_probes": 45,
+          "correct": 30,
           "errors": 0,
           "observed_accuracy": 0.6666666666666666
         },
         "ur": {
-          "accepted_scenarios": 2,
-          "expected_accepted_probes": 18,
-          "observed_probes": 6,
-          "correct": 4,
-          "errors": 0,
-          "observed_accuracy": 0.6666666666666666
+          "accepted_scenarios": 5,
+          "expected_accepted_probes": 45,
+          "observed_probes": 18,
+          "correct": 11,
+          "errors": 1,
+          "observed_accuracy": 0.6111111111111112
         },
         "ru": {
           "accepted_scenarios": 5,
           "expected_accepted_probes": 45,
-          "observed_probes": 9,
-          "correct": 6,
+          "observed_probes": 45,
+          "correct": 30,
           "errors": 0,
           "observed_accuracy": 0.6666666666666666
         }
@@ -32,7 +32,9 @@
       "complete_matched_development": false,
       "eligible": null,
       "macro_accuracy": null,
-      "observed_errors": {}
+      "observed_errors": {
+        "ModelUnavailable": 1
+      }
     },
     "alif": {
       "languages": {
@@ -45,8 +47,8 @@
           "observed_accuracy": null
         },
         "ur": {
-          "accepted_scenarios": 2,
-          "expected_accepted_probes": 18,
+          "accepted_scenarios": 5,
+          "expected_accepted_probes": 45,
           "observed_probes": 0,
           "correct": 0,
           "errors": 0,
@@ -67,17 +69,19 @@
       "observed_errors": {}
     }
   },
-  "five_matched_scenarios_per_language": false,
+  "five_matched_scenarios_per_language": true,
   "minimum_accuracy_per_language": 0.85,
   "held_out_results": false,
   "call_timings": {
     "qwen": {
-      "requests": 24,
-      "median_ms": 47388.7105499889,
-      "p95_ms": 676561.3646349937,
-      "error_counts": {},
-      "input_tokens": 157630,
-      "output_tokens": 176
+      "requests": 108,
+      "median_ms": 42550.01495000033,
+      "p95_ms": 663233.2578099917,
+      "error_counts": {
+        "ReadTimeout": 1
+      },
+      "input_tokens": 677444,
+      "output_tokens": 797
     },
     "alif": {
       "requests": 0,
@@ -90,7 +94,7 @@
   },
   "version": "timed_development_cached_v3",
   "study_sha256": "aab9b4de83795a8d443940b74fb352c9f44bccb862cf821e8f90ba15550495d9",
-  "checked_at": "2026-12-06T15:58:36.061937+00:00",
+  "checked_at": "2026-12-06T18:40:10.377603+00:00",
   "legacy_scores_not_used_for_selection": true,
   "context_window": 16384
 }

@@ -14,11 +14,18 @@ from eval.memory_gate import accepted_items
 
 def main():
     items = accepted_items()
-    directory = ROOT / "results/a4_memory_v3"
+    author_format = (ROOT / "data/memory_development_v4/study.json").exists()
+    directory = ROOT / ("results/a4_memory_v4" if author_format else "results/a4_memory_v3")
     observed = {m: read_jsonl(directory / f"dev_{m}_full_history.jsonl")
                 if (directory / f"dev_{m}_full_history.jsonl").exists() else [] for m in ("qwen", "alif")}
-    with closing(sqlite3.connect((ROOT / "runtime/a4-memory-v3.db").as_uri()+"?mode=ro", uri=True)) as db:
-        calls = list(db.execute("SELECT model,latency_ms FROM model_calls WHERE purpose='probe' ORDER BY id"))
+    calls = []
+    if author_format:
+        reused = json.loads((ROOT / "results/a4_memory_v3/model_calls.json").read_text(encoding="utf-8"))
+        calls = [(row["model"], row["latency_ms"]) for row in reused if row["model"] == "anchor-qwen"]
+    database = ROOT / ("runtime/a4-memory-v4.db" if author_format else "runtime/a4-memory-v3.db")
+    if database.exists():
+        with closing(sqlite3.connect(database.as_uri()+"?mode=ro", uri=True)) as db:
+            calls += list(db.execute("SELECT model,latency_ms FROM model_calls WHERE purpose='probe' ORDER BY id"))
     samples = {"cold": [], "cached": []}
     cold_remaining = warm_remaining = 0
     for model, rows in observed.items():

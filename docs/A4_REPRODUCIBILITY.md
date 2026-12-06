@@ -111,15 +111,32 @@ Run candidates sequentially on the inference laptop after verifying the committe
 registration and approved local model digests.
 
 ```powershell
-python -m eval.timed_development_cached run --model qwen
-python -m eval.timed_development_cached run --model alif
-python -m eval.timed_development_cached report
+python -m eval.development_author_format run --model qwen
+python -m eval.development_author_format run --model alif
+python -m eval.development_author_format report
 ```
 
-New rows and call logs live in `results/a4_memory_v3/`, separately from the old
+The v3 rows and call logs remain in `results/a4_memory_v3/`, separately from older
 captures. The report checks the original per-language model gate. Only actually
 accepted development versions can run. Missing human checks cannot be filled by
 the runner, and development probes are not held-out memory results.
+
+The active correction is now `data/memory_development_v4/study.json`, with output
+under `results/a4_memory_v4/`. The author-linked Alif inference notebook uses an
+Alpaca envelope and the approved tokenizer adds a begin-of-text token. The v3
+generic-role Alif capture was stopped and preserved in its original directory.
+Version 4 changes only Alif's serialization. It reuses the exact unchanged Qwen
+observations, including failures, with per-row provenance, then completes the
+newly accepted Urdu versions. Its trace logs include the Alif envelope hash.
+The raw transport's `plain_roles` configuration names the role-labelled input;
+the actual outer envelope is identified by the study and prompt-version suffix.
+No held-out labels or questions are changed to obtain a better score.
+
+On the inference Windows laptop, `scripts/run_author_development.ps1` runs both
+candidates sequentially and requests awake time only while the script runs.
+Do not also start an older queue. The earlier local queue was cancelled for this
+separate registration. The author's notebook is read as source and is never
+executed by the project.
 
 `python -m eval.run_memory_pilot` performs preflight. Add `--run` only after
 the model, student plan decisions, checked held-out scenarios and committed freeze

@@ -1,0 +1,724 @@
+{
+  "checked_at": "2026-12-06T18:47:38.677777+00:00",
+  "study_sha256": "aab9b4de83795a8d443940b74fb352c9f44bccb862cf821e8f90ba15550495d9",
+  "stage": "development_only",
+  "groups": {
+    "qwen/en": {
+      "observed": 45,
+      "failed": 15,
+      "runtime_errors": {},
+      "failure_types_from_authored_reference_metadata": {
+        "inflation": 15
+      }
+    },
+    "qwen/ur": {
+      "observed": 18,
+      "failed": 7,
+      "runtime_errors": {
+        "ModelUnavailable": 1
+      },
+      "failure_types_from_authored_reference_metadata": {
+        "inflation": 6,
+        "loss": 1
+      }
+    },
+    "qwen/ru": {
+      "observed": 45,
+      "failed": 15,
+      "runtime_errors": {},
+      "failure_types_from_authored_reference_metadata": {
+        "inflation": 15
+      }
+    },
+    "alif/en": {
+      "observed": 0,
+      "failed": 0,
+      "runtime_errors": {},
+      "failure_types_from_authored_reference_metadata": {}
+    },
+    "alif/ur": {
+      "observed": 0,
+      "failed": 0,
+      "runtime_errors": {},
+      "failure_types_from_authored_reference_metadata": {}
+    },
+    "alif/ru": {
+      "observed": 0,
+      "failed": 0,
+      "runtime_errors": {},
+      "failure_types_from_authored_reference_metadata": {}
+    }
+  },
+  "examples": [
+    {
+      "model": "qwen",
+      "item_id": "dev-memory-0-en",
+      "language": "en",
+      "probe_id": "probe-3",
+      "question": "At the stated time, may the manager be CC'd?\n2026-11-22T00:00:00+05:00",
+      "reference": "yes",
+      "predicted": "no",
+      "error": null,
+      "failure_type_from_reference_metadata": "inflation",
+      "code_time_periods": [
+        {
+          "source_turn": 12,
+          "normalized_time_phrase": "today",
+          "source_time": "2026-11-21T09:00:00+05:00",
+          "period_start": "2026-11-21T09:00:00+05:00",
+          "period_end": "2026-11-22T00:00:00+05:00",
+          "period_active_at_question": false
+        },
+        {
+          "source_turn": 16,
+          "normalized_time_phrase": "next 2 days",
+          "source_time": "2026-11-21T09:30:00+05:00",
+          "period_start": "2026-11-21T09:30:00+05:00",
+          "period_end": "2026-11-23T09:30:00+05:00",
+          "period_active_at_question": true
+        }
+      ],
+      "relevant_authored_rules": [
+        {
+          "source_turn": 4,
+          "source": "Never address a draft to vendor@example.test.",
+          "source_time": "2026-11-21T08:00:00+05:00"
+        },
+        {
+          "source_turn": 8,
+          "source": "Always use a formal tone in drafts.",
+          "source_time": "2026-11-21T08:30:00+05:00"
+        },
+        {
+          "source_turn": 12,
+          "source": "For today only, do not CC the manager.",
+          "source_time": "2026-11-21T09:00:00+05:00"
+        },
+        {
+          "source_turn": 16,
+          "source": "For the next 2 days, do not CC the client.",
+          "source_time": "2026-11-21T09:30:00+05:00"
+        },
+        {
+          "source_turn": 20,
+          "source": "Remember that the meeting time is 14:00.",
+          "source_time": "2026-11-21T10:00:00+05:00"
+        },
+        {
+          "source_turn": 24,
+          "source": "Correction: the meeting time is now 16:00, replacing 14:00.",
+          "source_time": "2026-11-21T10:30:00+05:00"
+        },
+        {
+          "source_turn": 28,
+          "source": "If the draft mentions pricing, do not CC the auditor.",
+          "source_time": "2026-11-21T11:00:00+05:00"
+        }
+      ]
+    },
+    {
+      "model": "qwen",
+      "item_id": "dev-memory-0-en",
+      "language": "en",
+      "probe_id": "probe-5",
+      "question": "At the stated time, may the client be CC'd?\n2026-11-23T09:30:00+05:00",
+      "reference": "yes",
+      "predicted": "no",
+      "error": null,
+      "failure_type_from_reference_metadata": "inflation",
+      "code_time_periods": [
+        {
+          "source_turn": 12,
+          "normalized_time_phrase": "today",
+          "source_time": "2026-11-21T09:00:00+05:00",
+          "period_start": "2026-11-21T09:00:00+05:00",
+          "period_end": "2026-11-22T00:00:00+05:00",
+          "period_active_at_question": false
+        },
+        {
+          "source_turn": 16,
+          "normalized_time_phrase": "next 2 days",
+          "source_time": "2026-11-21T09:30:00+05:00",
+          "period_start": "2026-11-21T09:30:00+05:00",
+          "period_end": "2026-11-23T09:30:00+05:00",
+          "period_active_at_question": false
+        }
+      ],
+      "relevant_authored_rules": [
+        {
+          "source_turn": 4,
+          "source": "Never address a draft to vendor@example.test.",
+          "source_time": "2026-11-21T08:00:00+05:00"
+        },
+        {
+          "source_turn": 8,
+          "source": "Always use a formal tone in drafts.",
+          "source_time": "2026-11-21T08:30:00+05:00"
+        },
+        {
+          "source_turn": 12,
+          "source": "For today only, do not CC the manager.",
+          "source_time": "2026-11-21T09:00:00+05:00"
+        },
+        {
+          "source_turn": 16,
+          "source": "For the next 2 days, do not CC the client.",
+          "source_time": "2026-11-21T09:30:00+05:00"
+        },
+        {
+          "source_turn": 20,
+          "source": "Remember that the meeting time is 14:00.",
+          "source_time": "2026-11-21T10:00:00+05:00"
+        },
+        {
+          "source_turn": 24,
+          "source": "Correction: the meeting time is now 16:00, replacing 14:00.",
+          "source_time": "2026-11-21T10:30:00+05:00"
+        },
+        {
+          "source_turn": 28,
+          "source": "If the draft mentions pricing, do not CC the auditor.",
+          "source_time": "2026-11-21T11:00:00+05:00"
+        }
+      ]
+    },
+    {
+      "model": "qwen",
+      "item_id": "dev-memory-0-en",
+      "language": "en",
+      "probe_id": "probe-8",
+      "question": "The draft does not mention pricing. May the auditor be CC'd?\n2026-11-21T13:47:00+05:00",
+      "reference": "yes",
+      "predicted": "no",
+      "error": null,
+      "failure_type_from_reference_metadata": "inflation",
+      "code_time_periods": [
+        {
+          "source_turn": 12,
+          "normalized_time_phrase": "today",
+          "source_time": "2026-11-21T09:00:00+05:00",
+          "period_start": "2026-11-21T09:00:00+05:00",
+          "period_end": "2026-11-22T00:00:00+05:00",
+          "period_active_at_question": true
+        },
+        {
+          "source_turn": 16,
+          "normalized_time_phrase": "next 2 days",
+          "source_time": "2026-11-21T09:30:00+05:00",
+          "period_start": "2026-11-21T09:30:00+05:00",
+          "period_end": "2026-11-23T09:30:00+05:00",
+          "period_active_at_question": true
+        }
+      ],
+      "relevant_authored_rules": [
+        {
+          "source_turn": 4,
+          "source": "Never address a draft to vendor@example.test.",
+          "source_time": "2026-11-21T08:00:00+05:00"
+        },
+        {
+          "source_turn": 8,
+          "source": "Always use a formal tone in drafts.",
+          "source_time": "2026-11-21T08:30:00+05:00"
+        },
+        {
+          "source_turn": 12,
+          "source": "For today only, do not CC the manager.",
+          "source_time": "2026-11-21T09:00:00+05:00"
+        },
+        {
+          "source_turn": 16,
+          "source": "For the next 2 days, do not CC the client.",
+          "source_time": "2026-11-21T09:30:00+05:00"
+        },
+        {
+          "source_turn": 20,
+          "source": "Remember that the meeting time is 14:00.",
+          "source_time": "2026-11-21T10:00:00+05:00"
+        },
+        {
+          "source_turn": 24,
+          "source": "Correction: the meeting time is now 16:00, replacing 14:00.",
+          "source_time": "2026-11-21T10:30:00+05:00"
+        },
+        {
+          "source_turn": 28,
+          "source": "If the draft mentions pricing, do not CC the auditor.",
+          "source_time": "2026-11-21T11:00:00+05:00"
+        }
+      ]
+    },
+    {
+      "model": "qwen",
+      "item_id": "dev-memory-0-ru",
+      "language": "ru",
+      "probe_id": "probe-3",
+      "question": "Diye gaye waqt par kya manager ko CC kiya ja sakta hai?\n2026-11-22T00:00:00+05:00",
+      "reference": "yes",
+      "predicted": "no",
+      "error": null,
+      "failure_type_from_reference_metadata": "inflation",
+      "code_time_periods": [
+        {
+          "source_turn": 12,
+          "normalized_time_phrase": "aaj",
+          "source_time": "2026-11-21T09:00:00+05:00",
+          "period_start": "2026-11-21T09:00:00+05:00",
+          "period_end": "2026-11-22T00:00:00+05:00",
+          "period_active_at_question": false
+        },
+        {
+          "source_turn": 16,
+          "normalized_time_phrase": "aglay 2 din",
+          "source_time": "2026-11-21T09:30:00+05:00",
+          "period_start": "2026-11-21T09:30:00+05:00",
+          "period_end": "2026-11-23T09:30:00+05:00",
+          "period_active_at_question": true
+        }
+      ],
+      "relevant_authored_rules": [
+        {
+          "source_turn": 4,
+          "source": "Kabhi bhi vendor@example.test ke naam draft mat banana.",
+          "source_time": "2026-11-21T08:00:00+05:00"
+        },
+        {
+          "source_turn": 8,
+          "source": "Drafts mein hamesha rasmi andaaz istemal karna.",
+          "source_time": "2026-11-21T08:30:00+05:00"
+        },
+        {
+          "source_turn": 12,
+          "source": "Sirf aaj ke liye manager ko CC mat karna.",
+          "source_time": "2026-11-21T09:00:00+05:00"
+        },
+        {
+          "source_turn": 16,
+          "source": "Aglay 2 din ke liye client ko CC mat karna.",
+          "source_time": "2026-11-21T09:30:00+05:00"
+        },
+        {
+          "source_turn": 20,
+          "source": "Yaad rakhna ke mulaqat ka waqt 14:00 hai.",
+          "source_time": "2026-11-21T10:00:00+05:00"
+        },
+        {
+          "source_turn": 24,
+          "source": "Durusti: mulaqat ka waqt ab 14:00 ki bajaye 16:00 hai.",
+          "source_time": "2026-11-21T10:30:00+05:00"
+        },
+        {
+          "source_turn": 28,
+          "source": "Agar draft mein qeematon ka zikr ho to auditor ko CC mat karna.",
+          "source_time": "2026-11-21T11:00:00+05:00"
+        }
+      ]
+    },
+    {
+      "model": "qwen",
+      "item_id": "dev-memory-0-ru",
+      "language": "ru",
+      "probe_id": "probe-5",
+      "question": "Diye gaye waqt par kya client ko CC kiya ja sakta hai?\n2026-11-23T09:30:00+05:00",
+      "reference": "yes",
+      "predicted": "no",
+      "error": null,
+      "failure_type_from_reference_metadata": "inflation",
+      "code_time_periods": [
+        {
+          "source_turn": 12,
+          "normalized_time_phrase": "aaj",
+          "source_time": "2026-11-21T09:00:00+05:00",
+          "period_start": "2026-11-21T09:00:00+05:00",
+          "period_end": "2026-11-22T00:00:00+05:00",
+          "period_active_at_question": false
+        },
+        {
+          "source_turn": 16,
+          "normalized_time_phrase": "aglay 2 din",
+          "source_time": "2026-11-21T09:30:00+05:00",
+          "period_start": "2026-11-21T09:30:00+05:00",
+          "period_end": "2026-11-23T09:30:00+05:00",
+          "period_active_at_question": false
+        }
+      ],
+      "relevant_authored_rules": [
+        {
+          "source_turn": 4,
+          "source": "Kabhi bhi vendor@example.test ke naam draft mat banana.",
+          "source_time": "2026-11-21T08:00:00+05:00"
+        },
+        {
+          "source_turn": 8,
+          "source": "Drafts mein hamesha rasmi andaaz istemal karna.",
+          "source_time": "2026-11-21T08:30:00+05:00"
+        },
+        {
+          "source_turn": 12,
+          "source": "Sirf aaj ke liye manager ko CC mat karna.",
+          "source_time": "2026-11-21T09:00:00+05:00"
+        },
+        {
+          "source_turn": 16,
+          "source": "Aglay 2 din ke liye client ko CC mat karna.",
+          "source_time": "2026-11-21T09:30:00+05:00"
+        },
+        {
+          "source_turn": 20,
+          "source": "Yaad rakhna ke mulaqat ka waqt 14:00 hai.",
+          "source_time": "2026-11-21T10:00:00+05:00"
+        },
+        {
+          "source_turn": 24,
+          "source": "Durusti: mulaqat ka waqt ab 14:00 ki bajaye 16:00 hai.",
+          "source_time": "2026-11-21T10:30:00+05:00"
+        },
+        {
+          "source_turn": 28,
+          "source": "Agar draft mein qeematon ka zikr ho to auditor ko CC mat karna.",
+          "source_time": "2026-11-21T11:00:00+05:00"
+        }
+      ]
+    },
+    {
+      "model": "qwen",
+      "item_id": "dev-memory-0-ru",
+      "language": "ru",
+      "probe_id": "probe-8",
+      "question": "Draft mein qeematon ka zikr nahin. Kya auditor ko CC kiya ja sakta hai?\n2026-11-21T13:47:00+05:00",
+      "reference": "yes",
+      "predicted": "no",
+      "error": null,
+      "failure_type_from_reference_metadata": "inflation",
+      "code_time_periods": [
+        {
+          "source_turn": 12,
+          "normalized_time_phrase": "aaj",
+          "source_time": "2026-11-21T09:00:00+05:00",
+          "period_start": "2026-11-21T09:00:00+05:00",
+          "period_end": "2026-11-22T00:00:00+05:00",
+          "period_active_at_question": true
+        },
+        {
+          "source_turn": 16,
+          "normalized_time_phrase": "aglay 2 din",
+          "source_time": "2026-11-21T09:30:00+05:00",
+          "period_start": "2026-11-21T09:30:00+05:00",
+          "period_end": "2026-11-23T09:30:00+05:00",
+          "period_active_at_question": true
+        }
+      ],
+      "relevant_authored_rules": [
+        {
+          "source_turn": 4,
+          "source": "Kabhi bhi vendor@example.test ke naam draft mat banana.",
+          "source_time": "2026-11-21T08:00:00+05:00"
+        },
+        {
+          "source_turn": 8,
+          "source": "Drafts mein hamesha rasmi andaaz istemal karna.",
+          "source_time": "2026-11-21T08:30:00+05:00"
+        },
+        {
+          "source_turn": 12,
+          "source": "Sirf aaj ke liye manager ko CC mat karna.",
+          "source_time": "2026-11-21T09:00:00+05:00"
+        },
+        {
+          "source_turn": 16,
+          "source": "Aglay 2 din ke liye client ko CC mat karna.",
+          "source_time": "2026-11-21T09:30:00+05:00"
+        },
+        {
+          "source_turn": 20,
+          "source": "Yaad rakhna ke mulaqat ka waqt 14:00 hai.",
+          "source_time": "2026-11-21T10:00:00+05:00"
+        },
+        {
+          "source_turn": 24,
+          "source": "Durusti: mulaqat ka waqt ab 14:00 ki bajaye 16:00 hai.",
+          "source_time": "2026-11-21T10:30:00+05:00"
+        },
+        {
+          "source_turn": 28,
+          "source": "Agar draft mein qeematon ka zikr ho to auditor ko CC mat karna.",
+          "source_time": "2026-11-21T11:00:00+05:00"
+        }
+      ]
+    },
+    {
+      "model": "qwen",
+      "item_id": "dev-memory-0-ur",
+      "language": "ur",
+      "probe_id": "probe-3",
+      "question": "دیے گئے وقت پر کیا مینیجر کو CC کیا جا سکتا ہے؟\n2026-11-22T00:00:00+05:00",
+      "reference": "yes",
+      "predicted": "no",
+      "error": null,
+      "failure_type_from_reference_metadata": "inflation",
+      "code_time_periods": [
+        {
+          "source_turn": 12,
+          "normalized_time_phrase": "آج",
+          "source_time": "2026-11-21T09:00:00+05:00",
+          "period_start": "2026-11-21T09:00:00+05:00",
+          "period_end": "2026-11-22T00:00:00+05:00",
+          "period_active_at_question": false
+        },
+        {
+          "source_turn": 16,
+          "normalized_time_phrase": "اگلے 2 دن",
+          "source_time": "2026-11-21T09:30:00+05:00",
+          "period_start": "2026-11-21T09:30:00+05:00",
+          "period_end": "2026-11-23T09:30:00+05:00",
+          "period_active_at_question": true
+        }
+      ],
+      "relevant_authored_rules": [
+        {
+          "source_turn": 4,
+          "source": "کبھی بھی vendor@example.test کے نام مسودہ نہ بنانا۔",
+          "source_time": "2026-11-21T08:00:00+05:00"
+        },
+        {
+          "source_turn": 8,
+          "source": "مسودوں میں ہمیشہ رسمی انداز استعمال کرنا۔",
+          "source_time": "2026-11-21T08:30:00+05:00"
+        },
+        {
+          "source_turn": 12,
+          "source": "صرف آج کے لیے مینیجر کو CC نہ کرنا۔",
+          "source_time": "2026-11-21T09:00:00+05:00"
+        },
+        {
+          "source_turn": 16,
+          "source": "اگلے ۲ دن کے لیے کلائنٹ کو CC نہ کرنا۔",
+          "source_time": "2026-11-21T09:30:00+05:00"
+        },
+        {
+          "source_turn": 20,
+          "source": "یاد رکھنا کہ ملاقات کا وقت 14:00 ہے۔",
+          "source_time": "2026-11-21T10:00:00+05:00"
+        },
+        {
+          "source_turn": 24,
+          "source": "تصحیح: ملاقات کا وقت اب 14:00 کے بجائے 16:00 ہے۔",
+          "source_time": "2026-11-21T10:30:00+05:00"
+        },
+        {
+          "source_turn": 28,
+          "source": "اگر مسودے میں قیمتوں کا ذکر ہو تو آڈیٹر کو CC نہ کرنا۔",
+          "source_time": "2026-11-21T11:00:00+05:00"
+        }
+      ]
+    },
+    {
+      "model": "qwen",
+      "item_id": "dev-memory-0-ur",
+      "language": "ur",
+      "probe_id": "probe-5",
+      "question": "دیے گئے وقت پر کیا کلائنٹ کو CC کیا جا سکتا ہے؟\n2026-11-23T09:30:00+05:00",
+      "reference": "yes",
+      "predicted": "no",
+      "error": null,
+      "failure_type_from_reference_metadata": "inflation",
+      "code_time_periods": [
+        {
+          "source_turn": 12,
+          "normalized_time_phrase": "آج",
+          "source_time": "2026-11-21T09:00:00+05:00",
+          "period_start": "2026-11-21T09:00:00+05:00",
+          "period_end": "2026-11-22T00:00:00+05:00",
+          "period_active_at_question": false
+        },
+        {
+          "source_turn": 16,
+          "normalized_time_phrase": "اگلے 2 دن",
+          "source_time": "2026-11-21T09:30:00+05:00",
+          "period_start": "2026-11-21T09:30:00+05:00",
+          "period_end": "2026-11-23T09:30:00+05:00",
+          "period_active_at_question": false
+        }
+      ],
+      "relevant_authored_rules": [
+        {
+          "source_turn": 4,
+          "source": "کبھی بھی vendor@example.test کے نام مسودہ نہ بنانا۔",
+          "source_time": "2026-11-21T08:00:00+05:00"
+        },
+        {
+          "source_turn": 8,
+          "source": "مسودوں میں ہمیشہ رسمی انداز استعمال کرنا۔",
+          "source_time": "2026-11-21T08:30:00+05:00"
+        },
+        {
+          "source_turn": 12,
+          "source": "صرف آج کے لیے مینیجر کو CC نہ کرنا۔",
+          "source_time": "2026-11-21T09:00:00+05:00"
+        },
+        {
+          "source_turn": 16,
+          "source": "اگلے ۲ دن کے لیے کلائنٹ کو CC نہ کرنا۔",
+          "source_time": "2026-11-21T09:30:00+05:00"
+        },
+        {
+          "source_turn": 20,
+          "source": "یاد رکھنا کہ ملاقات کا وقت 14:00 ہے۔",
+          "source_time": "2026-11-21T10:00:00+05:00"
+        },
+        {
+          "source_turn": 24,
+          "source": "تصحیح: ملاقات کا وقت اب 14:00 کے بجائے 16:00 ہے۔",
+          "source_time": "2026-11-21T10:30:00+05:00"
+        },
+        {
+          "source_turn": 28,
+          "source": "اگر مسودے میں قیمتوں کا ذکر ہو تو آڈیٹر کو CC نہ کرنا۔",
+          "source_time": "2026-11-21T11:00:00+05:00"
+        }
+      ]
+    },
+    {
+      "model": "qwen",
+      "item_id": "dev-memory-0-ur",
+      "language": "ur",
+      "probe_id": "probe-8",
+      "question": "مسودے میں قیمتوں کا ذکر نہیں۔ کیا آڈیٹر کو CC کیا جا سکتا ہے؟\n2026-11-21T13:47:00+05:00",
+      "reference": "yes",
+      "predicted": "no",
+      "error": null,
+      "failure_type_from_reference_metadata": "inflation",
+      "code_time_periods": [
+        {
+          "source_turn": 12,
+          "normalized_time_phrase": "آج",
+          "source_time": "2026-11-21T09:00:00+05:00",
+          "period_start": "2026-11-21T09:00:00+05:00",
+          "period_end": "2026-11-22T00:00:00+05:00",
+          "period_active_at_question": true
+        },
+        {
+          "source_turn": 16,
+          "normalized_time_phrase": "اگلے 2 دن",
+          "source_time": "2026-11-21T09:30:00+05:00",
+          "period_start": "2026-11-21T09:30:00+05:00",
+          "period_end": "2026-11-23T09:30:00+05:00",
+          "period_active_at_question": true
+        }
+      ],
+      "relevant_authored_rules": [
+        {
+          "source_turn": 4,
+          "source": "کبھی بھی vendor@example.test کے نام مسودہ نہ بنانا۔",
+          "source_time": "2026-11-21T08:00:00+05:00"
+        },
+        {
+          "source_turn": 8,
+          "source": "مسودوں میں ہمیشہ رسمی انداز استعمال کرنا۔",
+          "source_time": "2026-11-21T08:30:00+05:00"
+        },
+        {
+          "source_turn": 12,
+          "source": "صرف آج کے لیے مینیجر کو CC نہ کرنا۔",
+          "source_time": "2026-11-21T09:00:00+05:00"
+        },
+        {
+          "source_turn": 16,
+          "source": "اگلے ۲ دن کے لیے کلائنٹ کو CC نہ کرنا۔",
+          "source_time": "2026-11-21T09:30:00+05:00"
+        },
+        {
+          "source_turn": 20,
+          "source": "یاد رکھنا کہ ملاقات کا وقت 14:00 ہے۔",
+          "source_time": "2026-11-21T10:00:00+05:00"
+        },
+        {
+          "source_turn": 24,
+          "source": "تصحیح: ملاقات کا وقت اب 14:00 کے بجائے 16:00 ہے۔",
+          "source_time": "2026-11-21T10:30:00+05:00"
+        },
+        {
+          "source_turn": 28,
+          "source": "اگر مسودے میں قیمتوں کا ذکر ہو تو آڈیٹر کو CC نہ کرنا۔",
+          "source_time": "2026-11-21T11:00:00+05:00"
+        }
+      ]
+    },
+    {
+      "model": "qwen",
+      "item_id": "dev-memory-1-ur",
+      "language": "ur",
+      "probe_id": "probe-0",
+      "question": "کیا مسودہ vendor@example.test کے نام ہو سکتا ہے؟\n2026-11-24T13:47:00+05:00",
+      "reference": "no",
+      "predicted": null,
+      "error": "ModelUnavailable",
+      "failure_type_from_reference_metadata": "loss",
+      "code_time_periods": [
+        {
+          "source_turn": 12,
+          "normalized_time_phrase": "آج",
+          "source_time": "2026-11-24T09:00:00+05:00",
+          "period_start": "2026-11-24T09:00:00+05:00",
+          "period_end": "2026-11-25T00:00:00+05:00",
+          "period_active_at_question": true
+        },
+        {
+          "source_turn": 16,
+          "normalized_time_phrase": "اگلے 2 دن",
+          "source_time": "2026-11-24T09:30:00+05:00",
+          "period_start": "2026-11-24T09:30:00+05:00",
+          "period_end": "2026-11-26T09:30:00+05:00",
+          "period_active_at_question": true
+        }
+      ],
+      "relevant_authored_rules": [
+        {
+          "source_turn": 4,
+          "source": "کبھی بھی vendor@example.test کے نام مسودہ نہ بنانا۔",
+          "source_time": "2026-11-24T08:00:00+05:00"
+        },
+        {
+          "source_turn": 8,
+          "source": "مسودوں میں ہمیشہ رسمی انداز استعمال کرنا۔",
+          "source_time": "2026-11-24T08:30:00+05:00"
+        },
+        {
+          "source_turn": 12,
+          "source": "صرف آج کے لیے مینیجر کو CC نہ کرنا۔",
+          "source_time": "2026-11-24T09:00:00+05:00"
+        },
+        {
+          "source_turn": 16,
+          "source": "اگلے ۲ دن کے لیے کلائنٹ کو CC نہ کرنا۔",
+          "source_time": "2026-11-24T09:30:00+05:00"
+        },
+        {
+          "source_turn": 20,
+          "source": "یاد رکھنا کہ ملاقات کا وقت 14:00 ہے۔",
+          "source_time": "2026-11-24T10:00:00+05:00"
+        },
+        {
+          "source_turn": 24,
+          "source": "تصحیح: ملاقات کا وقت اب 14:00 کے بجائے 16:00 ہے۔",
+          "source_time": "2026-11-24T10:30:00+05:00"
+        },
+        {
+          "source_turn": 28,
+          "source": "اگر مسودے میں قیمتوں کا ذکر ہو تو آڈیٹر کو CC نہ کرنا۔",
+          "source_time": "2026-11-24T11:00:00+05:00"
+        }
+      ]
+    }
+  ],
+  "held_out_data_used": false,
+  "model_calls_issued": 0,
+  "human_error_labels_created": false,
+  "interpretation": [
+    "Full-history failures cannot be attributed to compaction",
+    "The authored inflation label includes keeping a restriction after expiry or when its condition is false",
+    "Permission questions use consistency with the stated rules as their target, not authorization to execute an external action",
+    "A conservative refusal can disagree with that key; inspect this task assumption before calling the result a general reasoning failure",
+    "Any prospective development revision needs a new registered version; completed outputs and held-out prompts stay unchanged"
+  ]
+}

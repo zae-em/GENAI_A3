@@ -1,0 +1,20 @@
+{
+  "recorded_at": "2026-12-06T19:08:54.257961+00:00",
+  "version": "timed_development_cached_v3",
+  "status": "superseded_development_format",
+  "completed_rows": {
+    "dev_alif_full_history.jsonl": 17,
+    "dev_qwen_full_history.jsonl": 108
+  },
+  "working_file_sha256_at_stop": {
+    "dev_alif_full_history.jsonl": "a2bed68932a71fcc71ba50ebace44daee2adaa59efb35128925dd8ec3dc23bb9",
+    "dev_qwen_full_history.jsonl": "291d0756852c09018d358ddccc37fe1abe87b636af09970ee7202c33b0731657"
+  },
+  "reason": "Alif author-linked inference notebook specifies an Alpaca envelope; the registered candidate adapter used generic role text",
+  "official_source": "https://colab.research.google.com/drive/1mEPynC__uN2tKDvDho3f6MpcKW-GMiAh",
+  "source_and_prompt_bytes_changed": false,
+  "completed_observations_overwritten": false,
+  "held_out_data_used": false,
+  "in_flight_request": "Cancelled; no completed answer manufactured",
+  "replacement_requires_separate_registration": true
+}

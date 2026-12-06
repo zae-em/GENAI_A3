@@ -6,7 +6,11 @@ from datetime import datetime, timezone
 from app.core.config import ROOT
 from eval.common import read_jsonl, sha
 from eval.memory_gate import accepted_items, selection
-from eval.timed_development_cached import OUT, STUDY, verify
+
+if (ROOT / "data/memory_development_v4/study.json").exists():
+    from eval.development_author_format import OUT, STUDY, verify
+else:
+    from eval.timed_development_cached import OUT, STUDY, verify
 
 
 def main():
@@ -46,7 +50,7 @@ def main():
                    f"{row['observed_probes']}/{row['expected_accepted_probes']} & {accuracy} "+end_row)
     tex += ["\\bottomrule", "\\end{tabular}", "\\end{table}",
             "This development version includes source clocks and code-resolved literal day periods. "
-            "It uses the same registered request construction for both candidates. "
+            "It uses the registered time and question layout with documented model-specific serialization. "
             "Its context capacity and timeout differ from the historical capture. "
             "The table therefore cannot isolate a causal effect of clock wording."]
     if not progress["five_matched_scenarios_per_language"]:
@@ -58,6 +62,7 @@ def main():
                + ("The matched development versions now have accepted checks; both candidate captures must finish before model selection. "
                   if progress["five_matched_scenarios_per_language"] else
                   "Some Urdu development versions still lack accepted checks, preventing the original matched model gate. ") +
+               "The current correction uses Alif's author-linked input envelope; unchanged Qwen observations retain explicit reuse provenance. "
                "The registered source, available coverage and append-only observations are included separately. "
                "This ongoing development capture is not held-out conversation-memory evidence."]
     target = ROOT / "submission/a4/paper/generated_memory"

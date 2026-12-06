@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-12-06T19:09:57.813980+00:00",
+  "model_card_url": "https://huggingface.co/large-traversaal/Alif-1.0-8B-Instruct",
+  "author_linked_notebook": "https://colab.research.google.com/drive/1mEPynC__uN2tKDvDho3f6MpcKW-GMiAh",
+  "read_url": "https://drive.google.com/uc?export=download&id=1mEPynC__uN2tKDvDho3f6MpcKW-GMiAh",
+  "http_status": 200,
+  "notebook_sha256": "19d52916831900ed3323fde3f982677ec83a54552c917d43f5813b43c319d6c1",
+  "template": "Below is an instruction that describes a task. Write a response that appropriately completes the request.\n\n### Instruction:\n{}\n\n### Response:\n{}",
+  "template_sha256": "a12591755bb6051fd6310fc33da2868064fa75479eef4f329df826af1185ec09",
+  "notebook_executed": false,
+  "new_weights_or_tokenizers_downloaded": false
+}

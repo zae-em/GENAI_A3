@@ -28,6 +28,7 @@ def main():
     paper = json.loads((ROOT / "results/a4/paper_build.json").read_text(encoding="utf-8"))
     pitch = json.loads((ROOT / "results/a4/pitch_build.json").read_text(encoding="utf-8"))
     human = json.loads((ROOT / "results/a4_closeout/human_evaluation.json").read_text(encoding="utf-8"))
+    memory_source = "results/a4_memory_v4" if (ROOT / "data/memory_development_v4/study.json").exists() else "results/a4_memory_v3"
     if analysis["status"] != "complete_limited_comparison" or paper["preview"] or not pitch["final"]:
         raise SystemExit("Final packaging refused: comparison/paper/pitch is not final")
     for artifact in (paper, pitch):
@@ -105,8 +106,8 @@ def main():
                 "repository": "https://github.com/zae-em/GENAI_A3", "remote_head": remote_head,
                 "packaged_commit_published": remote_head == head, "experiment_status": analysis["status"],
                 "analysis_source": analysis_source, "freeze_sha256": analysis["freeze_sha256"],
-                "memory_development": json.loads((ROOT / "results/a4_memory_v3/paper_summary.json").read_text(encoding="utf-8"))
-                    if (ROOT / "results/a4_memory_v3/paper_summary.json").exists() else None,
+                "memory_development": json.loads((ROOT / memory_source / "paper_summary.json").read_text(encoding="utf-8"))
+                    if (ROOT / memory_source / "paper_summary.json").exists() else None,
                 "observations": analysis["observations"], "expected_observations": analysis["expected_observations"],
                 "fully_submission_ready": False, "evidence_checklist": "EVIDENCE_CHECKLIST.md",
                 "secret_audit": security, "old_assignment3_zip_sha256": old_digest,

@@ -37,6 +37,12 @@ plain language and preserve honest evidence.
 
 ## Evidence and implementation rules
 
+- The active full-history development check is now
+  `data/memory_development_v4/study.json` / `eval.development_author_format`.
+  Alif uses its author's linked Alpaca envelope with explicit BOS. Earlier
+  generic-role Alif rows remain preserved; unchanged Qwen rows are reused with
+  per-row provenance. Do not resume the superseded v3 queue or overwrite its data.
+
 - Do not modify frozen prompts, keys or inference source to improve test scores.
   `data/available_eval/freeze.json` pins inputs; `eval/run_reviewed.py` verifies Git
   blobs. Never overwrite completed observation rows. New studies need a separate

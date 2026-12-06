@@ -25,8 +25,8 @@ Every reused original observation retains its old row and freeze hashes. No fail
 prediction is replaced by a better run.
 
 The expanded component capture is complete. The corrected memory development
-capture uses `eval.timed_development_cached`, registered in
-`data/memory_development_v3/study.json`, with outputs under `results/a4_memory_v3/`.
+capture now uses `eval.development_author_format`, registered in
+`data/memory_development_v4/study.json`, with outputs under `results/a4_memory_v4/`.
 It may still be running on the owner's laptop. Check actual processes and saved
 rows before starting another job. A SQLite lock prevents duplicate development
 runners. Run Qwen and Alif sequentially. Earlier omitted-clock captures and the
@@ -47,11 +47,13 @@ still absent. The final phone links stay private and their submitted cards must
 not be reopened or overwritten. New test conversations still need actual checks.
 
 The owner chose local laptop evaluation instead of the prepared optional GPU
-setup. `scripts.finish_local_development` is waiting for the existing driver to
-exit, then resumes missing accepted probes in each candidate and reports final
-development coverage. Its status/logs stay in `runtime/`; check them before
-launching a second job. It requests awake time during work and never starts a
-held-out study. The runtime estimator is `scripts.estimate_local_development`;
+setup. The old generic-role Alif driver and its resume queue were cancelled after
+the author-linked notebook revealed an Alpaca input envelope. Their completed
+rows remain preserved. The v4 study reuses unchanged Qwen observations exactly
+and changes Alif's envelope/BOS only. `scripts/run_author_development.ps1` runs
+the active candidates sequentially and requests awake time during its work.
+Check actual processes before launching a second job. It never starts a held-out
+study. The runtime estimator is `scripts.estimate_local_development`;
 its estimate excludes the missing held-out work and is not a finish deadline.
 
 The limited run uses the committed `data/available_eval/freeze.json`. Do not

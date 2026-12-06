@@ -28,9 +28,12 @@ def main():
     known_gaps = freeze["config"]["known_gaps"]
     if final_reviews.get("all_output_ratings_received"):
         known_gaps = [g for g in known_gaps if "No independent two-person generated-output ratings" not in g]
-    timed_study = read("data/memory_development_v3/study.json", {})
-    development = read("results/a4_memory_v3/development_progress.json", {})
-    development_snapshot = read("results/a4_memory_v3/paper_summary.json", {})
+    memory_version = "v4" if (ROOT / "data/memory_development_v4/study.json").exists() else "v3"
+    memory_results = f"results/a4_memory_{memory_version}"
+    memory_study = f"data/memory_development_{memory_version}/study.json"
+    timed_study = read(memory_study, {})
+    development = read(memory_results+"/development_progress.json", {})
+    development_snapshot = read(memory_results+"/paper_summary.json", {})
     development_state = development.get("status", "corrected_study_registered" if timed_study else "not_started")
     if development_snapshot.get("rows") and any(r["observed_probes"] for r in development_snapshot["rows"]):
         development_state = ("completed_currently_accepted_development_only" if development_snapshot.get("all_currently_accepted_probes_completed")
@@ -56,6 +59,8 @@ def main():
              "memory_development_observations": [{k: r[k] for k in ("model", "language", "observed_probes", "expected_accepted_probes")}
                                                  for r in development_snapshot.get("rows", [])],
              "memory_development_version": timed_study.get("version"),
+             "memory_development_study": memory_study,
+             "memory_development_results": memory_results,
              "legacy_memory_scores_used_for_selection": False,
              "legacy_memory_audit": "results/a4_closeout/memory_time_context_audit.json",
              "final_review_status": {key: final_reviews.get(key) for key in (
