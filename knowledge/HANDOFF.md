@@ -4,8 +4,9 @@ The owner resumed work after Musa's handoff and requested GitHub's `main` branch
 `MUSA_TO_DO.md` records the earlier handoff. The original scope is unchanged.
 
 The owner requested local and published product access, ongoing GitHub pushes,
-and this shared knowledge base. The owner has now explicitly reopened only the
-necessary final human reviews. Standard Google Cloud setup was stopped at the
+and this shared knowledge base. The necessary final forms are complete and the
+owner has closed human collection again: request no further checks. Preserve the
+actual evidence and disclose the absent held-out memory data. Standard Google Cloud setup was stopped at the
 owner's instruction after a billing prompt; no payment or external test send/event
 is authorized. The original email and Calendar features remain in scope. Complete the
 finalization work. Read `AGENTS.md` and verify `knowledge/STATE.json`
@@ -46,7 +47,7 @@ acceptances and both original-plan decisions are now complete. Their actual
 events are in `results/a4_closeout/final_review_events.json`; the derived plan is
 `data/final_closeout/protocol_confirmed.json`. Held-out memory conversations are
 still absent. The final phone links stay private and their submitted cards must
-not be reopened or overwritten. New test conversations still need actual checks.
+not be reopened or overwritten. Collection closure cannot supply missing checks.
 
 The owner chose local laptop evaluation instead of the prepared optional GPU
 setup. The old generic-role Alif driver and its resume queue were cancelled after

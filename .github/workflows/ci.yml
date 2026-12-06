@@ -37,6 +37,7 @@ jobs:
           python -c "from eval.timed_development import verify; verify()"
           python -c "from eval.timed_development_cached import verify; verify()"
           python -c "from eval.development_author_format import verify; verify()"
+          python -c "from eval.retained_development import verify; verify()"
       - name: Recalculate the completed limited comparison without model access
         run: |
           python -m scripts.analyze_a4

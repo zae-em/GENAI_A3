@@ -21,4 +21,6 @@ The original published ZIP is a historical snapshot. New finalization work does
 not retroactively change it or the frozen component experiment. Remaining account,
 research and human-evaluation requirements are still explicit. No supervisor
 waiver, human rating, member contribution, email delivery or Calendar receipt is
-invented. The owner has now explicitly reopened the necessary final human review.
+invented. The necessary final forms are now complete, and the owner has closed
+collection again. Their development acceptances and paired ratings do not create
+the missing held-out memory conversations.

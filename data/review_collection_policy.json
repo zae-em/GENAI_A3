@@ -1,12 +1,13 @@
 {
-  "authority": "User explicitly answered: Reopen the necessary final review",
+  "authority": "Latest owner instruction: all the human check have been done which we fill the form no more checks will be get all you are on you own you have to do all the things by yourself",
   "current_round": "a4-team-batch-01",
-  "additional_review_rounds_allowed": true,
-  "reopened_scope": "Required final checks and independent output ratings. The owner now includes Abdullah's actual submissions alongside Zaeem and Musa. Preserve prior frozen analyses.",
+  "additional_review_rounds_allowed": false,
+  "reopened_scope": "Closed after the completed final forms. Preserve all actual submissions; no additional review requests.",
   "use_only_actual_human_submissions": true,
   "copy_reviews_into_other_members_names": false,
   "automatically_accept_flagged_or_unreviewed_items": false,
-  "remaining_work": "Complete software, analysis, writing and packaging using valid available evidence",
+  "remaining_work": "Complete machine evaluations, software, analysis, documents and packaging from authentic accepted data; disclose the absent held-out memory data and unmet research gates",
   "evidence_gaps": "Report unmet rubric requirements and limitations honestly; do not invent missing checks, ratings, labels or results",
-  "protocol_approval": "This collection limit is not a fabricated protocol approval or acceptance of any individual item"
+  "protocol_approval": "This collection limit is not a fabricated protocol approval or acceptance of any individual item",
+  "closed_at": "2026-12-06T20:59:19.058953+00:00"
 }

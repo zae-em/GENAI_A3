@@ -40,3 +40,15 @@ accept examples on anyone's behalf. Before actual pilot inference, the new
 orchestrator and these files need a committed study registration, actual accepted
 held-out data, and development checks of summary generation and token use.
 The historical runner and observations must remain preserved.
+
+A separately registered development calibration is prepared in
+`eval/retained_development.py`. It uses the lexicographically first accepted
+matched development story and the existing production Qwen candidate. It reuses
+the identical full-history observations with source-row proofs and captures
+summary-only and ledger conditions across the confirmed summary seeds. Its
+source and settings are pinned before new calls. Exact complete requests retain
+their raw responses and replay them after an interruption; this is disclosed
+rather than counted as independent inference. This engineering calibration does
+not select a gate-passing model, waive the original gate or provide a held-out
+language-effect study. Consult `results/a4_retained_development/analysis.json`
+for actual status; registration alone is not a result.

@@ -88,5 +88,11 @@
     "owner_reply": "Keep evaluation on this laptop",
     "kaggle_setup_executed": false,
     "remote_model_downloads_authorized": false
+  },
+  "final_human_collection_closed": {
+    "owner_instruction": "No more human checks; complete remaining work independently from submitted forms",
+    "recorded_at": "2026-12-06T20:59:19.058953+00:00",
+    "fabricated_checks_authorized": false,
+    "unreviewed_test_items_authorized": false
   }
 }

@@ -143,6 +143,31 @@ the model, student plan decisions, checked held-out scenarios and committed free
 meet the original protocol, and the pilot's retained-context time representation
 has been registered and verified. Failed requests remain in the observations.
 
+### Accepted-development compaction calibration
+
+The separately registered `data/retained_development_v1/study.json` fixes a small
+engineering calibration on an already accepted matched development story. It
+uses the production Qwen candidate and retains every failure. It neither selects
+a model as passing the original gate nor substitutes for the missing held-out
+pilot. Its M0 rows reuse identical recorded requests with explicit provenance.
+Its summaries vary across the confirmed seeds while probe settings stay fixed.
+Raw responses are retained, and an identical complete request replays its saved
+response after interruption. Timing summaries count actual new model calls.
+
+```powershell
+python -c "from eval.retained_development import verify; verify()"
+python -m eval.retained_development report
+# Only on the approved local inference laptop, with no other evaluation active:
+python -m eval.retained_development run
+```
+
+The `report` command needs no model download or inference. The checked source,
+observation rows and actual response/call logs are shared under
+`results/a4_retained_development/`. Before any output exists, the registration
+records intent only. `scripts/run_retained_after_development.ps1` can wait for
+the existing parent process and run this calibration sequentially, requesting
+awake time for its lifetime. Never launch another queue beside an active one.
+
 ### Engineering and deployment
 
 ```powershell

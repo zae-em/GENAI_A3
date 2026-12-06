@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T20:53:35.183227+00:00",
+  "generated_at": "2026-12-06T21:08:42.864644+00:00",
   "project": "Anchor",
   "assignment": "AI-4009 Assignment 4",
   "work_state": "finalization_resumed",
@@ -13,8 +13,8 @@
     "Muhammad Abdullah Masood"
   ],
   "excluded_reviewer_ids": [],
-  "review_collection_closed": false,
-  "current_review_scope": "Required final checks and independent output ratings. The owner now includes Abdullah's actual submissions alongside Zaeem and Musa. Preserve prior frozen analyses.",
+  "review_collection_closed": true,
+  "current_review_scope": "Closed after the completed final forms. Preserve all actual submissions; no additional review requests.",
   "accepted_item_counts": {
     "agent/dev/ur": 3,
     "agent/dev/en": 4,
@@ -102,8 +102,8 @@
   "public_access_code_in_repository": false,
   "public_access_instruction": "Ask Zaeem privately for the demo access code",
   "local_engineering_test_result": {
-    "checked_at": "2026-12-06T20:49:57.552102+00:00",
-    "passed": 147,
+    "checked_at": "2026-12-06T21:06:46.692894+00:00",
+    "passed": 152,
     "failed": 0,
     "all_checks_passed": true
   },

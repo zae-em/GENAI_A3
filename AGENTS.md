@@ -17,11 +17,12 @@ plain language and preserve honest evidence.
   earlier two-reviewer freeze and observations intact. Create a separate version
   for the expanded three-member analysis. Never copy one person's answers into
   another person's name or infer independent agreement from disjoint reviews.
-- The owner explicitly reopened only the necessary final human review: checked
-  memory examples and independent ratings of the same actual AI outputs by
-  the student reviewers, including real Urdu/Roman Urdu checking. Do not reuse answers
-  under another person's name or count draft items as accepted. The earlier
-  collection-closed instruction is superseded only for this final required work.
+- The owner has now closed human collection again: use the genuinely completed
+  forms and request no further checks. The final round supplied development
+  acceptances and paired output ratings, not held-out memory conversations.
+  Do not reuse answers under another person's name or count drafts as accepted.
+  Complete machine work and packaging from valid available evidence, disclosing
+  the missing original-study evidence and never fabricating its completion.
 - Zaeem and Musa have now confirmed the original research plan in actual final
   review events. The derived active plan is `data/final_closeout/protocol_confirmed.json`.
   Preserve the earlier unapproved draft in `data/protocol.json` as history.

@@ -1,8 +1,9 @@
 """Prepared memory-experiment core, not an authorized or registered study runner.
 
-The historical CLI stays blocked. A future registered orchestrator must verify
-the model gate, accepted held-out data, plan, source hashes and model assets
-before invoking this core. Its software tests use controlled fixtures only.
+The historical CLI stays blocked. A registered development calibration may use
+accepted development examples only. A future held-out orchestrator must verify
+the model gate, accepted held-out data, plan, source hashes and model assets.
+Neither software fixtures nor development observations satisfy those gates.
 """
 from functools import partial
 from types import SimpleNamespace
