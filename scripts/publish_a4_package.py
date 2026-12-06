@@ -10,6 +10,17 @@ from app.core.config import ROOT
 from scripts.github_a4 import existing_credential
 
 
+def incomplete_upload(asset):
+    """Only an empty GitHub upload placeholder is safe to remove automatically."""
+    return asset.get("state") == "starter" and asset.get("size") == 0
+
+
+def upload_chunks(raw, size=64 * 1024):
+    # Bound each socket write instead of sending a multi-megabyte event at once.
+    for offset in range(0, len(raw), size):
+        yield raw[offset:offset + size]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--approved-shared-publication", action="store_true", required=True)
@@ -48,10 +59,16 @@ def main():
         response.raise_for_status()
         release = response.json()
         asset = next((item for item in release.get("assets", []) if item["name"] == archive.name), None)
+        if asset and incomplete_upload(asset):
+            if release["tag_name"] != tag:
+                raise ValueError("Refusing to change another release's upload")
+            response = client.delete(f"{base}/releases/assets/{asset['id']}")
+            response.raise_for_status()
+            asset = None
         if not asset:
             response = client.post(f"https://uploads.github.com{base}/releases/{release['id']}/assets",
-                                   params={"name": archive.name}, content=raw,
-                                   headers={"Content-Type": "application/zip"})
+                                   params={"name": archive.name}, content=upload_chunks(raw),
+                                   headers={"Content-Type": "application/zip", "Content-Length": str(len(raw))})
             response.raise_for_status()
             asset = response.json()
     # Read the public download without credentials and independently check all bytes.
