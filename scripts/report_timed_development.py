@@ -56,6 +56,14 @@ def main():
     if not progress["five_matched_scenarios_per_language"]:
         tex.append("Missing accepted Urdu versions prevent the original matched per-language model gate. "
                    "No held-out memory study or complete model selection is claimed.")
+    if complete and progress["five_matched_scenarios_per_language"]:
+        gate = 100*progress["minimum_accuracy_per_language"]
+        if not any(candidate["eligible"] for candidate in progress["models"].values()):
+            tex.append(f"Neither candidate meets the predeclared {gate:.0f}\\% accuracy gate in every language. "
+                       "No pilot model is selected. This project planning gate is distinct from the official marking rubric. "
+                       "The separate retained-clock calibration uses the existing production candidate on accepted development data; it does not waive this gate.")
+        elif progress["selected_model"] is None:
+            tex.append("The gate has no unique selected candidate. No automatic pilot choice is claimed.")
     if not complete:
         tex = ["A separate clock-corrected development comparison is registered and still running. "
                "Its partial scores are withheld from this component report. "
