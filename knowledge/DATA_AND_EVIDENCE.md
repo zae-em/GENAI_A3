@@ -43,6 +43,10 @@ The owner reopened final memory checks and independent ratings of the same
 generated drafts. The original round stays frozen. `scripts/sync_final_reviews.py`
 imports the new round separately, verifies hashes and reports which records are
 still missing. Student reader checks and external reader checks are distinct.
+The assigned final round is now complete. `results/a4_closeout/human_evaluation.json`
+contains actual paired draft ratings and agreement; `data/final_closeout/`
+contains the supplemental accepted development versions and the derived
+confirmed plan. This completes those cards, not the absent held-out memory study.
 
 All reported numbers come from scripts. Open original sources before citing
 them. The new paper's narrow cited claims are audited in

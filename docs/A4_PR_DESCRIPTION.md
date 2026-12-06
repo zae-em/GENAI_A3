@@ -4,11 +4,12 @@ route with the same schema, ledger guard and draft approval; saved-task UI;
 observability; an authenticated fictional public demo; CI; and a portable
 knowledge base for teammates and their agents.
 
-The limited experiment uses only actual accepted Zaeem/Musa checks under a
-committed freeze. Other reviews and flagged cases are excluded without erasing
-history. The inference checkpoint now covers every frozen condition/item pair;
-the authoritative scorer regenerates the recorded results. The paper and pitch keep
-the missing original memory study and two-person generated-output ratings clear.
+The expanded component comparison includes genuine accepted reference checks
+by all three members, preserving earlier freezes and every captured failure.
+The separate final round now includes actual paired draft ratings and agreement,
+the remaining Urdu development acceptances and both plan decisions. The paper
+and pitch report them with their limits. The original held-out memory study
+remains unfinished and the registered local candidate checks continue.
 
 Validation: local lint and engineering suite passed; frozen outputs rescore without
 model access. The real frontend/model/

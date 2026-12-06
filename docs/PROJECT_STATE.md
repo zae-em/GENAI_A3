@@ -1,5 +1,12 @@
 # Project state
 
+This file preserves the earlier Assignment 3 handoff and its historical decisions.
+For current Assignment 4 authority, use `AGENTS.md`, `knowledge/HANDOFF.md` and
+the generated `knowledge/STATE.json`. The owner subsequently restored
+Abdullah's actual reviews, reopened the necessary final round and confirmed the
+original plan through actual saved decisions. Those later records supersede the
+earlier collection limits below. The original protocol draft stays historical.
+
 ## Confirmed by the user
 - Track: R&D Product. Product: Anchor.
 - Muhammad Zaeem, 23i-0684.
