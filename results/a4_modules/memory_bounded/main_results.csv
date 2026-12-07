@@ -1,0 +1,7 @@
+language,condition,scenario_versions,condition_runs,observations,expected,correct,runtime_errors,mean,sd
+en,M0,1,1,9,9,6,0,0.6666666666666666,
+en,M1,1,3,27,27,21,0,0.7777777777777778,0.0
+en,M2,1,3,27,27,21,0,0.7777777777777778,0.0
+ur,M0,1,1,9,9,6,0,0.6666666666666666,
+ur,M1,1,3,0,27,0,0,,
+ur,M2,1,3,0,27,0,0,,

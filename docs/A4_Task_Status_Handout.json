@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-07T11:28:09.502964+05:00",
+  "generated_at": "2026-12-07T13:16:41.055811+05:00",
   "timezone": "Asia/Karachi",
-  "source_commit": "557bbb75d7cb4a63f2d167ccecdf72cd73c11df8",
+  "source_commit": "c069312f2323b785f9fd74b0bcb8366840f597fa",
   "experiment_status": "complete_limited_comparison",
   "full_assignment_complete": false,
   "review_collection_closed": true,
@@ -141,6 +141,11 @@
   ],
   "remaining": [
     [
+      "Finish new memory module",
+      "The separately registered English/Urdu development run is active. Preserve all outcomes, rescore its shared logs, and update the paper and ZIP after completion.",
+      "Local compute and reporting"
+    ],
+    [
       "Connect email and Calendar",
       "The team deferred live connection and delivery verification to onsite. Approved exports and account adapters are available.",
       "Owner at the demonstration"
@@ -152,7 +157,7 @@
     ],
     [
       "Historical memory comparison",
-      "The candidate capture was stopped and queued calibration cancelled under the latest two-reviewer restriction. Completed observations are preserved. No current authorized machine job remains; this supplies no held-out result.",
+      "The old candidate capture was stopped and its calibration cancelled under the reviewer restriction. Its observations are preserved. The new bilingual module is separate and supplies no held-out result.",
       "Disclosed evidence limitation"
     ],
     [
@@ -177,7 +182,7 @@
     ]
   ],
   "original_submission_zip": "D:\\Sem7\\GENAI A3\\dist\\Anchor_Assignment4_Package.zip",
-  "original_submission_zip_sha256": "76c3c84f33d993f6b48a1a4543c7ac3f5a8320e1d54c94120870d8058c4f5678",
+  "original_submission_zip_sha256": "7b28c77131397cedd8e959ffa6314dabb58402db87165eb1fb3c544f7234e921",
   "evidence_sources": [
     "docs/A4_CHECKLIST.md",
     "docs/A4_SCOPE_AUDIT.md",
@@ -193,7 +198,7 @@
   "pdf": {
     "path": "docs/Anchor_Task_Status_Handout.pdf",
     "pages": 3,
-    "sha256": "c3ccee8f20bd887ff5d3b7e31a0c121b7b481c9b2f2b78a7e4756ede5faae776",
+    "sha256": "a22ed9af749473a894a5a1aca22bf5dc882509785673ed5a2c11a2d13400a3b0",
     "visual_inspection": "Pending rendered-page inspection"
   }
 }

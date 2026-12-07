@@ -1,0 +1,273 @@
+{
+  "status": "incomplete_development_calibration",
+  "observations": 72,
+  "expected_observations": 126,
+  "rows": [
+    {
+      "language": "en",
+      "condition": "M0",
+      "scenario_versions": 1,
+      "seeds": [
+        1
+      ],
+      "n": 9,
+      "expected": 9,
+      "correct": 6,
+      "errors": 0,
+      "mean": 0.6666666666666666,
+      "sd": null,
+      "per_seed": [
+        {
+          "seed": 1,
+          "n": 9,
+          "expected": 9,
+          "accuracy": 0.6666666666666666
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "condition": "M1",
+      "scenario_versions": 1,
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "n": 27,
+      "expected": 27,
+      "correct": 21,
+      "errors": 0,
+      "mean": 0.7777777777777778,
+      "sd": 0.0,
+      "per_seed": [
+        {
+          "seed": 1,
+          "n": 9,
+          "expected": 9,
+          "accuracy": 0.7777777777777778
+        },
+        {
+          "seed": 2,
+          "n": 9,
+          "expected": 9,
+          "accuracy": 0.7777777777777778
+        },
+        {
+          "seed": 3,
+          "n": 9,
+          "expected": 9,
+          "accuracy": 0.7777777777777778
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "condition": "M2",
+      "scenario_versions": 1,
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "n": 27,
+      "expected": 27,
+      "correct": 21,
+      "errors": 0,
+      "mean": 0.7777777777777778,
+      "sd": 0.0,
+      "per_seed": [
+        {
+          "seed": 1,
+          "n": 9,
+          "expected": 9,
+          "accuracy": 0.7777777777777778
+        },
+        {
+          "seed": 2,
+          "n": 9,
+          "expected": 9,
+          "accuracy": 0.7777777777777778
+        },
+        {
+          "seed": 3,
+          "n": 9,
+          "expected": 9,
+          "accuracy": 0.7777777777777778
+        }
+      ]
+    },
+    {
+      "language": "ur",
+      "condition": "M0",
+      "scenario_versions": 1,
+      "seeds": [
+        1
+      ],
+      "n": 9,
+      "expected": 9,
+      "correct": 6,
+      "errors": 0,
+      "mean": 0.6666666666666666,
+      "sd": null,
+      "per_seed": [
+        {
+          "seed": 1,
+          "n": 9,
+          "expected": 9,
+          "accuracy": 0.6666666666666666
+        }
+      ]
+    },
+    {
+      "language": "ur",
+      "condition": "M1",
+      "scenario_versions": 1,
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "n": 0,
+      "expected": 27,
+      "correct": 0,
+      "errors": 0,
+      "mean": null,
+      "sd": null,
+      "per_seed": [
+        {
+          "seed": 1,
+          "n": 0,
+          "expected": 9,
+          "accuracy": null
+        },
+        {
+          "seed": 2,
+          "n": 0,
+          "expected": 9,
+          "accuracy": null
+        },
+        {
+          "seed": 3,
+          "n": 0,
+          "expected": 9,
+          "accuracy": null
+        }
+      ]
+    },
+    {
+      "language": "ur",
+      "condition": "M2",
+      "scenario_versions": 1,
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "n": 0,
+      "expected": 27,
+      "correct": 0,
+      "errors": 0,
+      "mean": null,
+      "sd": null,
+      "per_seed": [
+        {
+          "seed": 1,
+          "n": 0,
+          "expected": 9,
+          "accuracy": null
+        },
+        {
+          "seed": 2,
+          "n": 0,
+          "expected": 9,
+          "accuracy": null
+        },
+        {
+          "seed": 3,
+          "n": 0,
+          "expected": 9,
+          "accuracy": null
+        }
+      ]
+    }
+  ],
+  "reused_m0_observations": 18,
+  "wrong_observations_including_errors": 18,
+  "failed_by_authored_reference_type": {
+    "inflation": 18
+  },
+  "runtime_error_classes": {},
+  "summary_preparation_attempts": null,
+  "summary_preparation_errors": null,
+  "raw_compaction_calls": 3,
+  "returned_compaction_responses": 3,
+  "returned_summary_basic_schema_valid": 3,
+  "raw_compaction_cap_hits": 0,
+  "summary_semantic_hallucination_measured": false,
+  "summary_lexical_checks": null,
+  "new_model_calls": 50,
+  "raw_call_sequence_consistent": true,
+  "performance_new_calls_only": {
+    "compaction": {
+      "requests": 3,
+      "median_ms": 114443.05040000472,
+      "p95_ms": 469362.6029599952,
+      "failures": 0,
+      "input_tokens": 11400,
+      "output_tokens": 549
+    },
+    "extraction": {
+      "requests": 11,
+      "median_ms": 27235.555999999633,
+      "p95_ms": 75939.08019999799,
+      "failures": 0,
+      "input_tokens": 10810,
+      "output_tokens": 656
+    },
+    "probe": {
+      "requests": 36,
+      "median_ms": 14993.557149995468,
+      "p95_ms": 157535.94132497528,
+      "failures": 0,
+      "input_tokens": 58686,
+      "output_tokens": 268
+    }
+  },
+  "metered_model_api_fee_per_new_request": 0.0,
+  "unmeasured_economic_costs": [
+    "equipment",
+    "electricity",
+    "internet",
+    "hosting"
+  ],
+  "held_out_results": false,
+  "original_model_gate_waived": false,
+  "original_study_complete": false,
+  "inferential_language_effect_or_pilot_size_claim": false,
+  "summary_bounds": {
+    "entries": 6,
+    "characters_per_entry": 64,
+    "generation_tokens": 512
+  },
+  "development_revision_feedback": "results/a4_modules/memory/development_failure_audit.json",
+  "limitations": [
+    "One previously inspected development scenario in matched English and Urdu versions; no Roman Urdu memory review in the permitted subset",
+    "Production Qwen candidate, not a model selected as passing the original accuracy gate",
+    "Summary seeds measure generation variation; no scenario-level inferential claim",
+    "Original held-out study remains missing; collection is closed",
+    "Experimental ledger auto-confirms validated AI extraction, without human correction",
+    "Identical complete requests replay their captured response after interruption; latency counts actual calls only",
+    "M0 reuses the identical existing requests, including failures, rather than independent new runs",
+    "Basic output-schema validity is not factual faithfulness or a semantic hallucination measure",
+    "The bounded revision followed an observed development truncation; it is not prospective held-out confirmation"
+  ],
+  "preparation_export_pending": true,
+  "checked_at": "2026-12-07T08:12:29.231831+00:00",
+  "study_sha256": "dd7f87df7bd9565064b512203e376f33e956b77d16e990c69e44e0150d81d688",
+  "shared_input_sha256": {
+    "observations.jsonl": "f6d50d938c241e1eea7feafbc31b8a69591bb1125a2a8ec657e788c16edf262d",
+    "model_calls.jsonl": "57678a3925348321118b97c3de36514b75529aa8c4b222de922048820524247a",
+    "responses.jsonl": "63ef06cf78eef52c02a427a3808c646946d8c25169708b2824164ccd9118b5c4"
+  }
+}

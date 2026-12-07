@@ -1,0 +1,163 @@
+{
+  "checked_at": "2026-12-07T08:11:31.464922+00:00",
+  "study_sha256": "dd7f87df7bd9565064b512203e376f33e956b77d16e990c69e44e0150d81d688",
+  "status": "incomplete_development_calibration",
+  "observations": 72,
+  "expected_observations": 126,
+  "rows": [
+    {
+      "language": "en",
+      "condition": "M0",
+      "observed": 9,
+      "correct": 6,
+      "errors": 0,
+      "per_seed": [
+        {
+          "seed": 1,
+          "observations": 9,
+          "accuracy": 0.6666666666666666
+        }
+      ],
+      "mean_seed_accuracy": 0.6666666666666666,
+      "seed_sd": null
+    },
+    {
+      "language": "en",
+      "condition": "M1",
+      "observed": 27,
+      "correct": 21,
+      "errors": 0,
+      "per_seed": [
+        {
+          "seed": 1,
+          "observations": 9,
+          "accuracy": 0.7777777777777778
+        },
+        {
+          "seed": 2,
+          "observations": 9,
+          "accuracy": 0.7777777777777778
+        },
+        {
+          "seed": 3,
+          "observations": 9,
+          "accuracy": 0.7777777777777778
+        }
+      ],
+      "mean_seed_accuracy": 0.7777777777777778,
+      "seed_sd": 0.0
+    },
+    {
+      "language": "en",
+      "condition": "M2",
+      "observed": 27,
+      "correct": 21,
+      "errors": 0,
+      "per_seed": [
+        {
+          "seed": 1,
+          "observations": 9,
+          "accuracy": 0.7777777777777778
+        },
+        {
+          "seed": 2,
+          "observations": 9,
+          "accuracy": 0.7777777777777778
+        },
+        {
+          "seed": 3,
+          "observations": 9,
+          "accuracy": 0.7777777777777778
+        }
+      ],
+      "mean_seed_accuracy": 0.7777777777777778,
+      "seed_sd": 0.0
+    },
+    {
+      "language": "ur",
+      "condition": "M0",
+      "observed": 9,
+      "correct": 6,
+      "errors": 0,
+      "per_seed": [
+        {
+          "seed": 1,
+          "observations": 9,
+          "accuracy": 0.6666666666666666
+        }
+      ],
+      "mean_seed_accuracy": 0.6666666666666666,
+      "seed_sd": null
+    },
+    {
+      "language": "ur",
+      "condition": "M1",
+      "observed": 0,
+      "correct": 0,
+      "errors": 0,
+      "per_seed": [
+        {
+          "seed": 1,
+          "observations": 0,
+          "accuracy": null
+        },
+        {
+          "seed": 2,
+          "observations": 0,
+          "accuracy": null
+        },
+        {
+          "seed": 3,
+          "observations": 0,
+          "accuracy": null
+        }
+      ],
+      "mean_seed_accuracy": null,
+      "seed_sd": null
+    },
+    {
+      "language": "ur",
+      "condition": "M2",
+      "observed": 0,
+      "correct": 0,
+      "errors": 0,
+      "per_seed": [
+        {
+          "seed": 1,
+          "observations": 0,
+          "accuracy": null
+        },
+        {
+          "seed": 2,
+          "observations": 0,
+          "accuracy": null
+        },
+        {
+          "seed": 3,
+          "observations": 0,
+          "accuracy": null
+        }
+      ],
+      "mean_seed_accuracy": null,
+      "seed_sd": null
+    }
+  ],
+  "summary_attempts": 6,
+  "summary_errors": 0,
+  "summary_cap_hits": 0,
+  "new_model_calls": 50,
+  "reused_m0_observations": 18,
+  "held_out_results": false,
+  "original_model_gate_waived": false,
+  "original_study_complete": false,
+  "baseline_gate_status_as_of_report": "not_assessed_by_this_development_only_module",
+  "limitations": [
+    "One previously inspected development scenario in matched English and Urdu versions; no Roman Urdu memory review in the permitted subset",
+    "Production Qwen candidate, not a model selected as passing the original accuracy gate",
+    "Summary seeds measure generation variation; no scenario-level inferential claim",
+    "Original held-out study remains missing; collection is closed",
+    "Experimental ledger auto-confirms validated AI extraction, without human correction",
+    "Identical complete requests replay their captured response after interruption; latency counts actual calls only",
+    "M0 reuses the identical existing requests, including failures, rather than independent new runs"
+  ]
+}

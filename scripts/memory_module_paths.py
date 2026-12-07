@@ -1,5 +1,7 @@
 """Locate the separately registered active development revision for reporting."""
-from app.core.config import ROOT
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def active_memory_module():

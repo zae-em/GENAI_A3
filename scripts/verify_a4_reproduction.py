@@ -34,10 +34,12 @@ def main():
         commands += [[sys.executable, "-c", "from eval.retained_development import verify; verify()"],
                      [sys.executable, "-m", "scripts.analyze_retained_development"]]
     module_path = ROOT / (active_memory_module()["out"]+"/scored.json")
-    module = module_path.exists() and json.loads(module_path.read_text(encoding="utf-8")).get("status") == "complete_development_calibration"
-    if module:
+    module_value = json.loads(module_path.read_text(encoding="utf-8")) if module_path.exists() else {}
+    module = module_value.get("status") == "complete_development_calibration"
+    module_partial = module_value.get("status") == "incomplete_development_calibration" and module_value.get("observations", 0) > 0
+    if module or module_partial:
         commands += [[sys.executable, "-c", "from eval.memory_module_bounded import verify; verify()"],
-                     [sys.executable, "-m", "scripts.analyze_memory_module"]]
+                     [sys.executable, "-m", "scripts.analyze_memory_module", *(["--allow-partial"] if module_partial else [])]]
     checks = []
     for args in commands:
         result = subprocess.run(args, cwd=target, capture_output=True, text=True)
@@ -55,7 +57,7 @@ def main():
     if retained:
         paths += ["results/a4_retained_development/main_results.csv",
                   "submission/a4/paper/generated_memory/retained_development.tex"]
-    if module:
+    if module or module_partial:
         paths += [(active_memory_module()["out"]+"/main_results.csv"), "submission/a4/paper/generated_memory/module_experiment.tex"]
     for name in paths:
         # Git normalizes text on Windows; compare canonical newline bytes.
@@ -70,6 +72,7 @@ def main():
               "expanded_three_reviewer_analysis_checked": expanded,
               "accepted_development_compaction_checked": retained,
               "bilingual_memory_module_checked": module,
+              "bilingual_memory_module_partial_checked": module_partial,
               "passed": private_absent and all(row["matches"] for row in compared),
               "model_or_dataset_downloads": False, "external_messages_sent": False,
               "limitation": "Confirms source/output portability in a clean clone on this laptop, not a second physical machine"}

@@ -279,6 +279,9 @@ portal submission or paid service is performed by this declaration.
              ("Reproduction", "../../docs/A4_REPRODUCIBILITY.md"), ("Teammate / agent knowledge base", "../../knowledge/README.md"),
              ("Datasets and freeze", "../../"+data_source+"/freeze.json"), ("Main results", "../../"+analysis_source+"/main_results.csv"),
              ("Raw observations", "../../"+analysis_source+"/reviewed_rows.jsonl"), ("API schema", "OpenAPI.json")]
+    if module_study:
+        links += [("Memory module results and pending cells", "../../"+active_memory_module()["out"]+"/main_results.csv"),
+                  ("Memory module audit", "../../"+active_memory_module()["out"]+"/scored.json")]
     items = "".join(f"<li><a href='{html.escape(url)}'>{html.escape(label)}</a></li>" for label, url in links)
     public_link = html.escape(public.get("url", ""))
     cohort = ("The expanded subset includes genuine accepted reference checks by Zaeem, Musa and Abdullah. "

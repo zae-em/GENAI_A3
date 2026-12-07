@@ -1,18 +1,18 @@
 {
-  "checked_at": "2026-12-07T06:28:28.626907+00:00",
+  "checked_at": "2026-12-07T08:20:07.214657+00:00",
   "reviewer": "Codex agent",
   "pages_inspected": [
     1,
     2,
     3
   ],
-  "pdf_sha256": "c3ccee8f20bd887ff5d3b7e31a0c121b7b481c9b2f2b78a7e4756ede5faae776",
+  "pdf_sha256": "a22ed9af749473a894a5a1aca22bf5dc882509785673ed5a2c11a2d13400a3b0",
   "local_and_shared_pdf_identical": true,
   "render_sha256": [
-    "81fb880766b31badb28e8aacb9d78188dcbea3b9120746337b9dc309134d8f29",
-    "db8b8b9236941e0dcb12d65089fad60b32e14daa4ef1d6c8c89c222db94c59a1",
-    "c23a63e4151ab5e2de410fe5c7f74e6eb828cf60a6093d1bf9b0a69a04dad98a"
+    "0d9ec9ba1192e3bb4e9cda1c7cef8351124af2e305dabc7827c3f8c5bf2b7619",
+    "5bd735e3931ccae0c2856f9e9bdf8803751620b01c624c26115529818932fbfd",
+    "1f80b44ae4f657cb9b29ddbe4d678e9c0ae6422725ec7bd9c7691bb084542153"
   ],
-  "finding": "Every final page inspected; readable tables and complete text without visible clipping. Current reviewer scope and historical capture cancellation disclosed.",
+  "finding": "All final checkpoint pages inspected: readable, complete tables without visible clipping. Active bilingual run and remaining original-study gaps explicit.",
   "student_signoff": false
 }

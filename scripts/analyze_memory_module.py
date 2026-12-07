@@ -192,6 +192,14 @@ def main():
     result = analyse(selected_items(), saved[inputs[0]], study, saved[inputs[1]], saved[inputs[2]], saved[inputs[3]])
     if result["status"] != "complete_development_calibration" and not args.allow_partial:
         raise SystemExit("Development calibration is not complete; --allow-partial is only for an explicit progress snapshot")
+    preparation_export_pending = not (OUT / "preparations.jsonl").exists()
+    result["preparation_export_pending"] = preparation_export_pending
+    if preparation_export_pending:
+        # The frozen runner exports preparations only on complete capture.
+        # Missing exported records are unknown here, never zero attempts/errors.
+        result["summary_preparation_attempts"] = None
+        result["summary_preparation_errors"] = None
+        result["summary_lexical_checks"] = None
     result.update(checked_at=datetime.now(timezone.utc).isoformat(), study_sha256=sha(STUDY),
                   shared_input_sha256={name: sha(OUT / name) for name in inputs if (OUT / name).exists()})
     OUT.mkdir(parents=True, exist_ok=True)
