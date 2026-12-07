@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-07T08:11:31.464922+00:00",
+  "checked_at": "2026-12-07T09:34:01.418038+00:00",
   "study_sha256": "dd7f87df7bd9565064b512203e376f33e956b77d16e990c69e44e0150d81d688",
-  "status": "incomplete_development_calibration",
-  "observations": 72,
+  "status": "complete_development_calibration",
+  "observations": 126,
   "expected_observations": 126,
   "rows": [
     {
@@ -92,60 +92,60 @@
     {
       "language": "ur",
       "condition": "M1",
-      "observed": 0,
-      "correct": 0,
-      "errors": 0,
+      "observed": 27,
+      "correct": 12,
+      "errors": 9,
       "per_seed": [
         {
           "seed": 1,
-          "observations": 0,
-          "accuracy": null
+          "observations": 9,
+          "accuracy": 0
         },
         {
           "seed": 2,
-          "observations": 0,
-          "accuracy": null
+          "observations": 9,
+          "accuracy": 0.6666666666666666
         },
         {
           "seed": 3,
-          "observations": 0,
-          "accuracy": null
+          "observations": 9,
+          "accuracy": 0.6666666666666666
         }
       ],
-      "mean_seed_accuracy": null,
-      "seed_sd": null
+      "mean_seed_accuracy": 0.4444444444444444,
+      "seed_sd": 0.38490017945975047
     },
     {
       "language": "ur",
       "condition": "M2",
-      "observed": 0,
-      "correct": 0,
-      "errors": 0,
+      "observed": 27,
+      "correct": 12,
+      "errors": 9,
       "per_seed": [
         {
           "seed": 1,
-          "observations": 0,
-          "accuracy": null
+          "observations": 9,
+          "accuracy": 0
         },
         {
           "seed": 2,
-          "observations": 0,
-          "accuracy": null
+          "observations": 9,
+          "accuracy": 0.6666666666666666
         },
         {
           "seed": 3,
-          "observations": 0,
-          "accuracy": null
+          "observations": 9,
+          "accuracy": 0.6666666666666666
         }
       ],
-      "mean_seed_accuracy": null,
-      "seed_sd": null
+      "mean_seed_accuracy": 0.4444444444444444,
+      "seed_sd": 0.38490017945975047
     }
   ],
-  "summary_attempts": 6,
-  "summary_errors": 0,
-  "summary_cap_hits": 0,
-  "new_model_calls": 50,
+  "summary_attempts": 12,
+  "summary_errors": 2,
+  "summary_cap_hits": 2,
+  "new_model_calls": 101,
   "reused_m0_observations": 18,
   "held_out_results": false,
   "original_model_gate_waived": false,

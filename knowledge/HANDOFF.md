@@ -5,8 +5,11 @@ are under `results/a4_modules/`. A new, separately registered bilingual memory
 development module uses only already accepted Zaeem/Musa English and Urdu items.
 The first attempt copied filler until its output cap and produced invalid JSON;
 that failed partial capture is preserved. The active bounded revision is
-`data/memory_module_v2/study.json` / `eval.memory_module_bounded`. Its capture may
-be running locally; inspect processes and its journal before starting another.
+`data/memory_module_v2/study.json` / `eval.memory_module_bounded`. Its registered
+capture and scoring are complete; see `results/a4_modules/memory_bounded/scored.json`.
+Do not start another capture or replace its failures. Both compacted modes have
+the same mean accuracy on each language version. The saved Urdu summary timeout
+propagates across its questions and is replayed across conditions, not rerun.
 The historical cancelled studies below remain closed, collection stays closed,
 and this development-only comparison does not complete the original held-out study.
 

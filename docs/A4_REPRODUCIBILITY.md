@@ -102,10 +102,12 @@ python -m scripts.memory_module_progress
 python -m scripts.analyze_memory_module
 ```
 
-The active original-laptop command is `scripts/run_memory_module.ps1`. Inspect
-processes before invoking it: never start a duplicate beside a running capture.
-It uses dedicated journals and durable raw responses under its new study identity.
-The published archive predating this request does not include these new results.
+The original-laptop command was `scripts/run_memory_module.ps1`. Its registered
+capture and scoring are complete. Do not restart it to replace a failure. The
+shared observations, preparations, raw responses and physical-call logs are under
+the active module directory. The scorer verifies these files without private
+journals, model weights or a running model service. Earlier checkpoint archives
+predate the completed bilingual capture; use the newly verified package.
 
 ### Historical memory registrations: do not resume
 

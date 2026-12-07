@@ -1,31 +1,35 @@
 {
-  "checked_at": "2026-12-07T08:24:57.678978+00:00",
+  "checked_at": "2026-12-07T09:33:51.470940+00:00",
   "study_sha256": "dd7f87df7bd9565064b512203e376f33e956b77d16e990c69e44e0150d81d688",
-  "status": "capture_in_progress",
-  "observations": 72,
+  "status": "complete_capture",
+  "observations": 126,
   "expected_observations": 126,
   "by_language_condition": {
     "en/M0": 9,
     "en/M1": 27,
     "en/M2": 27,
-    "ur/M0": 9
+    "ur/M0": 9,
+    "ur/M1": 27,
+    "ur/M2": 27
   },
   "preparations_completed": {
-    "ledger": 1,
-    "summary": 6
+    "ledger": 2,
+    "summary": 12
   },
-  "preparation_errors": {},
-  "actual_new_model_calls": 50,
+  "preparation_errors": {
+    "ModelUnavailable": 2
+  },
+  "actual_new_model_calls": 101,
   "actual_calls_by_purpose": {
-    "compaction": 3,
-    "probe": 36,
-    "extraction": 11
+    "compaction": 6,
+    "probe": 72,
+    "extraction": 23
   },
   "last_completed_call": {
-    "id": 50,
-    "created_at": "2026-12-07T13:09:13.207843+05:00",
+    "id": 101,
+    "created_at": "2026-12-07T14:33:42.501423+05:00",
     "purpose": "probe",
-    "latency_ms": 15450.344699987909,
+    "latency_ms": 14735.074600001099,
     "ok": 1,
     "error": null
   },

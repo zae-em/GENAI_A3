@@ -52,6 +52,17 @@ development cannot later be called an unseen test. The original held-out memory
 study is absent; the additional registered compaction calibration was cancelled
 before inference under the final reviewer restriction. It has no model results.
 
+**What is the later memory module?** It is a separate development experiment,
+not the cancelled calibration. It uses the existing accepted English/Urdu
+versions of a previously inspected conversation. Full history is compared with
+a short summary and with a summary plus the ledger. The saved full-history
+answers are reused with their hashes; identical complete requests can reuse a
+captured response, including a timeout. Different summary seeds do not create
+new independent stories. Read `results/a4_modules/memory_bounded/scored.json`
+for its completed or pending cells and error counts. It can reveal engineering
+problems, but cannot establish the original language effect or an unseen-test
+memory improvement.
+
 **What does the model gate mean?** The accuracy target came from the project's
 planning specification; it is not an official course pass mark. Check the saved
 development report for the actual outcome. A failed gate prevents a clean claim

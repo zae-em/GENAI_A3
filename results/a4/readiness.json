@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T08:13:46.517057+00:00",
+  "generated_at": "2026-12-07T09:39:24.429794+00:00",
   "experiment_status": "COMPLETE LIMITED COMPARISON",
   "analysis_source": "results/a4",
   "dataset_source": "data/available_eval",
@@ -25,8 +25,8 @@
       "id": "A3",
       "requirement": "Repository and deployment access",
       "status": "PARTIAL",
-      "finding": "Private-code public product verified; instructor access and availability during the evaluation period still require verification",
-      "evidence": "docs/TEAM_ACCESS.md; results/a4/public_demo.json; results/a4/github_status.json"
+      "finding": "Latest passive health check failed; use the local demo while public access is unavailable; instructor access and evaluation-period availability remain unverified",
+      "evidence": "docs/TEAM_ACCESS.md; results/a4/availability_check.json; results/a4/github_status.json"
     },
     {
       "id": "A4",
@@ -95,8 +95,8 @@
       "id": "C5",
       "requirement": "Public product",
       "status": "PARTIAL",
-      "finding": "Protected public UI and saved-task access verified; temporary hostname and host-awake requirement limit availability",
-      "evidence": "results/a4/public_demo.json; docs/TEAM_ACCESS.md"
+      "finding": "Earlier protected UI and saved-task checks are preserved; Latest passive health check failed; use the local demo while public access is unavailable",
+      "evidence": "results/a4/public_demo.json; results/a4_closeout/public_demo_history.json; results/a4/availability_check.json; docs/TEAM_ACCESS.md"
     },
     {
       "id": "C6",
@@ -123,7 +123,7 @@
       "id": "D3",
       "requirement": "Alternatives",
       "status": "PARTIAL",
-      "finding": "Extraction E0/E2 and agent A0/A1; separate bilingual development memory module running; historical candidate capture stopped and queued calibration cancelled by current reviewer scope; original held-out compaction study absent",
+      "finding": "Extraction E0/E2 and agent A0/A1; separate bilingual development memory module complete; historical candidate capture stopped and queued calibration cancelled by current reviewer scope; original held-out compaction study absent",
       "evidence": "data/available_eval/config.json; results/a4_memory_v4/; results/a4_retained_development/"
     },
     {
@@ -165,7 +165,7 @@
       "id": "E2",
       "requirement": "Experimental design",
       "status": "PARTIAL",
-      "finding": "Committed freeze, alternatives and grouped disjoint component splits; separate bilingual development memory module running; queued development calibration cancelled under current two-reviewer instruction; original held-out conversation pilot absent",
+      "finding": "Committed freeze, alternatives and grouped disjoint component splits; separate bilingual development memory module complete; queued development calibration cancelled under current two-reviewer instruction; original held-out conversation pilot absent",
       "evidence": "freeze.json; config.json; eval/run_reviewed.py; results/a4_retained_development/"
     },
     {
@@ -312,7 +312,7 @@
     }
   ],
   "engineering_tests": {
-    "passed": 155,
+    "passed": 162,
     "failed": 0,
     "all_checks_passed": true
   },
@@ -322,5 +322,5 @@
   "additional_review_rounds_requested": false,
   "review_collection_closed": true,
   "accepted_development_compaction_complete": false,
-  "sequential_memory_module_complete": false
+  "sequential_memory_module_complete": true
 }

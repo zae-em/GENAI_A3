@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T08:13:44.436625+00:00",
+  "generated_at": "2026-12-07T09:39:25.954083+00:00",
   "project": "Anchor",
   "assignment": "AI-4009 Assignment 4",
   "work_state": "finalization_resumed",
@@ -95,8 +95,8 @@
     "agent": "complete_existing_frozen_experiment_verified",
     "memory": {
       "registration": "data/memory_module_v2/study.json",
-      "status": "incomplete_development_calibration",
-      "observations": 72,
+      "status": "complete_development_calibration",
+      "observations": 126,
       "expected_observations": 126,
       "languages": [
         "en",
@@ -122,13 +122,17 @@
   "candidate_observations_are_historical_only": true,
   "analysis_observations": 228,
   "local_product_url": "http://127.0.0.1:8502",
-  "public_product_url": "https://operate-trademark-scholarships-definitions.trycloudflare.com",
+  "public_product_url": "https://worldcat-dir-met-execute.trycloudflare.com",
   "public_link_is_temporary": true,
+  "latest_passive_health": {
+    "checked_at": "2026-12-07T09:37:28.421844+00:00",
+    "http_reachable": false
+  },
   "public_access_code_in_repository": false,
   "public_access_instruction": "Ask Zaeem privately for the demo access code",
   "local_engineering_test_result": {
-    "checked_at": "2026-12-07T06:25:08.342569+00:00",
-    "passed": 155,
+    "checked_at": "2026-12-07T08:52:46.337503+00:00",
+    "passed": 162,
     "failed": 0,
     "all_checks_passed": true
   },

@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-07T06:19:09.751730+00:00",
-  "http_reachable": true,
+  "checked_at": "2026-12-07T09:37:28.421844+00:00",
+  "http_reachable": false,
   "checks": [
     {
       "surface": "local_api",
@@ -8,7 +8,7 @@
       "http_status": 200,
       "error": null,
       "response_sha256": "43c1ddefd2f0a14fd9a88237f2e3ebc0959d90ab59871033a40d3df574b6c2b3",
-      "elapsed_ms": 15.600499988067895
+      "elapsed_ms": 7.107000012183562
     },
     {
       "surface": "local_web",
@@ -16,15 +16,14 @@
       "http_status": 200,
       "error": null,
       "response_sha256": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
-      "elapsed_ms": 5.373899999540299
+      "elapsed_ms": 15.433699998538941
     },
     {
       "surface": "public_web",
-      "url": "https://operate-trademark-scholarships-definitions.trycloudflare.com/_stcore/health",
-      "http_status": 200,
-      "error": null,
-      "response_sha256": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
-      "elapsed_ms": 955.3627999848686
+      "url": "https://worldcat-dir-met-execute.trycloudflare.com/_stcore/health",
+      "http_status": null,
+      "error": "ConnectError",
+      "elapsed_ms": 7.022499979939312
     }
   ],
   "model_requests": 0,

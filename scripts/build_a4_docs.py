@@ -29,6 +29,9 @@ def main():
     paper = read("results/a4/paper_build.json", {})
     pitch = read("results/a4/pitch_build.json", {})
     public = read("results/a4/public_demo.json", {})
+    availability = read("results/a4/availability_check.json", {})
+    public_health = ("Latest passive health check passed" if availability.get("http_reachable") else
+                     "Latest passive health check failed; use the local demo while public access is unavailable")
     github = read("results/a4/github_status.json", {})
     compose = read("results/a4/compose_verification.json", {})
     reproduction = read("results/a4/reproduction_check.json", {})
@@ -155,7 +158,7 @@ def main():
     rows = [
         ("A1", "Track and scope", "PARTIAL", "R&D track and original approval reported by the user; limited component evidence does not establish the original memory claim", "docs/authorizations.json; paper source"),
         ("A2", "Submission material", "PRESENT" if full and not paper.get("preview", True) and pitch.get("final") else "IN PROGRESS", "Paper/source, code/evidence, documentation, pitch and declaration; final packaging follows completed observations", "submission/a4/; results/a4/"),
-        ("A3", "Repository and deployment access", "PRESENT" if public.get("browser_authentication_verified") and public.get("instructor_access_verified") and github.get("pushed") else "PARTIAL", "Private-code public product verified; instructor access and availability during the evaluation period still require verification", "docs/TEAM_ACCESS.md; results/a4/public_demo.json; results/a4/github_status.json"),
+        ("A3", "Repository and deployment access", "PRESENT" if public.get("browser_authentication_verified") and public.get("instructor_access_verified") and github.get("pushed") and availability.get("http_reachable") else "PARTIAL", public_health+"; instructor access and evaluation-period availability remain unverified", "docs/TEAM_ACCESS.md; results/a4/availability_check.json; results/a4/github_status.json"),
         ("A4", "Team attendance", "UNVERIFIED", "Original registered group retained; attendance/viva are live human events", "Original group declaration; no attendance fabricated"),
         ("B1", "Core product features", "PARTIAL", "Task lifecycle, confirmed rule edits, audit history, reminders and email/calendar file exports implemented. Live account delivery is deferred to the team onsite.", "docs/A4_SCOPE_AUDIT.md; app/; web/; product_check.json"),
         ("B2", "End-to-end integration", "PARTIAL", "Real-model frontend/backend/database smoke; earlier full draft/reminder/compaction workflow and consented generic external setup test; no new external send invented", "results/workflow_check.json; results/notification_integration.json; results/a4/product_check.json"),
@@ -165,7 +168,7 @@ def main():
         ("C2", "Containers and startup", "PRESENT" if compose.get("status") == "passed" else "PARTIAL", "Pinned application dependencies; actual isolated Compose migration/backend/web/scheduler startup and inference-asset reachability checked; host Ollama is an explicit prerequisite", "Dockerfile; docker-compose.yml; docker-compose.smoke.yml; results/a4/compose_verification.json"),
         ("C3", "Configuration and secrets", "PRESENT", "Environment settings, ignored credentials and private routing; staged/history scan covers known project secrets", "results/a4/secret_scan.json; .gitignore; .env.example"),
         ("C4", "Automated testing and build", "PRESENT" if github.get("ci_conclusion") == "success" else "PARTIAL", "Pipeline defined; local lint/tests passed; only an actual remote success can certify the hosted pipeline", ".github/workflows/ci.yml; results/verification.json; github_status.json"),
-        ("C5", "Public product", "PARTIAL", "Protected public UI and saved-task access verified; temporary hostname and host-awake requirement limit availability", "results/a4/public_demo.json; docs/TEAM_ACCESS.md"),
+        ("C5", "Public product", "PARTIAL", "Earlier protected UI and saved-task checks are preserved; "+public_health, "results/a4/public_demo.json; results/a4_closeout/public_demo_history.json; results/a4/availability_check.json; docs/TEAM_ACCESS.md"),
         ("C6", "AI observability", "PRESENT", "Actual model/prompt hashes, config, tokens, latency/errors, guard/approval outcomes; zero API fee separated from unknown economic cost", "app/llm/client.py; app/api/main.py; results/a4/model_calls.json"),
         ("D1", "Held-out data", "PARTIAL", "Accepted smaller component subsets with explicit selection justification; no held-out memory test or independent external reader", data_source+"/; freeze.json"),
         ("D2", "Metrics", "PRESENT" if full else "IN PROGRESS", "Code-computed exact fields, F1, validity, tool/argument/approval/permission, failure, latency and clustered comparisons", "scripts/analyze_a4.py; main_results.csv; analysis.json"),
@@ -280,7 +283,7 @@ portal submission or paid service is performed by this declaration.
              ("Datasets and freeze", "../../"+data_source+"/freeze.json"), ("Main results", "../../"+analysis_source+"/main_results.csv"),
              ("Raw observations", "../../"+analysis_source+"/reviewed_rows.jsonl"), ("API schema", "OpenAPI.json")]
     if module_study:
-        links += [("Memory module results and pending cells", "../../"+active_memory_module()["out"]+"/main_results.csv"),
+        links += [("Memory module results", "../../"+active_memory_module()["out"]+"/main_results.csv"),
                   ("Memory module audit", "../../"+active_memory_module()["out"]+"/scored.json")]
     items = "".join(f"<li><a href='{html.escape(url)}'>{html.escape(label)}</a></li>" for label, url in links)
     public_link = html.escape(public.get("url", ""))
@@ -291,6 +294,7 @@ portal submission or paid service is performed by this declaration.
                    if human_complete else "The original held-out memory study, separate two-person ratings of generated outputs, and actual individual contribution/live-evaluation requirements remain incomplete.")
     if module_study:
         outstanding += " The new bilingual development memory module is " + ("complete." if module_complete else "running; this ZIP must be rebuilt after it finishes.")
+    outstanding += " "+public_health+"."
     page = f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anchor Assignment 4</title><style>body{{font:17px/1.6 Arial,sans-serif;background:#f6faf7;color:#173e35;margin:0}}main{{max-width:980px;margin:40px auto;padding:30px}}h1{{font-size:46px}}.status{{border-left:5px solid #b67b36;background:#fff3df;padding:18px}}a{{color:#146e5c}}li{{margin:10px 0}}</style><main><h1>Anchor</h1><p>AI-4009 Assignment 4 · R&amp;D Product</p><p class="status"><b>{status}</b><br>Available work and evidence are packaged honestly. {outstanding} This is not certification that every rubric checkpoint is met.</p><p>Shared repository: <a href="https://github.com/zae-em/GENAI_A3/tree/main">Assignment 4 branch</a><br>Published demo: <a href="{public_link}">{public_link}</a><br>The demo requires the private code supplied by Zaeem and the host laptop to remain on.</p><ul>{items}</ul><p>{cohort}Flagged and unreviewed cases remain excluded. The reopened final review is reported separately from the frozen experiment. Older Assignment 3 artifacts in the source repository are historical.</p></main></html>"""
     write("submission/a4/START_HERE.html", page)
     print(json.dumps({"status": status, "official_checkpoints": len(rows), "section13_lines": len(section13),

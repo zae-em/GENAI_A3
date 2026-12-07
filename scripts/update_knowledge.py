@@ -21,6 +21,7 @@ def main():
     freeze = read(data_directory+"/freeze.json")
     analysis = read(results_directory+"/analysis.json", {})
     public = read("results/a4/public_demo.json", {})
+    availability = read("results/a4/availability_check.json", {})
     verification = read("results/verification.json", {})
     policy = read("data/review_collection_policy.json", {})
     stop = read("results/a4_closeout/STOP_STATUS.json", {})
@@ -99,6 +100,7 @@ def main():
              "candidate_observations_are_historical_only": bool(final_scope),
              "analysis_observations": analysis.get("observations"), "local_product_url": "http://127.0.0.1:8502",
              "public_product_url": public.get("url"), "public_link_is_temporary": True,
+             "latest_passive_health": {k: availability.get(k) for k in ("checked_at", "http_reachable")},
              "public_access_code_in_repository": False, "public_access_instruction": "Ask Zaeem privately for the demo access code",
              "local_engineering_test_result": {k: verification.get(k) for k in ("checked_at", "passed", "failed", "all_checks_passed")},
              "known_gaps": known_gaps, "full_original_study_complete": False,
@@ -112,7 +114,10 @@ def main():
     (ROOT / "knowledge/STATE.json").write_text(json.dumps(state, indent=2)+"\n", encoding="utf-8")
     access = "# Team access\n\nRepository: https://github.com/zae-em/GENAI_A3\n\nLatest work branch: `"+branch+"`.\n\nLocal product: http://127.0.0.1:8502\n\n"
     if public.get("url"):
-        access += "Published product: "+public["url"]+"\n\nEnter the private demo access code supplied by Zaeem. The code is not in GitHub.\n\n"
+        access += "Last issued product address: "+public["url"]+"\n\nEnter the private demo access code supplied by Zaeem. The code is not in GitHub.\n\n"
+        access += ("Latest passive connectivity check passed.\n\n" if availability.get("http_reachable") else
+                   "Latest passive connectivity check failed. Use the local product while the public link is unavailable.\n\n")
+        access += "Evidence: `results/a4/availability_check.json`. Earlier browser verification is historical and does not verify a replacement hostname.\n\n"
     else:
         access += "Published product link is being prepared. The cloud review form is not the product.\n\n"
     access += "The temporary product link needs the host laptop and connector to stay running; it can change on restart. "

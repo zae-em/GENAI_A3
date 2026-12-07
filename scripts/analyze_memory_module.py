@@ -174,6 +174,21 @@ def outputs(result):
                   "The preselected matched development story was previously inspected. It is engineering calibration, not an independent test or an estimate of a population language effect. The original model gate is not waived. "
                   f"All {result['observations']} planned observations, including {result['wrong_observations_including_errors']} wrong outcomes, remain in the denominator. "
                   "Budget, raw response, cap-hit and timing evidence is shared separately. No semantic-summary hallucination score is claimed."]
+        for language in study["languages"]:
+            modes = {row["condition"]: row for row in result["rows"] if row["language"] == language}
+            change = 100*(modes["M2"]["mean"]-modes["M1"]["mean"])
+            lines.append(f"For {language}, adding the ledger changes the mean by {change:+.2f} percentage points relative to summary alone. "
+                         "This describes this development story and these captured summary seeds; it is not a significance test or evidence about all speakers.")
+        timings = result["performance_new_calls_only"]
+        lines.append(f"The module made {result['new_model_calls']} new physical model calls, "
+                     f"of which {sum(row['failures'] for row in timings.values())} failed. "
+                     "Replayed requests and reused M0 answers are excluded from this physical-call count. "
+                     + " Median wall-clock seconds by call purpose: "
+                     + "; ".join(f"{purpose} {row['median_ms']/1000:.2f}" for purpose, row in timings.items())
+                     + ". These are measurements on the local CPU, not a public-load benchmark. "
+                     "Local metered model API fee is zero; equipment, electricity, internet and hosting costs are unmeasured. "
+                     "A summary timeout propagates to every affected question and can be replayed across conditions. "
+                     "Such failures are included in accuracy and seed variation; a language-score difference must not be interpreted as an intrinsic language ability difference.")
         lexical = result["summary_lexical_checks"]["by_language"]
         lines.append(f"A code audit flags {sum(v['entries_with_new_email'] for v in lexical.values())} retained entries with an email absent from the cited source turn, "
                      f"and {sum(v['entries_with_new_cjk_characters'] for v in lexical.values())} with new CJK characters. "

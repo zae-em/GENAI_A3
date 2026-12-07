@@ -1,12 +1,12 @@
 {
   "template": "IEEEtran conference",
-  "pages": 7,
+  "pages": 8,
   "preview": false,
   "analysis_status": "complete_limited_comparison",
   "analysis_source": "results/a4",
   "freeze_sha256": "18c01b657fd96c6217060d9049fa1b839d9ac95f561f060a6d3a87b63d5cedef",
   "file": "submission/a4/Anchor_Research_Paper.pdf",
-  "sha256": "2fab3aa092438856f12fc036070f461153b373a83d350534db47221510dfb531",
+  "sha256": "b1cb88df32a9166c9c9f8fdaa4376c01ebd54626dd8a747d2a145c0702c04d14",
   "source_snapshot": {
     "schema": "paper_source_v1",
     "text_line_endings": "canonical LF",
@@ -21,9 +21,9 @@
       "submission/a4/paper/generated_expanded/robustness.tex": "185b38d70700732bec651ae4b496c4a76115fbcfd57c816c52a33aaa457904a1",
       "submission/a4/paper/generated_human/evaluation.tex": "e308ed63c99a6fb441ab49a1c8f49ada06766acde7b46bf692c0eddcebf06cbe",
       "submission/a4/paper/generated_memory/development.tex": "87a299ff9829aa97d2fe28b17ce3be92a381bce95e051f4f8fb170e8fd6a6b89",
-      "submission/a4/paper/generated_memory/module_experiment.tex": "da9e07909af43068772fefe52f6c844add1c532d9a880c100efe177c55954d0e",
+      "submission/a4/paper/generated_memory/module_experiment.tex": "b3000a7f816fef8040a582bc5e3ab63140154d153d940c8a78985fb8e5d418db",
       "submission/a4/paper/IEEEtran.cls": "da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7",
-      "submission/a4/paper/main.tex": "1c566924b93fc73ed3ddd872bba27e72d93826e44f703042597e47024fd3aa2c"
+      "submission/a4/paper/main.tex": "739563d55d183a2ccb6d6987220740bd80f4e5f7e67ab622de966b113ad5fe5c"
     }
   },
   "within_official_page_range": true,

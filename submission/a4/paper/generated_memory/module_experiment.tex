@@ -1,14 +1,20 @@
-This is an incomplete development checkpoint: 72 of 126 planned observations are saved. The remaining observations are pending, not zeros or successes. No final bilingual result or held-out memory claim is made. The preselected English/Urdu story uses a 1024-token retained-memory budget, a common recent window of 4 turns and the registered summary seeds. M0 reuses identical full-history predictions; M1 retains a summary and M2 adds the complete active ledger. The earlier truncation failure is preserved separately.
+The separate bilingual development module uses the first matching accepted English/Urdu story by identifier. It retains a common recent window of 4 turns and a 1024-token memory budget. M0 reuses 18 identical full-history answers with per-row provenance. M1 retains a summary; M2 adds the complete code-rendered active ledger. The 3 summary seeds vary generation while probe decoding and option order remain fixed.
+A preserved earlier development attempt hit its output cap and returned truncated JSON. The separately registered revision limits summaries to 6 source-linked entries, 64 characters per entry and 512 generation tokens. This is a development adaptation; its results do not validate a held-out model or supply the original pilot.
+Retained source clocks, summary text, derived periods and the ledger all count toward the memory budget. The complete ledger is reserved first, then summary tail entries are pruned until the same retained entries fit all planned clocks. Expired facts are not restored from discarded source text at probe time. The experimental ledger automatically confirms validated AI extraction to expose its errors; the product requires human confirmation. Identical complete summary requests replay their captured response, including a saved failure; this is not an independent second inference.
 \begin{table}[t]\centering\small
-\caption{INCOMPLETE development memory checkpoint. A mean is shown only when all registered runs for that cell are saved. Pending cells are not final scores.}
-\begin{tabular}{llrrr}\toprule
-Lang. & Mode & Saved/planned & Mean (\%) & SD (pp) \\
+\caption{Bilingual development memory module. Mean/SD are over summary seeds; M0 reuses the identical recorded requests once. This is not held-out evidence.}
+\begin{tabular}{llrrrr}\toprule
+Lang. & Mode & Probes & Mean (\%) & SD (pp) & Errors \\
 \midrule
-en & M0 & 9/9 & 66.67 & -- \\
-en & M1 & 27/27 & 77.78 & 0.00 \\
-en & M2 & 27/27 & 77.78 & 0.00 \\
-ur & M0 & 9/9 & 66.67 & -- \\
-ur & M1 & 0/27 & -- & -- \\
-ur & M2 & 0/27 & -- & -- \\
+en & M0 & 9 & 66.67 & -- & 0 \\
+en & M1 & 27 & 77.78 & 0.00 & 0 \\
+en & M2 & 27 & 77.78 & 0.00 & 0 \\
+ur & M0 & 9 & 66.67 & -- & 0 \\
+ur & M1 & 27 & 44.44 & 38.49 & 9 \\
+ur & M2 & 27 & 44.44 & 38.49 & 9 \\
 \bottomrule\end{tabular}\end{table}
-These are previously inspected development versions; no population language effect or original pilot is established.
+The preselected matched development story was previously inspected. It is engineering calibration, not an independent test or an estimate of a population language effect. The original model gate is not waived. All 126 planned observations, including 48 wrong outcomes, remain in the denominator. Budget, raw response, cap-hit and timing evidence is shared separately. No semantic-summary hallucination score is claimed.
+For en, adding the ledger changes the mean by +0.00 percentage points relative to summary alone. This describes this development story and these captured summary seeds; it is not a significance test or evidence about all speakers.
+For ur, adding the ledger changes the mean by +0.00 percentage points relative to summary alone. This describes this development story and these captured summary seeds; it is not a significance test or evidence about all speakers.
+The module made 101 new physical model calls, of which 1 failed. Replayed requests and reused M0 answers are excluded from this physical-call count.  Median wall-clock seconds by call purpose: compaction 296.05; extraction 32.38; probe 15.84. These are measurements on the local CPU, not a public-load benchmark. Local metered model API fee is zero; equipment, electricity, internet and hosting costs are unmeasured. A summary timeout propagates to every affected question and can be replayed across conditions. Such failures are included in accuracy and seed variation; a language-score difference must not be interpreted as an intrinsic language ability difference.
+A code audit flags 0 retained entries with an email absent from the cited source turn, and 6 with new CJK characters. These counts include condition preparations that can reuse a generation. They check lexical support and script drift, not semantic faithfulness; no additional human-summary rating is invented.

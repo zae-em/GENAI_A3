@@ -37,7 +37,16 @@ A separately registered English/Urdu development comparison uses only the alread
 
 Source: `data/memory_module_v2/study.json`; results: `results/a4_modules/memory_bounded/`. The earlier truncation failure is retained separately.
 
-The capture is in progress. Do not represent a registration or partial result as complete.
+| Language | Condition | Probes | Seed mean (%) | Seed SD (pp) | Errors |
+|---|---|---:|---:|---:|---:|
+| en | M0 | 9 | 66.67 | missing | 0 |
+| en | M1 | 27 | 77.78 | 0.00 | 0 |
+| en | M2 | 27 | 77.78 | 0.00 | 0 |
+| ur | M0 | 9 | 66.67 | missing | 0 |
+| ur | M1 | 27 | 44.44 | 38.49 | 9 |
+| ur | M2 | 27 | 44.44 | 38.49 | 9 |
+
+Summary seeds describe generation variation within this inspected development story. Raw summaries, complete budget checks, cap hits, errors and actual call timings are retained. No population language effect or semantic-summary hallucination score is claimed.
 
 The split SD describes different case composition, not repeated generation-seed variation. Translations stay in one scenario group; paired intervals resample groups. Invalid outputs and failures remain in denominators. The authoritative scorer corrects an omitted derived reminder timestamp from recorded predictions without changing keys or raw observations.
 

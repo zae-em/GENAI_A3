@@ -444,13 +444,15 @@ remain distinct from the subsequent paired judgments of actual generated drafts.
 \input{generated_human/evaluation.tex}
 
 The review collection interface remains distinct from the AI product. The
-product is now reachable through an owner-approved temporary Cloudflare gateway
+product was previously reached through an owner-approved temporary Cloudflare gateway
 to an isolated local workspace. A private access-code screen precedes chat;
-administrative controls are hidden. Browser checks verified authentication and
+administrative controls are hidden. Earlier browser checks verified authentication and
 the real-model saved task on desktop and phone-sized views. The local inference
 endpoint itself remains private. The public hostname changes on restart and
 requires the host laptop and connector to remain awake; it is not a durable
-production deployment or an uptime guarantee.
+production deployment or an uptime guarantee. Latest passive connectivity is
+recorded separately in the included availability check; earlier browser evidence
+does not certify the current hostname.
 
 The repository includes container configuration and hosted automated checks.
 An actual GitHub Actions run passed the software tests and application image

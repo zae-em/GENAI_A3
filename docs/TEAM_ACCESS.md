@@ -6,9 +6,13 @@ Latest work branch: `main`.
 
 Local product: http://127.0.0.1:8502
 
-Published product: https://operate-trademark-scholarships-definitions.trycloudflare.com
+Last issued product address: https://worldcat-dir-met-execute.trycloudflare.com
 
 Enter the private demo access code supplied by Zaeem. The code is not in GitHub.
+
+Latest passive connectivity check failed. Use the local product while the public link is unavailable.
+
+Evidence: `results/a4/availability_check.json`. Earlier browser verification is historical and does not verify a replacement hostname.
 
 The temporary product link needs the host laptop and connector to stay running; it can change on restart. Use only fictional details in the shared demo. Your review-form links are a separate service.
 

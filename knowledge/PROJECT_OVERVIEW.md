@@ -27,6 +27,14 @@ acceptances. Collection is now closed. Its actual responses and agreement are
 reported separately. The registered compaction calibration was cancelled before
 inference under the final reviewer restriction. Its registration is not a result.
 
+The later module-by-module request adds a separate bilingual development
+experiment, registered in `data/memory_module_v2/study.json`. It compares full
+conversation history, a shortened summary, and a summary with the instruction
+ledger, using existing accepted English/Urdu material. Its actual status and
+scores are in `results/a4_modules/memory_bounded/scored.json`. This small,
+previously inspected development example does not replace the missing unseen
+conversation study. All failed requests remain in the results.
+
 Use **Action request** for a one-time task, reminder or draft. This choice
 bypasses automatic standing-rule extraction while keeping the real ledger guard.
 Use **My message** for normal chat or a lasting instruction. Read a pending rule

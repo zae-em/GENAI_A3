@@ -1,6 +1,6 @@
 {
-  "status": "incomplete_development_calibration",
-  "observations": 72,
+  "status": "complete_development_calibration",
+  "observations": 126,
   "expected_observations": 126,
   "rows": [
     {
@@ -128,30 +128,30 @@
         2,
         3
       ],
-      "n": 0,
+      "n": 27,
       "expected": 27,
-      "correct": 0,
-      "errors": 0,
-      "mean": null,
-      "sd": null,
+      "correct": 12,
+      "errors": 9,
+      "mean": 0.4444444444444444,
+      "sd": 0.38490017945975047,
       "per_seed": [
         {
           "seed": 1,
-          "n": 0,
+          "n": 9,
           "expected": 9,
-          "accuracy": null
+          "accuracy": 0
         },
         {
           "seed": 2,
-          "n": 0,
+          "n": 9,
           "expected": 9,
-          "accuracy": null
+          "accuracy": 0.6666666666666666
         },
         {
           "seed": 3,
-          "n": 0,
+          "n": 9,
           "expected": 9,
-          "accuracy": null
+          "accuracy": 0.6666666666666666
         }
       ]
     },
@@ -164,74 +164,97 @@
         2,
         3
       ],
-      "n": 0,
+      "n": 27,
       "expected": 27,
-      "correct": 0,
-      "errors": 0,
-      "mean": null,
-      "sd": null,
+      "correct": 12,
+      "errors": 9,
+      "mean": 0.4444444444444444,
+      "sd": 0.38490017945975047,
       "per_seed": [
         {
           "seed": 1,
-          "n": 0,
+          "n": 9,
           "expected": 9,
-          "accuracy": null
+          "accuracy": 0
         },
         {
           "seed": 2,
-          "n": 0,
+          "n": 9,
           "expected": 9,
-          "accuracy": null
+          "accuracy": 0.6666666666666666
         },
         {
           "seed": 3,
-          "n": 0,
+          "n": 9,
           "expected": 9,
-          "accuracy": null
+          "accuracy": 0.6666666666666666
         }
       ]
     }
   ],
   "reused_m0_observations": 18,
-  "wrong_observations_including_errors": 18,
+  "wrong_observations_including_errors": 48,
   "failed_by_authored_reference_type": {
-    "inflation": 18
+    "inflation": 36,
+    "loss": 10,
+    "stale_value": 2
   },
-  "runtime_error_classes": {},
-  "summary_preparation_attempts": null,
-  "summary_preparation_errors": null,
-  "raw_compaction_calls": 3,
-  "returned_compaction_responses": 3,
-  "returned_summary_basic_schema_valid": 3,
+  "runtime_error_classes": {
+    "ModelUnavailable": 18
+  },
+  "summary_preparation_attempts": 12,
+  "summary_preparation_errors": {
+    "ModelUnavailable": 2
+  },
+  "raw_compaction_calls": 6,
+  "returned_compaction_responses": 5,
+  "returned_summary_basic_schema_valid": 5,
   "raw_compaction_cap_hits": 0,
   "summary_semantic_hallucination_measured": false,
-  "summary_lexical_checks": null,
-  "new_model_calls": 50,
+  "summary_lexical_checks": {
+    "by_language": {
+      "en": {
+        "preparations": 6,
+        "entries": 36,
+        "entries_with_new_email": 0,
+        "entries_with_new_cjk_characters": 6
+      },
+      "ur": {
+        "preparations": 4,
+        "entries": 22,
+        "entries_with_new_email": 0,
+        "entries_with_new_cjk_characters": 0
+      }
+    },
+    "unit": "condition/seed preparation; identical summary requests can replay one generation",
+    "interpretation": "Lexical email and script novelty relative to the cited turn only; not a semantic hallucination rate"
+  },
+  "new_model_calls": 101,
   "raw_call_sequence_consistent": true,
   "performance_new_calls_only": {
     "compaction": {
-      "requests": 3,
-      "median_ms": 114443.05040000472,
-      "p95_ms": 469362.6029599952,
-      "failures": 0,
-      "input_tokens": 11400,
-      "output_tokens": 549
+      "requests": 6,
+      "median_ms": 296054.86355000176,
+      "p95_ms": 1027545.5378250044,
+      "failures": 1,
+      "input_tokens": 34143,
+      "output_tokens": 1095
     },
     "extraction": {
-      "requests": 11,
-      "median_ms": 27235.555999999633,
-      "p95_ms": 75939.08019999799,
+      "requests": 23,
+      "median_ms": 32380.494300014107,
+      "p95_ms": 56644.15920000463,
       "failures": 0,
-      "input_tokens": 10810,
-      "output_tokens": 656
+      "input_tokens": 23252,
+      "output_tokens": 1454
     },
     "probe": {
-      "requests": 36,
-      "median_ms": 14993.557149995468,
-      "p95_ms": 157535.94132497528,
+      "requests": 72,
+      "median_ms": 15843.427650004742,
+      "p95_ms": 259504.19287000404,
       "failures": 0,
-      "input_tokens": 58686,
-      "output_tokens": 268
+      "input_tokens": 149140,
+      "output_tokens": 536
     }
   },
   "metered_model_api_fee_per_new_request": 0.0,
@@ -262,12 +285,13 @@
     "Basic output-schema validity is not factual faithfulness or a semantic hallucination measure",
     "The bounded revision followed an observed development truncation; it is not prospective held-out confirmation"
   ],
-  "preparation_export_pending": true,
-  "checked_at": "2026-12-07T08:12:29.231831+00:00",
+  "preparation_export_pending": false,
+  "checked_at": "2026-12-07T09:34:17.372399+00:00",
   "study_sha256": "dd7f87df7bd9565064b512203e376f33e956b77d16e990c69e44e0150d81d688",
   "shared_input_sha256": {
-    "observations.jsonl": "f6d50d938c241e1eea7feafbc31b8a69591bb1125a2a8ec657e788c16edf262d",
-    "model_calls.jsonl": "57678a3925348321118b97c3de36514b75529aa8c4b222de922048820524247a",
-    "responses.jsonl": "63ef06cf78eef52c02a427a3808c646946d8c25169708b2824164ccd9118b5c4"
+    "observations.jsonl": "e2604ea27a621745a08231e1f8c77d323c890c2cd682dcb93b01cc1382594b76",
+    "preparations.jsonl": "3ba5e98813cbb3dd546b46fe512ed226cd350da1fc5c8e57a6ade7086b9535f3",
+    "model_calls.jsonl": "b8c03c849f039a87535cfe6bdedf7474dd83974880fc3a08b9a76633b5876152",
+    "responses.jsonl": "ba25e1f7d2c80f9587d6db7757c3a54c5785929d39e89f5115dc7ee27157da73"
   }
 }
