@@ -84,6 +84,12 @@ def main():
     branch = git("branch", "--show-current").decode().strip()
     remote = git("ls-remote", "--heads", "origin", branch).decode().split()
     remote_head = remote[0] if remote else None
+    current_ci_path = ROOT / "dist/assignment4_closeout_ci.json"
+    current_ci = json.loads(current_ci_path.read_text(encoding="utf-8")) if current_ci_path.exists() else None
+    if not args.checkpoint and (not current_ci or current_ci.get("ci_head_sha") != head
+                               or current_ci.get("ci_conclusion") != "success"
+                               or current_ci.get("remote_head") != head or remote_head != head):
+        raise SystemExit("Final archive needs a successful CI run for its published commit; capture it with scripts.github_a4 --out dist/assignment4_closeout_ci.json")
     previous = ROOT / "dist/Anchor_Assignment3_Submission.zip"
     old_digest = digest(previous.read_bytes()) if previous.exists() else None
     expected_old = "68c6d334c9c190e41b41ab31a07feaa8d44868f64acd171f8efb5ed73d5eda45"
@@ -104,6 +110,8 @@ def main():
         if "submission/a4/"+name not in source:
             raise SystemExit("Missing A4 deliverable: "+name)
     files = {"source/"+name: data for name, data in source.items()}
+    if current_ci:
+        files["FINAL_CI_VERIFICATION.json"] = (json.dumps(current_ci, indent=2)+"\n").encode()
     for name in required:
         data = source["submission/a4/"+name]
         if name == "START_HERE.html":
@@ -134,6 +142,7 @@ def main():
     manifest = {"created_at": datetime.now(timezone.utc).isoformat(), "git_head": head, "branch": branch,
                 "repository": "https://github.com/zae-em/GENAI_A3", "remote_head": remote_head,
                 "packaged_commit_published": remote_head == head, "experiment_status": analysis["status"],
+                "final_commit_ci": current_ci,
                 "analysis_source": analysis_source, "freeze_sha256": analysis["freeze_sha256"],
                 "memory_development": json.loads((ROOT / memory_source / "paper_summary.json").read_text(encoding="utf-8"))
                     if (ROOT / memory_source / "paper_summary.json").exists() else None,
@@ -172,6 +181,7 @@ def main():
     verification = {"archive": str(archive), "bytes": archive.stat().st_size, "sha256": digest(archive.read_bytes()),
                     "files": len(files), "git_head": head, "packaged_commit_published": remote_head == head,
                     "zip_crc_and_all_entry_hashes_verified": True, "git_bundle_verified": True,
+                    "final_commit_ci_passed": current_ci is not None and current_ci.get("ci_head_sha") == head and current_ci.get("ci_conclusion") == "success",
                     "known_secret_history_scan_passed": security["passed"], "fully_submission_ready": False,
                     "registered_development_complete": registered_development_complete,
                     "historical_development_closed_by_owner_scope": historical_closed,

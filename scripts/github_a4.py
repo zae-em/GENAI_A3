@@ -27,6 +27,7 @@ def existing_credential():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--draft-pr", action="store_true")
+    parser.add_argument("--out", default="results/a4/github_status.json", help="Evidence path relative to this repository")
     args = parser.parse_args()
     authorization = json.loads((ROOT / "docs/authorizations.json").read_text(encoding="utf-8"))
     if args.draft_pr and not authorization.get("teammate_knowledge_base_requested"):
@@ -70,7 +71,11 @@ def main():
               "ci_status": run["status"] if run else None, "ci_conclusion": run["conclusion"] if run else None,
               "ci_head_sha": run["head_sha"] if run else None, "existing_credential_used": bool(credential),
               "new_token_created": False, "new_account_created": False}
-    (ROOT / "results/a4/github_status.json").write_text(json.dumps(result, indent=2)+"\n", encoding="utf-8")
+    destination = (ROOT / args.out).resolve()
+    if not destination.is_relative_to(ROOT.resolve()):
+        raise ValueError("GitHub evidence output must stay in this repository")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(json.dumps(result, indent=2)+"\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
 
 
