@@ -1,0 +1,9 @@
+{
+  "recorded_at": "2026-12-07T06:53:57.576431+00:00",
+  "owner_request": "Do the experiments do the modules one by one",
+  "scope": "A separately registered, sequential bilingual development-only memory module using actual accepted Zaeem/Musa records from data/available_eval; no new human checks, model downloads or external actions. Historical cancelled studies stay closed. This does not authorize the original held-out pilot or waive its model gate.",
+  "held_out_study_approved": false,
+  "new_human_collection": false,
+  "new_downloads": false,
+  "external_sends": false
+}

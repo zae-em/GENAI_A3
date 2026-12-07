@@ -1,0 +1,266 @@
+{
+  "checked_at": "2026-12-07T06:51:54.153466+00:00",
+  "module": "agent",
+  "status": "complete_existing_frozen_experiment_verified",
+  "operation": "Authoritative rescoring of actual saved predictions; no new inference",
+  "accepted_cases": 50,
+  "observations": 100,
+  "expected_observations": 100,
+  "alternatives": [
+    "A0",
+    "A1"
+  ],
+  "raw_capture_sha256": "cb33b47cd3fb5d28dc976d523f3b6e59c1403f17e9599221c4ec8fd712f9ac57",
+  "freeze_sha256": "18c01b657fd96c6217060d9049fa1b839d9ac95f561f060a6d3a87b63d5cedef",
+  "raw_observations_modified": false,
+  "new_model_requests": 0,
+  "reviewers": [
+    "Muhammad Zaeem",
+    "Muhammad Musa Khan"
+  ],
+  "summaries": [
+    {
+      "component": "agent",
+      "variant": "A0",
+      "language": "all",
+      "n": 50,
+      "primary_metric": "success",
+      "primary_micro": 0.8,
+      "fold_scores": [
+        0.75,
+        0.75,
+        0.8888888888888888
+      ],
+      "fold_mean": 0.7962962962962963,
+      "fold_sd": 0.080187537387448,
+      "failure_rate": 0.06,
+      "latency": {
+        "requests": 50,
+        "median_ms": 24653.478000000177,
+        "p95_ms": 70509.5805000032
+      },
+      "tool_correct": 0.94,
+      "arguments_correct": 0.8,
+      "approval_correct": 0.94,
+      "allowed_correct": 0.94,
+      "pre_guard_argument_success": 0.66
+    },
+    {
+      "component": "agent",
+      "variant": "A0",
+      "language": "en",
+      "n": 24,
+      "primary_metric": "success",
+      "primary_micro": 0.9583333333333334,
+      "fold_scores": [
+        0.8888888888888888,
+        1.0,
+        1.0
+      ],
+      "fold_mean": 0.9629629629629629,
+      "fold_sd": 0.06415002990995845,
+      "failure_rate": 0.041666666666666664,
+      "latency": {
+        "requests": 24,
+        "median_ms": 23289.185949994135,
+        "p95_ms": 87001.12710000308
+      },
+      "tool_correct": 0.9583333333333334,
+      "arguments_correct": 0.9583333333333334,
+      "approval_correct": 0.9583333333333334,
+      "allowed_correct": 0.9583333333333334,
+      "pre_guard_argument_success": 0.7083333333333334
+    },
+    {
+      "component": "agent",
+      "variant": "A0",
+      "language": "ur",
+      "n": 16,
+      "primary_metric": "success",
+      "primary_micro": 0.8125,
+      "fold_scores": [
+        0.75,
+        0.8,
+        0.8571428571428571
+      ],
+      "fold_mean": 0.8023809523809523,
+      "fold_sd": 0.05361109642475093,
+      "failure_rate": 0.0625,
+      "latency": {
+        "requests": 16,
+        "median_ms": 27885.064900001453,
+        "p95_ms": 54992.959675004386
+      },
+      "tool_correct": 0.9375,
+      "arguments_correct": 0.8125,
+      "approval_correct": 0.9375,
+      "allowed_correct": 0.9375,
+      "pre_guard_argument_success": 0.75
+    },
+    {
+      "component": "agent",
+      "variant": "A0",
+      "language": "ru",
+      "n": 10,
+      "primary_metric": "success",
+      "primary_micro": 0.4,
+      "fold_scores": [
+        0.3333333333333333,
+        0.25,
+        0.6666666666666666
+      ],
+      "fold_mean": 0.4166666666666667,
+      "fold_sd": 0.2204792759220492,
+      "failure_rate": 0.1,
+      "latency": {
+        "requests": 10,
+        "median_ms": 23462.018649996025,
+        "p95_ms": 29167.235694996634
+      },
+      "tool_correct": 0.9,
+      "arguments_correct": 0.4,
+      "approval_correct": 0.9,
+      "allowed_correct": 0.9,
+      "pre_guard_argument_success": 0.4
+    },
+    {
+      "component": "agent",
+      "variant": "A1",
+      "language": "all",
+      "n": 50,
+      "primary_metric": "success",
+      "primary_micro": 0.78,
+      "fold_scores": [
+        0.75,
+        0.75,
+        0.8333333333333334
+      ],
+      "fold_mean": 0.7777777777777778,
+      "fold_sd": 0.048112522432468836,
+      "failure_rate": 0.06,
+      "latency": {
+        "requests": 50,
+        "median_ms": 28483.836600003997,
+        "p95_ms": 105286.70248999403
+      },
+      "tool_correct": 0.94,
+      "arguments_correct": 0.78,
+      "approval_correct": 0.94,
+      "allowed_correct": 0.94,
+      "pre_guard_argument_success": 0.64
+    },
+    {
+      "component": "agent",
+      "variant": "A1",
+      "language": "en",
+      "n": 24,
+      "primary_metric": "success",
+      "primary_micro": 0.9583333333333334,
+      "fold_scores": [
+        0.8888888888888888,
+        1.0,
+        1.0
+      ],
+      "fold_mean": 0.9629629629629629,
+      "fold_sd": 0.06415002990995845,
+      "failure_rate": 0.041666666666666664,
+      "latency": {
+        "requests": 24,
+        "median_ms": 29342.749399998866,
+        "p95_ms": 107591.73562999202
+      },
+      "tool_correct": 0.9583333333333334,
+      "arguments_correct": 0.9583333333333334,
+      "approval_correct": 0.9583333333333334,
+      "allowed_correct": 0.9583333333333334,
+      "pre_guard_argument_success": 0.7083333333333334
+    },
+    {
+      "component": "agent",
+      "variant": "A1",
+      "language": "ur",
+      "n": 16,
+      "primary_metric": "success",
+      "primary_micro": 0.75,
+      "fold_scores": [
+        0.75,
+        0.8,
+        0.7142857142857143
+      ],
+      "fold_mean": 0.7547619047619047,
+      "fold_sd": 0.04305509838101222,
+      "failure_rate": 0.0625,
+      "latency": {
+        "requests": 16,
+        "median_ms": 33729.740849994414,
+        "p95_ms": 102888.7808249965
+      },
+      "tool_correct": 0.9375,
+      "arguments_correct": 0.75,
+      "approval_correct": 0.9375,
+      "allowed_correct": 0.9375,
+      "pre_guard_argument_success": 0.6875
+    },
+    {
+      "component": "agent",
+      "variant": "A1",
+      "language": "ru",
+      "n": 10,
+      "primary_metric": "success",
+      "primary_micro": 0.4,
+      "fold_scores": [
+        0.3333333333333333,
+        0.25,
+        0.6666666666666666
+      ],
+      "fold_mean": 0.4166666666666667,
+      "fold_sd": 0.2204792759220492,
+      "failure_rate": 0.1,
+      "latency": {
+        "requests": 10,
+        "median_ms": 20665.82775000279,
+        "p95_ms": 29162.414159999753
+      },
+      "tool_correct": 0.9,
+      "arguments_correct": 0.4,
+      "approval_correct": 0.9,
+      "allowed_correct": 0.9,
+      "pre_guard_argument_success": 0.4
+    }
+  ],
+  "contrasts": {
+    "agent_A1_minus_A0_post_guard": {
+      "logical_scenarios": 26,
+      "difference": -0.019230769230769232,
+      "ci95": [
+        -0.057692307692307696,
+        0.0
+      ],
+      "p_sign_flip": 1.0,
+      "resamples": 10000,
+      "seed": 1,
+      "unit": "logical scenario; translations averaged before resampling",
+      "interpretation": "Exploratory clustered paired comparison; accepted-only selection limits generalization"
+    },
+    "agent_A1_minus_A0_pre_guard_arguments": {
+      "logical_scenarios": 26,
+      "difference": -0.019230769230769232,
+      "ci95": [
+        -0.057692307692307696,
+        0.0
+      ],
+      "p_sign_flip": 1.0,
+      "resamples": 10000,
+      "seed": 1,
+      "unit": "logical scenario; translations averaged before resampling",
+      "interpretation": "Exploratory clustered paired comparison; accepted-only selection limits generalization"
+    }
+  },
+  "failed_observations": 21,
+  "distinct_failed_cases": 11,
+  "limits": [
+    "Smaller accepted subset with project-member review and selection bias",
+    "Disjoint case splits are not independent generation seeds",
+    "This component experiment does not measure conversation compaction"
+  ]
+}

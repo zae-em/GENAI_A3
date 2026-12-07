@@ -1,5 +1,13 @@
 # Anchor final handoff
 
+Update after the owner's sequential-module request: extraction and agent reports
+are under `results/a4_modules/`. A new, separately registered bilingual memory
+development module uses only already accepted Zaeem/Musa English and Urdu items.
+See `data/memory_module_v1/study.json` and `eval.memory_module`. Its capture may
+be running locally; inspect processes and its journal before starting another.
+The historical cancelled studies below remain closed, collection stays closed,
+and this development-only comparison does not complete the original held-out study.
+
 Use `main` and read the actual `knowledge/STATE.json`, evidence checklist and
 package manifest. The owner wants the remaining authorized work completed with
 no further human checks. Do not ask for more forms or fabricate missing evidence.

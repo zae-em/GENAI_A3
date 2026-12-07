@@ -111,5 +111,11 @@
     "registered_group_changed": false,
     "historical_expansion_preserved": true,
     "full_original_study_approved": false
+  },
+  "sequential_module_experiments": {
+    "recorded_at": "2026-12-07T06:53:57.576431+00:00",
+    "owner_request": "Do the experiments do the modules one by one",
+    "scope_record": "data/memory_module_v1/authorization.json",
+    "original_held_out_study_approved": false
   }
 }
