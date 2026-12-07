@@ -3,6 +3,7 @@ import json
 import pytest
 
 from eval import memory_module
+from scripts import analyze_memory_module
 
 
 def test_bilingual_selection_never_adds_a_third_language(tmp_path, monkeypatch):
@@ -25,3 +26,14 @@ def test_no_matched_reviewed_pair_is_an_error(tmp_path, monkeypatch):
     monkeypatch.setattr("eval.run_reviewed.verify_freeze", lambda: None)
     with pytest.raises(ValueError, match="No accepted matched"):
         memory_module.selected_items()
+
+
+def test_pending_report_contains_only_the_registered_languages(monkeypatch):
+    monkeypatch.setattr(analyze_memory_module, "baseline_rows", lambda items: [])
+    items = [{"id": lang, "language": lang, "probes": [{"id": "fixture-probe"}]} for lang in ("en", "ur")]
+    study = {"languages": ["en", "ur"], "conditions": ["M0", "M1", "M2"],
+             "summary_seeds": [1, 2, 3], "configuration": {"runtime": "ollama"}, "limitations": []}
+    result = analyze_memory_module.analyse(items, [], study, [], [], [])
+    assert result["status"] == "incomplete_development_calibration"
+    assert {r["language"] for r in result["rows"]} == {"en", "ur"}
+    assert all(r["mean"] is None for r in result["rows"])

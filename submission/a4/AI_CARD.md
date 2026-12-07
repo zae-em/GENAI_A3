@@ -31,6 +31,14 @@ Explicit Action request bypasses standing-rule classification, while keeping sch
 
 The incomplete candidate capture is preserved but not used for final model selection. Its matched Roman Urdu development versions require excluded Abdullah records. The queued compaction calibration was cancelled before inference. See `results/a4_closeout/final_scope_audit.json`. This closes machine work under the current evidence restriction, not the missing original held-out memory study.
 
+## Sequential memory module
+
+A separately registered English/Urdu development comparison uses only the already accepted Zaeem/Musa subset. It compares full history, summary only, and summary plus ledger on a previously inspected story. It adds no Roman Urdu or held-out-memory evidence and does not waive the original model gate.
+
+Source: `data/memory_module_v1/study.json`; results: `results/a4_modules/memory/`.
+
+The capture is in progress. Do not represent a registration or partial result as complete.
+
 The split SD describes different case composition, not repeated generation-seed variation. Translations stay in one scenario group; paired intervals resample groups. Invalid outputs and failures remain in denominators. The authoritative scorer corrects an omitted derived reminder timestamp from recorded predictions without changing keys or raw observations.
 
 ## Runtime, cost and risk

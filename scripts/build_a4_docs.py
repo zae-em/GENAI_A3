@@ -39,6 +39,11 @@ def main():
     retained = read("results/a4_retained_development/scored.json", {})
     retained_complete = retained.get("status") == "complete_development_calibration"
     historical_closed = closed_historical_development()
+    module_study = read("data/memory_module_v1/study.json", {})
+    module = read("results/a4_modules/memory/scored.json", {})
+    module_complete = module.get("status") == "complete_development_calibration"
+    module_note = ("separate bilingual development memory module complete; " if module_complete else
+                   "separate bilingual development memory module running; ") if module_study else ""
     proposal_refs = read("results/a4/proposal_reference_check.json", {})
     human_complete = final_reviews.get("all_output_ratings_received") and human.get("outputs") == final_reviews.get("paired_output_count")
     full = analysis.get("status") == "complete_limited_comparison"
@@ -87,6 +92,22 @@ def main():
                  "The queued compaction calibration was cancelled before inference. "
                  "See `results/a4_closeout/final_scope_audit.json`. This closes machine work under the current evidence restriction, "
                  "not the missing original held-out memory study."]
+    if module_study:
+        card += ["", "## Sequential memory module", "",
+                 "A separately registered English/Urdu development comparison uses only the already accepted Zaeem/Musa subset. "
+                 "It compares full history, summary only, and summary plus ledger on a previously inspected story. "
+                 "It adds no Roman Urdu or held-out-memory evidence and does not waive the original model gate.", "",
+                 "Source: `data/memory_module_v1/study.json`; results: `results/a4_modules/memory/`."]
+        if module_complete:
+            card += ["", "| Language | Condition | Probes | Seed mean (%) | Seed SD (pp) | Errors |",
+                     "|---|---|---:|---:|---:|---:|"]
+            for row in module["rows"]:
+                card.append(f"| {row['language']} | {row['condition']} | {row['n']} | {pct(row['mean'])} | {pct(row['sd'])} | {row['errors']} |")
+            card += ["", "Summary seeds describe generation variation within this inspected development story. "
+                     "Raw summaries, complete budget checks, cap hits, errors and actual call timings are retained. "
+                     "No population language effect or semantic-summary hallucination score is claimed."]
+        else:
+            card += ["", "The capture is in progress. Do not represent a registration or partial result as complete."]
     if retained_complete:
         card += ["", "## Separate accepted-development compaction calibration", "",
                  "The separately registered retained-clock research core uses a preselected, previously inspected development story. "
@@ -148,6 +169,7 @@ def main():
         ("D1", "Held-out data", "PARTIAL", "Accepted smaller component subsets with explicit selection justification; no held-out memory test or independent external reader", data_source+"/; freeze.json"),
         ("D2", "Metrics", "PRESENT" if full else "IN PROGRESS", "Code-computed exact fields, F1, validity, tool/argument/approval/permission, failure, latency and clustered comparisons", "scripts/analyze_a4.py; main_results.csv; analysis.json"),
         ("D3", "Alternatives", "PARTIAL", "Extraction E0/E2 and agent A0/A1; "
+         + module_note
          + ("historical candidate capture stopped and queued calibration cancelled by current reviewer scope; " if historical_closed else
             ("registered accepted-development compaction calibration complete; " if retained_complete else "compaction calibration pending; ")
             + ("full-history candidate checks complete; " if memory.get("all_currently_accepted_probes_completed") else "candidate checks pending; "))
@@ -162,6 +184,7 @@ def main():
         ("D7", "Latency and cost", "PARTIAL", "Actual local CPU median/percentile/failure logs and metered API fee; total economic cost and public-load benchmark unmeasured", "analysis.json; model_calls.json; cost_plan.json"),
         ("E1", "Question and related work", "PARTIAL", "Focused limited component question and verified narrow primary-source claims; original memory question remains unanswered", "paper/main.tex; results/a4/references.json"),
         ("E2", "Experimental design", "PARTIAL", "Committed freeze, alternatives and grouped disjoint component splits; "
+         + module_note
          + ("queued development calibration cancelled under current two-reviewer instruction; " if historical_closed else
             ("separate summary-seed variation on accepted development data; " if retained_complete else "development calibration pending; "))
          + "original held-out conversation pilot absent", "freeze.json; config.json; eval/run_reviewed.py; results/a4_retained_development/"),
@@ -246,6 +269,7 @@ portal submission or paid service is performed by this declaration.
                  "runtime_version": environment.get("ollama"), "additional_review_rounds_requested": policy.get("additional_review_rounds_allowed", False),
                  "review_collection_closed": not policy.get("additional_review_rounds_allowed", False),
                  "accepted_development_compaction_complete": retained_complete}
+    readiness["sequential_memory_module_complete"] = module_complete
     write("results/a4/readiness.json", json.dumps(readiness, indent=2)+"\n")
     links = [("Research paper", "Anchor_Research_Paper.pdf"), ("Paper source", "paper/main.tex"),
              ("Investor pitch", pitch.get("file", "Anchor_Investor_Pitch.pptx")), ("Pitch PDF", pitch.get("pdf_file", "Anchor_Investor_Pitch.pdf")),
@@ -261,6 +285,8 @@ portal submission or paid service is performed by this declaration.
               "The final comparison uses Zaeem and Musa's accepted records, following the latest owner instruction. Abdullah's separate expansion is historical and excluded from the final analysis. ")
     outstanding = ("The paired output ratings and development-example reviews are complete. Candidate model checks are reported separately. The original held-out memory study and actual individual contribution/live-evaluation requirements remain incomplete."
                    if human_complete else "The original held-out memory study, separate two-person ratings of generated outputs, and actual individual contribution/live-evaluation requirements remain incomplete.")
+    if module_study:
+        outstanding += " The new bilingual development memory module is " + ("complete." if module_complete else "running; this ZIP must be rebuilt after it finishes.")
     page = f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anchor Assignment 4</title><style>body{{font:17px/1.6 Arial,sans-serif;background:#f6faf7;color:#173e35;margin:0}}main{{max-width:980px;margin:40px auto;padding:30px}}h1{{font-size:46px}}.status{{border-left:5px solid #b67b36;background:#fff3df;padding:18px}}a{{color:#146e5c}}li{{margin:10px 0}}</style><main><h1>Anchor</h1><p>AI-4009 Assignment 4 · R&amp;D Product</p><p class="status"><b>{status}</b><br>Available work and evidence are packaged honestly. {outstanding} This is not certification that every rubric checkpoint is met.</p><p>Shared repository: <a href="https://github.com/zae-em/GENAI_A3/tree/main">Assignment 4 branch</a><br>Published demo: <a href="{public_link}">{public_link}</a><br>The demo requires the private code supplied by Zaeem and the host laptop to remain on.</p><ul>{items}</ul><p>{cohort}Flagged and unreviewed cases remain excluded. The reopened final review is reported separately from the frozen experiment. Older Assignment 3 artifacts in the source repository are historical.</p></main></html>"""
     write("submission/a4/START_HERE.html", page)
     print(json.dumps({"status": status, "official_checkpoints": len(rows), "section13_lines": len(section13),

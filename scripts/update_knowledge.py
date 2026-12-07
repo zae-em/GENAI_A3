@@ -25,6 +25,8 @@ def main():
     stop = read("results/a4_closeout/STOP_STATUS.json", {})
     resumed = authorization.get("finalization_resumed_on_main", False)
     final_reviews = read("results/a4_closeout/final_review_sync.json", {})
+    module_study = read("data/memory_module_v1/study.json", {})
+    module = read("results/a4_modules/memory/scored.json", {}) or read("results/a4_modules/memory/progress.json", {})
     known_gaps = freeze["config"]["known_gaps"]
     if final_reviews.get("all_output_ratings_received"):
         known_gaps = [g for g in known_gaps if "No independent two-person generated-output ratings" not in g]
@@ -77,6 +79,13 @@ def main():
                  "observations": retained.get("observations", 0),
                  "expected_observations": retained.get("expected_observations"),
                  "held_out_evidence": False, "original_gate_waived": False},
+             "sequential_module_experiments": {
+                 "extraction": read("results/a4_modules/extraction/report.json", {}).get("status", "not_reported"),
+                 "agent": read("results/a4_modules/agent/report.json", {}).get("status", "not_reported"),
+                 "memory": {"registration": "data/memory_module_v1/study.json" if module_study else None,
+                            "status": module.get("status", "registered" if module_study else "not_registered"),
+                            "observations": module.get("observations", 0), "expected_observations": module.get("expected_observations"),
+                            "languages": module_study.get("languages", []), "held_out_results": False}},
              "legacy_memory_scores_used_for_selection": False,
              "legacy_memory_audit": "results/a4_closeout/memory_time_context_audit.json",
              "final_review_status": {key: final_reviews.get(key) for key in (

@@ -37,6 +37,10 @@ def main():
     memory = json.loads((ROOT / memory_source / "paper_summary.json").read_text(encoding="utf-8"))
     retained_path = ROOT / "results/a4_retained_development/scored.json"
     retained = json.loads(retained_path.read_text(encoding="utf-8")) if retained_path.exists() else {}
+    module_path = ROOT / "results/a4_modules/memory/scored.json"
+    module = json.loads(module_path.read_text(encoding="utf-8")) if module_path.exists() else {}
+    if not args.checkpoint and (ROOT / "data/memory_module_v1/study.json").exists() and module.get("status") != "complete_development_calibration":
+        raise SystemExit("The newly registered memory module is unfinished; do not label an older ZIP as including it")
     registered_development_complete = (memory.get("all_currently_accepted_probes_completed") is True
                                       and retained.get("status") == "complete_development_calibration")
     historical_closed = closed_historical_development()
@@ -56,6 +60,23 @@ def main():
         raise SystemExit("Clean-source rescoring is not verified")
     if analysis_source == "results/a4_expanded" and not reproduction.get("expanded_three_reviewer_analysis_checked"):
         raise SystemExit("Expanded clean-source rescoring is not verified")
+    if not args.checkpoint and module:
+        from eval.common import read_jsonl
+        from eval.memory_module import STUDY as MODULE_STUDY
+        from eval.memory_module import selected_items as module_items
+        from eval.memory_module import verify as verify_module
+        from scripts.analyze_memory_module import analyse as analyse_module
+        module_study = verify_module()
+        directory = module_path.parent
+        actual_module = analyse_module(module_items(), read_jsonl(directory / "observations.jsonl"), module_study,
+                                       read_jsonl(directory / "preparations.jsonl"), read_jsonl(directory / "model_calls.jsonl"),
+                                       read_jsonl(directory / "responses.jsonl"))
+        if module.get("study_sha256") != digest(MODULE_STUDY.read_bytes()) or any(module.get(k) != v for k, v in actual_module.items()):
+            raise SystemExit("Memory-module summary differs from its raw shared records")
+        if not reproduction.get("bilingual_memory_module_checked"):
+            raise SystemExit("The new memory module has not passed clean-source rescoring")
+        if r"\input{generated_memory/module_experiment.tex}" not in (ROOT / "submission/a4/paper/main.tex").read_text(encoding="utf-8"):
+            raise SystemExit("The paper omits the completed memory module")
     if not args.checkpoint and not historical_closed:
         from eval.common import read_jsonl
         from eval.retained_development import STUDY, selected_items, verify
@@ -153,6 +174,7 @@ def main():
                 "historical_development_closed_by_owner_scope": historical_closed,
                 "current_scope_audit": json.loads((ROOT / "results/a4_closeout/final_scope_audit.json").read_text(encoding="utf-8")) if historical_closed else None,
                 "accepted_development_compaction": retained,
+                "sequential_memory_module": module,
                 "secret_audit": security, "old_assignment3_zip_sha256": old_digest,
                 "old_assignment3_unchanged": old_digest == expected_old if old_digest else None,
                 "course_portal_submission_performed": False,

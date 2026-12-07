@@ -32,6 +32,11 @@ def main():
     if retained:
         commands += [[sys.executable, "-c", "from eval.retained_development import verify; verify()"],
                      [sys.executable, "-m", "scripts.analyze_retained_development"]]
+    module_path = ROOT / "results/a4_modules/memory/scored.json"
+    module = module_path.exists() and json.loads(module_path.read_text(encoding="utf-8")).get("status") == "complete_development_calibration"
+    if module:
+        commands += [[sys.executable, "-c", "from eval.memory_module import verify; verify()"],
+                     [sys.executable, "-m", "scripts.analyze_memory_module"]]
     checks = []
     for args in commands:
         result = subprocess.run(args, cwd=target, capture_output=True, text=True)
@@ -49,6 +54,8 @@ def main():
     if retained:
         paths += ["results/a4_retained_development/main_results.csv",
                   "submission/a4/paper/generated_memory/retained_development.tex"]
+    if module:
+        paths += ["results/a4_modules/memory/main_results.csv", "submission/a4/paper/generated_memory/module_experiment.tex"]
     for name in paths:
         # Git normalizes text on Windows; compare canonical newline bytes.
         before = (ROOT / name).read_bytes().replace(b"\r\n", b"\n")
@@ -61,6 +68,7 @@ def main():
               "commands": checks, "compared": compared,
               "expanded_three_reviewer_analysis_checked": expanded,
               "accepted_development_compaction_checked": retained,
+              "bilingual_memory_module_checked": module,
               "passed": private_absent and all(row["matches"] for row in compared),
               "model_or_dataset_downloads": False, "external_messages_sent": False,
               "limitation": "Confirms source/output portability in a clean clone on this laptop, not a second physical machine"}

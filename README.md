@@ -19,6 +19,13 @@ Start with [teammate access](docs/TEAM_ACCESS.md) and the
 
 The model reads language and proposes typed actions. Python computes dates, expiry,
 permission checks and metrics. Instructions remain pending until the user confirms them.
+
+The later request to run modules in order is recorded separately. Verified
+extraction and action reports are under `results/a4_modules/`. The new bilingual
+development memory comparison is registered in `data/memory_module_v1/study.json`.
+Check `results/a4_modules/memory/progress.json` before assuming it is finished;
+`scored.json` is final only when its status says complete. It uses the existing
+English/Urdu accepted subset and adds no held-out or Roman Urdu evidence.
 Email approval stores the draft. Sending requires separate confirmation, an enabled
 account integration and a fresh check of the current rules. The shared product
 demo disables external account writes. Approved drafts and Calendar events can

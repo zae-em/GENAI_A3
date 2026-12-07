@@ -84,6 +84,29 @@ is claimed.
 
 ## Other reproducible checks
 
+### New sequential memory module
+
+The owner's later module-by-module request authorizes a separately registered
+English/Urdu development comparison on the existing Zaeem/Musa subset. It does
+not resume the cancelled registrations below. The selection is the first matching
+accepted development story by identifier, never by model score. M0 reuses exact
+recorded full-history answers; M1/M2 use the retained-clock core across the
+registered summary seeds. This is a development experiment, not the missing
+held-out study or a Roman Urdu claim. No new reviews or assets are needed.
+
+```powershell
+python -c "from eval.memory_module import verify; verify()"
+# Read progress on the original inference laptop without a model request:
+python -m scripts.memory_module_progress
+# Only after all shared observations are complete, on any checked checkout:
+python -m scripts.analyze_memory_module
+```
+
+The active original-laptop command is `scripts/run_memory_module.ps1`. Inspect
+processes before invoking it: never start a duplicate beside a running capture.
+It uses dedicated journals and durable raw responses under its new study identity.
+The published archive predating this request does not include these new results.
+
 ### Historical memory registrations: do not resume
 
 The final owner instruction excludes Abdullah's reviews and closes collection.

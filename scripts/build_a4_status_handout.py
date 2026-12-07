@@ -50,6 +50,9 @@ def main():
     compose = read("results/a4/compose_verification.json")
     human = read("results/a4_closeout/human_evaluation.json")
     final_review = read("results/a4_closeout/final_review_sync.json")
+    module_path = ROOT / "results/a4_modules/memory/scored.json"
+    module = json.loads(module_path.read_text(encoding="utf-8")) if module_path.exists() else {}
+    module_complete = module.get("status") == "complete_development_calibration"
     if analysis["status"] != "complete_limited_comparison" or not reproduction["passed"]:
         raise ValueError("The completed-work evidence is not present")
     if not tests["all_checks_passed"] or compose["status"] != "passed":
@@ -98,12 +101,19 @@ def main():
     remaining = [
         ("Connect email and Calendar", "The team deferred live connection and delivery verification to onsite. Approved exports and account adapters are available.", "Owner at the demonstration"),
         ("Original memory-study evidence", "Submitted development checks and historical plan decisions are recorded. Current permitted language coverage is incomplete. Held-out conversations are absent and collection is closed; no more forms are requested.", "Disclosed evidence limitation"),
-        ("Historical memory comparison", "The candidate capture was stopped and queued calibration cancelled under the latest two-reviewer restriction. Completed observations are preserved. No current authorized machine job remains; this supplies no held-out result.", "Disclosed evidence limitation"),
+        ("Historical memory comparison", "The old candidate capture was stopped and its calibration cancelled under the reviewer restriction. Its observations are preserved. The new bilingual module is separate and supplies no held-out result.", "Disclosed evidence limitation"),
         ("Finish deployment evidence", "Ensure access during assessment and instructor receipt of the private code. Current temporary demo requires the host awake; no durable uptime is established.", "Hosting decision + access check"),
         ("Finish operating-cost evidence", "If claiming full running cost or public-load performance, measure equipment/electricity/internet and realistic public-load latency/reliability.", "Measurements; no spending without approval"),
         ("Record real team work", "Each member must understand and actually perform/review their contributions; record genuine work and prepare the live workflow, difficult cases and viva.", "Registered group"),
         ("Course submission and rubric", "Use the new verified ZIP and its evidence checklist. The group completes its rubric manually and submits through the course portal; no score, signature or portal submission is invented.", "Group / evaluator"),
     ]
+    if (ROOT / "data/memory_module_v1/study.json").exists():
+        if module_complete:
+            evidence_rows = sections[1]["groups"][0][1]
+            position = next(i for i, row in enumerate(evidence_rows) if row[0] == "Performance evidence")
+            evidence_rows[position] = ("Bilingual memory module", f"All {module['observations']} planned development observations saved, including exact M0 reuse. Summary-only and summary-plus-ledger use registered seeds. One inspected English/Urdu story; no held-out or Roman Urdu claim. Actual timings/errors retained.")
+        else:
+            remaining.insert(0, ("Finish new memory module", "The separately registered English/Urdu development run is active. Preserve all outcomes, rescore its shared logs, and update the paper and ZIP after completion.", "Local compute and reporting"))
     counts = {"accepted_items": accepted, "extraction_test_cases": extraction, "agent_test_cases": agent,
               "observations": analysis["observations"], "expected_observations": analysis["expected_observations"],
               "engineering_tests_passed": tests["passed"], "paper_pages": paper["pages"], "pitch_slides": pitch["slide_count"],
@@ -178,7 +188,7 @@ def main():
               para("What must still be implemented, measured, agreed or performed by people", "sub")]
     story += [grid(["Remaining task", "Next action / evidence needed", "Needs"], remaining, [108, width - 216, 108]), Spacer(1, 10),
               para("Both final forms are complete: development checks, plan decisions and paired AI-output ratings are recorded. No response is attributed to another person.", "small"),
-              Spacer(1, 6), para("The permitted component machine evaluation is complete. The historical candidate run is closed under the current reviewer restriction. Collection is closed; no new forms are requested. Use the verified archive and retain its disclosed gaps.", "small"),
+              Spacer(1, 6), para("The extraction and agent evaluation is complete. The historical candidate run stays closed; the separate bilingual module has its own status above. Collection is closed; no new forms are requested. Retain the original-study gaps.", "small"),
               Spacer(1, 6), para("Audit sources: docs/A4_CHECKLIST.md, docs/A4_SCOPE_AUDIT.md and the results/a4 evidence files. Full readiness remains false. Manual rubric completion and live attendance are student/evaluator tasks.", "small")]
     output = ROOT / "output/pdf/Anchor_Task_Status_Handout.pdf"
     output.parent.mkdir(parents=True, exist_ok=True)

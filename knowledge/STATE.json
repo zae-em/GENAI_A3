@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T06:25:32.260484+00:00",
+  "generated_at": "2026-12-07T07:00:13.752857+00:00",
   "project": "Anchor",
   "assignment": "AI-4009 Assignment 4",
   "work_state": "finalization_resumed",
@@ -89,6 +89,21 @@
     "expected_observations": 189,
     "held_out_evidence": false,
     "original_gate_waived": false
+  },
+  "sequential_module_experiments": {
+    "extraction": "complete_existing_frozen_experiment_verified",
+    "agent": "complete_existing_frozen_experiment_verified",
+    "memory": {
+      "registration": "data/memory_module_v1/study.json",
+      "status": "capture_in_progress",
+      "observations": 9,
+      "expected_observations": 126,
+      "languages": [
+        "en",
+        "ur"
+      ],
+      "held_out_results": false
+    }
   },
   "legacy_memory_scores_used_for_selection": false,
   "legacy_memory_audit": "results/a4_closeout/memory_time_context_audit.json",
