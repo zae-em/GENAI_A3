@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-07T13:16:41.055811+05:00",
+  "generated_at": "2026-12-07T14:41:17.811113+05:00",
   "timezone": "Asia/Karachi",
-  "source_commit": "c069312f2323b785f9fd74b0bcb8366840f597fa",
+  "source_commit": "2b831cc1e3c3abdeea16266fcaa6652b8d8c687c",
   "experiment_status": "complete_limited_comparison",
   "full_assignment_complete": false,
   "review_collection_closed": true,
@@ -11,8 +11,8 @@
     "agent_test_cases": 50,
     "observations": 228,
     "expected_observations": 228,
-    "engineering_tests_passed": 155,
-    "paper_pages": 7,
+    "engineering_tests_passed": 162,
+    "paper_pages": 8,
     "pitch_slides": 10,
     "distinct_failed_items": 71,
     "hosted_ci_success_recorded": true
@@ -60,7 +60,7 @@
             ],
             [
               "Software checks",
-              "155 engineering tests and lint passed. Hosted GitHub tests, model-free rescoring and image build succeeded at the recorded commit."
+              "162 engineering tests and lint passed. Hosted GitHub tests, model-free rescoring and image build succeeded at the recorded commit."
             ],
             [
               "Logs and access control",
@@ -106,8 +106,8 @@
               "Re-runnable exact-field, detection, scope, validity, tool/argument/permission metrics; grouped splits, paired uncertainty and error analysis covering 71 distinct failed items."
             ],
             [
-              "Performance evidence",
-              "Measured local CPU latency, token counts and failures; model/API fee distinguished from unmeasured equipment, electricity and internet cost. Funding budget is a planning estimate."
+              "Bilingual memory module",
+              "All 126 planned development observations saved, including exact M0 reuse. Summary-only and summary-plus-ledger use registered seeds. One inspected English/Urdu story; no held-out or Roman Urdu claim. Actual timings/errors retained."
             ],
             [
               "Reproduction verified",
@@ -120,7 +120,7 @@
           [
             [
               "Research paper",
-              "7-page IEEE-format paper, editable LaTeX source, checked primary references, generated results, weak/negative findings and explicit limitations."
+              "8-page IEEE-format paper, editable LaTeX source, checked primary references, generated results, weak/negative findings and explicit limitations."
             ],
             [
               "Pitch and Canvas",
@@ -141,11 +141,6 @@
   ],
   "remaining": [
     [
-      "Finish new memory module",
-      "The separately registered English/Urdu development run is active. Preserve all outcomes, rescore its shared logs, and update the paper and ZIP after completion.",
-      "Local compute and reporting"
-    ],
-    [
       "Connect email and Calendar",
       "The team deferred live connection and delivery verification to onsite. Approved exports and account adapters are available.",
       "Owner at the demonstration"
@@ -162,7 +157,7 @@
     ],
     [
       "Finish deployment evidence",
-      "Ensure access during assessment and instructor receipt of the private code. Current temporary demo requires the host awake; no durable uptime is established.",
+      "Latest public health check failed; use the working local demo. Ensure access during assessment and instructor receipt of the private code. Temporary access needs the host awake; no durable uptime is established.",
       "Hosting decision + access check"
     ],
     [
@@ -198,7 +193,7 @@
   "pdf": {
     "path": "docs/Anchor_Task_Status_Handout.pdf",
     "pages": 3,
-    "sha256": "a22ed9af749473a894a5a1aca22bf5dc882509785673ed5a2c11a2d13400a3b0",
-    "visual_inspection": "Pending rendered-page inspection"
+    "sha256": "745d5196daf942d8dfd30e5870c7a55eaf1f4580439b46716a12721c414434af",
+    "visual_inspection": "Agent inspected every rendered page; see results/a4/status_handout_qa.json"
   }
 }

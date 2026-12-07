@@ -52,6 +52,7 @@ def main():
     compose = read("results/a4/compose_verification.json")
     human = read("results/a4_closeout/human_evaluation.json")
     final_review = read("results/a4_closeout/final_review_sync.json")
+    availability = read("results/a4/availability_check.json")
     module_path = ROOT / (active_memory_module()["out"]+"/scored.json")
     module = json.loads(module_path.read_text(encoding="utf-8")) if module_path.exists() else {}
     module_complete = module.get("status") == "complete_development_calibration"
@@ -104,7 +105,7 @@ def main():
         ("Connect email and Calendar", "The team deferred live connection and delivery verification to onsite. Approved exports and account adapters are available.", "Owner at the demonstration"),
         ("Original memory-study evidence", "Submitted development checks and historical plan decisions are recorded. Current permitted language coverage is incomplete. Held-out conversations are absent and collection is closed; no more forms are requested.", "Disclosed evidence limitation"),
         ("Historical memory comparison", "The old candidate capture was stopped and its calibration cancelled under the reviewer restriction. Its observations are preserved. The new bilingual module is separate and supplies no held-out result.", "Disclosed evidence limitation"),
-        ("Finish deployment evidence", "Ensure access during assessment and instructor receipt of the private code. Current temporary demo requires the host awake; no durable uptime is established.", "Hosting decision + access check"),
+        ("Finish deployment evidence", ("Latest public health check failed; use the working local demo. " if not availability.get("http_reachable") else "Latest passive health check passed. ")+"Ensure access during assessment and instructor receipt of the private code. Temporary access needs the host awake; no durable uptime is established.", "Hosting decision + access check"),
         ("Finish operating-cost evidence", "If claiming full running cost or public-load performance, measure equipment/electricity/internet and realistic public-load latency/reliability.", "Measurements; no spending without approval"),
         ("Record real team work", "Each member must understand and actually perform/review their contributions; record genuine work and prepare the live workflow, difficult cases and viva.", "Registered group"),
         ("Course submission and rubric", "Use the new verified ZIP and its evidence checklist. The group completes its rubric manually and submits through the course portal; no score, signature or portal submission is invented.", "Group / evaluator"),

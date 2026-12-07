@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--confirm-agent-inspection", action="store_true", required=True)
+    parser.add_argument("--confirm-handout-inspection", action="store_true")
     args = parser.parse_args()
     if not args.confirm_agent_inspection:
         raise SystemExit("Inspect every final rendered page first")
@@ -48,6 +49,28 @@ def main():
     (ROOT / "results/a4/visual_qa.json").write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
     paper["visual_inspection"] = "Agent inspected every final rendered page; see results/a4/visual_qa.json"
     paper_path.write_text(json.dumps(paper, indent=2) + "\n", encoding="utf-8")
+    if args.confirm_handout_inspection:
+        document = ROOT / "docs/Anchor_Task_Status_Handout.pdf"
+        count = len(PdfReader(document).pages)
+        renders = [ROOT / f"tmp/pdfs/handout-final/page-{i}.png" for i in range(1, count+1)]
+        if not all(path.exists() for path in renders):
+            raise SystemExit("Missing handout page render")
+        pdf_hash = hashlib.sha256(document.read_bytes()).hexdigest()
+        if hashlib.sha256((ROOT / "output/pdf/Anchor_Task_Status_Handout.pdf").read_bytes()).hexdigest() != pdf_hash:
+            raise ValueError("Local and shared handout differ")
+        record = {"checked_at": datetime.now(timezone.utc).isoformat(), "reviewer": "Codex agent",
+                  "pages_inspected": list(range(1, count+1)), "pdf_sha256": pdf_hash,
+                  "local_and_shared_pdf_identical": True,
+                  "render_sha256": [hashlib.sha256(path.read_bytes()).hexdigest() for path in renders],
+                  "finding": "All final handout pages inspected: readable complete tables without visible clipping; completed module and remaining evidence gaps explicit.",
+                  "student_signoff": False}
+        (ROOT / "results/a4/status_handout_qa.json").write_text(json.dumps(record, indent=2)+"\n", encoding="utf-8")
+        metadata = ROOT / "docs/A4_Task_Status_Handout.json"
+        handout = json.loads(metadata.read_text(encoding="utf-8"))
+        if handout["pdf"]["sha256"] != pdf_hash or handout["pdf"]["pages"] != count:
+            raise ValueError("Handout build metadata differs from the inspected PDF")
+        handout["pdf"]["visual_inspection"] = "Agent inspected every rendered page; see results/a4/status_handout_qa.json"
+        metadata.write_text(json.dumps(handout, indent=2)+"\n", encoding="utf-8")
     print(json.dumps({"documents": len(reports), "pages_inspected": sum(row["pages"] for row in reports),
                       "pptx_hash_matches_receipt": True}))
 
