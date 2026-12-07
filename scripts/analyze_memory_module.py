@@ -3,6 +3,7 @@ import argparse
 import csv
 import io
 import json
+import re
 from collections import Counter
 from datetime import datetime, timezone
 from statistics import mean, stdev
@@ -28,6 +29,30 @@ def basic_summary_schema(content):
             and all(isinstance(entry, dict) and set(entry) == {"source_turn", "text"}
                     and type(entry["source_turn"]) is int and entry["source_turn"] >= 0
                     and isinstance(entry["text"], str) and bool(entry["text"].strip()) for entry in body["entries"]))
+
+
+def lexical_summary_audit(items, preparations):
+    """Limited text checks against the cited source turn; not semantic gold labels."""
+    lookup = {i["id"]: i for i in items}
+    email = re.compile(r"[A-Za-z0-9_.+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+    cjk = re.compile(r"[\u4e00-\u9fff]")
+    result = {lang: {"preparations": 0, "entries": 0, "entries_with_new_email": 0,
+                     "entries_with_new_cjk_characters": 0} for lang in {i["language"] for i in items}}
+    for row in preparations:
+        key = row["key"]
+        if key[0] != "summary" or row["error"] is not None:
+            continue
+        item = lookup[key[1]]
+        group = result[item["language"]]
+        group["preparations"] += 1
+        for entry in row["value"]["entries"]:
+            source = item["history"][entry["source_turn"]]["content"]
+            group["entries"] += 1
+            group["entries_with_new_email"] += bool(set(email.findall(entry["text"]))-set(email.findall(source)))
+            group["entries_with_new_cjk_characters"] += bool(set(cjk.findall(entry["text"]))-set(cjk.findall(source)))
+    return {"by_language": result,
+            "unit": "condition/seed preparation; identical summary requests can replay one generation",
+            "interpretation": "Lexical email and script novelty relative to the cited turn only; not a semantic hallucination rate"}
 
 
 def analyse(items, observations, study, preparations, calls, responses):
@@ -74,6 +99,7 @@ def analyse(items, observations, study, preparations, calls, responses):
             "returned_summary_basic_schema_valid": sum(basic_summary_schema(r["response"]["message"].get("content")) for r in returned_summaries),
             "raw_compaction_cap_hits": sum(bool(r["response"]["cap_hit"]) for r in returned_summaries),
             "summary_semantic_hallucination_measured": False,
+            "summary_lexical_checks": lexical_summary_audit(items, preparations),
             "new_model_calls": len(calls), "raw_call_sequence_consistent": raw_consistent,
             "performance_new_calls_only": {purpose: dict(latency([r["latency_ms"] for r in calls if r["purpose"] == purpose]),
                  failures=sum(not r["ok"] for r in calls if r["purpose"] == purpose),
@@ -101,7 +127,24 @@ def outputs(result):
     target = STUDY.parents[2] / "submission/a4/paper/generated_memory/module_experiment.tex"
     target.parent.mkdir(parents=True, exist_ok=True)
     if result["status"] != "complete_development_calibration":
-        text = "A separate accepted-development calibration of retained-clock compaction is registered and still pending. It supplies no held-out memory evidence.\n"
+        end = chr(92)*2
+        study = json.loads(STUDY.read_text(encoding="utf-8"))
+        cfg = study["configuration"]
+        lines = [f"This is an incomplete development checkpoint: {result['observations']} of {result['expected_observations']} planned observations are saved. "
+                 "The remaining observations are pending, not zeros or successes. No final bilingual result or held-out memory claim is made. "
+                 f"The preselected English/Urdu story uses a {cfg['memory_budget']}-token retained-memory budget, "
+                 f"a common recent window of {cfg['keep_last_turns']} turns and the registered summary seeds. "
+                 "M0 reuses identical full-history predictions; M1 retains a summary and M2 adds the complete active ledger. "
+                 "The earlier truncation failure is preserved separately.",
+                 r"\begin{table}[t]\centering\small",
+                 r"\caption{INCOMPLETE development memory checkpoint. A mean is shown only when all registered runs for that cell are saved. Pending cells are not final scores.}",
+                 r"\begin{tabular}{llrrr}\toprule", "Lang. & Mode & Saved/planned & Mean (\\%) & SD (pp) "+end, r"\midrule"]
+        for row in result["rows"]:
+            avg = "--" if row["mean"] is None else f"{100*row['mean']:.2f}"
+            sd = "--" if row["sd"] is None else f"{100*row['sd']:.2f}"
+            lines.append(f"{row['language']} & {row['condition']} & {row['n']}/{row['expected']} & {avg} & {sd} "+end)
+        lines += [r"\bottomrule\end{tabular}\end{table}", "These are previously inspected development versions; no population language effect or original pilot is established."]
+        text = "\n".join(lines)+"\n"
     else:
         end = chr(92)*2
         study = json.loads(STUDY.read_text(encoding="utf-8"))
@@ -131,6 +174,10 @@ def outputs(result):
                   "The preselected matched development story was previously inspected. It is engineering calibration, not an independent test or an estimate of a population language effect. The original model gate is not waived. "
                   f"All {result['observations']} planned observations, including {result['wrong_observations_including_errors']} wrong outcomes, remain in the denominator. "
                   "Budget, raw response, cap-hit and timing evidence is shared separately. No semantic-summary hallucination score is claimed."]
+        lexical = result["summary_lexical_checks"]["by_language"]
+        lines.append(f"A code audit flags {sum(v['entries_with_new_email'] for v in lexical.values())} retained entries with an email absent from the cited source turn, "
+                     f"and {sum(v['entries_with_new_cjk_characters'] for v in lexical.values())} with new CJK characters. "
+                     "These counts include condition preparations that can reuse a generation. They check lexical support and script drift, not semantic faithfulness; no additional human-summary rating is invented.")
         text = "\n".join(lines)+"\n"
     target.write_text(text, encoding="utf-8", newline="\n")
 

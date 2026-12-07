@@ -37,3 +37,13 @@ def test_pending_report_contains_only_the_registered_languages(monkeypatch):
     assert result["status"] == "incomplete_development_calibration"
     assert {r["language"] for r in result["rows"]} == {"en", "ur"}
     assert all(r["mean"] is None for r in result["rows"])
+
+
+def test_summary_lexical_checks_do_not_claim_semantic_truth():
+    items = [{"id": "fixture", "language": "en", "history": [{"content": "Use old@example.test"}]}]
+    preps = [{"key": ["summary", "fixture", "M1", 1], "error": None,
+              "value": {"entries": [{"source_turn": 0, "text": "Use new@example.test for 讨论"}]}}]
+    value = analyze_memory_module.lexical_summary_audit(items, preps)
+    assert value["by_language"]["en"]["entries_with_new_email"] == 1
+    assert value["by_language"]["en"]["entries_with_new_cjk_characters"] == 1
+    assert "not a semantic hallucination rate" in value["interpretation"]
