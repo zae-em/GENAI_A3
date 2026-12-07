@@ -1,13 +1,14 @@
 {
-  "checked_at": "2026-12-07T08:09:17.312466+00:00",
+  "checked_at": "2026-12-07T08:24:57.678978+00:00",
   "study_sha256": "dd7f87df7bd9565064b512203e376f33e956b77d16e990c69e44e0150d81d688",
   "status": "capture_in_progress",
-  "observations": 63,
+  "observations": 72,
   "expected_observations": 126,
   "by_language_condition": {
     "en/M0": 9,
     "en/M1": 27,
-    "en/M2": 27
+    "en/M2": 27,
+    "ur/M0": 9
   },
   "preparations_completed": {
     "ledger": 1,
