@@ -1,11 +1,10 @@
 # Reproduce the available Assignment 4 evidence
 
-The expanded scope is `data/available_eval_v2/config.json`. It includes genuine,
-hash-matching accepted reviews by Zaeem, Musa and Abdullah, following the owner's
-latest authorization. Flagged and unreviewed items remain unresolved. The original
-two-reviewer freeze and results remain unchanged in `data/available_eval/` and
-`results/a4/`. Reference validation and independent ratings of AI answers are
-different evidence. Completing the original forms does not complete the latter.
+The final analysis uses `data/available_eval/` and `results/a4/`: genuine
+hash-matching accepted Zaeem/Musa reviews only, under the latest owner-supplied
+AGENTS.md. The earlier three-member expansion stays historical. No new human
+checks are requested. Actual paired draft ratings by Zaeem and Musa are separate
+from reference validation and are included with their source events.
 
 ## Regenerate results without inference
 
@@ -16,8 +15,6 @@ python -m pip install -r requirements.lock
 python -m pip install --no-deps -e .
 python -m scripts.analyze_a4
 python -m eval.inspect_robustness
-python -m scripts.analyze_a4 --expanded
-python -m eval.inspect_robustness --expanded
 ```
 
 These commands check expected observation keys and regenerate each version's
@@ -87,91 +84,38 @@ is claimed.
 
 ## Other reproducible checks
 
-### Continuing the original memory study
+### Historical memory registrations: do not resume
 
-The original frozen extraction/action study can be reproduced without the new round.
-For the separate final round, each student uses their personal `/final` link.
-`python -m scripts.sync_final_reviews` reads the authenticated hosted export on
-the owner's laptop. `--reproduce` rechecks saved shareable evidence offline when available.
-Use `python -m scripts.check_memory_scenarios --audit-development` to check source
-alignment and measure the approved tokenizers' actual input lengths.
+The final owner instruction excludes Abdullah's reviews and closes collection.
+The matched Roman Urdu development records came from that excluded cohort.
+The incomplete timed candidate capture was stopped, and the separate retained-clock
+calibration was cancelled before inference. See
+`results/a4_closeout/final_scope_audit.json`. Registrations and every completed
+observation remain preserved; none is a completed held-out memory result or
+current model-selection result. The original full-study protocol is not approved
+under the current instruction. Actual historical plan decisions remain preserved
+without overriding it.
 
-The historical full-history helper omitted source-message timestamps. This made
-relative expiry ambiguous. Its saved outputs remain in `results/a4_closeout/`
-for audit and are not used for model selection. The model-free request audit is
-`python -m scripts.audit_memory_time_context`.
+The historical helper omitted source clocks; subsequent registered corrections
+and controlled retained-clock software tests are documented in
+`docs/MEMORY_CLOCK_METHOD.md`. They do not supply the missing held-out scenarios.
+A Windows battery-triggered low-power interval affected a historical request;
+`results/a4_closeout/overnight_interruption.json` preserves the actual event times
+and raw latency. The completed component comparison predates that interruption.
 
-The separate corrected development version is registered in
-`data/memory_development_v3/study.json`. It displays source and question times,
-uses code to resolve literal day periods, and never reads gold labels to construct
-the model request. Its context capacity and transport timeout also differ from
-the historical capture, so their score difference is not an isolated prompt effect.
-The first timed layout was cancelled before any completed observation because question-specific facts preceded the complete history. Version 3 puts those facts beside the final question, allowing reuse of the unchanged history prefix. The earlier registration and cancellation audit are preserved.
-Run candidates sequentially on the inference laptop after verifying the committed
-registration and approved local model digests.
+Only model-free audit commands should be used for those historical captures:
 
 ```powershell
-python -m eval.development_author_format run --model qwen
-python -m eval.development_author_format run --model alif
-python -m eval.development_author_format report
-```
-
-The v3 rows and call logs remain in `results/a4_memory_v3/`, separately from older
-captures. The report checks the original per-language model gate. Only actually
-accepted development versions can run. Missing human checks cannot be filled by
-the runner, and development probes are not held-out memory results.
-
-The active correction is now `data/memory_development_v4/study.json`, with output
-under `results/a4_memory_v4/`. The author-linked Alif inference notebook uses an
-Alpaca envelope and the approved tokenizer adds a begin-of-text token. The v3
-generic-role Alif capture was stopped and preserved in its original directory.
-Version 4 changes only Alif's serialization. It reuses the exact unchanged Qwen
-observations, including failures, with per-row provenance, then completes the
-newly accepted Urdu versions. Its trace logs include the Alif envelope hash.
-The raw transport's `plain_roles` configuration names the role-labelled input;
-the actual outer envelope is identified by the study and prompt-version suffix.
-No held-out labels or questions are changed to obtain a better score.
-
-On the inference Windows laptop, `scripts/run_author_development.ps1` runs both
-candidates sequentially and requests awake time only while the script runs.
-Do not also start an older queue. The earlier local queue was cancelled for this
-separate registration. The author's notebook is read as source and is never
-executed by the project.
-
-`python -m eval.run_memory_pilot` performs preflight. Add `--run` only after
-the model, student plan decisions, checked held-out scenarios and committed freeze
-meet the original protocol, and the pilot's retained-context time representation
-has been registered and verified. Failed requests remain in the observations.
-
-### Accepted-development compaction calibration
-
-The separately registered `data/retained_development_v1/study.json` fixes a small
-engineering calibration on an already accepted matched development story. It
-uses the production Qwen candidate and retains every failure. It neither selects
-a model as passing the original gate nor substitutes for the missing held-out
-pilot. Its M0 rows reuse identical recorded requests with explicit provenance.
-Its summaries vary across the confirmed seeds while probe settings stay fixed.
-Raw responses are retained, and an identical complete request replays its saved
-response after interruption. Timing summaries count actual new model calls.
-
-```powershell
+python -c "from eval.development_author_format import verify; verify()"
 python -c "from eval.retained_development import verify; verify()"
-# On the original inference laptop, inspect its durable capture journal:
-python -m eval.retained_development report
-# On any checked source checkout, after the shared calibration is complete:
-python -m scripts.analyze_retained_development
-# Only on the approved local inference laptop, with no other evaluation active:
-python -m eval.retained_development run
+python -m scripts.sync_final_reviews --reproduce
+python -m scripts.report_final_human_evaluation
 ```
 
-The scorer uses only shared files, without private databases or tokenizers. The
-capture `report` command reads the inference laptop's journal and makes no model
-request. The checked source,
-observation rows and actual response/call logs are shared under
-`results/a4_retained_development/`. Before any output exists, the registration
-records intent only. `scripts/run_retained_after_development.ps1` can wait for
-the existing parent process and run this calibration sequentially, requesting
-awake time for its lifetime. Never launch another queue beside an active one.
+The hypothetical retained-development scorer requires complete shared observations
+and intentionally refuses this unexecuted calibration. Do not turn its registration
+or pending tables into a result. The active main-results command remains
+`python -m scripts.analyze_a4`.
 
 ### Engineering and deployment
 

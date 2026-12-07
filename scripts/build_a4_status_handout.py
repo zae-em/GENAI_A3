@@ -79,9 +79,9 @@ def main():
         ]},
         {"title": "Evidence and files completed", "subtitle": "The available component experiment is complete; the original memory study is not", "groups": [
             ("Data and evaluation delivered", [
-                ("Actual accepted reviews", f"{accepted} accepted development/test items retained from Zaeem, Musa and Abdullah. Flagged and unreviewed items remain excluded; both freeze versions and historical records are preserved."),
+                ("Actual accepted reviews", f"{accepted} accepted development/test items in the final Zaeem/Musa freeze. Abdullah's authentic records and the earlier expanded analysis remain historical. Flagged and unreviewed items stay excluded."),
                 ("Final human round", f"{final_review['accepted_dev_items']} additional Urdu development stories accepted. Two students rated the same {human['outputs']} actual drafts. Correctness agreement {100*human['agreement']['correctness']['agreement']:.1f}%, kappa {human['agreement']['correctness']['kappa']:.2f}. Small sample and concentrated ratings limit reliability claims."),
-                ("Frozen component subset", f"{extraction} extraction cases and {agent} agent cases are pinned with review, prompt and inference-source hashes. The expansion identifies reused original predictions and separately captures additional accepted cases."),
+                ("Frozen component subset", f"{extraction} extraction cases and {agent} agent cases are pinned with review, prompt and inference-source hashes. The final analysis uses the preserved two-reviewer freeze under the latest owner instruction."),
                 ("Real inference completed", f"All {analysis['observations']} of {analysis['expected_observations']} planned condition/item observations are saved: keyword versus model extraction, and agent planning without/with ledger context."),
                 ("Metrics and failures", f"Re-runnable exact-field, detection, scope, validity, tool/argument/permission metrics; grouped splits, paired uncertainty and error analysis covering {failed_items} distinct failed items."),
                 ("Performance evidence", "Measured local CPU latency, token counts and failures; model/API fee distinguished from unmeasured equipment, electricity and internet cost. Funding budget is a planning estimate."),
@@ -91,19 +91,18 @@ def main():
                 ("Research paper", f"{paper['pages']}-page IEEE-format paper, editable LaTeX source, checked primary references, generated results, weak/negative findings and explicit limitations."),
                 ("Pitch and Canvas", f"Editable {pitch['slide_count']}-slide pitch, viewing PDF, updated Lean Canvas appendix and a script-calculated cost/funding plan."),
                 ("Technical documents", "README, architecture/data model, AI-versus-code explanation, AI card, AI tools declaration, deployment/reproduction guides and evidence checklist."),
-                ("Archive and history", "Submission ZIP with source, observations, data/configs, documents and Git bundle. GitHub asset digest matches local bytes. Separate full download was not verified. Original Assignment 3 ZIP preserved."),
+                ("Archive and history", "Submission packaging includes source, observations, data/configs, documents and genuine Git bundle. Historical release evidence stays separate; the new local archive is verified by its packaging report. Original Assignment 3 ZIP preserved."),
             ]),
         ]},
     ]
     remaining = [
         ("Connect email and Calendar", "The team deferred live connection and delivery verification to onsite. Approved exports and account adapters are available.", "Owner at the demonstration"),
-        ("Original memory-study evidence", "The accepted development labels and plan decisions are complete. Held-out conversations are absent and collection is closed. Disclose this gap; no more review forms are requested.", "Disclosed evidence limitation"),
-        ("Finish available machine evaluation", "Finish the registered full-history checks and accepted-development compaction calibration. Preserve every failure. This does not complete the original held-out pilot, sample planning or main study.", "Local compute and reporting"),
-        ("Bound the evaluation claims", "Report measured robustness, literal draft grounding and actual paired ratings. Do not claim open-ended factual hallucination or an unseen memory comparison from this limited evidence.", "Reporting from completed records"),
+        ("Original memory-study evidence", "Submitted development checks and historical plan decisions are recorded. Current permitted language coverage is incomplete. Held-out conversations are absent and collection is closed; no more forms are requested.", "Disclosed evidence limitation"),
+        ("Historical memory comparison", "The candidate capture was stopped and queued calibration cancelled under the latest two-reviewer restriction. Completed observations are preserved. No current authorized machine job remains; this supplies no held-out result.", "Disclosed evidence limitation"),
         ("Finish deployment evidence", "Ensure access during assessment and instructor receipt of the private code. Current temporary demo requires the host awake; no durable uptime is established.", "Hosting decision + access check"),
         ("Finish operating-cost evidence", "If claiming full running cost or public-load performance, measure equipment/electricity/internet and realistic public-load latency/reliability.", "Measurements; no spending without approval"),
         ("Record real team work", "Each member must understand and actually perform/review their contributions; record genuine work and prepare the live workflow, difficult cases and viva.", "Registered group"),
-        ("Close the final submission", "Recheck historical proposal references if reusing them; revise paper/pitch/AI card/checklist after new work, rebuild ZIP, complete rubric manually on demo day and submit.", "Group; portal submission needs instruction"),
+        ("Course submission and rubric", "Use the new verified ZIP and its evidence checklist. The group completes its rubric manually and submits through the course portal; no score, signature or portal submission is invented.", "Group / evaluator"),
     ]
     counts = {"accepted_items": accepted, "extraction_test_cases": extraction, "agent_test_cases": agent,
               "observations": analysis["observations"], "expected_observations": analysis["expected_observations"],
@@ -179,7 +178,7 @@ def main():
               para("What must still be implemented, measured, agreed or performed by people", "sub")]
     story += [grid(["Remaining task", "Next action / evidence needed", "Needs"], remaining, [108, width - 216, 108]), Spacer(1, 10),
               para("Both final forms are complete: development checks, plan decisions and paired AI-output ratings are recorded. No response is attributed to another person.", "small"),
-              Spacer(1, 6), para("Finish the registered machine runs and preserve the original held-out study as an explicit evidence gap. Collection is closed; no new forms are requested. Rehearse the live workflows and use the verified archive.", "small"),
+              Spacer(1, 6), para("The permitted component machine evaluation is complete. The historical candidate run is closed under the current reviewer restriction. Collection is closed; no new forms are requested. Use the verified archive and retain its disclosed gaps.", "small"),
               Spacer(1, 6), para("Audit sources: docs/A4_CHECKLIST.md, docs/A4_SCOPE_AUDIT.md and the results/a4 evidence files. Full readiness remains false. Manual rubric completion and live attendance are student/evaluator tasks.", "small")]
     output = ROOT / "output/pdf/Anchor_Task_Status_Handout.pdf"
     output.parent.mkdir(parents=True, exist_ok=True)

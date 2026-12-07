@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 
 from app.core.config import ROOT
 from eval.common import read_jsonl
+from scripts.a4_scope import current_scope
 
 
 def read(path, default=None):
@@ -14,9 +15,8 @@ def read(path, default=None):
 
 def main():
     authorization = read("docs/authorizations.json", {})
-    expanded = authorization.get("include_abdullah_actual_reviews", {}).get("approved", False)
-    data_directory = "data/available_eval_v2" if expanded else "data/available_eval"
-    results_directory = "results/a4_expanded" if expanded else "results/a4"
+    scope = current_scope()
+    data_directory, results_directory = scope["dataset"], scope["results"]
     freeze = read(data_directory+"/freeze.json")
     analysis = read(results_directory+"/analysis.json", {})
     public = read("results/a4/public_demo.json", {})
@@ -42,6 +42,11 @@ def main():
     if development_snapshot.get("rows") and any(r["observed_probes"] for r in development_snapshot["rows"]):
         development_state = ("completed_currently_accepted_development_only" if development_snapshot.get("all_currently_accepted_probes_completed")
                              else "capture_in_progress")
+    final_scope = read("results/a4_closeout/final_scope_audit.json", {})
+    if final_scope.get("status") == "closed_available_evidence":
+        development_state = "historical_incomplete_capture_stopped_by_current_reviewer_scope"
+        retained = {"status": "cancelled_before_inference_by_current_reviewer_scope", "observations": 0,
+                    "expected_observations": retained.get("expected_observations")}
     rows_path = ROOT / results_directory / "reviewed_rows.jsonl"
     rows = read_jsonl(rows_path) if rows_path.exists() else []
     branch = subprocess.check_output(["git", "branch", "--show-current"], cwd=ROOT, text=True).strip()
@@ -76,14 +81,20 @@ def main():
              "legacy_memory_audit": "results/a4_closeout/memory_time_context_audit.json",
              "final_review_status": {key: final_reviews.get(key) for key in (
                  "accepted_dev_items", "protocol_decisions_received", "paired_output_count", "all_output_ratings_received", "all_assigned_cards_submitted")},
-             "accepted_memory_development_by_language": {lang: next((r["accepted_scenarios"] for r in development_snapshot.get("rows", [])
-                                                                           if r["language"] == lang), 0) for lang in ("en", "ur", "ru")},
+             "accepted_memory_development_by_language": {
+                 lang: (final_scope.get("original_accepted_development_by_language", {}).get(lang, 0)
+                        + final_scope.get("separate_actual_final_acceptances_by_language", {}).get(lang, 0))
+                 if final_scope else next((r["accepted_scenarios"] for r in development_snapshot.get("rows", [])
+                                          if r["language"] == lang), 0) for lang in ("en", "ur", "ru")},
+             "candidate_observations_are_historical_only": bool(final_scope),
              "analysis_observations": analysis.get("observations"), "local_product_url": "http://127.0.0.1:8502",
              "public_product_url": public.get("url"), "public_link_is_temporary": True,
              "public_access_code_in_repository": False, "public_access_instruction": "Ask Zaeem privately for the demo access code",
              "local_engineering_test_result": {k: verification.get(k) for k in ("checked_at", "passed", "failed", "all_checks_passed")},
              "known_gaps": known_gaps, "full_original_study_complete": False,
-             "original_research_plan_confirmed": final_reviews.get("both_confirm_original_plan", False),
+             "original_research_plan_confirmed_historically": final_reviews.get("both_confirm_original_plan", False),
+             "original_full_study_currently_approved": scope.get("full_original_study_approved", False),
+             "final_scope_audit": "results/a4_closeout/final_scope_audit.json" if final_scope else None,
              "confirmed_plan": "data/final_closeout/protocol_confirmed.json" if final_reviews.get("both_confirm_original_plan") else None,
              "next_agent_reads": ["AGENTS.md", "knowledge/README.md", "knowledge/HANDOFF.md", "docs/A4_REPRODUCIBILITY.md"],
              "private_local_state_excluded": [".env", "private/", "runtime/", "models/"],
@@ -101,8 +112,8 @@ def main():
     (ROOT / "docs/TEAM_ACCESS.md").write_text(access, encoding="utf-8")
     progress = read("results/team_review_progress.json", {})
     review_text = ["# What the review records establish", "",
-                   "The expanded analysis uses genuine accepted checks from all three members. "
-                   "The earlier frozen comparison remains available separately.", "",
+                   "The final analysis uses the preserved Zaeem/Musa freeze. "
+                   "Abdullah's authentic submissions and the expanded analysis remain historical, following the latest owner instruction.", "",
                    "| Member | Assigned | Accepted | Flagged | Awaiting |", "|---|---:|---:|---:|---:|"]
     for member in progress.get("members", {}).values():
         review_text.append(f"| {member['name']} | {member['assigned']} | {member['accepted']} | {member['flagged']} | {member['awaiting_review']} |")

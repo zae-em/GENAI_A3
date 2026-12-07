@@ -1,8 +1,8 @@
 {
-  "url": "https://hampton-languages-syntax-connected.trycloudflare.com",
+  "url": "https://operate-trademark-scholarships-definitions.trycloudflare.com",
   "local_url": "http://127.0.0.1:8502",
   "provider": "Cloudflare Quick Tunnel",
-  "created_at": "2026-12-06T12:53:43.780922+00:00",
+  "created_at": "2026-12-07T06:16:49.499043+00:00",
   "connector_release": "2026.12.0",
   "temporary": true,
   "requires_host_awake": true,
@@ -16,7 +16,7 @@
   "new_account_created": false,
   "owner_approved": true,
   "source": "https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/",
-  "browser_verified_at": "2026-12-06T13:01:00.289720+00:00",
+  "browser_verified_at": "2026-12-07T06:19:15.335511+00:00",
   "saved_task_visible": true,
   "admin_page_absent": true,
   "mobile_viewport_checked": {

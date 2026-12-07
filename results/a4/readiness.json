@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-06T22:07:50.644054+00:00",
+  "generated_at": "2026-12-07T06:25:30.460639+00:00",
   "experiment_status": "COMPLETE LIMITED COMPARISON",
-  "analysis_source": "results/a4_expanded",
-  "dataset_source": "data/available_eval_v2",
+  "analysis_source": "results/a4",
+  "dataset_source": "data/available_eval",
   "expanded_capture_status": "complete_limited_comparison",
   "fully_submission_ready": false,
   "reason": "Original memory-study and genuine member/live-evaluation evidence remain incomplete",
@@ -110,7 +110,7 @@
       "requirement": "Held-out data",
       "status": "PARTIAL",
       "finding": "Accepted smaller component subsets with explicit selection justification; no held-out memory test or independent external reader",
-      "evidence": "data/available_eval_v2/; freeze.json"
+      "evidence": "data/available_eval/; freeze.json"
     },
     {
       "id": "D2",
@@ -123,15 +123,15 @@
       "id": "D3",
       "requirement": "Alternatives",
       "status": "PARTIAL",
-      "finding": "Extraction E0/E2 and agent A0/A1; compaction calibration pending; candidate checks pending; original held-out compaction study absent",
-      "evidence": "data/available_eval_v2/config.json; results/a4_memory_v4/; results/a4_retained_development/"
+      "finding": "Extraction E0/E2 and agent A0/A1; historical candidate capture stopped and queued calibration cancelled by current reviewer scope; original held-out compaction study absent",
+      "evidence": "data/available_eval/config.json; results/a4_memory_v4/; results/a4_retained_development/"
     },
     {
       "id": "D4",
       "requirement": "Error analysis",
       "status": "PRESENT",
-      "finding": "Actual failures grouped by code-derived cause, with 104 distinct failed items currently recorded; future fixes do not tune this frozen test",
-      "evidence": "results/a4_expanded/errors.json; analysis.json"
+      "finding": "Actual failures grouped by code-derived cause, with 71 distinct failed items currently recorded; future fixes do not tune this frozen test",
+      "evidence": "results/a4/errors.json; analysis.json"
     },
     {
       "id": "D5",
@@ -165,7 +165,7 @@
       "id": "E2",
       "requirement": "Experimental design",
       "status": "PARTIAL",
-      "finding": "Committed freeze, alternatives and grouped disjoint component splits; development calibration pending; original held-out conversation pilot absent",
+      "finding": "Committed freeze, alternatives and grouped disjoint component splits; queued development calibration cancelled under current two-reviewer instruction; original held-out conversation pilot absent",
       "evidence": "freeze.json; config.json; eval/run_reviewed.py; results/a4_retained_development/"
     },
     {
@@ -259,7 +259,7 @@
       "requirement": "Frozen checked test set for every AI component",
       "status": "MISSING",
       "finding": "Smaller extraction/agent subsets exist; held-out memory scenarios do not",
-      "evidence": "data/available_eval_v2/freeze.json; original full-study gate unchanged"
+      "evidence": "data/available_eval/freeze.json; original full-study gate unchanged"
     },
     {
       "id": "S13.5",
@@ -272,8 +272,8 @@
       "id": "S13.6",
       "requirement": "Actual failures grouped with next fixes",
       "status": "PRESENT",
-      "finding": "104 distinct failed items grouped; frozen-test prompt tuning prohibited",
-      "evidence": "results/a4_expanded/errors.json"
+      "finding": "71 distinct failed items grouped; frozen-test prompt tuning prohibited",
+      "evidence": "results/a4/errors.json"
     },
     {
       "id": "S13.7",
@@ -312,7 +312,7 @@
     }
   ],
   "engineering_tests": {
-    "passed": 152,
+    "passed": 155,
     "failed": 0,
     "all_checks_passed": true
   },

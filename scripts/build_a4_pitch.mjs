@@ -116,9 +116,9 @@ const durations=[15,35,35,40,40,35,25,45,30,0];
   'A planning request only. Paid resources require explicit approval.'],{y:375,gap:68,size:'20pt'});
 }
 {
- const s=page('Team and evidence gates','The registered group follows Assignment 3. Genuine accepted reference checks by all three members are included in the expanded analysis. Implementation and writing were Codex-assisted; contribution percentages and student-authored commits are not invented. The remaining research evidence and public deployment requirements must be disclosed.',durations[8]);
+ const s=page('Team and evidence gates','The registered group follows Assignment 3. The final analysis uses Zaeem and Musa under the latest owner instruction; Abdullah\'s authentic records are preserved as history. Implementation and writing were Codex-assisted; contribution percentages and student-authored commits are not invented. The remaining research evidence and public deployment requirements must be disclosed.',durations[8]);
  paras(s,['Muhammad Zaeem · 23i-0684','Muhammad Abdullah Masood · 23i-0756','Muhammad Musa Khan · 23i-0526'],{y:170,gap:60,size:'23pt'});
- text(s,`Data checks: all three. Zaeem and Musa rated ${human.outputs} drafts. Correctness agreement: ${(100*human.agreement.correctness.agreement).toFixed(1)}%; kappa ${human.agreement.correctness.kappa.toFixed(2)}.`,72,395,1136,88,'20pt');
+ text(s,`Final data cohort: Zaeem and Musa. Both rated ${human.outputs} drafts. Correctness agreement: ${(100*human.agreement.correctness.agreement).toFixed(1)}%; kappa ${human.agreement.correctness.kappa.toFixed(2)}.`,72,395,1136,88,'20pt');
  text(s,'Remaining: held-out memory research, assessment access and genuine member code review/viva.',72,515,1136,100,'23pt',true);
  s.speakerNotes.text+=`\nSource: results/a4_closeout/human_evaluation.json. Exact correctness/groundedness/clarity agreement is ${Object.values(human.agreement).map(x=>(100*x.agreement).toFixed(1)+'%').join(', ')}. Concentrated ratings give zero chance-corrected kappa; this small selected sample does not establish general reliability. Actual events are preserved.`;
 }

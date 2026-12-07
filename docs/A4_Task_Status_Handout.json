@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-07T01:41:15.438783+05:00",
+  "generated_at": "2026-12-07T11:28:09.502964+05:00",
   "timezone": "Asia/Karachi",
-  "source_commit": "2a260ed4f61479a4617b1a6a1e7e9f186938ac08",
+  "source_commit": "557bbb75d7cb4a63f2d167ccecdf72cd73c11df8",
   "experiment_status": "complete_limited_comparison",
   "full_assignment_complete": false,
-  "review_collection_closed": false,
+  "review_collection_closed": true,
   "counts_from_saved_evidence": {
-    "accepted_items": 221,
-    "extraction_test_cases": 98,
-    "agent_test_cases": 72,
-    "observations": 340,
-    "expected_observations": 340,
-    "engineering_tests_passed": 143,
+    "accepted_items": 147,
+    "extraction_test_cases": 64,
+    "agent_test_cases": 50,
+    "observations": 228,
+    "expected_observations": 228,
+    "engineering_tests_passed": 155,
     "paper_pages": 7,
     "pitch_slides": 10,
-    "distinct_failed_items": 104,
+    "distinct_failed_items": 71,
     "hosted_ci_success_recorded": true
   },
   "completed_sections": [
@@ -60,7 +60,7 @@
             ],
             [
               "Software checks",
-              "143 engineering tests and lint passed. Hosted GitHub tests, model-free rescoring and image build succeeded at the recorded commit."
+              "155 engineering tests and lint passed. Hosted GitHub tests, model-free rescoring and image build succeeded at the recorded commit."
             ],
             [
               "Logs and access control",
@@ -87,7 +87,7 @@
           [
             [
               "Actual accepted reviews",
-              "221 accepted development/test items retained from Zaeem, Musa and Abdullah. Flagged and unreviewed items remain excluded; both freeze versions and historical records are preserved."
+              "147 accepted development/test items in the final Zaeem/Musa freeze. Abdullah's authentic records and the earlier expanded analysis remain historical. Flagged and unreviewed items stay excluded."
             ],
             [
               "Final human round",
@@ -95,15 +95,15 @@
             ],
             [
               "Frozen component subset",
-              "98 extraction cases and 72 agent cases are pinned with review, prompt and inference-source hashes. The expansion identifies reused original predictions and separately captures additional accepted cases."
+              "64 extraction cases and 50 agent cases are pinned with review, prompt and inference-source hashes. The final analysis uses the preserved two-reviewer freeze under the latest owner instruction."
             ],
             [
               "Real inference completed",
-              "All 340 of 340 planned condition/item observations are saved: keyword versus model extraction, and agent planning without/with ledger context."
+              "All 228 of 228 planned condition/item observations are saved: keyword versus model extraction, and agent planning without/with ledger context."
             ],
             [
               "Metrics and failures",
-              "Re-runnable exact-field, detection, scope, validity, tool/argument/permission metrics; grouped splits, paired uncertainty and error analysis covering 104 distinct failed items."
+              "Re-runnable exact-field, detection, scope, validity, tool/argument/permission metrics; grouped splits, paired uncertainty and error analysis covering 71 distinct failed items."
             ],
             [
               "Performance evidence",
@@ -132,7 +132,7 @@
             ],
             [
               "Archive and history",
-              "Submission ZIP with source, observations, data/configs, documents and Git bundle. GitHub asset digest matches local bytes. Separate full download was not verified. Original Assignment 3 ZIP preserved."
+              "Submission packaging includes source, observations, data/configs, documents and genuine Git bundle. Historical release evidence stays separate; the new local archive is verified by its packaging report. Original Assignment 3 ZIP preserved."
             ]
           ]
         ]
@@ -146,19 +146,14 @@
       "Owner at the demonstration"
     ],
     [
-      "Prepare memory-study data",
-      "Development labels and both plan decisions are complete. After the model gate, author, check and freeze new matched held-out conversations before inference.",
-      "Researchers and actual readers"
+      "Original memory-study evidence",
+      "Submitted development checks and historical plan decisions are recorded. Current permitted language coverage is incomplete. Held-out conversations are absent and collection is closed; no more forms are requested.",
+      "Disclosed evidence limitation"
     ],
     [
-      "Complete original study",
-      "Finish the running full-history model/language checks. Then a valid retained-clock memory pilot, sample planning, summary/ledger comparisons and planned ablations.",
-      "Research work after model/data gates"
-    ],
-    [
-      "Broaden AI evaluation",
-      "Finish open-ended output/hallucination and robustness evidence; address weak interpretation using new development material, preserving the current frozen test.",
-      "Engineering + legitimate evaluation data"
+      "Historical memory comparison",
+      "The candidate capture was stopped and queued calibration cancelled under the latest two-reviewer restriction. Completed observations are preserved. No current authorized machine job remains; this supplies no held-out result.",
+      "Disclosed evidence limitation"
     ],
     [
       "Finish deployment evidence",
@@ -176,9 +171,9 @@
       "Registered group"
     ],
     [
-      "Close the final submission",
-      "Recheck historical proposal references if reusing them; revise paper/pitch/AI card/checklist after new work, rebuild ZIP, complete rubric manually on demo day and submit.",
-      "Group; portal submission needs instruction"
+      "Course submission and rubric",
+      "Use the new verified ZIP and its evidence checklist. The group completes its rubric manually and submits through the course portal; no score, signature or portal submission is invented.",
+      "Group / evaluator"
     ]
   ],
   "original_submission_zip": "D:\\Sem7\\GENAI A3\\dist\\Anchor_Assignment4_Package.zip",
@@ -187,7 +182,7 @@
     "docs/A4_CHECKLIST.md",
     "docs/A4_SCOPE_AUDIT.md",
     "knowledge/STATE.json",
-    "results/a4_expanded/analysis.json",
+    "results/a4/analysis.json",
     "results/verification.json",
     "results/a4/compose_verification.json",
     "results/a4/reproduction_check.json",
@@ -198,18 +193,7 @@
   "pdf": {
     "path": "docs/Anchor_Task_Status_Handout.pdf",
     "pages": 3,
-    "sha256": "83654312cb67ea8ab7dc999033f667278a9f0673b9749f98d98138b519329d5e",
-    "visual_inspection": "Codex agent inspected every rendered page: readable and no visible clipping or overlap; no human acceptance claimed",
-    "agent_inspected_at": "2026-12-06T20:42:24.417889+00:00",
-    "pages_visually_inspected_by_agent": [
-      1,
-      2,
-      3
-    ],
-    "render_sha256": [
-      "8a765eeb92d635298714b2c5fbf3684ea0a93f3a1d2ad45bf58f615c67ca036f",
-      "c43bf3d0182feec750eba16939306a83e7007f47d6a40aeb890e884fab3e2076",
-      "178b200b77ebd00ef036aff2f00b504f3a4dac8e4ef389ee5101e0e91307ad3f"
-    ]
+    "sha256": "c3ccee8f20bd887ff5d3b7e31a0c121b7b481c9b2f2b78a7e4756ede5faae776",
+    "visual_inspection": "Pending rendered-page inspection"
   }
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "presentation-finalization.v1",
-  "finalSha256": "8194324187c39a72f6e5ee20008d6ad32970f2187976081cfd1fd7246f40fcdc",
-  "byteCount": 76734,
+  "finalSha256": "57fc7b865e860941f7287984cb2fd1ccc0cf70af79c60d6297970a1916a082d5",
+  "byteCount": 76730,
   "packageIntegrity": {
     "chart_count": 1,
     "claim_boundary": "Structural package checks only; no slide text, notes, formulas, chart values, or native PowerPoint execution were inspected.",
@@ -75,7 +75,7 @@
     "performed": true,
     "passed": true,
     "slideCount": 10,
-    "sha256": "8194324187c39a72f6e5ee20008d6ad32970f2187976081cfd1fd7246f40fcdc",
+    "sha256": "57fc7b865e860941f7287984cb2fd1ccc0cf70af79c60d6297970a1916a082d5",
     "nodeExecutable": "C:\\Program Files\\nodejs\\node.exe"
   },
   "nativeTableArithmetic": {
@@ -124,7 +124,7 @@
     "native_chart_count": 1,
     "native_powerpoint_verified": false,
     "passed": true,
-    "presentation_sha256": "8194324187c39a72f6e5ee20008d6ad32970f2187976081cfd1fd7246f40fcdc",
+    "presentation_sha256": "57fc7b865e860941f7287984cb2fd1ccc0cf70af79c60d6297970a1916a082d5",
     "schema_version": "presentation-native-chart-titles.v1",
     "slide_count": 10,
     "source_text_emitted": false,
@@ -167,7 +167,7 @@
       "failed_slides": [],
       "formal_human_reviewed": false,
       "native_application_open_verified": false,
-      "package_sha256": "8194324187c39a72f6e5ee20008d6ad32970f2187976081cfd1fd7246f40fcdc",
+      "package_sha256": "57fc7b865e860941f7287984cb2fd1ccc0cf70af79c60d6297970a1916a082d5",
       "passed": true,
       "results": [
         {
@@ -221,10 +221,10 @@
       5
     ],
     "experimental": true,
-    "input_sha256": "5a167ae712e941687a6589bda7a813a20344a2f1ee51a42f765573de9d4bbba7",
+    "input_sha256": "738f8d77ec967f7714e4f1529f89e807b56aecc3ecff388612e74c45f630c964",
     "new_formulas_describe_snapshot_only": true,
-    "output_bytes": 76734,
-    "output_sha256": "8194324187c39a72f6e5ee20008d6ad32970f2187976081cfd1fd7246f40fcdc",
+    "output_bytes": 76730,
+    "output_sha256": "57fc7b865e860941f7287984cb2fd1ccc0cf70af79c60d6297970a1916a082d5",
     "portable_chart_validation_passed": true,
     "portable_validated_owner_slides": [
       5

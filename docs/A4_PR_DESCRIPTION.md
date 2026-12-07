@@ -4,12 +4,13 @@ route with the same schema, ledger guard and draft approval; saved-task UI;
 observability; an authenticated fictional public demo; CI; and a portable
 knowledge base for teammates and their agents.
 
-The expanded component comparison includes genuine accepted reference checks
-by all three members, preserving earlier freezes and every captured failure.
-The separate final round now includes actual paired draft ratings and agreement,
-the remaining Urdu development acceptances and both plan decisions. The paper
-and pitch report them with their limits. The original held-out memory study
-remains unfinished and the registered local candidate checks continue.
+The final component comparison uses the existing Zaeem/Musa freeze, following
+the latest owner-supplied AGENTS.md. Abdullah's authentic records and expanded
+capture stay historical. The completed final round contains actual paired draft
+ratings, supplemental Urdu acceptances and historical plan decisions. No new
+checks are requested. The incomplete candidate run was stopped and the queued
+calibration cancelled under the current reviewer restriction; the original
+held-out memory study remains absent.
 
 Validation: local lint and engineering suite passed; frozen outputs rescore without
 model access. The real frontend/model/

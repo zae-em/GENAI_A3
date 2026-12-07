@@ -18,7 +18,8 @@
   "include_abdullah_actual_reviews": {
     "approved": true,
     "approval_text": "abdullah has also filled the review form now use his too in all the things",
-    "scope": "Include his authentic accepted records in a separately frozen expanded analysis. Preserve the original observations and never copy a person's responses."
+    "scope": "Include his authentic accepted records in a separately frozen expanded analysis. Preserve the original observations and never copy a person's responses.",
+    "historical_only_for_final_analysis": true
   },
   "live_email_setup": "Deferred to the team onsite by the owner; no account access, delivery test or new credentials requested.",
   "external_submission": false,
@@ -31,7 +32,7 @@
   "official_connector_download_approved": true,
   "private_review_access_key_approved": true,
   "rubric_completion": "Manual student completion on demo day, as stated by the user; no AI-filled scores",
-  "final_evaluations": "Use authentic accepted records from Zaeem, Musa and Abdullah. Preserve the original two-reviewer freeze and keep the expansion separately versioned.",
+  "final_evaluations": "Final analysis: the preserved Zaeem/Musa accepted subset only, as directed by the latest owner-supplied AGENTS.md. Earlier Abdullah expansion and incomplete development captures remain historical. No new human checks.",
   "review_records": "Retain actual submitted reviews; administrative decisions may be recorded from user statements, but unperformed human checks must not be recorded as complete",
   "personal_member_review_links_requested": true,
   "dropdown_review_controls_requested": true,
@@ -94,5 +95,21 @@
     "recorded_at": "2026-12-06T20:59:19.058953+00:00",
     "fabricated_checks_authorized": false,
     "unreviewed_test_items_authorized": false
+  },
+  "current_analysis_scope": {
+    "recorded_at": "2026-12-07T06:05:25.428721+00:00",
+    "authority": "Latest owner-supplied AGENTS.md in this chat",
+    "dataset": "data/available_eval",
+    "results": "results/a4",
+    "reviewer_ids": [
+      "23i-0684",
+      "23i-0526"
+    ],
+    "excluded_reviewer_ids": [
+      "23i-0756"
+    ],
+    "registered_group_changed": false,
+    "historical_expansion_preserved": true,
+    "full_original_study_approved": false
   }
 }

@@ -8,9 +8,10 @@ component evaluation; Qwen and Alif have development evidence. No fine-tuning,
 paid inference or scraped personal data is claimed.
 
 Reference checks are actual submissions matched to item versions. The original
-comparison used Zaeem and Musa's accepted records. The separately frozen expansion
-includes Abdullah's accepted records after the owner restored them. Flagged and
-missing cases remain excluded. The final paired-output rating form records a
+comparison used Zaeem and Musa's accepted records and is the final analysis under
+the latest owner-supplied AGENTS.md. The separately frozen Abdullah expansion is
+preserved as history and excluded from the final claims. Flagged and missing
+cases remain excluded. The final paired-output rating form records a
 separate task with its own provenance.
 
 Code computes dates, expiry, permissions, counts, metrics, intervals and cost

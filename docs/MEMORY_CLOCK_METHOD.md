@@ -1,3 +1,13 @@
+# Current status: historical preparation, not measured memory evidence
+
+The latest owner instruction permits only the Zaeem/Musa reference subset and
+closes human collection. The retained-clock development calibration was cancelled
+before inference because its matched Roman Urdu record depends on an excluded
+review. The incomplete timed candidate capture was stopped. Preserve the code,
+registrations and every completed observation; do not resume them under this scope.
+See `results/a4_closeout/final_scope_audit.json`. The method below describes
+prepared software properties, not completed model evaluation.
+
 # Retaining time information in the prospective memory experiment
 
 The completed forms accept development examples and the research plan. They do

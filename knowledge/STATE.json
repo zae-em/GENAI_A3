@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T22:06:07.435348+00:00",
+  "generated_at": "2026-12-07T06:25:32.260484+00:00",
   "project": "Anchor",
   "assignment": "AI-4009 Assignment 4",
   "work_state": "finalization_resumed",
@@ -9,37 +9,37 @@
   "repository": "https://github.com/zae-em/GENAI_A3",
   "actual_reviewers_used": [
     "Muhammad Zaeem",
-    "Muhammad Musa Khan",
-    "Muhammad Abdullah Masood"
+    "Muhammad Musa Khan"
   ],
-  "excluded_reviewer_ids": [],
+  "excluded_reviewer_ids": [
+    "23i-0756"
+  ],
   "review_collection_closed": true,
   "current_review_scope": "Closed after the completed final forms. Preserve all actual submissions; no additional review requests.",
   "accepted_item_counts": {
-    "agent/dev/ur": 3,
-    "agent/dev/en": 4,
-    "agent/dev/ru": 3,
-    "extraction/dev/en": 9,
-    "extraction/dev/ru": 10,
-    "extraction/dev/ur": 10,
+    "agent/dev/ur": 2,
+    "agent/dev/en": 3,
+    "agent/dev/ru": 2,
+    "extraction/dev/en": 6,
+    "extraction/dev/ru": 6,
+    "extraction/dev/ur": 7,
     "memory/dev/ur": 2,
-    "agent/test/ru": 22,
-    "agent/test/ur": 21,
-    "agent/test/en": 29,
-    "extraction/test/en": 33,
-    "extraction/test/ru": 32,
-    "extraction/test/ur": 33,
-    "memory/dev/en": 5,
-    "memory/dev/ru": 5
+    "agent/test/ru": 10,
+    "agent/test/ur": 16,
+    "agent/test/en": 24,
+    "extraction/test/en": 23,
+    "extraction/test/ru": 18,
+    "extraction/test/ur": 23,
+    "memory/dev/en": 5
   },
-  "checkpoint_observations": 340,
-  "expected_observations": 340,
-  "active_dataset": "data/available_eval_v2",
-  "active_results": "results/a4_expanded",
+  "checkpoint_observations": 228,
+  "expected_observations": 228,
+  "active_dataset": "data/available_eval",
+  "active_results": "results/a4",
   "active_component_inference_complete": true,
   "original_component_inference_complete": true,
   "analysis_status": "complete_limited_comparison",
-  "memory_development_status": "capture_in_progress",
+  "memory_development_status": "historical_incomplete_capture_stopped_by_current_reviewer_scope",
   "memory_development_observations": [
     {
       "model": "qwen",
@@ -62,7 +62,7 @@
     {
       "model": "alif",
       "language": "en",
-      "observed_probes": 27,
+      "observed_probes": 36,
       "expected_accepted_probes": 45
     },
     {
@@ -74,7 +74,7 @@
     {
       "model": "alif",
       "language": "ru",
-      "observed_probes": 27,
+      "observed_probes": 36,
       "expected_accepted_probes": 45
     }
   ],
@@ -84,7 +84,7 @@
   "retained_memory_development": {
     "registration": "data/retained_development_v1/study.json",
     "results": "results/a4_retained_development",
-    "status": "incomplete_development_calibration",
+    "status": "cancelled_before_inference_by_current_reviewer_scope",
     "observations": 0,
     "expected_observations": 189,
     "held_out_evidence": false,
@@ -102,17 +102,18 @@
   "accepted_memory_development_by_language": {
     "en": 5,
     "ur": 5,
-    "ru": 5
+    "ru": 0
   },
-  "analysis_observations": 340,
+  "candidate_observations_are_historical_only": true,
+  "analysis_observations": 228,
   "local_product_url": "http://127.0.0.1:8502",
-  "public_product_url": "https://hampton-languages-syntax-connected.trycloudflare.com",
+  "public_product_url": "https://operate-trademark-scholarships-definitions.trycloudflare.com",
   "public_link_is_temporary": true,
   "public_access_code_in_repository": false,
   "public_access_instruction": "Ask Zaeem privately for the demo access code",
   "local_engineering_test_result": {
-    "checked_at": "2026-12-06T21:06:46.692894+00:00",
-    "passed": 152,
+    "checked_at": "2026-12-07T06:25:08.342569+00:00",
+    "passed": 155,
     "failed": 0,
     "all_checks_passed": true
   },
@@ -124,7 +125,9 @@
     "Original complete-study gates remain unmet"
   ],
   "full_original_study_complete": false,
-  "original_research_plan_confirmed": true,
+  "original_research_plan_confirmed_historically": true,
+  "original_full_study_currently_approved": false,
+  "final_scope_audit": "results/a4_closeout/final_scope_audit.json",
   "confirmed_plan": "data/final_closeout/protocol_confirmed.json",
   "next_agent_reads": [
     "AGENTS.md",

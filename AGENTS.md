@@ -13,9 +13,10 @@ plain language and preserve honest evidence.
 
 - Follow the official Assignment 4 brief/rubric. This is the R&D Product track:
   working product, AI evaluation, research paper, reproducibility and pitch.
-- The owner now authorizes Abdullah's actual submitted reviews too. Keep the
-  earlier two-reviewer freeze and observations intact. Create a separate version
-  for the expanded three-member analysis. Never copy one person's answers into
+- The latest owner-supplied AGENTS.md restricts final analysis to actual accepted
+  Zaeem/Musa records in `data/available_eval/`. Exclude Abdullah's reviews from
+  final claims while preserving his authentic submissions, the historical
+  expansion and the registered group. Never copy one person's answers into
   another person's name or infer independent agreement from disjoint reviews.
 - The owner has now closed human collection again: use the genuinely completed
   forms and request no further checks. The final round supplied development
@@ -23,10 +24,10 @@ plain language and preserve honest evidence.
   Do not reuse answers under another person's name or count drafts as accepted.
   Complete machine work and packaging from valid available evidence, disclosing
   the missing original-study evidence and never fabricating its completion.
-- Zaeem and Musa have now confirmed the original research plan in actual final
-  review events. The derived active plan is `data/final_closeout/protocol_confirmed.json`.
-  Preserve the earlier unapproved draft in `data/protocol.json` as history.
-  Plan approval does not supply held-out memory scenarios or waive model gates.
+- The original full study is not approved under the latest instruction. Actual
+  earlier plan decisions in `data/final_closeout/protocol_confirmed.json` remain
+  historical and do not override current scope, supply held-out memory scenarios
+  or waive model gates.
 - New model/dataset downloads, paid services, accounts/tokens, external sends and
   submissions require explicit user approval. The current owner authorized the
   two documented local model/tokenizer downloads, local commits, the private-code
@@ -38,11 +39,14 @@ plain language and preserve honest evidence.
 
 ## Evidence and implementation rules
 
-- The active full-history development check is now
+- The historical full-history development check is
   `data/memory_development_v4/study.json` / `eval.development_author_format`.
   Alif uses its author's linked Alpaca envelope with explicit BOS. Earlier
   generic-role Alif rows remain preserved; unchanged Qwen rows are reused with
-  per-row provenance. Do not resume the superseded v3 queue or overwrite its data.
+  per-row provenance. It was stopped under the final reviewer restriction; the
+  queued retained-development calibration was cancelled before inference. Do not
+  resume either queue, alter its registration or overwrite completed data. See
+  `results/a4_closeout/final_scope_audit.json`. No new human collection is allowed.
 
 - Do not modify frozen prompts, keys or inference source to improve test scores.
   `data/available_eval/freeze.json` pins inputs; `eval/run_reviewed.py` verifies Git

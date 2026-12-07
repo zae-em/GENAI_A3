@@ -6,7 +6,7 @@ Latest work branch: `main`.
 
 Local product: http://127.0.0.1:8502
 
-Published product: https://hampton-languages-syntax-connected.trycloudflare.com
+Published product: https://operate-trademark-scholarships-definitions.trycloudflare.com
 
 Enter the private demo access code supplied by Zaeem. The code is not in GitHub.
 

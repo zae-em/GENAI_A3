@@ -1,0 +1,61 @@
+{
+  "recorded_at": "2026-12-07T06:28:07.633674+00:00",
+  "status": "closed_available_evidence",
+  "authority": "Latest owner-supplied AGENTS.md: use only Zaeem and Musa; exclude Abdullah's reviews from this analysis; human collection closed",
+  "analysis_source": "results/a4",
+  "dataset_source": "data/available_eval",
+  "reviewer_ids": [
+    "23i-0526",
+    "23i-0684"
+  ],
+  "excluded_reviewer_ids": [
+    "23i-0756"
+  ],
+  "component_observations": 228,
+  "component_freeze_sha256": "18c01b657fd96c6217060d9049fa1b839d9ac95f561f060a6d3a87b63d5cedef",
+  "paired_human_outputs": 6,
+  "paired_human_output_sources_within_final_subset": true,
+  "paired_human_rater_ids_within_current_scope": true,
+  "original_accepted_development_by_language": {
+    "en": 5,
+    "ur": 2
+  },
+  "separate_actual_final_acceptances_by_language": {
+    "ur": 3
+  },
+  "excluded_historical_memory_item_ids": [
+    "dev-memory-0-ru",
+    "dev-memory-1-ru",
+    "dev-memory-2-ru",
+    "dev-memory-3-ru",
+    "dev-memory-4-ru"
+  ],
+  "historical_development_capture_stopped": true,
+  "historical_captures": {
+    "qwen": {
+      "observations_preserved": 108,
+      "sha256_canonical_lf": "e748d222dc3b295200e9bd892360666e9d0039798110f08e0d773750aaaa8cac",
+      "original_laptop_file_sha256": "e748d222dc3b295200e9bd892360666e9d0039798110f08e0d773750aaaa8cac",
+      "excluded_source_observations": 45,
+      "incomplete": true,
+      "used_for_final_model_selection": false
+    },
+    "alif": {
+      "observations_preserved": 99,
+      "sha256_canonical_lf": "1b3d06f40f1792a8cc6d6b11020af46144cf29dfaa1078d7162d769d755070a3",
+      "original_laptop_file_sha256": "b7cd7ea169ba04529524c93c5ed5dbba03d52e6bca77b5aa73bb4a8a48bcfedc",
+      "excluded_source_observations": 36,
+      "incomplete": true,
+      "used_for_final_model_selection": false
+    }
+  },
+  "retained_calibration_model_observations": 0,
+  "retained_calibration_status": "not_started; queued capture cancelled because its matched Roman Urdu story requires an excluded review",
+  "original_held_out_memory_study_complete": false,
+  "original_full_study_authorized_by_current_scope": false,
+  "historical_plan_decisions_preserved": "data/final_closeout/protocol_confirmed.json",
+  "new_human_collection_allowed": false,
+  "raw_observations_modified": false,
+  "registered_group_changed": false,
+  "interpretation": "The final component analysis uses the existing two-reviewer freeze. Historical expanded results, actual final ratings, registrations and incomplete candidate captures remain preserved. No cancelled study is represented as a completed result, and no original memory-study gate is waived."
+}

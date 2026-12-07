@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from app.core.config import ROOT
+from scripts.a4_scope import closed_historical_development, current_scope
 from scripts.paper_inputs import verify_paper_inputs
 from scripts.scan_shared_source import check, local_secrets
 
@@ -27,8 +28,7 @@ def main():
     args = parser.parse_args()
     if git("status", "--porcelain").strip():
         raise SystemExit("Commit the final source and evidence before creating the archive")
-    authorization = json.loads((ROOT / "docs/authorizations.json").read_text(encoding="utf-8"))
-    analysis_source = "results/a4_expanded" if authorization.get("include_abdullah_actual_reviews", {}).get("approved") else "results/a4"
+    analysis_source = current_scope()["results"]
     analysis = json.loads((ROOT / analysis_source / "analysis.json").read_text(encoding="utf-8"))
     paper = json.loads((ROOT / "results/a4/paper_build.json").read_text(encoding="utf-8"))
     pitch = json.loads((ROOT / "results/a4/pitch_build.json").read_text(encoding="utf-8"))
@@ -39,7 +39,8 @@ def main():
     retained = json.loads(retained_path.read_text(encoding="utf-8")) if retained_path.exists() else {}
     registered_development_complete = (memory.get("all_currently_accepted_probes_completed") is True
                                       and retained.get("status") == "complete_development_calibration")
-    if not args.checkpoint and not registered_development_complete:
+    historical_closed = closed_historical_development()
+    if not args.checkpoint and not registered_development_complete and not historical_closed:
         raise SystemExit("Registered development runs are unfinished. Use --checkpoint only for an explicitly incomplete archive.")
     if analysis["status"] != "complete_limited_comparison" or paper["preview"] or not pitch["final"]:
         raise SystemExit("Final packaging refused: comparison/paper/pitch is not final")
@@ -55,7 +56,7 @@ def main():
         raise SystemExit("Clean-source rescoring is not verified")
     if analysis_source == "results/a4_expanded" and not reproduction.get("expanded_three_reviewer_analysis_checked"):
         raise SystemExit("Expanded clean-source rescoring is not verified")
-    if not args.checkpoint:
+    if not args.checkpoint and not historical_closed:
         from eval.common import read_jsonl
         from eval.retained_development import STUDY, selected_items, verify
         from scripts.analyze_retained_development import analyse
@@ -115,7 +116,7 @@ def main():
     files["README.txt"] = ("Anchor / AI-4009 Assignment 4 / R&D Product\n\n"
         "Open START_HERE.html. The root contains the paper, editable pitch, AI card and evidence checklist.\n"
         "Complete committed source and the teammate/agent knowledge base are under source/.\n"
-        "For model-free rescoring: cd source, install requirements.lock, then python -m scripts.analyze_a4 --expanded.\n"
+        "For model-free rescoring: cd source, install requirements.lock, then python -m scripts.analyze_a4.\n"
         "For Git-backed reproduction: git clone repository.bundle restored-repository\n"
         "Use the documented branch and asset permissions; no weights, private codes, API keys or local databases are included.\n\n"
         "The limited component comparison is complete. The original held-out long-memory study remains unfinished. Actual\n"
@@ -140,6 +141,8 @@ def main():
                 "fully_submission_ready": False, "evidence_checklist": "EVIDENCE_CHECKLIST.md",
                 "classification": "checkpoint" if args.checkpoint else "completed_available_evidence_with_disclosed_gaps",
                 "registered_development_complete": registered_development_complete,
+                "historical_development_closed_by_owner_scope": historical_closed,
+                "current_scope_audit": json.loads((ROOT / "results/a4_closeout/final_scope_audit.json").read_text(encoding="utf-8")) if historical_closed else None,
                 "accepted_development_compaction": retained,
                 "secret_audit": security, "old_assignment3_zip_sha256": old_digest,
                 "old_assignment3_unchanged": old_digest == expected_old if old_digest else None,
@@ -171,6 +174,7 @@ def main():
                     "zip_crc_and_all_entry_hashes_verified": True, "git_bundle_verified": True,
                     "known_secret_history_scan_passed": security["passed"], "fully_submission_ready": False,
                     "registered_development_complete": registered_development_complete,
+                    "historical_development_closed_by_owner_scope": historical_closed,
                     "classification": "checkpoint" if args.checkpoint else "completed_available_evidence_with_disclosed_gaps",
                     "reason": "See the explicit missing-evidence checklist; no approvals or ratings are fabricated"}
     (dist / "Anchor_Assignment4_Package.sha256").write_text(verification["sha256"]+"  "+archive.name+"\n", encoding="ascii")

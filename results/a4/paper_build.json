@@ -3,10 +3,10 @@
   "pages": 7,
   "preview": false,
   "analysis_status": "complete_limited_comparison",
-  "analysis_source": "results/a4_expanded",
-  "freeze_sha256": "4cd2a7b55950e91cf662acc39b2f58f73435d4ec5853dc4a1e8967541710a330",
+  "analysis_source": "results/a4",
+  "freeze_sha256": "18c01b657fd96c6217060d9049fa1b839d9ac95f561f060a6d3a87b63d5cedef",
   "file": "submission/a4/Anchor_Research_Paper.pdf",
-  "sha256": "62ed747c7c064e16a61aa257519a08dbc357b7708c9394af38aeda537d495513",
+  "sha256": "53b7cbdf3f7477138a4098bafb5af9e970d8d76cd162ddd60a5b7ae1da6fa91f",
   "source_snapshot": {
     "schema": "paper_source_v1",
     "text_line_endings": "canonical LF",
@@ -20,9 +20,9 @@
       "submission/a4/paper/generated_expanded/result_discussion.tex": "da7679816ec2de47331161c4b0d31798176d9907262c97fbe9b60bf86aabc901",
       "submission/a4/paper/generated_expanded/robustness.tex": "185b38d70700732bec651ae4b496c4a76115fbcfd57c816c52a33aaa457904a1",
       "submission/a4/paper/generated_human/evaluation.tex": "e308ed63c99a6fb441ab49a1c8f49ada06766acde7b46bf692c0eddcebf06cbe",
-      "submission/a4/paper/generated_memory/development.tex": "616fe606f705e081585be5ababad25772f05b3f23de10c071cbe7e8fa8968a8c",
+      "submission/a4/paper/generated_memory/development.tex": "87a299ff9829aa97d2fe28b17ce3be92a381bce95e051f4f8fb170e8fd6a6b89",
       "submission/a4/paper/IEEEtran.cls": "da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7",
-      "submission/a4/paper/main.tex": "e0dd5f79dd71b43008ff43d0910b89b0241ed00f67d5c9ffb30b068a464f09d2"
+      "submission/a4/paper/main.tex": "878729917fda03414815a3f3072884aba81e173ecdc21b46e1c2b59b99725c16"
     }
   },
   "within_official_page_range": true,

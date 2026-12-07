@@ -4,6 +4,7 @@ import json
 from datetime import datetime, timezone
 
 from app.core.config import ROOT
+from scripts.a4_scope import closed_historical_development, current_scope
 
 
 def read(name, default=None):
@@ -17,14 +18,11 @@ def write(name, content):
 
 
 def main():
-    analysis = read("results/a4/analysis.json", {})
-    freeze = read("data/available_eval/freeze.json")
+    scope = current_scope()
+    analysis_source, data_source = scope["results"], scope["dataset"]
+    analysis = read(analysis_source+"/analysis.json", {})
+    freeze = read(data_source+"/freeze.json")
     expanded = read("results/a4_expanded/analysis.json", {})
-    analysis_source = "results/a4"
-    data_source = "data/available_eval"
-    if expanded.get("status") == "complete_limited_comparison":
-        analysis, freeze = expanded, read("data/available_eval_v2/freeze.json")
-        analysis_source, data_source = "results/a4_expanded", "data/available_eval_v2"
     environment = read("results/a4/environment.json", {})
     verification = read("results/verification.json", {})
     paper = read("results/a4/paper_build.json", {})
@@ -40,6 +38,7 @@ def main():
     memory = read("results/a4_memory_v4/paper_summary.json", {})
     retained = read("results/a4_retained_development/scored.json", {})
     retained_complete = retained.get("status") == "complete_development_calibration"
+    historical_closed = closed_historical_development()
     proposal_refs = read("results/a4/proposal_reference_check.json", {})
     human_complete = final_reviews.get("all_output_ratings_received") and human.get("outputs") == final_reviews.get("paired_output_count")
     full = analysis.get("status") == "complete_limited_comparison"
@@ -52,7 +51,7 @@ def main():
             "`results/a4/environment.json` records the actual runtime, model digests, CPU and dependency versions. "
             "No model training or paid inference is claimed. Alif is a development candidate, not a second model in the limited held-out comparison.", "",
             "All examples are fictional and authored. The original dataset uses actual checks by Zaeem and Musa. "
-            "The expanded `data/available_eval_v2/` adds Abdullah's actual accepted checks. "
+            "The historical `data/available_eval_v2/` adds Abdullah's actual accepted checks; it is excluded from the final analysis by the latest owner instruction. "
             f"The metrics on this card come from `{analysis_source}/` and `{data_source}/`. "
             "Flags and missing checks are excluded from each analysis without erasing history. "
             "Draft metadata remains on source rows; actual review evidence establishes acceptance of the selected subset.", "",
@@ -81,6 +80,13 @@ def main():
         card += ["", f"Original per-language planning gate: {pct(memory['minimum_accuracy_per_language'])}%. "
                  f"Selected candidate: {memory['selected_model'] or 'none'}. "
                  "This planning gate is distinct from the official rubric. Old and reused observations retain their provenance."]
+    if historical_closed:
+        card += ["", "## Historical development boundary", "",
+                 "The incomplete candidate capture is preserved but not used for final model selection. "
+                 "Its matched Roman Urdu development versions require excluded Abdullah records. "
+                 "The queued compaction calibration was cancelled before inference. "
+                 "See `results/a4_closeout/final_scope_audit.json`. This closes machine work under the current evidence restriction, "
+                 "not the missing original held-out memory study."]
     if retained_complete:
         card += ["", "## Separate accepted-development compaction calibration", "",
                  "The separately registered retained-clock research core uses a preselected, previously inspected development story. "
@@ -142,8 +148,9 @@ def main():
         ("D1", "Held-out data", "PARTIAL", "Accepted smaller component subsets with explicit selection justification; no held-out memory test or independent external reader", data_source+"/; freeze.json"),
         ("D2", "Metrics", "PRESENT" if full else "IN PROGRESS", "Code-computed exact fields, F1, validity, tool/argument/approval/permission, failure, latency and clustered comparisons", "scripts/analyze_a4.py; main_results.csv; analysis.json"),
         ("D3", "Alternatives", "PARTIAL", "Extraction E0/E2 and agent A0/A1; "
-         + ("registered accepted-development compaction calibration complete; " if retained_complete else "compaction calibration pending; ")
-         + ("full-history candidate checks complete; " if memory.get("all_currently_accepted_probes_completed") else "candidate checks pending; ")
+         + ("historical candidate capture stopped and queued calibration cancelled by current reviewer scope; " if historical_closed else
+            ("registered accepted-development compaction calibration complete; " if retained_complete else "compaction calibration pending; ")
+            + ("full-history candidate checks complete; " if memory.get("all_currently_accepted_probes_completed") else "candidate checks pending; "))
          + "original held-out compaction study absent", data_source+"/config.json; results/a4_memory_v4/; results/a4_retained_development/"),
         ("D4", "Error analysis", "PRESENT" if distinct_failures else "IN PROGRESS", f"Actual failures grouped by code-derived cause, with {distinct_failures} distinct failed items currently recorded; future fixes do not tune this frozen test", analysis_source+"/errors.json; analysis.json"),
         ("D5", "Safety and hallucination", "PARTIAL", "Frozen quoted-injection, hypothetical, informal-wording and ambiguous-time slices plus literal email/address grounding. Open-ended factual quality remains unmeasured.", "eval/inspect_robustness.py; results/a4_closeout/robustness_and_grounding.json"),
@@ -155,7 +162,8 @@ def main():
         ("D7", "Latency and cost", "PARTIAL", "Actual local CPU median/percentile/failure logs and metered API fee; total economic cost and public-load benchmark unmeasured", "analysis.json; model_calls.json; cost_plan.json"),
         ("E1", "Question and related work", "PARTIAL", "Focused limited component question and verified narrow primary-source claims; original memory question remains unanswered", "paper/main.tex; results/a4/references.json"),
         ("E2", "Experimental design", "PARTIAL", "Committed freeze, alternatives and grouped disjoint component splits; "
-         + ("separate summary-seed variation on accepted development data; " if retained_complete else "development calibration pending; ")
+         + ("queued development calibration cancelled under current two-reviewer instruction; " if historical_closed else
+            ("separate summary-seed variation on accepted development data; " if retained_complete else "development calibration pending; "))
          + "original held-out conversation pilot absent", "freeze.json; config.json; eval/run_reviewed.py; results/a4_retained_development/"),
         ("E3", "Results and interpretation", "PRESENT" if full else "IN PROGRESS", "Split mean/SD and clustered paired intervals/sign randomization; explicit selected-sample and negative-result limits", "analysis.json; paper generated tables"),
         ("E4", "Paper format", "PRESENT" if not paper.get("preview", True) and paper.get("within_official_page_range") else "IN PROGRESS", "Genuine IEEEtran conference template; final page count and visual evidence recorded separately", "results/a4/paper_build.json; paper source/PDF"),
@@ -205,9 +213,10 @@ component evaluation; Qwen and Alif have development evidence. No fine-tuning,
 paid inference or scraped personal data is claimed.
 
 Reference checks are actual submissions matched to item versions. The original
-comparison used Zaeem and Musa's accepted records. The separately frozen expansion
-includes Abdullah's accepted records after the owner restored them. Flagged and
-missing cases remain excluded. The final paired-output rating form records a
+comparison used Zaeem and Musa's accepted records and is the final analysis under
+the latest owner-supplied AGENTS.md. The separately frozen Abdullah expansion is
+preserved as history and excluded from the final claims. Flagged and missing
+cases remain excluded. The final paired-output rating form records a
 separate task with its own provenance.
 
 Code computes dates, expiry, permissions, counts, metrics, intervals and cost
@@ -249,7 +258,7 @@ portal submission or paid service is performed by this declaration.
     public_link = html.escape(public.get("url", ""))
     cohort = ("The expanded subset includes genuine accepted reference checks by Zaeem, Musa and Abdullah. "
               "The original two-reviewer freeze remains intact. " if analysis_source.endswith("a4_expanded") else
-              "The displayed original comparison uses Zaeem and Musa's accepted records. The separate Abdullah expansion is still being completed. ")
+              "The final comparison uses Zaeem and Musa's accepted records, following the latest owner instruction. Abdullah's separate expansion is historical and excluded from the final analysis. ")
     outstanding = ("The paired output ratings and development-example reviews are complete. Candidate model checks are reported separately. The original held-out memory study and actual individual contribution/live-evaluation requirements remain incomplete."
                    if human_complete else "The original held-out memory study, separate two-person ratings of generated outputs, and actual individual contribution/live-evaluation requirements remain incomplete.")
     page = f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anchor Assignment 4</title><style>body{{font:17px/1.6 Arial,sans-serif;background:#f6faf7;color:#173e35;margin:0}}main{{max-width:980px;margin:40px auto;padding:30px}}h1{{font-size:46px}}.status{{border-left:5px solid #b67b36;background:#fff3df;padding:18px}}a{{color:#146e5c}}li{{margin:10px 0}}</style><main><h1>Anchor</h1><p>AI-4009 Assignment 4 · R&amp;D Product</p><p class="status"><b>{status}</b><br>Available work and evidence are packaged honestly. {outstanding} This is not certification that every rubric checkpoint is met.</p><p>Shared repository: <a href="https://github.com/zae-em/GENAI_A3/tree/main">Assignment 4 branch</a><br>Published demo: <a href="{public_link}">{public_link}</a><br>The demo requires the private code supplied by Zaeem and the host laptop to remain on.</p><ul>{items}</ul><p>{cohort}Flagged and unreviewed cases remain excluded. The reopened final review is reported separately from the frozen experiment. Older Assignment 3 artifacts in the source repository are historical.</p></main></html>"""

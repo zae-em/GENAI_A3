@@ -7,6 +7,7 @@ import uuid
 from datetime import datetime, timezone
 
 from app.core.config import ROOT
+from scripts.a4_scope import current_scope
 
 
 def main():
@@ -20,7 +21,8 @@ def main():
                 [sys.executable, "-m", "scripts.analyze_a4"],
                 [sys.executable, "-m", "eval.inspect_robustness"]]
     expanded_path = ROOT / "results/a4_expanded/analysis.json"
-    expanded = expanded_path.exists() and json.loads(expanded_path.read_text(encoding="utf-8")).get("status") == "complete_limited_comparison"
+    expanded = (current_scope()["results"] == "results/a4_expanded" and expanded_path.exists()
+                and json.loads(expanded_path.read_text(encoding="utf-8")).get("status") == "complete_limited_comparison")
     if expanded:
         commands += [[sys.executable, "-c", "from eval.expanded_evidence import verify_expanded; verify_expanded(require_runner=True)"],
                      [sys.executable, "-m", "scripts.analyze_a4", "--expanded"],

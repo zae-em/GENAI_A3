@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-06T21:54:59.501324+00:00",
+  "checked_at": "2026-12-07T06:19:09.751730+00:00",
   "http_reachable": true,
   "checks": [
     {
@@ -8,7 +8,7 @@
       "http_status": 200,
       "error": null,
       "response_sha256": "43c1ddefd2f0a14fd9a88237f2e3ebc0959d90ab59871033a40d3df574b6c2b3",
-      "elapsed_ms": 138.34120001411065
+      "elapsed_ms": 15.600499988067895
     },
     {
       "surface": "local_web",
@@ -16,15 +16,15 @@
       "http_status": 200,
       "error": null,
       "response_sha256": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
-      "elapsed_ms": 55.99459999939427
+      "elapsed_ms": 5.373899999540299
     },
     {
       "surface": "public_web",
-      "url": "https://hampton-languages-syntax-connected.trycloudflare.com/_stcore/health",
+      "url": "https://operate-trademark-scholarships-definitions.trycloudflare.com/_stcore/health",
       "http_status": 200,
       "error": null,
       "response_sha256": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
-      "elapsed_ms": 1258.943900000304
+      "elapsed_ms": 955.3627999848686
     }
   ],
   "model_requests": 0,

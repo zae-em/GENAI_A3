@@ -49,8 +49,8 @@ evidence.
 actual paired draft ratings. The independent judgments and agreement are saved.
 Collection is closed, and no more checks are requested. An example used during
 development cannot later be called an unseen test. The original held-out memory
-study is absent; the additional registered compaction calibration is development
-evidence only.
+study is absent; the additional registered compaction calibration was cancelled
+before inference under the final reviewer restriction. It has no model results.
 
 **What does the model gate mean?** The accuracy target came from the project's
 planning specification; it is not an official course pass mark. Check the saved

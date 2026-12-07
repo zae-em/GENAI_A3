@@ -2,7 +2,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs,array,url}
 \usepackage[hidelinks]{hyperref}
-\input{generated_expanded/numbers.tex}
+\input{generated/numbers.tex}
 \title{Anchor: Scope-Aware Instruction Ledgers for Multilingual Assistants\\An Audited Component Evaluation}
 \author{\IEEEauthorblockN{Muhammad Zaeem, Muhammad Abdullah Masood, Muhammad Musa Khan}
 \IEEEauthorblockA{Department of Computer Science, FAST-NUCES\\
@@ -22,9 +22,9 @@ actions before execution. We evaluate extraction against a keyword baseline and
 agent planning with and without the rendered ledger, retaining the same code
 guard in both conditions. The available evaluation contains
 \ExtractionItems{} accepted extraction examples and \AgentItems{} accepted
-agent examples, selected from actual student reviews in a versioned expansion.
-Previously captured predictions are reused exactly with explicit provenance;
-newly accepted cases receive additional observations under the same settings.
+agent examples, selected from actual accepted student reviews.
+The final analysis uses the preserved two-reviewer freeze; a later expanded
+capture remains historical and is excluded under the final owner instruction.
 Results are regenerated from observations, including validation failures, with
 paired scenario-level comparisons and variation across disjoint evaluation
 splits. This is a limited component study: the planned held-out conversation
@@ -230,8 +230,10 @@ is local and versioned; requests that exceed the configured context are
 rejected instead of silently truncated. The ledger does not rely on a summary
 to determine whether an instruction expired.
 
-The original comparison of full history, summary only, and summary plus ledger
-remains an unevaluated research plan. Code tests of compaction are not model
+The original held-out comparison of full history, summary only, and summary plus ledger
+remains an unevaluated research plan. A separately registered development
+calibration was cancelled before inference under the final reviewer restriction.
+Code tests of compaction are not model
 memory results. Model-call logs record configuration, prompt hash, tokens,
 latency, success and errors. Tool logs record arguments, guard decisions,
 approval state and outcomes. The interface exposes per-user logs and summary
@@ -255,10 +257,11 @@ revisions after key exposure are retained but are not independent blind labels.
 Short source excerpts assisted the memory review interface; this is reference
 validation, not a test of unaided human memory.
 
-The original available subset used genuine submissions by Muhammad Zaeem and
-Muhammad Musa Khan. After Muhammad Abdullah Masood completed his assigned
-reference checks, the owner explicitly authorized their inclusion. The expanded
-subset uses actual accepted records from all three members. A
+The final available subset uses genuine submissions by Muhammad Zaeem and
+Muhammad Musa Khan. A separately frozen expansion previously included Muhammad
+Abdullah Masood's authentic checks. The latest supplied agent instructions
+exclude those records from this analysis, while retaining their history and the
+registered group. No output is discarded based on its score. A
 positive verdict is usable only if it matches the exact item hash and includes
 the required review units and language checks. Flagged, incomplete and
 unreviewed items are excluded, not automatically repaired or accepted. No
@@ -266,7 +269,7 @@ student answer is copied into another student's name.
 
 \begin{table}[t]
 \centering
-\caption{Accepted component cases in the expanded version.
+\caption{Accepted component cases in the final two-reviewer subset.
 Missing translations remain missing; this is not a balanced language sample.}
 \begin{tabular}{lrrrr}
 \toprule
@@ -288,12 +291,10 @@ approval is claimed.
 \subsection{Freeze and leakage controls}
 A separate limited-study manifest records exact dataset, evidence, prompt and
 inference-source hashes. The first version was committed before its scored
-results. The expansion was committed before its additional model calls, after
+results. The historical expansion was committed before its additional model calls, after
 the original results and the newly completed reference checks existed. It
-retains identical prompts and settings, and reuses original predictions once
-with their source-row and freeze hashes. It does not rerun failures or provide
-an independent replication. This timing limits claims of prospective selection
-for the expanded cohort. The original full-study draft remained unapproved at
+retains identical prompts and settings and explicit reuse provenance.
+It is excluded from the present component claims under the latest reviewer restriction. The original full-study draft remained unapproved at
 component-freeze time; actual later plan decisions are recorded separately.
 The limited manifest does not override the missing conversation-test gates.
 Data rows retain their original draft metadata, while hash-matching actual
@@ -381,10 +382,10 @@ these sequential local CPU observations.
 \caption{Available component comparison. Values are regenerated from the
 recorded observations; split mean and SD are percentage points across disjoint
 case splits, not generation-seed uncertainty.}
-\input{generated_expanded/main_results.tex}
+\input{generated/main_results.tex}
 \label{tab:main}
 \end{table*}
-\input{generated_expanded/result_discussion.tex}
+\input{generated/result_discussion.tex}
 
 The full machine-readable tables include language-specific precision and recall,
 field errors, argument accuracy, approval correctness, schema/runtime failures,
@@ -410,10 +411,11 @@ This preserves the meaning of held-out observation at the expense of reporting
 weak results honestly.
 
 \subsection{Separate full-history development check}
-The corrected development version tests interpretation with full source history
-and explicit clocks. It does not compare compaction methods. Accepted coverage
-and capture status are reported separately below, preserving the distinction
-between a development gate and held-out research evidence.
+The corrected development version was intended to test interpretation with full
+source history and explicit clocks. It does not compare compaction methods.
+It remains a historical, incomplete capture rather than a final model ranking.
+The current two-reviewer subset contains no accepted Roman Urdu development
+memory stories. The absent matched-language checks are not filled with AI acceptance.
 \input{generated_memory/development.tex}
 
 \section{Safety, Human Evidence and Deployment Limits}
@@ -423,7 +425,7 @@ changes and notification consent. Controlled test doubles make these tests
 repeatable, but their pass rate is software evidence rather than AI accuracy.
 Quoted-instruction, ambiguous and unsupported-action examples also occur in the
 authored component data when their genuine reviews permit inclusion.
-\input{generated_expanded/robustness.tex}
+\input{generated/robustness.tex}
 
 The structured evaluation measures unsupported or mismatching fields against
 accepted keys. It does not measure factual hallucination in arbitrary generated
@@ -459,8 +461,8 @@ and model weights are excluded from the submission archive.
 The main limitation is the gap between the original research plan and available
 evidence. Accepted short extraction and agent cases do not establish retention
 after compaction. The held-out memory scenarios do not exist. Matched development
-language checks are now accepted, but the full-history candidate comparison is
-still running. A request-level audit found that the historical development
+language checks do not cover all language forms under the final reviewer restriction.
+The incomplete full-history candidate comparison was stopped. A request-level audit found that the historical development
 helper omitted source-message timestamps, making relative expiry ambiguous.
 Those captures are preserved but excluded from model selection. A separately
 registered correction supplies source clocks and code-resolved literal day
@@ -492,8 +494,8 @@ documented authorization and licensing rules; they are not embedded in the ZIP.
 
 Git history identifies AI-assisted implementation honestly. It does not create
 commits under a member's identity to imply work they did not perform. The
-registered team is retained, and each member's genuine accepted reference checks
-are used in the expanded version. Supervisor approval of the original project was reported by the group;
+registered team is retained; final component claims use only the stated
+two-reviewer subset, and the expanded version is historical. Supervisor approval of the original project was reported by the group;
 no email, signature or approval of an altered research claim is manufactured.
 
 \section{Conclusion}

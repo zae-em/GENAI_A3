@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from app.core.config import ROOT
 from eval.common import read_jsonl, sha
 from eval.memory_gate import accepted_items, selection
+from scripts.a4_scope import closed_historical_development
 
 if (ROOT / "data/memory_development_v4/study.json").exists():
     from eval.development_author_format import OUT, STUDY, verify
@@ -27,6 +28,7 @@ def main():
             for model, result in progress["models"].items()
             for language, values in result["languages"].items()]
     complete = all(row["observed_probes"] == row["expected_accepted_probes"] for row in rows)
+    closed = closed_historical_development()
     if args.require_available_complete and not complete:
         raise SystemExit("Accepted development probes are still running; no final development table emitted")
     result = {"generated_at": datetime.now(timezone.utc).isoformat(),
@@ -37,6 +39,10 @@ def main():
               "minimum_accuracy_per_language": progress["minimum_accuracy_per_language"],
               "rows": rows,
               "legacy_scores_used_for_selection": False}
+    if closed:
+        result.update(status="historical_capture_stopped_by_current_reviewer_scope",
+                      used_in_final_analysis=False, selected_model=None,
+                      closure_evidence="results/a4_closeout/final_scope_audit.json")
     OUT.mkdir(exist_ok=True)
     (OUT / "paper_summary.json").write_text(json.dumps(result, indent=2)+"\n", encoding="utf-8", newline="\n")
     end_row = chr(92) * 2
@@ -74,6 +80,14 @@ def main():
                "The registered source, available coverage and append-only observations are included separately. "
                "This ongoing development capture is not held-out conversation-memory evidence."]
     target = ROOT / "submission/a4/paper/generated_memory"
+    if closed:
+        tex = ["The timed candidate capture remains an incomplete historical record. "
+               "The final analysis excludes Abdullah's reviews under the owner's latest two-reviewer instruction; "
+               "the matched Roman Urdu development versions depend on those excluded reviews. "
+               "The capture and queued compaction calibration were therefore stopped, with every completed observation preserved. "
+               "No model is selected as passing the original development gate and no held-out memory result is claimed. "
+               "A Windows battery-triggered low-power interruption also affected a historical request; "
+               "its raw prediction and wall-clock timing are retained in the audit, outside the completed component comparison."]
     target.mkdir(parents=True, exist_ok=True)
     (target / "development.tex").write_text("\n".join(tex)+"\n", encoding="utf-8", newline="\n")
     print(json.dumps(result, indent=2))

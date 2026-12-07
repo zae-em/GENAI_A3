@@ -1753,5 +1753,6 @@
     "Literal matches cover supplied subjects and bodies. Wording changes can preserve meaning. These checks do not rate general factual hallucination.",
     "A returned draft can be blocked by the guard. No emails or other actions were executed during evaluation."
   ],
-  "capture_sha256": "cb33b47cd3fb5d28dc976d523f3b6e59c1403f17e9599221c4ec8fd712f9ac57"
+  "capture_sha256": "cb33b47cd3fb5d28dc976d523f3b6e59c1403f17e9599221c4ec8fd712f9ac57",
+  "analysis_source": "results/a4"
 }

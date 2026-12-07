@@ -3,14 +3,16 @@
 An English, Urdu-script and Roman Urdu assistant with a visible instruction ledger.
 AI-4009 Assignments 3 and 4 · **R&D Product** · auditable local product and limited evaluation.
 
-Assignment 4 material is under `submission/a4/` and `results/a4/`. The authoritative
-original two-reviewer subset is `data/available_eval/`. The owner subsequently
-included Abdullah's completed checks. `data/available_eval_v2/` is the expanded,
-separately frozen dataset containing actual accepted records from all three members.
-Flagged items are not automatically accepted. The limited component run is complete;
-its results include weak and negative findings. The original long-memory study,
-two-person ratings of generated outputs and durable evaluation-period availability
-remain incomplete. The protected temporary product link has been verified.
+Assignment 4 material is under `submission/a4/` and `results/a4/`. The final
+analysis uses only actual accepted Zaeem/Musa records in `data/available_eval/`,
+following the latest owner-supplied `AGENTS.md`. Abdullah remains a registered
+member; his authentic submissions and the earlier `data/available_eval_v2/`
+expansion are historical and excluded from final claims. The limited component
+comparison and final paired draft ratings are complete. Human collection is
+closed: no more forms are requested. The original held-out long-memory study
+and durable evaluation-period availability remain unverified. The incomplete
+candidate capture and queued calibration are closed under the current reviewer
+restriction, not represented as completed research.
 Start with [teammate access](docs/TEAM_ACCESS.md) and the
 [knowledge base](knowledge/README.md). See `docs/A4_CHECKLIST.md` and
 `docs/A4_REPRODUCIBILITY.md`; older Assignment 3 status files are historical.
@@ -263,32 +265,19 @@ disagreements and their resolution. Review hashes make old approvals stale after
 The active model check uses accepted development scenarios with full history,
 source clocks and the registered model-specific input formats:
 
-```powershell
-.\.venv\Scripts\python.exe -m eval.development_author_format run --model qwen
-.\.venv\Scripts\python.exe -m eval.development_author_format run --model alif
-.\.venv\Scripts\python.exe -m scripts.report_timed_development --require-available-complete
-```
-
-Run the candidates sequentially. First check for an already active job; do not
-start a duplicate. Earlier captures remain preserved and are not substitutes for
-this registered comparison. The final human round accepted the remaining Urdu
-development versions and confirmed the plan in
-`data/final_closeout/protocol_confirmed.json`. The older `data/protocol.json` is
-historical. Withdrawn anonymous-reader entries do not establish a real check.
-
-Only after the development gate and required human decisions should remaining
-held-out data be authored. Test items cannot be used to revise prompts. No
-held-out memory conversations currently exist. The historical compacted pilot
-omitted source clocks and is blocked. Its replacement needs a registered,
-development-checked retained-clock method and genuinely checked frozen data;
-see `docs/MEMORY_CLOCK_METHOD.md`. Do not run the old pilot commands as if these
-requirements were already satisfied.
+The historical candidate capture is stopped. Do not restart it or the queued
+retained-development calibration under the current two-reviewer restriction.
+Their matched Roman Urdu stories depend on excluded reviews. Registrations,
+raw outputs and the battery-interruption audit are preserved; see
+`results/a4_closeout/final_scope_audit.json`. The actual later plan decisions
+remain historical; they do not override the current full-study restriction.
+No held-out memory conversations exist, and collection is closed.
 
 The completed frozen component comparison can be rescored without inference:
 
 ```powershell
-.\.venv\Scripts\python.exe -m scripts.analyze_a4 --expanded
-.\.venv\Scripts\python.exe -m eval.inspect_robustness --expanded
+.\.venv\Scripts\python.exe -m scripts.analyze_a4
+.\.venv\Scripts\python.exe -m eval.inspect_robustness
 .\.venv\Scripts\python.exe -m scripts.sync_final_reviews --reproduce
 .\.venv\Scripts\python.exe -m scripts.report_final_human_evaluation
 ```

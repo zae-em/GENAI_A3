@@ -1,6 +1,6 @@
 # What the review records establish
 
-The expanded analysis uses genuine accepted checks from all three members. The earlier frozen comparison remains available separately.
+The final analysis uses the preserved Zaeem/Musa freeze. Abdullah's authentic submissions and the expanded analysis remain historical, following the latest owner instruction.
 
 | Member | Assigned | Accepted | Flagged | Awaiting |
 |---|---:|---:|---:|---:|

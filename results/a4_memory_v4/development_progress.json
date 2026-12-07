@@ -41,10 +41,10 @@
         "en": {
           "accepted_scenarios": 5,
           "expected_accepted_probes": 45,
-          "observed_probes": 27,
-          "correct": 15,
+          "observed_probes": 36,
+          "correct": 19,
           "errors": 0,
-          "observed_accuracy": 0.5555555555555556
+          "observed_accuracy": 0.5277777777777778
         },
         "ur": {
           "accepted_scenarios": 5,
@@ -57,8 +57,8 @@
         "ru": {
           "accepted_scenarios": 5,
           "expected_accepted_probes": 45,
-          "observed_probes": 27,
-          "correct": 12,
+          "observed_probes": 36,
+          "correct": 16,
           "errors": 0,
           "observed_accuracy": 0.4444444444444444
         }
@@ -76,7 +76,7 @@
   "held_out_results": false,
   "version": "timed_development_author_format_v4",
   "study_sha256": "cac02e68ee3d64093af70ff6629d7d439784073cba2a70ce5de28b6a898532ca",
-  "checked_at": "2026-12-06T22:05:43.155398+00:00",
+  "checked_at": "2026-12-07T06:04:26.095168+00:00",
   "call_timings": {
     "qwen": {
       "requests": 108,
@@ -89,14 +89,14 @@
       "output_tokens": 797
     },
     "alif": {
-      "requests": 81,
-      "median_ms": 35644.75300000049,
-      "p95_ms": 591171.2548000214,
+      "requests": 99,
+      "median_ms": 33612.219400005415,
+      "p95_ms": 610189.631830018,
       "error_counts": {
         "ReadTimeout": 1
       },
-      "input_tokens": 489425,
-      "output_tokens": 632
+      "input_tokens": 579153,
+      "output_tokens": 762
     }
   },
   "qwen_reused_observations": 108,

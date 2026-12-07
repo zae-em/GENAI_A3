@@ -24,8 +24,8 @@ ledger text hidden versus shown. Both action conditions retain the same guard.
 The original reviewers checked fictional reference items. The final round is
 complete: it supplied paired ratings of actual drafts and remaining development
 acceptances. Collection is now closed. Its actual responses and agreement are
-reported separately. A registered compaction calibration uses an already
-accepted development story; it cannot become an unseen test by being rerun.
+reported separately. The registered compaction calibration was cancelled before
+inference under the final reviewer restriction. Its registration is not a result.
 
 Use **Action request** for a one-time task, reminder or draft. This choice
 bypasses automatic standing-rule extraction while keeping the real ledger guard.
