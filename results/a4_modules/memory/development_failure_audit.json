@@ -1,0 +1,25 @@
+{
+  "recorded_at": "2026-12-07T07:19:02.466013+00:00",
+  "version": "two_reviewer_bilingual_memory_module_v1",
+  "status": "stopped_after_development_summary_failure",
+  "reason": "First development summary copied background and acknowledgments until its output cap, returning truncated JSON. Preserve it; register a separate bounded development revision rather than modify this frozen capture.",
+  "calls": [
+    {
+      "id": 1,
+      "purpose": "compaction",
+      "latency_ms": 977624.4440999872,
+      "input_tokens": 3833,
+      "output_tokens": 1020,
+      "ok": 1,
+      "error": null
+    }
+  ],
+  "first_call_minutes": 16.293740734999787,
+  "preparation_errors": [
+    "JSONDecodeError"
+  ],
+  "study_sha256": "7fffce2a1f3316a202017232f9185b5108d55836475ac7c73c5637ee15b56ba7",
+  "raw_responses_sha256": "d0129788a9d7cafd9c06b7fdac196e2b55e2487d66d2a0e6203cf9406313140c",
+  "original_held_out_keys_or_prompts_modified": false,
+  "completed_predictions_replaced": false
+}

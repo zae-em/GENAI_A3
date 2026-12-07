@@ -12,7 +12,7 @@ if ([AnchorMemoryModulePower]::SetThreadExecutionState([uint32]2147483649) -eq 0
     throw 'Could not request awake time for the memory module'
 }
 try {
-    & $modulePython -X utf8 -m eval.memory_module run
+    & $modulePython -X utf8 -m eval.memory_module_bounded run
     if ($LASTEXITCODE -ne 0) { throw 'Memory module capture stopped; preserve saved observations' }
     & $modulePython -X utf8 -m scripts.analyze_memory_module
     if ($LASTEXITCODE -ne 0) { throw 'Memory module analysis failed; inspect the saved evidence' }

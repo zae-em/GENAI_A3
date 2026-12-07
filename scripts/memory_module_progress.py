@@ -7,20 +7,22 @@ from datetime import datetime, timezone
 
 from app.core.config import ROOT
 from eval.common import read_jsonl, sha
+from scripts.memory_module_paths import active_memory_module
 
 
 def main():
-    study_path = ROOT / "data/memory_module_v1/study.json"
+    active = active_memory_module()
+    study_path = ROOT / active["study"]
     study = json.loads(study_path.read_text(encoding="utf-8"))
     items = [r for r in read_jsonl(ROOT / "data/available_eval/dev/memory.jsonl") if r["id"] in study["registered_items"]]
     expected = sum(len(i["probes"]) for i in items)*(1+(len(study["conditions"])-1)*len(study["summary_seeds"]))
-    path = ROOT / "runtime/a4-memory-module.db"
+    path = ROOT / active["journal"]
     records = []
     if path.exists():
         with closing(sqlite3.connect(path.as_uri()+"?mode=ro", uri=True)) as db:
             records = [(json.loads(k), json.loads(v)) for k, v in db.execute("SELECT key,result FROM record ORDER BY key")]
     probes = [v for k, v in records if k[0] == "probe"]
-    call_path = ROOT / "runtime/a4-memory-module-calls.db"
+    call_path = ROOT / active["calls"]
     calls = []
     if call_path.exists():
         with closing(sqlite3.connect(call_path.as_uri()+"?mode=ro", uri=True)) as db:
@@ -35,7 +37,7 @@ def main():
              "actual_new_model_calls": len(calls), "actual_calls_by_purpose": dict(Counter(r["purpose"] for r in calls)),
              "last_completed_call": calls[-1] if calls else None,
              "held_out_results": False, "original_full_study_complete": False}
-    out = ROOT / "results/a4_modules/memory"
+    out = ROOT / active["out"]
     out.mkdir(parents=True, exist_ok=True)
     (out / "progress.json").write_text(json.dumps(value, indent=2)+"\n", encoding="utf-8", newline="\n")
     print(json.dumps(value, indent=2))

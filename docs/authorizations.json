@@ -116,6 +116,9 @@
     "recorded_at": "2026-12-07T06:53:57.576431+00:00",
     "owner_request": "Do the experiments do the modules one by one",
     "scope_record": "data/memory_module_v1/authorization.json",
-    "original_held_out_study_approved": false
+    "original_held_out_study_approved": false,
+    "active_development_revision": "data/memory_module_v2/study.json",
+    "revision_reason": "Preserved v1 development summary truncation; separately bounded summaries in v2. Original held-out study remains unapproved.",
+    "revision_recorded_at": "2026-12-07T07:22:14.039446+00:00"
   }
 }

@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from statistics import mean, stdev
 
 from eval.common import read_jsonl, sha
-from eval.memory_module import (
+from eval.memory_module_bounded import (
     OUT,
     STUDY,
     baseline_rows,
