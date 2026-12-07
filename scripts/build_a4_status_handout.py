@@ -25,6 +25,8 @@ from reportlab.platypus import (
     TableStyle,
 )
 
+from scripts.memory_module_paths import active_memory_module
+
 ROOT = Path(__file__).resolve().parents[1]
 INK = colors.HexColor("#173e35")
 TEAL = colors.HexColor("#167a63")
@@ -50,7 +52,7 @@ def main():
     compose = read("results/a4/compose_verification.json")
     human = read("results/a4_closeout/human_evaluation.json")
     final_review = read("results/a4_closeout/final_review_sync.json")
-    module_path = ROOT / "results/a4_modules/memory/scored.json"
+    module_path = ROOT / (active_memory_module()["out"]+"/scored.json")
     module = json.loads(module_path.read_text(encoding="utf-8")) if module_path.exists() else {}
     module_complete = module.get("status") == "complete_development_calibration"
     if analysis["status"] != "complete_limited_comparison" or not reproduction["passed"]:
@@ -107,7 +109,7 @@ def main():
         ("Record real team work", "Each member must understand and actually perform/review their contributions; record genuine work and prepare the live workflow, difficult cases and viva.", "Registered group"),
         ("Course submission and rubric", "Use the new verified ZIP and its evidence checklist. The group completes its rubric manually and submits through the course portal; no score, signature or portal submission is invented.", "Group / evaluator"),
     ]
-    if (ROOT / "data/memory_module_v1/study.json").exists():
+    if (ROOT / active_memory_module()["study"]).exists():
         if module_complete:
             evidence_rows = sections[1]["groups"][0][1]
             position = next(i for i, row in enumerate(evidence_rows) if row[0] == "Performance evidence")

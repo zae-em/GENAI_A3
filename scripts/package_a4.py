@@ -10,6 +10,7 @@ from pathlib import Path
 
 from app.core.config import ROOT
 from scripts.a4_scope import closed_historical_development, current_scope
+from scripts.memory_module_paths import active_memory_module
 from scripts.paper_inputs import verify_paper_inputs
 from scripts.scan_shared_source import check, local_secrets
 
@@ -37,9 +38,9 @@ def main():
     memory = json.loads((ROOT / memory_source / "paper_summary.json").read_text(encoding="utf-8"))
     retained_path = ROOT / "results/a4_retained_development/scored.json"
     retained = json.loads(retained_path.read_text(encoding="utf-8")) if retained_path.exists() else {}
-    module_path = ROOT / "results/a4_modules/memory/scored.json"
+    module_path = ROOT / (active_memory_module()["out"]+"/scored.json")
     module = json.loads(module_path.read_text(encoding="utf-8")) if module_path.exists() else {}
-    if not args.checkpoint and (ROOT / "data/memory_module_v1/study.json").exists() and module.get("status") != "complete_development_calibration":
+    if not args.checkpoint and (ROOT / active_memory_module()["study"]).exists() and module.get("status") != "complete_development_calibration":
         raise SystemExit("The newly registered memory module is unfinished; do not label an older ZIP as including it")
     registered_development_complete = (memory.get("all_currently_accepted_probes_completed") is True
                                       and retained.get("status") == "complete_development_calibration")
@@ -62,9 +63,9 @@ def main():
         raise SystemExit("Expanded clean-source rescoring is not verified")
     if not args.checkpoint and module:
         from eval.common import read_jsonl
-        from eval.memory_module import STUDY as MODULE_STUDY
-        from eval.memory_module import selected_items as module_items
-        from eval.memory_module import verify as verify_module
+        from eval.memory_module_bounded import STUDY as MODULE_STUDY
+        from eval.memory_module_bounded import selected_items as module_items
+        from eval.memory_module_bounded import verify as verify_module
         from scripts.analyze_memory_module import analyse as analyse_module
         module_study = verify_module()
         directory = module_path.parent

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T07:00:13.752857+00:00",
+  "generated_at": "2026-12-07T07:25:08.290474+00:00",
   "project": "Anchor",
   "assignment": "AI-4009 Assignment 4",
   "work_state": "finalization_resumed",
@@ -94,7 +94,7 @@
     "extraction": "complete_existing_frozen_experiment_verified",
     "agent": "complete_existing_frozen_experiment_verified",
     "memory": {
-      "registration": "data/memory_module_v1/study.json",
+      "registration": "data/memory_module_v2/study.json",
       "status": "capture_in_progress",
       "observations": 9,
       "expected_observations": 126,

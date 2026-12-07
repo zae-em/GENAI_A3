@@ -35,7 +35,7 @@ The incomplete candidate capture is preserved but not used for final model selec
 
 A separately registered English/Urdu development comparison uses only the already accepted Zaeem/Musa subset. It compares full history, summary only, and summary plus ledger on a previously inspected story. It adds no Roman Urdu or held-out-memory evidence and does not waive the original model gate.
 
-Source: `data/memory_module_v1/study.json`; results: `results/a4_modules/memory/`.
+Source: `data/memory_module_v2/study.json`; results: `results/a4_modules/memory_bounded/`. The earlier truncation failure is retained separately.
 
 The capture is in progress. Do not represent a registration or partial result as complete.
 

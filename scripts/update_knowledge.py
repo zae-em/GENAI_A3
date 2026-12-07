@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from app.core.config import ROOT
 from eval.common import read_jsonl
 from scripts.a4_scope import current_scope
+from scripts.memory_module_paths import active_memory_module
 
 
 def read(path, default=None):
@@ -25,8 +26,8 @@ def main():
     stop = read("results/a4_closeout/STOP_STATUS.json", {})
     resumed = authorization.get("finalization_resumed_on_main", False)
     final_reviews = read("results/a4_closeout/final_review_sync.json", {})
-    module_study = read("data/memory_module_v1/study.json", {})
-    module = read("results/a4_modules/memory/scored.json", {}) or read("results/a4_modules/memory/progress.json", {})
+    module_study = read(active_memory_module()["study"], {})
+    module = read((active_memory_module()["out"]+"/scored.json"), {}) or read((active_memory_module()["out"]+"/progress.json"), {})
     known_gaps = freeze["config"]["known_gaps"]
     if final_reviews.get("all_output_ratings_received"):
         known_gaps = [g for g in known_gaps if "No independent two-person generated-output ratings" not in g]
@@ -82,7 +83,7 @@ def main():
              "sequential_module_experiments": {
                  "extraction": read("results/a4_modules/extraction/report.json", {}).get("status", "not_reported"),
                  "agent": read("results/a4_modules/agent/report.json", {}).get("status", "not_reported"),
-                 "memory": {"registration": "data/memory_module_v1/study.json" if module_study else None,
+                 "memory": {"registration": active_memory_module()["study"] if module_study else None,
                             "status": module.get("status", "registered" if module_study else "not_registered"),
                             "observations": module.get("observations", 0), "expected_observations": module.get("expected_observations"),
                             "languages": module_study.get("languages", []), "held_out_results": False}},

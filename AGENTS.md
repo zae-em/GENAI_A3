@@ -40,10 +40,12 @@ plain language and preserve honest evidence.
 ## Evidence and implementation rules
 
 - The owner's later request, "Do the experiments do the modules one by one",
-  authorizes the separately registered `eval.memory_module` development-only
+  authorizes the separately registered development-only
   English/Urdu comparison. It uses only `data/available_eval/` and existing local
-  assets. Its identity is `data/memory_module_v1/study.json`; output is
-  `results/a4_modules/memory/`. Keep historical cancelled studies closed, request
+  assets. The first revision's summary-cap/JSON failure is preserved under
+  `results/a4_modules/memory/`. The active bounded revision is
+  `eval.memory_module_bounded`, registered in `data/memory_module_v2/study.json`
+  with output in `results/a4_modules/memory_bounded/`. Keep cancelled studies closed, request
   no new checks, and make no original held-out or Roman Urdu claim from this run.
 
 - The historical full-history development check is

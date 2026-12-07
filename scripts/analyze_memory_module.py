@@ -84,7 +84,10 @@ def analyse(items, observations, study, preparations, calls, responses):
             "unmeasured_economic_costs": ["equipment", "electricity", "internet", "hosting"],
             "held_out_results": False, "original_model_gate_waived": False, "original_study_complete": False,
             "inferential_language_effect_or_pilot_size_claim": False,
-            "limitations": study["limitations"]+["Basic output-schema validity is not factual faithfulness or a semantic hallucination measure"]}
+            "summary_bounds": study.get("summary_bounds", {}),
+            "development_revision_feedback": study.get("development_feedback"),
+            "limitations": study["limitations"]+["Basic output-schema validity is not factual faithfulness or a semantic hallucination measure",
+                  "The bounded revision followed an observed development truncation; it is not prospective held-out confirmation"]}
 
 
 def outputs(result):
@@ -101,7 +104,23 @@ def outputs(result):
         text = "A separate accepted-development calibration of retained-clock compaction is registered and still pending. It supplies no held-out memory evidence.\n"
     else:
         end = chr(92)*2
-        lines = [r"\begin{table}[t]\centering\small",
+        study = json.loads(STUDY.read_text(encoding="utf-8"))
+        cfg, bounds = study["configuration"], study["summary_bounds"]
+        lines = [f"The separate bilingual development module uses the first matching accepted English/Urdu story by identifier. "
+                 f"It retains a common recent window of {cfg['keep_last_turns']} turns and a {cfg['memory_budget']}-token memory budget. "
+                 f"M0 reuses {result['reused_m0_observations']} identical full-history answers with per-row provenance. "
+                 f"M1 retains a summary; M2 adds the complete code-rendered active ledger. "
+                 f"The {len(study['summary_seeds'])} summary seeds vary generation while probe decoding and option order remain fixed.",
+                 f"A preserved earlier development attempt hit its output cap and returned truncated JSON. "
+                 f"The separately registered revision limits summaries to {bounds['entries']} source-linked entries, "
+                 f"{bounds['characters_per_entry']} characters per entry and {bounds['generation_tokens']} generation tokens. "
+                 "This is a development adaptation; its results do not validate a held-out model or supply the original pilot.",
+                 "Retained source clocks, summary text, derived periods and the ledger all count toward the memory budget. "
+                 "The complete ledger is reserved first, then summary tail entries are pruned until the same retained entries fit all planned clocks. "
+                 "Expired facts are not restored from discarded source text at probe time. "
+                 "The experimental ledger automatically confirms validated AI extraction to expose its errors; the product requires human confirmation. "
+                 "Identical complete summary requests replay their captured response, including a saved failure; this is not an independent second inference.",
+                 r"\begin{table}[t]\centering\small",
                  r"\caption{Bilingual development memory module. Mean/SD are over summary seeds; M0 reuses the identical recorded requests once. This is not held-out evidence.}",
                  r"\begin{tabular}{llrrrr}\toprule", "Lang. & Mode & Probes & Mean (\\%) & SD (pp) & Errors "+end, r"\midrule"]
         for row in result["rows"]:

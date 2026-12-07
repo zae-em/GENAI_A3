@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-07T07:25:05.988916+00:00",
+  "study_sha256": "dd7f87df7bd9565064b512203e376f33e956b77d16e990c69e44e0150d81d688",
+  "status": "capture_in_progress",
+  "observations": 9,
+  "expected_observations": 126,
+  "by_language_condition": {
+    "en/M0": 9
+  },
+  "preparations_completed": {},
+  "preparation_errors": {},
+  "actual_new_model_calls": 0,
+  "actual_calls_by_purpose": {},
+  "last_completed_call": null,
+  "held_out_results": false,
+  "original_full_study_complete": false
+}

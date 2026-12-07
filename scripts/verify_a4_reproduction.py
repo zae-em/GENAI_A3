@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 
 from app.core.config import ROOT
 from scripts.a4_scope import current_scope
+from scripts.memory_module_paths import active_memory_module
 
 
 def main():
@@ -32,10 +33,10 @@ def main():
     if retained:
         commands += [[sys.executable, "-c", "from eval.retained_development import verify; verify()"],
                      [sys.executable, "-m", "scripts.analyze_retained_development"]]
-    module_path = ROOT / "results/a4_modules/memory/scored.json"
+    module_path = ROOT / (active_memory_module()["out"]+"/scored.json")
     module = module_path.exists() and json.loads(module_path.read_text(encoding="utf-8")).get("status") == "complete_development_calibration"
     if module:
-        commands += [[sys.executable, "-c", "from eval.memory_module import verify; verify()"],
+        commands += [[sys.executable, "-c", "from eval.memory_module_bounded import verify; verify()"],
                      [sys.executable, "-m", "scripts.analyze_memory_module"]]
     checks = []
     for args in commands:
@@ -55,7 +56,7 @@ def main():
         paths += ["results/a4_retained_development/main_results.csv",
                   "submission/a4/paper/generated_memory/retained_development.tex"]
     if module:
-        paths += ["results/a4_modules/memory/main_results.csv", "submission/a4/paper/generated_memory/module_experiment.tex"]
+        paths += [(active_memory_module()["out"]+"/main_results.csv"), "submission/a4/paper/generated_memory/module_experiment.tex"]
     for name in paths:
         # Git normalizes text on Windows; compare canonical newline bytes.
         before = (ROOT / name).read_bytes().replace(b"\r\n", b"\n")

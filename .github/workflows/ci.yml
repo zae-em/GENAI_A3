@@ -39,6 +39,7 @@ jobs:
           python -c "from eval.development_author_format import verify; verify()"
           python -c "from eval.retained_development import verify; verify()"
           python -c "from eval.memory_module import verify; verify()"
+          python -c "from eval.memory_module_bounded import verify; verify()"
       - name: Recalculate the completed limited comparison without model access
         run: |
           python -m scripts.analyze_a4
@@ -55,8 +56,8 @@ jobs:
           git diff --exit-code -- results/a4_retained_development/main_results.csv submission/a4/paper/generated_memory/retained_development.tex
       - name: Recalculate completed bilingual memory module
         run: |
-          python -c "import json, subprocess, sys; from pathlib import Path; p=Path('results/a4_modules/memory/scored.json'); complete=p.exists() and json.loads(p.read_text(encoding='utf-8')).get('status')=='complete_development_calibration'; complete and subprocess.run([sys.executable,'-m','scripts.analyze_memory_module'],check=True)"
-          git diff --exit-code -- results/a4_modules/memory/main_results.csv submission/a4/paper/generated_memory/module_experiment.tex
+          python -c "import json, subprocess, sys; from pathlib import Path; p=Path('results/a4_modules/memory_bounded/scored.json'); complete=p.exists() and json.loads(p.read_text(encoding='utf-8')).get('status')=='complete_development_calibration'; complete and subprocess.run([sys.executable,'-m','scripts.analyze_memory_module'],check=True)"
+          git diff --exit-code -- results/a4_modules/memory_bounded/main_results.csv submission/a4/paper/generated_memory/module_experiment.tex
       - name: Build application image
         run: docker build --tag anchor-ci .
       - name: Archive engineering evidence

@@ -1,17 +1,33 @@
 {
-  "checked_at": "2026-12-07T07:03:57.012894+00:00",
+  "checked_at": "2026-12-07T07:15:27.328222+00:00",
   "study_sha256": "7fffce2a1f3316a202017232f9185b5108d55836475ac7c73c5637ee15b56ba7",
-  "status": "capture_in_progress",
-  "observations": 9,
+  "status": "stopped_after_development_summary_failure",
+  "observations": 18,
   "expected_observations": 126,
   "by_language_condition": {
-    "en/M0": 9
+    "en/M0": 9,
+    "en/M1": 9
   },
-  "preparations_completed": {},
-  "preparation_errors": {},
-  "actual_new_model_calls": 0,
-  "actual_calls_by_purpose": {},
-  "last_completed_call": null,
+  "preparations_completed": {
+    "summary": 1
+  },
+  "preparation_errors": {
+    "JSONDecodeError": 1
+  },
+  "actual_new_model_calls": 1,
+  "actual_calls_by_purpose": {
+    "compaction": 1
+  },
+  "last_completed_call": {
+    "id": 1,
+    "created_at": "2026-12-07T12:11:37.501310+05:00",
+    "purpose": "compaction",
+    "latency_ms": 977624.4440999872,
+    "ok": 1,
+    "error": null
+  },
   "held_out_results": false,
-  "original_full_study_complete": false
+  "original_full_study_complete": false,
+  "stopped_at": "2026-12-07T07:19:02.466013+00:00",
+  "reason": "First development summary copied background and acknowledgments until its output cap, returning truncated JSON. Preserve it; register a separate bounded development revision rather than modify this frozen capture."
 }

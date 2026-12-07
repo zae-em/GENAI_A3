@@ -88,14 +88,14 @@ is claimed.
 
 The owner's later module-by-module request authorizes a separately registered
 English/Urdu development comparison on the existing Zaeem/Musa subset. It does
-not resume the cancelled registrations below. The selection is the first matching
+not resume the cancelled registrations below. The first module attempt hit its summary cap; its raw truncated response and failed observations remain preserved. The active revision is `data/memory_module_v2/study.json`, with bounded entries and output, under `results/a4_modules/memory_bounded/`. The selection is the first matching
 accepted development story by identifier, never by model score. M0 reuses exact
 recorded full-history answers; M1/M2 use the retained-clock core across the
 registered summary seeds. This is a development experiment, not the missing
 held-out study or a Roman Urdu claim. No new reviews or assets are needed.
 
 ```powershell
-python -c "from eval.memory_module import verify; verify()"
+python -c "from eval.memory_module_bounded import verify; verify()"
 # Read progress on the original inference laptop without a model request:
 python -m scripts.memory_module_progress
 # Only after all shared observations are complete, on any checked checkout:

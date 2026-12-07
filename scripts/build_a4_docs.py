@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 
 from app.core.config import ROOT
 from scripts.a4_scope import closed_historical_development, current_scope
+from scripts.memory_module_paths import active_memory_module
 
 
 def read(name, default=None):
@@ -39,8 +40,8 @@ def main():
     retained = read("results/a4_retained_development/scored.json", {})
     retained_complete = retained.get("status") == "complete_development_calibration"
     historical_closed = closed_historical_development()
-    module_study = read("data/memory_module_v1/study.json", {})
-    module = read("results/a4_modules/memory/scored.json", {})
+    module_study = read(active_memory_module()["study"], {})
+    module = read((active_memory_module()["out"]+"/scored.json"), {})
     module_complete = module.get("status") == "complete_development_calibration"
     module_note = ("separate bilingual development memory module complete; " if module_complete else
                    "separate bilingual development memory module running; ") if module_study else ""
@@ -97,7 +98,7 @@ def main():
                  "A separately registered English/Urdu development comparison uses only the already accepted Zaeem/Musa subset. "
                  "It compares full history, summary only, and summary plus ledger on a previously inspected story. "
                  "It adds no Roman Urdu or held-out-memory evidence and does not waive the original model gate.", "",
-                 "Source: `data/memory_module_v1/study.json`; results: `results/a4_modules/memory/`."]
+                 "Source: `data/memory_module_v2/study.json`; results: `results/a4_modules/memory_bounded/`. The earlier truncation failure is retained separately."]
         if module_complete:
             card += ["", "| Language | Condition | Probes | Seed mean (%) | Seed SD (pp) | Errors |",
                      "|---|---|---:|---:|---:|---:|"]
