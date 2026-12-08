@@ -1,0 +1,22 @@
+{
+  "recorded_at": "2026-12-08T15:05:56.816253+05:00",
+  "timing": "After owner reported GPU launch, before receipt of GPU output; local faithful-state diagnostic already observed",
+  "confirmatory_preregistration": false,
+  "analysis_source": "research/pilot_v1/compare.py",
+  "sha256": "654ec7f11481b0cded45b351802a4822e3fb27e6c00e1cbb566bc76eb10abf4c",
+  "planned_outputs": [
+    "Matched copy-condition differences by original case",
+    "Descriptive case-resample intervals",
+    "Update rejection and token-use summaries",
+    "Typed-only overgrant/undergrant diagnostics with author oracle"
+  ],
+  "unmeasured": "No invented free-text semantic retention labels or new human review",
+  "source_revisions": [
+    {
+      "previous_sha256": "50dab98d33f39c156a285a9a5c3a00662782c2c212e2495acd107ad724600d18",
+      "new_sha256": "654ec7f11481b0cded45b351802a4822e3fb27e6c00e1cbb566bc76eb10abf4c",
+      "recorded_at": "2026-12-08T15:07:52.036222+05:00",
+      "reason": "Removed an unused import flagged by Ruff; no inference or analysis rule changed; no GPU output received"
+    }
+  ]
+}

@@ -50,6 +50,10 @@ chat, so the owner may need to launch the prepared notebook manually. Results
 are not delivered to this chat automatically. Return the produced results ZIP
 or its local file path; the agent can then verify and rescore its evidence.
   python -m scripts.receive_publication_results --archive <downloaded-zip-path>
+After complete capture, paired exploratory analysis is available with:
+  python -m research.pilot_v1.compare --results-dir <imported-results-directory>
+Its timing is recorded in analysis_extension.json: after the reported GPU launch,
+before GPU results were received. It is not a confirmatory preregistration.
 
 Cloud-location setup/download approval was subsequently granted explicitly; see
 cloud_authorization.json. The owner reports the notebook is running; see
