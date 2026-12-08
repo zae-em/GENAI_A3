@@ -7,6 +7,12 @@ supervisor involvement. Start with `publication/STATE.json` and the
 checklist, artifacts and reproduction instructions below are historical evidence.
 They are not the requirements of the new paper.
 
+The [focused publication verdict](../publication/PUBLICATION_VERDICT.html) records
+the deeper literature check. It found substantial overlap, including research on
+query-critical false drops. The current recommendation is a credited replication
+and narrow extension pilot; field-wide novelty and publication acceptance are
+not established. Read it before starting a new study.
+
 Start here on another laptop or with another coding agent.
 
 **Current branch:** use `main`. The owner resumed the final assignment after

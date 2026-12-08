@@ -10,8 +10,9 @@
     "Muhammad Musa Khan"
   ],
   "actual_contributions": "Record each member's real new work; authorship and contribution statements must reflect that work.",
-  "current_stage": "literature_and_dataset_fit_audit",
-  "research_gap_status": "source_supported_candidate_not_confirmed_field_wide_novelty",
+  "current_stage": "focused_literature_verdict_complete_conditional_pilot_recommended",
+  "research_gap_status": "substantial_overlap_found_narrow_replication_extension_unconfirmed",
+  "latest_assessment": "publication/literature_verdict.json",
   "primary_language_recommendation": "English; multilingual extension is optional future work",
   "new_study_registered": false,
   "new_experiments_started": false,
@@ -25,5 +26,5 @@
     "dataset_or_model_downloads": "explicit_permission_required",
     "paid_services_accounts_tokens_external_sends_or_submissions": "explicit_permission_required"
   },
-  "next_step": "Approve suitable official data acquisition, inspect schema and provenance, then finish a separate publication protocol before a pilot."
+  "next_step": "Choose an authority-preserving replication/extension protocol after approved official benchmark acquisition. Validate labels and local feasibility in development before deciding whether a full paper adds a useful insight. No acceptance forecast is supported."
 }

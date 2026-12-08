@@ -7,6 +7,15 @@ and `publication/RESEARCH_PLAN.html`. Existing assignment results remain histori
 the new paper has no new empirical results yet. The current work is a literature
 and dataset-fit audit, not a resumed cancelled study or reopened review round.
 
+The deeper focused review is `publication/literature_verdict.json`, rendered as
+`publication/PUBLICATION_VERDICT.html`. ARCBench, EAL-Bench, query-critical
+filtering and derived-memory-control work substantially overlap the broad idea.
+EAL-Bench is now the preferred primary data candidate, with synthetic permission
+labels and an explicit original-materials licence. Acquisition still needs
+approval and no local compatibility has been demonstrated. Proceed only with a
+justified replication/extension pilot, not a claim that the earlier sparse-store
+limitation establishes a new field-wide gap. The course evidence is unchanged.
+
 Update after the owner's sequential-module request: extraction and agent reports
 are under `results/a4_modules/`. A new, separately registered bilingual memory
 development module uses only already accepted Zaeem/Musa English and Urdu items.

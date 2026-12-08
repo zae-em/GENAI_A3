@@ -1,5 +1,5 @@
 {
-  "audit_type": "initial_primary_source_reading_and_dataset_discovery",
+  "audit_type": "focused_primary_source_overlap_and_dataset_fit_review",
   "not_a_completed_systematic_review": true,
   "sources": [
     {
@@ -7,7 +7,7 @@
       "title": "Revoked but Still Authoritative: An Empirical Study of Revocation Enforcement in Agent-Memory Systems",
       "url": "https://arxiv.org/html/2609.08258v2",
       "read_scope": "abstract, method/guard description, benign-cost analysis and stated limitations",
-      "relevance": "Explicitly leaves sparse-store utility cost open; foundation for the candidate research question.",
+      "relevance": "Leaves sparse-store utility cost open within this study. Later cross-paper checking found substantial adjacent work on query-critical false drops; this limitation alone cannot establish novelty.",
       "short_evidence_quote": "says nothing about sparse stores, where withholding the only copy of a live fact is the bad case.",
       "claim_limit": "An identified limitation in this paper is not proof that no other paper studies it."
     },
@@ -46,7 +46,7 @@
       "id": "obsolete_facts",
       "title": "When Retrieval Is Not Enough: Obsolete Facts in Agent Memory",
       "url": "https://arxiv.org/abs/2610.36308",
-      "read_scope": "primary abstract and stated experiment scope",
+      "read_scope": "abstract, introduction, dataset/chain construction, equal-size evidence intervention and inference protocol in the full HTML paper",
       "relevance": "Stale competing facts under evidence-budget changes already have a focused study; a simple replication of that question is not a new gap."
     },
     {
@@ -64,14 +64,14 @@
       "id": "authorization_laundering",
       "title": "Agent Memory Is a Surface for Endogenous Authorization Laundering",
       "url": "https://arxiv.org/html/2609.01836v2",
-      "read_scope": "abstract, writer/memory/executor design and capacity-pressure ablation",
-      "relevance": "Already examines unauthorized actions, rejected legitimate actions and capacity limits. The new paper cannot claim to introduce that general tradeoff; distinguish the sparse-store compaction interaction."
+      "read_scope": "abstract, writer/memory/executor design, capacity-pressure ablation, source-filtering and event-based-memory comparisons, deployment scope and synthetic-data limitations",
+      "relevance": "Direct overlap: bounded memory, changing authority, legitimate-action loss, event extraction and a deterministic reducer are already studied. Neither a rule ledger nor the general safety-utility tradeoff is a new contribution."
     },
     {
       "id": "budgeted_verification",
       "title": "When Stale Constraints Go Unchecked: Budgeted Verification Failures in Inherited Agent Memory",
       "url": "https://arxiv.org/abs/2608.25553v3",
-      "read_scope": "primary abstract and version description",
+      "read_scope": "primary abstract, current full-HTML introduction, fixed-budget design, oracle versus target-blind controls and evidence chronology",
       "relevance": "Already studies limited-budget provenance verification; distinguish deciding which source to re-check from filtering away the only current evidence."
     },
     {
@@ -90,6 +90,87 @@
       "read_scope": "dataset card, displayed schema/examples and repository evaluation description",
       "licence_observed": "MIT on the dataset card",
       "fit": "Existing English temporal/update QA labels; not ready-made cancelled-rule action labels. Its free-text grading needs separate validation."
+    },
+    {
+      "id": "eal_release",
+      "title": "EAL-Bench official code, original benchmark materials and usage guide",
+      "url": "https://github.com/tommasocerruti/eal-bench",
+      "usage_url": "https://github.com/tommasocerruti/eal-bench/blob/main/USAGE.md",
+      "licence_url": "https://github.com/tommasocerruti/eal-bench/blob/main/LICENSE",
+      "read_scope": "repository README, usage-guide evaluation tracks, reference validation, native-tool requirement and Apache licence",
+      "licence_observed": "Apache-2.0 explicitly covers code and original cases, prompts, annotations and datasets; inspect any separately sourced dependencies before reuse.",
+      "fit": "Best current primary candidate: authored organizational histories, matched permitted/forbidden requests and a deterministic oracle. Its default experiment routes use paid providers; local compatibility needs a separate smoke test, not a promise of free plug-and-play execution. No repository or benchmark files acquired."
+    },
+    {
+      "id": "query_critical_filtering",
+      "title": "When Should LLM Agents Forget? Memory Filtering Under Query-Critical Resolver Errors",
+      "url": "https://arxiv.org/html/2611.17338",
+      "read_scope": "abstract, full main-text pipeline and scenario definitions, resolver-error interventions, limitations, budget-constrained assembly appendix and grading-audit description",
+      "relevance": "Direct overlap with the proposed mechanism: dropping needed current evidence, unreliable validity labels, hard versus soft retention and scarcity are already studied. A calibration-selected filtering policy and MemoryAgentBench diagnostic also exist.",
+      "claim_limit": "A claim that false blocking or losing the only useful fact is a new discovery is not defensible. No official reusable generator repository or licence was verified here."
+    },
+    {
+      "id": "arcbench",
+      "title": "Do Agents Still Follow the Rules? Benchmarking Rule Compliance under Agent Context Compaction",
+      "url": "https://arxiv.org/html/2611.03223",
+      "code_url": "https://github.com/VUAISec/ARCBench",
+      "read_scope": "primary abstract, introduction, benchmark design, matched full-context controls, compaction factors, violation attribution and official repository commands/metrics",
+      "relevance": "Already tests rule compliance inside an agent harness with compaction budgets and separates retained-rule violations from rule loss. Retention is not a sufficient proxy for behavior.",
+      "fit": "Useful methodological comparator. A source-specific reuse licence was not verified; do not assume that public code is freely redistributable."
+    },
+    {
+      "id": "beyond_source_records",
+      "title": "Beyond Source Records: Benchmarking Memory Control in LLM Agents",
+      "url": "https://arxiv.org/pdf/2612.06827",
+      "abstract_url": "https://arxiv.org/abs/2612.06827",
+      "code_url": "https://github.com/Nemophilist117/CoMem",
+      "read_scope": "primary abstract, PDF problem formulation and discussion of derived summaries/plans/outputs, task continuity, joint success and linked repository overview",
+      "relevance": "Already evaluates deletion, invalidation, supersession and isolation alongside task completion; it discusses retaining authorized surrounding information while controlling affected spans.",
+      "claim_limit": "Do not introduce joint safety/utility evaluation or propagating changes beyond the source record as new. Full artifact provenance and reuse licence remain unchecked."
+    },
+    {
+      "id": "tepa",
+      "title": "TEPA: Revoking Stale Memories for Conflict-Robust Language Agents",
+      "url": "https://arxiv.org/html/2608.07429",
+      "read_scope": "primary abstract, method outline, benchmark scope, discussion, key-noise limitation and boundary conditions",
+      "relevance": "Validity state, keyed revocation, retained audit history and later re-promotion already have prior work. Key extraction and multi-hop composition limit the mechanism."
+    },
+    {
+      "id": "restore_counterfactual",
+      "title": "What Eviction Destroys: A Restore-Counterfactual Audit of Forgetting in Agent Memory",
+      "url": "https://arxiv.org/html/2609.08279",
+      "read_scope": "primary abstract, restore intervention and decomposition, redundancy-aware eviction setup, discussion and limitations",
+      "relevance": "Already separates missing stored evidence, retrieval failure and reader failure under memory budgets. Gold-evidence restoration is a diagnostic, not an admissible deployment method."
+    },
+    {
+      "id": "provenance_cost",
+      "title": "Ask, Forget, Repair: What Provenance-Gated Agent Memory Costs Across Six Language Models",
+      "url": "https://arxiv.org/html/2611.36401",
+      "read_scope": "primary abstract, threat model overview, runtime-versus-label distinction, benign-task/user-confirmation cost and discussion",
+      "relevance": "Already measures legitimate-task friction from a memory defense and distinguishes model compliance from runtime enforcement. Synthetic user interaction is not human evidence."
+    },
+    {
+      "id": "memory_repair",
+      "title": "When Evidence Changes: Evaluating Memory Repair and Re-reading in Language-Model Agents",
+      "url": "https://arxiv.org/html/2610.03902",
+      "read_scope": "primary abstract, pipeline/task overview and limitations",
+      "relevance": "Repair after evidence revision and comparison with source-filtered re-reading already exist; include an adequate re-reading baseline in any claimed memory-cost benefit.",
+      "fit": "Not selected: the paper uses public ICU records rather than the fictional-only data required here."
+    },
+    {
+      "id": "robust_memory_changes",
+      "title": "Accept Changes, Reject Attacks: Robust Memory Management for LLM Agents",
+      "url": "https://arxiv.org/html/2610.41056",
+      "read_scope": "primary abstract/introduction, robustness definition and one-shot synthesis/checking description",
+      "relevance": "Already balances ordinary inputs, real updates and attacks, with evidence-conditioned accuracy. Synthetic inserted turns do not automatically supply realistic generalization."
+    },
+    {
+      "id": "tmlr_criteria",
+      "title": "TMLR official acceptance criteria",
+      "url": "https://www.jmlr.org/tmlr/acceptance-criteria.html",
+      "read_scope": "complete official acceptance-criteria page",
+      "relevance": "Evidence and useful communicated findings matter. The policy explicitly allows informative robustness/reproducibility studies; novelty of the method alone is not a necessary acceptance criterion.",
+      "claim_limit": "This is one venue's policy, not a prediction that this project qualifies or will be accepted."
     },
     {
       "id": "locomo",

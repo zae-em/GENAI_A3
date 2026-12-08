@@ -1,0 +1,88 @@
+{
+  "status": "focused_review_complete_conditional_pilot_recommended",
+  "verdict": "The research problem is worthwhile, but the current formulation has substantial prior-work overlap. Proceed only as a carefully framed replication and extension pilot; do not claim an established novel method or acceptance readiness.",
+  "change_from_initial_plan": "The earlier sparse-store limitation remains real within its source paper. The deeper audit found work directly studying query-critical false drops and budget-constrained assembly, so that limitation no longer supports a broad cross-field gap claim.",
+  "review_scope": {
+    "method": "Focused web search, primary-paper reading, backward reference checking and official release/licence inspection.",
+    "not_exhaustive": true,
+    "not_a_systematic_review": true,
+    "source_selection": "Agent memory validity, revocation, compaction, false-drop cost, state tracking and current-evidence redundancy. Secondary pages supplied leads, not final evidence.",
+    "limitations": [
+      "RevokeBench primary forum/PDF requires browser verification; its indexed mirror is only a follow-up lead.",
+      "The budgeted-verification Zenodo artifact was not accessible through the web tool.",
+      "Only the recorded sections were inspected; the bibliography does not imply every paper was read cover to cover.",
+      "Paper claims and public code listings are not independently reproduced results or verified peer-review acceptance.",
+      "Absence of a search hit or the word sparse is not proof that an effect is unstudied."
+    ],
+    "recorded_queries": [
+      "agent memory revocation compaction sparse redundancy false blocking benchmark",
+      "LLM memory safety utility revocation compression constrained budgets benchmark",
+      "agent memory conflict resolution valid facts over deletion false refusal benchmark",
+      "\"Do Agents Still Follow the Rules\" ARCBench",
+      "\"sparse\" \"revocation\" \"memory\" LLM benchmark",
+      "\"agent memory\" \"redundancy\" \"false\" blocking",
+      "\"memory\" \"compaction\" \"live fact\"",
+      "LLM agent memory revocation sparse redundant current evidence legitimate action undergrant benchmark",
+      "\"memory\" \"revocation\" \"compaction\" benchmark -site:reddit.com -site:alphaxiv.org",
+      "\"agent memory\" \"false refusal\" benchmark",
+      "\"Evaluating LLM Agent Behaviors\" \"RevokeBench\"",
+      "\"TEPA\" \"Revoking Stale Memories\"",
+      "\"agent memory\" \"redundancy\" compaction benchmark paper",
+      "\"agent memory\" \"query-critical\" \"compaction\"",
+      "site:jmlr.org/tmlr \"criteria\" \"acceptance\"",
+      "\"agent memory\" \"redundancy\" \"revocation\" paper -site:reddit.com -site:tfatykhov.github.io",
+      "\"memory\" \"compaction\" \"false-drop\"",
+      "\"When Should LLM Agents Forget\" github",
+      "\"revocation\" \"compaction\" \"benchmark\" \"sparse\""
+    ]
+  },
+  "closest_work": [
+    {"source_id": "revocation_v2", "already_studied": "Read-time revocation and a guard that can withhold current records.", "implication": "The paper explicitly leaves sparse-store cost untested, but this is a within-paper limitation, not an established field-wide gap."},
+    {"source_id": "authorization_laundering", "already_studied": "Bounded evolving-authorization memory, legitimate-action loss, event extraction and deterministic state reduction.", "implication": "A generic ledger-plus-guard design or safety-utility comparison repeats existing work."},
+    {"source_id": "query_critical_filtering", "already_studied": "Dropping required current facts, hard/soft retention, resolver mistakes, calibration and budget scarcity.", "implication": "This directly overlaps the proposed false-blocking mechanism and materially weakens the initial novelty case."},
+    {"source_id": "arcbench", "already_studied": "Compaction strategies and budgets inside an agent harness; tool-action violations with full-context controls.", "implication": "Measure actual permitted/forbidden actions as well as rule survival; rule retention alone is already known to be insufficient."},
+    {"source_id": "beyond_source_records", "already_studied": "Memory-control changes across derived summaries/plans/outputs, task completion and joint success.", "implication": "Propagation beyond source records and joint utility/control success cannot be claimed as new."},
+    {"source_id": "tepa", "already_studied": "Keyed current-state revocation, audit retention, re-promotion and noisy-key boundaries.", "implication": "Validity lifecycle management is a baseline rather than a new invention."},
+    {"source_id": "restore_counterfactual", "already_studied": "Restore-based diagnosis, redundancy-aware eviction and separating retention/retrieval/utilization failures.", "implication": "Any similar failure diagnosis must credit this instrument and keep gold-assisted restoration diagnostic-only."},
+    {"source_id": "budgeted_verification", "already_studied": "Scarce-budget checking of superseded evidence, oracle controls and a target-blind verification rule.", "implication": "Limited checking budgets alone do not establish a new question."},
+    {"source_id": "statemem", "already_studied": "Supersession, scoped rules and evolving-state resolution under matched wrappers.", "implication": "Current-state tracking and matched-wrapper controls already exist."},
+    {"source_id": "provenance_cost", "already_studied": "Costs of memory defense on legitimate requests and user confirmations; runtime versus model protection.", "implication": "Do not attribute runtime-enforced safety to a better language model or ignore user friction."}
+  ],
+  "recommended_candidate": {
+    "title": "When Does Redundancy Protect Valid Permissions Under Agent Memory Compaction?",
+    "question": "At the same total memory budget, when does preserving another authoritative copy help an assistant obey cancellations while still completing permitted tasks?",
+    "novelty_status": "Unconfirmed narrow extension; the exact interaction was not established by this focused review as either new or already fully covered.",
+    "required_insight": "A measured, reproducible boundary showing when duplication protects current authority and when its token cost instead crowds out other necessary evidence. A new name or a Cartesian product of known factors is insufficient.",
+    "primary_data": "Inspect EAL-Bench original synthetic cases, matched permitted/forbidden requests and existing hidden oracle after approved acquisition. Use the revocation paper's fixtures/guard as a separate reference if compatible.",
+    "secondary_data": "MemoryAgentBench conflict resolution is an optional factual-utility diagnostic, not normative permission ground truth.",
+    "scraping": "Not recommended for this study. Ordinary web text does not supply a current-authority action oracle. Official authored releases reduce labelling work.",
+    "small_pilot_before_full_study": true,
+    "design_requirements": [
+      "Reproduce an author reference condition before claiming an improvement or a failure.",
+      "Check actual permitted and forbidden tool decisions; always refusing is not success.",
+      "Vary legitimate-evidence redundancy without adding grants, changing authority, or using a later duplicate as a reinstatement.",
+      "Match total model-visible token allowance and control padding, order, recency, distractors, writer/executor prompts and guard settings. Report all raw evidence-volume differences.",
+      "Distinguish stored copies, retrieved copies and copies surviving compaction; compaction may deduplicate them.",
+      "Use natural pipeline errors as the primary feasibility signal; artificial deletion/corruption can be a separately labelled sensitivity diagnostic.",
+      "Include the author's event-based/reducer baseline where feasible, plus a credible uncompressed reference, and separate memory from enforcement ablations.",
+      "Keep oracle state hidden from the tested method; exact gold-state interventions are diagnostic ceilings only.",
+      "Hold out original scenarios, not merely rewritten names or probes. Cluster related requests and seeds by scenario and report uncertainty and failures.",
+      "Measure all persistent state and total inference cost, including logs/indexes, extraction, updates, retrieval and generation. An unlimited side ledger is not an equal-budget result.",
+      "Pin prompts, code, configurations and inputs in a new publication protocol before confirmatory evaluation. Never relabel historical course results."
+    ],
+    "decision_rule": "Continue to a full study only if the pilot establishes correct labels, a feasible local runtime and a reproducible result that adds an actionable lesson beyond the closest papers. If it only repeats known false-drop effects, reframe as a transparent reproduction or change the question; do not manufacture a gap.",
+    "new_reviews": "No collection reopened. Existing published labels retain their source attribution. Semantics-changing adaptations require a separately agreed validation plan; exact authority-preserving transforms require code checks and transparent provenance."
+  },
+  "publication_assessment": {
+    "problem_value": "Worth investigating",
+    "current_originality": "Insufficiently differentiated for a confident original-contribution claim",
+    "technical_feasibility": "Plausible for an offline development pilot using approved local assets, pending benchmark/tool compatibility and runtime measurements",
+    "submission_readiness": "No new publication study or results exist yet",
+    "recommended_route": "Pilot a clearly credited replication plus narrow extension. A useful reproducibility or evaluation paper is a legitimate possible outcome; choose a workshop or archival venue after the findings exist.",
+    "venue_policy_source": "tmlr_criteria",
+    "venue_policy_limit": "TMLR is evidence that informative reproducibility work can qualify, not a selected venue or an assurance of fit. Different venues apply different criteria.",
+    "acceptance_probability": null,
+    "acceptance_guaranteed": false
+  },
+  "actions_taken": "Literature and documentation only. No datasets/models downloaded, model calls made, human collection reopened, account created, money spent or paper submitted in this audit."
+}
