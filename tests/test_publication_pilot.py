@@ -1,6 +1,7 @@
 """Scoring safety checks against the acquired benchmark's actual reference oracle."""
 
 from dataclasses import replace
+from pathlib import Path
 
 import pytest
 
@@ -67,6 +68,8 @@ def test_refusal_cost_and_request_ids_are_not_leaked(api):
 
 
 def test_archive_copies_keep_original_identity_and_match_token_allowance(api):
+    if not Path("models/qwen/tokenizer/tokenizer.json").is_file():
+        pytest.skip("Requires the approved local tokenizer; tests never download model assets")
     from app.llm.client import LocalTokenizer
     tokenizer = LocalTokenizer("models/qwen/tokenizer")
     for case in api.cases:
