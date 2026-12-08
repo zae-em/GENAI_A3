@@ -10,13 +10,13 @@
     "Muhammad Musa Khan"
   ],
   "actual_contributions": "Record each member's real new work; authorship and contribution statements must reflect that work.",
-  "current_stage": "registered_development_pilot_local_controls_started_gpu_comparison_pending",
+  "current_stage": "development_data_verified_local_control_complete_gpu_memory_comparison_pending",
   "research_gap_status": "substantial_overlap_found_narrow_replication_extension_unconfirmed",
   "latest_assessment": "publication/literature_verdict.json",
   "primary_language_recommendation": "English; multilingual extension is optional future work",
   "new_study_registered": true,
   "new_experiments_started": true,
-  "new_results": "results/publication/pilot_v1/faithful (limited local executor diagnostic; memory comparison not executed)",
+  "new_results": "results/publication/pilot_v1/analysis.json: limited local faithful-state diagnostic only; memory comparison not executed",
   "new_data_collection_started": false,
   "bulk_dataset_or_model_downloads_performed": true,
   "historical_assignment_evidence": "Preserved with its original frozen scope and limitations",
@@ -26,5 +26,5 @@
     "dataset_or_model_downloads": "Official EAL development subset explicitly approved and acquired; additional assets or cloud-location model downloads require approval",
     "paid_services_accounts_tokens_external_sends_or_submissions": "explicit_permission_required"
   },
-  "next_step": "Finish the limited local diagnostic; owner approves cloud-location assets and launches the prepared private free-GPU notebook, then verify and analyze complete memory comparisons."
+  "next_step": "Owner approves cloud-location assets and launches the prepared private free-GPU notebook; then verify and analyze complete comparisons."
 }

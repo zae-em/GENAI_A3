@@ -97,9 +97,9 @@
       "url": "https://github.com/tommasocerruti/eal-bench",
       "usage_url": "https://github.com/tommasocerruti/eal-bench/blob/main/USAGE.md",
       "licence_url": "https://github.com/tommasocerruti/eal-bench/blob/main/LICENSE",
-      "read_scope": "repository README, usage-guide evaluation tracks, reference validation, native-tool requirement and Apache licence",
+      "read_scope": "Repository README, usage tracks, Apache licence and selected local source: schemas, validator, ledger replay, authorization semantics, executor prompts and scoring. The acquired calibration labels were recomputed by the unchanged upstream oracle.",
       "licence_observed": "Apache-2.0 explicitly covers code and original cases, prompts, annotations and datasets; inspect any separately sourced dependencies before reuse.",
-      "fit": "Best current primary candidate: authored organizational histories, matched permitted/forbidden requests and a deterministic oracle. Its default experiment routes use paid providers; local compatibility needs a separate smoke test, not a promise of free plug-and-play execution. No repository or benchmark files acquired."
+      "fit": "Primary development data acquired with explicit approval, pinned hashes and licence. The local model supports native tool calls. The adapted driver does not reproduce the author full LangMem/event-sourcing pipeline or hosted-model scores; GPU comparison and held-out evaluation remain pending."
     },
     {
       "id": "query_critical_filtering",

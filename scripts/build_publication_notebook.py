@@ -3,6 +3,7 @@
 import argparse
 import json
 import re
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,6 +15,8 @@ def main():
     args = parser.parse_args()
     if not re.fullmatch(r"[0-9a-f]{40}", args.source_commit):
         raise ValueError("Use a full source commit SHA")
+    subprocess.run(["git", "cat-file", "-e", args.source_commit+":publication/pilot_v1/registration.json"],
+                   cwd=ROOT, check=True, capture_output=True)
     assets = json.loads((ROOT / "publication/pilot_v1/cloud_assets.json").read_text())
     dependencies = [f"{name}=={value}" for name, value in assets["python_dependencies"].items()
                     if name not in ("numpy", "scipy")]

@@ -84,5 +84,6 @@
     "acceptance_probability": null,
     "acceptance_guaranteed": false
   },
-  "actions_taken": "Literature and documentation only. No datasets/models downloaded, model calls made, human collection reopened, account created, money spent or paper submitted in this audit."
+  "actions_taken": "The original literature-audit phase involved reading and documentation only. Subsequent separately approved development acquisition and local diagnostic calls are recorded in STATE.json and pilot_v1/. The literature assessment does not certify a completed experiment or paper. No human collection was reopened or paper submitted.",
+  "subsequent_work": "See pilot_v1/README.txt and ../results/publication/pilot_v1/REPORT.html for the separately registered development pilot and its current limits."
 }

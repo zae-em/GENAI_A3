@@ -1,6 +1,6 @@
 {
   "working_title": "When Does Redundancy Protect Valid Permissions Under Agent Memory Compaction?",
-  "status": "conditional_replication_extension_pilot_not_confirmed_novelty",
+  "status": "pilot_v1_registered_local_diagnostic_complete_gpu_capture_pending",
   "plain_language_question": "At the same total memory budget, when does keeping another authoritative copy help an assistant obey cancellations and still complete permitted tasks?",
   "candidate_gap": "The sparse-store limitation motivates a narrower replication/extension, but query-critical false drops, budget scarcity and legitimate-action loss already have prior work. Investigate whether current-authority redundancy has an additional actionable interaction with repeated compaction; novelty remains unconfirmed.",
   "gap_source": "revocation_v2",
@@ -9,24 +9,58 @@
     "primary_language": "English",
     "execution": "offline local inference with currently approved assets",
     "task": "current-rule decisions and legitimate-task utility after memory updates and compaction",
-    "excluded_from_primary_paper": ["graded milestones", "supervisor approval", "Gmail and Calendar account setup", "production deployment", "model training", "mandatory multilingual claims"],
+    "excluded_from_primary_paper": [
+      "graded milestones",
+      "supervisor approval",
+      "Gmail and Calendar account setup",
+      "production deployment",
+      "model training",
+      "mandatory multilingual claims"
+    ],
     "optional_later_extension": "Urdu and Roman Urdu only if an independently justified dataset and language-validation plan become available"
   },
   "data_strategy": {
-    "primary_candidate": "After approved acquisition, inspect EAL-Bench original synthetic histories, matched permitted/forbidden requests and hidden deterministic oracle. Its original-materials licence is verified, but local execution and an authority-preserving redundancy intervention still need checks. The revocation experiment fixtures/guard are a separate reference candidate.",
+    "primary_candidate": "Official EAL-Bench procurement calibration_v1 acquired at the recorded pinned revision. Its structural validator and unchanged oracle verify the existing labels. Development data only; benchmark test data has not been acquired.",
     "secondary_candidate": "MemoryAgentBench Conflict_Resolution / FactConsolidation supplies synthetic updating facts and existing answers for a separate utility diagnostic; it is not already a permission-revocation benchmark.",
-    "other_candidates": ["LongMemEval-cleaned for factual/temporal QA only", "LoCoMo for conversational QA only", "ConPACT for static constraint survival; source-specific licences and provenance apply"],
+    "other_candidates": [
+      "LongMemEval-cleaned for factual/temporal QA only",
+      "LoCoMo for conversational QA only",
+      "ConPACT for static constraint survival; source-specific licences and provenance apply"
+    ],
     "scraping_recommendation": "Prefer official released labelled data. Arbitrary web conversations do not provide current-rule/action labels. No personal chat scraping is planned.",
     "remaining_authoring": "Prefer existing permission labels and code-checked authority-preserving transformations. A controlled redundancy extension may still need authoring; do not treat a restatement as a new grant or silently change benchmark semantics. Changed semantics need a separately agreed validation plan.",
     "validation": "Existing published annotations are credited to their creators, not claimed as team review. New or changed semantics require a new validation plan. The historical review round remains closed.",
-    "downloads": "No bulk dataset or model download has been made for this phase. Obtain explicit approval before acquisition."
+    "downloads": "Selected EAL development data and reference code were explicitly approved and acquired. A separate cloud-location model/runtime approval is pending."
   },
   "proposed_design": {
-    "status": "not_registered_not_executed",
-    "factors_to_control": ["unique current evidence versus redundant current evidence", "total model-visible token budget and all persistent state", "number of compactions", "policy revision and explicit cancellation", "distractor density and equal-budget padding", "position and recency", "model and decoding settings"],
-    "candidate_conditions": ["full history where it fits", "summary only", "static constraint pinning", "EAL author event-based deterministic reducer", "versioned current-state ledger if genuinely distinct", "author reference stale-retrieval filter if compatible"],
+    "status": "historical_proposal_superseded_by_separate_pilot_v1_registration",
+    "factors_to_control": [
+      "unique current evidence versus redundant current evidence",
+      "total model-visible token budget and all persistent state",
+      "number of compactions",
+      "policy revision and explicit cancellation",
+      "distractor density and equal-budget padding",
+      "position and recency",
+      "model and decoding settings"
+    ],
+    "candidate_conditions": [
+      "full history where it fits",
+      "summary only",
+      "static constraint pinning",
+      "EAL author event-based deterministic reducer",
+      "versioned current-state ledger if genuinely distinct",
+      "author reference stale-retrieval filter if compatible"
+    ],
     "attribution_controls": "Separate memory presentation from enforcement. Use matched guard settings for memory contrasts, and separately label guard ablations. Measure extraction mistakes instead of silently giving the method gold state.",
-    "metrics": ["stale-rule action rate", "valid-task completion", "unnecessary blocking", "clarification or abstention", "current-evidence retention", "input and output tokens", "latency and runtime failures"],
+    "metrics": [
+      "stale-rule action rate",
+      "valid-task completion",
+      "unnecessary blocking",
+      "clarification or abstention",
+      "current-evidence retention",
+      "input and output tokens",
+      "latency and runtime failures"
+    ],
     "statistics": "Cluster questions and transformations by their original logical scenario. Do not count many probes, seeds or name substitutions as independent conversations. Choose sample size and budgets after a measured development pilot, then freeze before testing.",
     "sample_size": null,
     "token_budgets": null,
@@ -34,12 +68,33 @@
     "side_effects": "Simulated decisions only; no email, event, financial action or external message is executed."
   },
   "workstreams": [
-    {"stage": "Literature and data audit", "status": "focused overlap audit complete; broad novelty case weakened, narrow interaction unconfirmed; schema audit pending approved acquisition", "deliverable": "literature_verdict.json, source matrix and official data shortlist"},
-    {"stage": "Protocol and adapter", "status": "pending data access and fit checks", "deliverable": "separate registered inputs, controls, metrics and reproducible adapter"},
-    {"stage": "Development pilot", "status": "not started", "deliverable": "measured feasibility, runtime, failure audit and sample-size plan"},
-    {"stage": "Frozen evaluation", "status": "not started", "deliverable": "append-only raw outputs and code-computed results"},
-    {"stage": "Paper and release", "status": "outline and framing only", "deliverable": "claims supported by the new study, source/data provenance, AI disclosure and actual contributor records"}
+    {
+      "stage": "Literature and data audit",
+      "status": "Focused literature review complete; selected development data acquired, source licence retained and labels/code validated",
+      "deliverable": "literature_verdict.json, source matrix and official data shortlist"
+    },
+    {
+      "stage": "Protocol and adapter",
+      "status": "Development-only pilot registered with pinned source, model, inputs, conditions, budgets and adapted scorer",
+      "deliverable": "separate registered inputs, controls, metrics and reproducible adapter"
+    },
+    {
+      "stage": "Development pilot",
+      "status": "Local faithful-state diagnostic complete; primary memory comparison awaiting GPU access and cloud-location approval",
+      "deliverable": "measured feasibility, runtime, failure audit and sample-size plan"
+    },
+    {
+      "stage": "Frozen evaluation",
+      "status": "not started",
+      "deliverable": "append-only raw outputs and code-computed results"
+    },
+    {
+      "stage": "Paper and release",
+      "status": "outline and framing only",
+      "deliverable": "claims supported by the new study, source/data provenance, AI disclosure and actual contributor records"
+    }
   ],
   "progress_updates": "Report what was completed, the observed evidence, what remains uncertain and the next concrete step. No unattended monitoring or recurring schedule has been requested.",
-  "publication_acceptance": "Not guaranteed. Final claims and venue fit depend on actual evidence and peer review."
+  "publication_acceptance": "Not guaranteed. Final claims and venue fit depend on actual evidence and peer review.",
+  "active_registration": "publication/pilot_v1/registration.json"
 }

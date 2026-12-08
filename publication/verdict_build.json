@@ -1,11 +1,11 @@
 {
-  "built_at": "2026-12-08T14:13:04+05:00",
+  "built_at": "2026-12-08T14:49:49+05:00",
   "operation": "Build and validate the local literature verdict; no network, data download or inference.",
   "inputs": {
-    "literature_verdict.json": "52fe4cefdf176aa30c77bb6316284be079e990dbdfa9b5155b50b8e7dbf20233",
-    "sources.json": "42d505c051f314a7470084493f22801dbfc3016a457614ae0c48e51519b4fba7"
+    "literature_verdict.json": "7d3e76a73c12ff5920583d51ace00faef8752ce40b92546686539f44516e014b",
+    "sources.json": "386228d1175be8ab30566b95a1d455663e67cac5613042f13a8592da80a9567c"
   },
-  "output_sha256": "6af083e8d75f1a04271c2df42e6866b069b343c9057b6357ff7b28051b811fdc",
+  "output_sha256": "10ea455689fe05b74c91c6e3ad8d642d605d947171b2040caaf21fd54864f3e7",
   "bibliography_entries": 22,
   "closest_work_entries": 10,
   "recorded_queries": 19,

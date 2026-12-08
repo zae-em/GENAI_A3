@@ -15,6 +15,19 @@ Published benchmark discovery and licence inspection are authorized. The standin
 permission requirement still applies before downloading datasets/models, creating
 accounts/tokens, using paid services or sending/submitting anything externally.
 
+The owner explicitly approved the selected EAL-Bench development download. The
+registered development pilot is `publication/pilot_v1/registration.json`, with
+unchanged upstream reference files under `third_party/eal_development` and an
+adapted driver under `research/pilot_v1`. Its inference source and inputs are now
+frozen. Preserve every physical call and failure. New source revisions need a
+separate registration; never change this version to improve observed scores.
+The limited local faithful-state control is complete. The primary memory
+comparison has not run, and its cloud-location model/runtime downloads remain
+pending unless a later owner approval is recorded. The GPU notebook uses a
+separate output directory and must not mix CPU/GPU timing. No held-out publication
+test or author event-sourcing comparison is complete. Keep the original review
+round closed and do not claim a paper result from setup validation.
+
 The assignment rules and evidence below remain historical reproduction rules.
 Keep their frozen prompts, accepted cohorts, raw observations, failures and ZIPs
 intact. Do not relabel old development results as new publication test evidence.

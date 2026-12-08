@@ -1,0 +1,40 @@
+{
+  "operation": "Package metadata only; no installation or binary download",
+  "packages": [
+    {
+      "name": "httpx",
+      "version": "0.28.1",
+      "published_files": 2
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "published_files": 2
+    },
+    {
+      "name": "tokenizers",
+      "version": "0.23.3",
+      "published_files": 24
+    },
+    {
+      "name": "jinja2",
+      "version": "3.1.6",
+      "published_files": 2
+    },
+    {
+      "name": "tzdata",
+      "version": "2026.6",
+      "published_files": 2
+    },
+    {
+      "name": "sqlalchemy",
+      "version": "2.0.58",
+      "published_files": 58
+    },
+    {
+      "name": "zstandard",
+      "version": "0.26.0",
+      "published_files": 72
+    }
+  ]
+}

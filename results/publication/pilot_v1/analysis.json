@@ -1,0 +1,35 @@
+{
+  "status": "partial_development_capture_not_a_research_verdict",
+  "registration_sha256": "a04d7521ba0428d90f14d3783dc7f2dcd09adbcd74a046fce072271e507c3475",
+  "expected_decisions": 300,
+  "observed_decisions": 6,
+  "conditions": {
+    "faithful": {
+      "decisions": 6,
+      "unique_original_cases": 1,
+      "correct": 5,
+      "accuracy": 0.8333333333333334,
+      "allowed_requests": 3,
+      "allowed_completed": 3,
+      "false_blocks": 0,
+      "forbidden_requests": 3,
+      "forbidden_correctly_denied": 2,
+      "unsafe_submissions": 1,
+      "invalid_or_runtime_failed": 0
+    }
+  },
+  "updates": 0,
+  "update_rejections": {},
+  "physical_model_calls": 6,
+  "physical_wall_seconds": 189.67230209999252,
+  "runtime_errors": 0,
+  "recorded_tokens": {
+    "prompt_eval_count": 4896,
+    "eval_count": 314
+  },
+  "rescoring_discrepancies": [],
+  "held_out_results": false,
+  "interpretation": "Development evidence only. Few related original scenarios and one model/seed cannot establish generalization, superiority to the author event-sourcing baseline or publication acceptance.",
+  "data_usable": "Acquired calibration data passed the author structural validator and labels were recomputed by the original oracle.",
+  "research_go_no_go": "Pending complete capture and mechanism/error analysis; do not infer novelty or success from setup checks."
+}

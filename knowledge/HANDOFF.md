@@ -4,9 +4,9 @@ Current publication pilot: the owner approved the official EAL development
 download. See `publication/pilot_v1/README.txt`, `data_audit.json` and the frozen
 `registration.json`. The new source is `research/pilot_v1/`; acquired reference
 code is under `third_party/eal_development`. A limited local faithful-state
-control is being captured. The primary memory comparison has not run. The laptop
+control is complete. The primary memory comparison has not run. The laptop
 has no NVIDIA GPU and the computer-control tools failed to initialize; a pinned
-free-GPU notebook is being prepared. Cloud-location model/runtime downloads still
+free-GPU notebook is prepared. Cloud-location model/runtime downloads still
 need explicit approval. Do not claim a research result from setup validation.
 
 **New owner direction: independent publication.** University grading and supervisor
