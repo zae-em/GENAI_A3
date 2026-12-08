@@ -23,11 +23,16 @@ def main():
         names = archive.namelist()
         if len(names) != len(set(names)):
             raise ValueError("Duplicate archive entries")
+        diagnostic_files = {
+            "cloud_worker.log",
+            "protocol_evidence/cloud_setup_diagnostic.txt",
+            "protocol_evidence/publication_cloud_resume.py",
+        }
         for name in names:
             path = PurePosixPath(name)
             if path.is_absolute() or ".." in path.parts or "\\" in name or ":" in name:
                 raise ValueError("Unsafe archive path")
-            if path.suffix not in (".json", ".jsonl", ".html"):
+            if path.suffix not in (".json", ".jsonl", ".html") and name not in diagnostic_files:
                 raise ValueError("Unexpected file type in results archive")
         registered = archive.read("protocol_evidence/registration.json")
         if registered != REGISTRATION.read_bytes():
