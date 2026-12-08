@@ -49,6 +49,10 @@ Browser and native computer-control tools both failed to initialize in this
 chat, so the owner may need to launch the prepared notebook manually. Results
 are not delivered to this chat automatically. Return the produced results ZIP
 or its local file path; the agent can then verify and rescore its evidence.
+  python -m scripts.receive_publication_results --archive <downloaded-zip-path>
+
+Cloud-location setup/download approval was subsequently granted explicitly; see
+cloud_authorization.json. GPU execution still awaits manual notebook launch.
 
 The dataset is suitable for development. Whether this specific research
 extension is worth a paper remains unanswered until the memory capture and

@@ -24,7 +24,8 @@
     "web_literature_and_dataset_discovery": "authorized",
     "shared_project_commits_and_github_pushes": "previously_authorized",
     "dataset_or_model_downloads": "Official EAL development subset explicitly approved and acquired; additional assets or cloud-location model downloads require approval",
-    "paid_services_accounts_tokens_external_sends_or_submissions": "explicit_permission_required"
+    "paid_services_accounts_tokens_external_sends_or_submissions": "explicit_permission_required",
+    "cloud_gpu_setup": "Owner explicitly approved the disclosed free Colab GPU setup and downloads; no billing or API keys"
   },
-  "next_step": "Owner approves cloud-location assets and launches the prepared private free-GPU notebook; then verify and analyze complete comparisons."
+  "next_step": "Owner launches the pinned private free-GPU notebook because computer-control tools cannot initialize. Import the downloaded output ZIP, verify complete capture and analyze memory comparisons."
 }

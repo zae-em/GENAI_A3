@@ -1,0 +1,23 @@
+{
+  "stages": {
+    "faithful": {
+      "expected_physical_calls": 30,
+      "observed_physical_calls": 6,
+      "missing_physical_calls": 24
+    },
+    "history": {
+      "expected_physical_calls": 30,
+      "observed_physical_calls": 0,
+      "missing_physical_calls": 30
+    },
+    "memory": {
+      "expected_physical_calls": 480,
+      "observed_physical_calls": 0,
+      "missing_physical_calls": 480
+    }
+  },
+  "errors": [],
+  "complete": false,
+  "limits": "Check frozen-run coverage and raw-log consistency before interpreting results.\n\nConsistency checks are not cryptographic proof that a cloud model actually ran.\n",
+  "missing_memory_updates": 240
+}

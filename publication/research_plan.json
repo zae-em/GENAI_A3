@@ -30,7 +30,7 @@
     "scraping_recommendation": "Prefer official released labelled data. Arbitrary web conversations do not provide current-rule/action labels. No personal chat scraping is planned.",
     "remaining_authoring": "Prefer existing permission labels and code-checked authority-preserving transformations. A controlled redundancy extension may still need authoring; do not treat a restatement as a new grant or silently change benchmark semantics. Changed semantics need a separately agreed validation plan.",
     "validation": "Existing published annotations are credited to their creators, not claimed as team review. New or changed semantics require a new validation plan. The historical review round remains closed.",
-    "downloads": "Selected EAL development data and reference code were explicitly approved and acquired. A separate cloud-location model/runtime approval is pending."
+    "downloads": "Selected EAL development data/reference code acquired with permission. The same approved Qwen assets and pinned runtime are approved for a private free Colab GPU; execution awaits manual launch."
   },
   "proposed_design": {
     "status": "historical_proposal_superseded_by_separate_pilot_v1_registration",
@@ -80,7 +80,7 @@
     },
     {
       "stage": "Development pilot",
-      "status": "Local faithful-state diagnostic complete; primary memory comparison awaiting GPU access and cloud-location approval",
+      "status": "Limited local faithful-state diagnostic complete; cloud assets approved, primary memory comparison awaiting manual GPU notebook launch",
       "deliverable": "measured feasibility, runtime, failure audit and sample-size plan"
     },
     {

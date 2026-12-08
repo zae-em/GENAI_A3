@@ -28,5 +28,5 @@
   "dataset_use_verdict": "Suitable for a development pilot; original permission labels verified by code",
   "publication_verdict": "Pending actual memory-comparison results and their novelty/limitations review",
   "computer_control_status": "Both browser and native computer tools failed to initialize: failed to write kernel assets; system cannot find the path specified",
-  "cloud_execution": "Not started; requires owner-approved cloud-location assets and access/manual notebook launch"
+  "cloud_execution": "Setup/downloads now explicitly approved. Execution not started; owner asked to launch pinned notebook manually because both computer-control tools failed."
 }

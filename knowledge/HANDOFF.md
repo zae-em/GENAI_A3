@@ -6,8 +6,12 @@ download. See `publication/pilot_v1/README.txt`, `data_audit.json` and the froze
 code is under `third_party/eal_development`. A limited local faithful-state
 control is complete. The primary memory comparison has not run. The laptop
 has no NVIDIA GPU and the computer-control tools failed to initialize; a pinned
-free-GPU notebook is prepared. Cloud-location model/runtime downloads still
-need explicit approval. Do not claim a research result from setup validation.
+free-GPU notebook is prepared. Cloud-location model/runtime downloads were
+explicitly approved in `publication/pilot_v1/cloud_authorization.json`. The owner
+has been given the pinned Colab link and asked to launch a free GPU runtime.
+Do not claim a research result from setup validation. Import the actual downloaded
+ZIP with `python -m scripts.receive_publication_results --archive <path>`; it
+verifies the frozen protocol, preserves raw logs and rescores actual proposals.
 
 **New owner direction: independent publication.** University grading and supervisor
 involvement have ended. The current team is Zaeem, Abdullah and Musa. Continue from

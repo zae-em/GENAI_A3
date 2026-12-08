@@ -22,8 +22,10 @@ adapted driver under `research/pilot_v1`. Its inference source and inputs are no
 frozen. Preserve every physical call and failure. New source revisions need a
 separate registration; never change this version to improve observed scores.
 The limited local faithful-state control is complete. The primary memory
-comparison has not run, and its cloud-location model/runtime downloads remain
-pending unless a later owner approval is recorded. The GPU notebook uses a
+comparison has not run. The owner subsequently approved the free Colab GPU setup
+and the disclosed cloud-location model/runtime downloads; see
+`publication/pilot_v1/cloud_authorization.json`. Manual notebook launch is still
+required while computer-control tools cannot initialize. The GPU notebook uses a
 separate output directory and must not mix CPU/GPU timing. No held-out publication
 test or author event-sourcing comparison is complete. Keep the original review
 round closed and do not claim a paper result from setup validation.

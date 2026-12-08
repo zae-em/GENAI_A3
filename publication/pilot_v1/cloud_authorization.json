@@ -1,0 +1,9 @@
+{
+  "recorded_at": "2026-12-08T14:53:40.540251+05:00",
+  "owner_response": "Allow the free Colab GPU setup and downloads",
+  "scope": "Same approved Qwen weights/tokenizer, pinned Ollama Linux runtime and Python dependencies on a private free Colab GPU notebook using fictional EAL examples",
+  "billing": false,
+  "new_api_keys": false,
+  "new_model_family": false,
+  "execution_started": false
+}
