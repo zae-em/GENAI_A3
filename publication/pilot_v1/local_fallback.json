@@ -1,0 +1,10 @@
+{
+  "started_at": "2026-12-08T15:21:59.133501+05:00",
+  "reason": "Owner renewed request for autonomous completion; browser and desktop tools still fail before screen access, and Colab setup error text is unavailable",
+  "command": "powershell -NoProfile -File scripts/run_publication_pilot_local.ps1",
+  "protocol": "publication/pilot_v1/registration.json",
+  "inference_source_changed": false,
+  "new_assets_downloaded": false,
+  "execution": "Existing approved local Qwen/Ollama; append-only continuation of the same local development capture",
+  "cloud_status": "Owner reported T4 and dependencies ready, followed by an unspecified setup error; no verified cloud memory observations received"
+}

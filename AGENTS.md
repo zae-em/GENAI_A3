@@ -30,6 +30,13 @@ separate output directory and must not mix CPU/GPU timing. No held-out publicati
 test or author event-sourcing comparison is complete. Keep the original review
 round closed and do not claim a paper result from setup validation.
 
+After the owner's renewed request for autonomous work, terminal execution resumed
+the same frozen local pilot through `scripts/run_publication_pilot_local.ps1`.
+See `publication/pilot_v1/local_fallback.json` and the current `publication/STATE.json`.
+Do not start another local capture against the same logs. This fallback does not
+repair the browser tool or verify any Colab experiment. Keep CPU/GPU captures and
+timing separate, and preserve every completed physical call.
+
 The assignment rules and evidence below remain historical reproduction rules.
 Keep their frozen prompts, accepted cohorts, raw observations, failures and ZIPs
 intact. Do not relabel old development results as new publication test evidence.
