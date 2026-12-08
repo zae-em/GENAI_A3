@@ -5,5 +5,15 @@
   "notebook_source_commit": "e3b4ebb64eb7e8f84f0eff852748eba130079895",
   "notebook_link_revision": "e8ee888c800d455a5e8dfa6a6f148b990cb7efaa",
   "expected_result_filename": "Anchor_Publication_Pilot_Results.zip",
-  "live_cloud_connection": false
+  "live_cloud_connection": false,
+  "updates": [
+    {
+      "recorded_at": "2026-12-08T15:15:41.401970+05:00",
+      "owner_output": "Tesla T4, 15360 MiB; Pinned source and Python dependencies ready.",
+      "owner_status": "First cell succeeded; another cell gave an error",
+      "live_screen_observed": false,
+      "error_traceback_received": false,
+      "required_next_input": "Full red traceback from the failed setup cell; both browser and native computer tools fail before access"
+    }
+  ]
 }
