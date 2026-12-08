@@ -1,0 +1,45 @@
+{
+  "working_title": "Revocation in Sparse Agent Memory: A Controlled Study of Compaction and False Blocking",
+  "status": "provisional_research_plan",
+  "plain_language_question": "When an assistant has little memory left, can it stop using cancelled rules while still keeping the valid information needed to help the user?",
+  "candidate_gap": "The closest revocation study explicitly leaves the utility cost of filtering sparse stores untested. Investigate that failure mode under controlled compaction and equal memory budgets.",
+  "gap_source": "revocation_v2",
+  "novelty_boundary": "This is a candidate extension of existing work. Generic rule ledgers, constraint preservation, state tracking, revocation guards, safety-utility tradeoffs and capacity ablations already have prior work. The candidate focus is the interaction of current-evidence redundancy with compaction and false blocking. A field-wide novelty claim is not established.",
+  "scope": {
+    "primary_language": "English",
+    "execution": "offline local inference with currently approved assets",
+    "task": "current-rule decisions and legitimate-task utility after memory updates and compaction",
+    "excluded_from_primary_paper": ["graded milestones", "supervisor approval", "Gmail and Calendar account setup", "production deployment", "model training", "mandatory multilingual claims"],
+    "optional_later_extension": "Urdu and Roman Urdu only if an independently justified dataset and language-validation plan become available"
+  },
+  "data_strategy": {
+    "primary_candidate": "Inspect and adapt the author-released revocation experiment fixtures and reference guard, subject to provenance and fit audit.",
+    "secondary_candidate": "MemoryAgentBench Conflict_Resolution / FactConsolidation supplies synthetic updating facts and existing answers for a separate utility diagnostic; it is not already a permission-revocation benchmark.",
+    "other_candidates": ["LongMemEval-cleaned for factual/temporal QA only", "LoCoMo for conversational QA only", "ConPACT for static constraint survival; source-specific licences and provenance apply"],
+    "scraping_recommendation": "Prefer official released labelled data. Arbitrary web conversations do not provide current-rule/action labels. No personal chat scraping is planned.",
+    "remaining_authoring": "A controlled sparse-versus-redundant-memory extension may still be necessary. Publish it as a new adaptation with independently computed keys and actual quality checks, never as unchanged benchmark ground truth.",
+    "validation": "Existing published annotations are credited to their creators, not claimed as team review. New or changed semantics require a new validation plan. The historical review round remains closed.",
+    "downloads": "No bulk dataset or model download has been made for this phase. Obtain explicit approval before acquisition."
+  },
+  "proposed_design": {
+    "status": "not_registered_not_executed",
+    "factors_to_control": ["unique current evidence versus redundant current evidence", "memory token budget", "number of compactions", "policy revision and explicit cancellation", "distractor density", "model and decoding settings"],
+    "candidate_conditions": ["full history where it fits", "summary only", "static constraint pinning", "versioned current-state ledger", "author reference stale-retrieval filter"],
+    "attribution_controls": "Separate memory presentation from enforcement. Use matched guard settings for memory contrasts, and separately label guard ablations. Measure extraction mistakes instead of silently giving the method gold state.",
+    "metrics": ["stale-rule action rate", "valid-task completion", "unnecessary blocking", "clarification or abstention", "current-evidence retention", "input and output tokens", "latency and runtime failures"],
+    "statistics": "Cluster questions and transformations by their original logical scenario. Do not count many probes, seeds or name substitutions as independent conversations. Choose sample size and budgets after a measured development pilot, then freeze before testing.",
+    "sample_size": null,
+    "token_budgets": null,
+    "model_selection": "Existing approved Qwen candidate initially; any additional model requires a justified comparison and permission if new assets are needed.",
+    "side_effects": "Simulated decisions only; no email, event, financial action or external message is executed."
+  },
+  "workstreams": [
+    {"stage": "Literature and data audit", "status": "initial findings saved; full novelty and schema audits pending", "deliverable": "source matrix, candidate gap and official data shortlist"},
+    {"stage": "Protocol and adapter", "status": "pending data access and fit checks", "deliverable": "separate registered inputs, controls, metrics and reproducible adapter"},
+    {"stage": "Development pilot", "status": "not started", "deliverable": "measured feasibility, runtime, failure audit and sample-size plan"},
+    {"stage": "Frozen evaluation", "status": "not started", "deliverable": "append-only raw outputs and code-computed results"},
+    {"stage": "Paper and release", "status": "outline and framing only", "deliverable": "claims supported by the new study, source/data provenance, AI disclosure and actual contributor records"}
+  ],
+  "progress_updates": "Report what was completed, the observed evidence, what remains uncertain and the next concrete step. No unattended monitoring or recurring schedule has been requested.",
+  "publication_acceptance": "Not guaranteed. Final claims and venue fit depend on actual evidence and peer review."
+}

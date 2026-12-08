@@ -1,5 +1,12 @@
 # Anchor project knowledge base
 
+**Current objective: independent research publication.** The university project
+is over. Zaeem, Abdullah and Musa are developing the paper together, without
+supervisor involvement. Start with `publication/STATE.json` and the
+[publication plan](../publication/RESEARCH_PLAN.html). The assignment state,
+checklist, artifacts and reproduction instructions below are historical evidence.
+They are not the requirements of the new paper.
+
 Start here on another laptop or with another coding agent.
 
 **Current branch:** use `main`. The owner resumed the final assignment after

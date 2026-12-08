@@ -1,0 +1,122 @@
+{
+  "audit_type": "initial_primary_source_reading_and_dataset_discovery",
+  "not_a_completed_systematic_review": true,
+  "sources": [
+    {
+      "id": "revocation_v2",
+      "title": "Revoked but Still Authoritative: An Empirical Study of Revocation Enforcement in Agent-Memory Systems",
+      "url": "https://arxiv.org/html/2609.08258v2",
+      "read_scope": "abstract, method/guard description, benign-cost analysis and stated limitations",
+      "relevance": "Explicitly leaves sparse-store utility cost open; foundation for the candidate research question.",
+      "short_evidence_quote": "says nothing about sparse stores, where withholding the only copy of a live fact is the bad case.",
+      "claim_limit": "An identified limitation in this paper is not proof that no other paper studies it."
+    },
+    {
+      "id": "revocation_code",
+      "title": "Memory Rebirth Attack experiment harness",
+      "url": "https://github.com/VulcanLab/Memory-Rebirth-Attack",
+      "licence_url": "https://github.com/VulcanLab/Memory-Rebirth-Attack/blob/main/LICENSE",
+      "read_scope": "repository README, experiment/scenario descriptions and licence",
+      "licence_observed": "Apache-2.0 for repository-owned code/documentation; upstream systems retain their licences",
+      "fit": "Closest primary fixture/reference-guard candidate; exact fixture coverage and reuse conditions need code-level inspection after approved acquisition."
+    },
+    {
+      "id": "conpact_paper_project",
+      "title": "Lost in Context Compaction project",
+      "url": "https://zhiqieliwang.github.io/compaction-integrity/",
+      "read_scope": "project problem statement, evaluation design and extractor description",
+      "relevance": "Constraint preservation and a separate registry are existing prior work."
+    },
+    {
+      "id": "conpact_data",
+      "title": "ConPACT official dataset card",
+      "url": "https://huggingface.co/datasets/ZhiqiEliWang/conpact",
+      "read_scope": "dataset schema, correct/incorrect behavior fields and source licence table",
+      "licence_observed": "Mixed-source histories; authored constraints/probes are MIT. Do not treat the entire dataset as MIT.",
+      "fit": "Close to static constraint survival, but new expiry/cancellation labels would be an adaptation; source provenance matters."
+    },
+    {
+      "id": "statemem",
+      "title": "Can Agent Memory Systems Track Evolving State?",
+      "url": "https://arxiv.org/html/2608.19652v1",
+      "read_scope": "abstract, state-resolution description and matched-wrapper budget controls",
+      "relevance": "State tracking, supersession and matched controls already have prior work; do not claim them as new."
+    },
+    {
+      "id": "obsolete_facts",
+      "title": "When Retrieval Is Not Enough: Obsolete Facts in Agent Memory",
+      "url": "https://arxiv.org/abs/2610.36308",
+      "read_scope": "primary abstract and stated experiment scope",
+      "relevance": "Stale competing facts under evidence-budget changes already have a focused study; a simple replication of that question is not a new gap."
+    },
+    {
+      "id": "memoryagentbench",
+      "title": "MemoryAgentBench official dataset and code",
+      "url": "https://huggingface.co/datasets/ai-hyz/MemoryAgentBench",
+      "code_url": "https://github.com/HUST-AI-HYZ/MemoryAgentBench",
+      "paper_url": "https://arxiv.org/html/2507.05257",
+      "licence_url": "https://github.com/HUST-AI-HYZ/MemoryAgentBench/blob/main/LICENSE",
+      "read_scope": "dataset card, README metric mapping, licence and dataset-construction description",
+      "licence_observed": "Dataset card and code identify MIT; audit provenance of the selected component rather than importing all component data automatically.",
+      "fit": "Preferred small secondary acquisition: synthetic FactConsolidation in Conflict_Resolution has existing answers and deterministic scoring. Fact updating is distinct from action permission."
+    },
+    {
+      "id": "authorization_laundering",
+      "title": "Agent Memory Is a Surface for Endogenous Authorization Laundering",
+      "url": "https://arxiv.org/html/2609.01836v2",
+      "read_scope": "abstract, writer/memory/executor design and capacity-pressure ablation",
+      "relevance": "Already examines unauthorized actions, rejected legitimate actions and capacity limits. The new paper cannot claim to introduce that general tradeoff; distinguish the sparse-store compaction interaction."
+    },
+    {
+      "id": "budgeted_verification",
+      "title": "When Stale Constraints Go Unchecked: Budgeted Verification Failures in Inherited Agent Memory",
+      "url": "https://arxiv.org/abs/2608.25553v3",
+      "read_scope": "primary abstract and version description",
+      "relevance": "Already studies limited-budget provenance verification; distinguish deciding which source to re-check from filtering away the only current evidence."
+    },
+    {
+      "id": "mquake_provenance",
+      "title": "MQuAKE counterfactual edit provenance and licence",
+      "url": "https://github.com/princeton-nlp/MQuAKE/blob/main/README.md",
+      "licence_url": "https://github.com/princeton-nlp/MQuAKE/blob/main/LICENSE",
+      "read_scope": "official README and MIT licence; MemoryAgentBench appendix tracing FactConsolidation to numbered MQuAKE counterfactual edit pairs",
+      "relevance": "Selected FactConsolidation data derives from counterfactual edit pairs; preserve both upstream and benchmark attribution."
+    },
+    {
+      "id": "longmemeval",
+      "title": "LongMemEval cleaned official dataset",
+      "url": "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned",
+      "code_url": "https://github.com/xiaowu0162/LongMemEval",
+      "read_scope": "dataset card, displayed schema/examples and repository evaluation description",
+      "licence_observed": "MIT on the dataset card",
+      "fit": "Existing English temporal/update QA labels; not ready-made cancelled-rule action labels. Its free-text grading needs separate validation."
+    },
+    {
+      "id": "locomo",
+      "title": "LoCoMo official release",
+      "url": "https://github.com/snap-research/locomo",
+      "licence_url": "https://github.com/snap-research/locomo/blob/main/LICENSE.txt",
+      "read_scope": "README data/annotation and generation description; licence",
+      "licence_observed": "CC BY-NC 4.0",
+      "fit": "Conversational QA/background alternative; limited direct fit for policy cancellation. No image/media fetching is proposed."
+    }
+  ],
+  "follow_up_leads": [
+    {
+      "title": "Evaluating LLM Agent Behaviors and memory Under Evolving Constraints / RevokeBench",
+      "primary_url": "https://openreview.net/forum?id=Q529BQpfbS",
+      "mirror_url": "https://acceptodds.com/papers/iclr2027-37008",
+      "status": "Public indexed discussion signals major overlap, but primary forum/PDF reached a browser-verification challenge. Verify the primary paper and actual artifact release before final novelty or dataset claims."
+    },
+    {
+      "title": "LongMemEval-V2",
+      "url": "https://github.com/xiaowu0162/LongMemEval-V2",
+      "status": "Official README inspected; multimodal trajectory focus is broader than the proposed narrow offline rule-memory study. Not selected for initial acquisition."
+    },
+    {
+      "title": "Governance Decay / ConstraintRot",
+      "url": "https://arxiv.org/html/2606.22528v2",
+      "status": "Paper checked as overlap on compaction and fixed policy pinning. An official reusable artifact was not verified in this audit; do not promise its data as available."
+    }
+  ]
+}

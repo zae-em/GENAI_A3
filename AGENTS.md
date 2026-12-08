@@ -1,11 +1,35 @@
 # Agent onboarding for Anchor
 
+## Active phase: independent research publication
+
+The owner's latest instruction ends the university/graded project as an active
+objective. The current objective is an independent paper developed by Muhammad
+Zaeem, Muhammad Abdullah Masood and Muhammad Musa Khan. Do not involve or contact
+the former supervisor, add the supervisor to the new paper, or use course marks,
+rubrics, demo checklists or supervisor approval as publication gates.
+
+Read `publication/STATE.json`, `publication/research_plan.json` and
+`publication/sources.json` after the onboarding files below. The research question
+is provisional until the closest-work and dataset-fit checks are complete.
+Published benchmark discovery and licence inspection are authorized. The standing
+permission requirement still applies before downloading datasets/models, creating
+accounts/tokens, using paid services or sending/submitting anything externally.
+
+The assignment rules and evidence below remain historical reproduction rules.
+Keep their frozen prompts, accepted cohorts, raw observations, failures and ZIPs
+intact. Do not relabel old development results as new publication test evidence.
+All three members can perform new research; record actual work without copying
+past reviews, inventing contributions or changing the archived reviewer cohort.
+The old review round remains closed. No new human collection is started by a
+literature/dataset search. Any new publication study needs its own protocol,
+data provenance, source/config freeze and honest evaluation.
+
 Read `knowledge/README.md`, `knowledge/HANDOFF.md`, `knowledge/STATE.json` and
 `docs/A4_REPRODUCIBILITY.md` before changing this project. The user wants teammates
 to understand and run the same work on their own laptops. Explain choices in
 plain language and preserve honest evidence.
 
-## Current authority and scope
+## Historical assignment authority and scope
 
 - The owner explicitly resumed finalization and requested that all shared work
   reach GitHub's `main` branch. Preserve Musa's historical handoff and experiment

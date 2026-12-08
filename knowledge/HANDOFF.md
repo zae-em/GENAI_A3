@@ -1,5 +1,12 @@
 # Anchor final handoff
 
+**New owner direction: independent publication.** University grading and supervisor
+involvement have ended. The current team is Zaeem, Abdullah and Musa. Continue from
+`publication/STATE.json`, `publication/research_plan.json`, `publication/sources.json`
+and `publication/RESEARCH_PLAN.html`. Existing assignment results remain historical;
+the new paper has no new empirical results yet. The current work is a literature
+and dataset-fit audit, not a resumed cancelled study or reopened review round.
+
 Update after the owner's sequential-module request: extraction and agent reports
 are under `results/a4_modules/`. A new, separately registered bilingual memory
 development module uses only already accepted Zaeem/Musa English and Urdu items.

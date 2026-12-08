@@ -1,5 +1,12 @@
 # Anchor
 
+**Active work: independent research publication.** The university project is over.
+Zaeem, Abdullah and Musa are developing the paper without supervisor involvement.
+Read the [current paper plan](publication/RESEARCH_PLAN.html),
+[publication state](publication/STATE.json) and [source audit](publication/sources.json).
+The university material below is historical; its frozen data, results and ZIPs
+remain preserved and do not constitute new publication evidence.
+
 An English, Urdu-script and Roman Urdu assistant with a visible instruction ledger.
 AI-4009 Assignments 3 and 4 · **R&D Product** · auditable local product and limited evaluation.
 
