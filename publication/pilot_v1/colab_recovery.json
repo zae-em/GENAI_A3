@@ -1,0 +1,17 @@
+{
+  "recorded_at": "2026-12-08T15:59:03.195062+05:00",
+  "browser_control_restored": true,
+  "repair": "Restored only missing runtime-owned empty folders under verified user Temp; no security, permissions, executable, profile or configuration changes",
+  "live_notebook_observed": true,
+  "gpu": "Tesla T4, 15360 MiB",
+  "runtime_version": "0.40.21",
+  "model_manifest": "333b508559ddec646eea4717d7e59ca14fbb0e6d0d235b45141b9122f184fc61",
+  "observed_setup_errors": [
+    "OSError Errno 26 Text file busy on repeated extraction of running Ollama executable",
+    "FileNotFoundError for frozen models/qwen/tokenizer/config.json"
+  ],
+  "metadata_bytes": 728,
+  "metadata_sha256": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+  "frozen_inference_source_changed": false,
+  "gpu_research_calls_observed": 0
+}

@@ -1,5 +1,17 @@
 # Anchor final handoff
 
+Latest owner direction: Colab-only inference. The local pilot queue has been
+stopped and the model unloaded; preserve its observations and timeouts and never
+resume the laptop fallback. Browser control is restored. Live inspection of the
+owner's signed-in Chrome Colab confirmed the T4, correct Ollama/model manifest,
+and existing GPU setup report. Original verification failed because config.json
+was omitted from the cloud download list; repeated bootstrap also overwrites a
+running executable. The separate orchestration helper
+`scripts/publication_cloud_resume.py` restores that approved, hash-pinned metadata
+and reuses the server. It must not edit frozen source or merge CPU/GPU timings.
+Read `publication/STATE.json` for the latest actual capture state; the older
+waiting-for-access statements below describe earlier checkpoints.
+
 Current publication pilot: the owner approved the official EAL development
 download. See `publication/pilot_v1/README.txt`, `data_audit.json` and the frozen
 `registration.json`. The new source is `research/pilot_v1/`; acquired reference

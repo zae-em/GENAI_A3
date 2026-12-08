@@ -1,0 +1,24 @@
+{
+  "recorded_at": "2026-12-08T15:59:03.195062+05:00",
+  "status": "stopped_by_owner_colab_only",
+  "local_research_processes_after_stop": 0,
+  "local_loaded_models_after_unload": [],
+  "preserved_calls": {
+    "faithful": {
+      "saved_calls": 30,
+      "errors": 0
+    },
+    "history": {
+      "saved_calls": 2,
+      "errors": 2
+    },
+    "memory": {
+      "saved_calls": 0,
+      "errors": 0
+    }
+  },
+  "interrupted_inflight_call": "May have been interrupted before capture append; no observation invented",
+  "raw_logs_preserved": true,
+  "source_unchanged": true,
+  "resume_local_inference": false
+}
