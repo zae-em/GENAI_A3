@@ -1,47 +1,32 @@
 # Anchor final handoff
 
-Latest owner direction: Colab-only inference. The local pilot queue has been
-stopped and the model unloaded; preserve its observations and timeouts and never
-resume the laptop fallback. Browser control is restored. Live inspection of the
-owner's signed-in Chrome Colab confirmed the T4, correct Ollama/model manifest,
-and existing GPU setup report. Original verification failed because config.json
-was omitted from the cloud download list; repeated bootstrap also overwrites a
-running executable. The separate orchestration helper
-`scripts/publication_cloud_resume.py` restores that approved, hash-pinned metadata
-and reuses the server. It must not edit frozen source or merge CPU/GPU timings.
-Read `publication/STATE.json` for the latest actual capture state; the older
-waiting-for-access statements below describe earlier checkpoints.
-
-Current publication pilot: the owner approved the official EAL development
-download. See `publication/pilot_v1/README.txt`, `data_audit.json` and the frozen
-`registration.json`. The new source is `research/pilot_v1/`; acquired reference
-code is under `third_party/eal_development`. A limited local faithful-state
-control is complete. The primary memory comparison has not run. The laptop
-has no NVIDIA GPU and the computer-control tools failed to initialize; a pinned
-free-GPU notebook is prepared. Cloud-location model/runtime downloads were
-explicitly approved in `publication/pilot_v1/cloud_authorization.json`. The owner
-reports that the pinned Colab notebook is running. This is an owner report,
-not a live connection or verified completion; see `cloud_launch.json`. Do not
-start a duplicate capture. The agent is waiting for the expected downloaded ZIP.
-Do not claim a research result from setup validation. Import the actual downloaded
-ZIP with `python -m scripts.receive_publication_results --archive <path>`; it
-verifies the frozen protocol, preserves raw logs and rescores actual proposals.
+Latest owner direction: Colab-only inference. The registered independent
+publication development pilot finished on the owner's free Colab T4. Its original
+ZIP was downloaded and imported to
+`results/publication/pilot_v1_cloud/121e1b1f1c4886ad/`; integrity and local
+rescoring completed while preserving frozen source and raw observations. Read
+`publication/pilot_v1/FINDINGS.md` for the mixed results, typed-memory identifier
+failure, limits and research decision. Re-run `research.pilot_v1.compare` and
+`research.pilot_v1.diagnose_formation` for the exploratory diagnostics. The old
+CPU observations and timeouts remain separate; never combine their timings with
+the GPU run or rerun the frozen pilot to replace its results. The old notebook
+setup and launch records are historical, not pending work.
 
 **New owner direction: independent publication.** University grading and supervisor
 involvement have ended. The current team is Zaeem, Abdullah and Musa. Continue from
 `publication/STATE.json`, `publication/research_plan.json`, `publication/sources.json`
 and `publication/RESEARCH_PLAN.html`. Existing assignment results remain historical;
-the new paper has no new empirical results yet. The current work is a literature
-and dataset-fit audit, not a resumed cancelled study or reopened review round.
+the new paper now has a separate development pilot. It is not a completed
+confirmatory or held-out publication study, and no review round was reopened.
 
 The deeper focused review is `publication/literature_verdict.json`, rendered as
 `publication/PUBLICATION_VERDICT.html`. ARCBench, EAL-Bench, query-critical
 filtering and derived-memory-control work substantially overlap the broad idea.
-EAL-Bench is now the preferred primary data candidate, with synthetic permission
-labels and an explicit original-materials licence. Acquisition still needs
-approval and no local compatibility has been demonstrated. Proceed only with a
-justified replication/extension pilot, not a claim that the earlier sparse-store
-limitation establishes a new field-wide gap. The course evidence is unchanged.
+EAL-Bench supplied approved synthetic development data with permission labels
+and an explicit original-materials licence. Compatibility and a frozen Colab
+pilot are documented in `publication/pilot_v1/FINDINGS.md`. The current mixed
+results do not establish a new redundancy method or field-wide gap. The course
+evidence is unchanged.
 
 Update after the owner's sequential-module request: extraction and agent reports
 are under `results/a4_modules/`. A new, separately registered bilingual memory

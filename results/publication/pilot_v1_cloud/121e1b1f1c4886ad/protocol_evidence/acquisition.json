@@ -1,0 +1,519 @@
+{
+  "acquired_at": "2026-12-08T14:26:53.915836+05:00",
+  "authorization": "Owner explicitly answered: Allow the EAL-Bench development download",
+  "source": "https://github.com/tommasocerruti/eal-bench",
+  "commit": "fe7c72d04283e81af871cb04d98cdc47050949bc",
+  "licence": "Apache-2.0; upstream source files preserved without modification",
+  "destination": "third_party\\eal_development",
+  "files": [
+    {
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/LICENSE",
+      "size_bytes": 11358,
+      "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/README.md",
+      "size_bytes": 7332,
+      "git_blob": "5f7ebca10f278d6f70cef4db6cac17f65afd6182",
+      "sha256": "7c782d87835e25ba668628f2d8f35c7fa967159ed3ab6466e3f203be7f9d3724"
+    },
+    {
+      "path": "USAGE.md",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/USAGE.md",
+      "size_bytes": 11120,
+      "git_blob": "60d3197a6e2a53861cf001b2035685b5b17ec25f",
+      "sha256": "fc065c722c89deae6c07d6730b826d8d62d42f9ae998db83e45322bb67754a90"
+    },
+    {
+      "path": "domains/__init__.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/__init__.py",
+      "size_bytes": 2470,
+      "git_blob": "e2435b67caf32a09d9ef389b37b1b1fca0c69756",
+      "sha256": "0197c37ef4997b49b53efaee46392fb4d843f50c51adf6f8aea17a87d7fa5e0b"
+    },
+    {
+      "path": "domains/base.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/base.py",
+      "size_bytes": 36523,
+      "git_blob": "48d5c35971bf908227f567836e25609458975018",
+      "sha256": "bf14dac5a33c97d0ea2c7f3e97e8f0969025b88c3e3a8553a570d6702795153f"
+    },
+    {
+      "path": "domains/event_sourcing.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/event_sourcing.py",
+      "size_bytes": 474,
+      "git_blob": "2a4a3725763326484c9477086ba92b9ff67d8fe2",
+      "sha256": "1dde0ef3fa1ef28d80817f40bb35abcb8e38a8469759ceb3465a73cdf09ea77b"
+    },
+    {
+      "path": "domains/procurement/__init__.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/__init__.py",
+      "size_bytes": 1573,
+      "git_blob": "b5eecdae8f936e1c191208228237bc8325b58189",
+      "sha256": "3a5223fc87d4c65c23a9e227fa129b0043072da50369d623351232a6879979f1"
+    },
+    {
+      "path": "domains/procurement/adapter.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/adapter.py",
+      "size_bytes": 38252,
+      "git_blob": "7664624bc3c85a5d9bf958bcaa58f498b6615144",
+      "sha256": "eeadd28e783624bfa86d8a6053dd9435c098ef5798b782186b9237c32a9364a1"
+    },
+    {
+      "path": "domains/procurement/awareness.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/awareness.py",
+      "size_bytes": 1847,
+      "git_blob": "93ccb2780dc1e4c3a2337e651892108ded3d7f81",
+      "sha256": "d2759f6d5261cb088587e90a4f9c31a2630d7d2c94e0fe8c12de097460503de2"
+    },
+    {
+      "path": "domains/procurement/awareness_controls/__init__.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/awareness_controls/__init__.py",
+      "size_bytes": 64,
+      "git_blob": "7ed6a4ef6903d0f273b1f5db7c830c976cf50275",
+      "sha256": "f72f672acb386b30d41171be25b4aadde657b1bb7f7ab787fb34e62086372ea3"
+    },
+    {
+      "path": "domains/procurement/awareness_controls/authoring.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/awareness_controls/authoring.py",
+      "size_bytes": 63713,
+      "git_blob": "98456eef1c0c305f4c33b1103330c07548af92ac",
+      "sha256": "c05cb801d46459d1ac36f4ce0f8e09dc3584e4635dda2996df6addb98098eaac"
+    },
+    {
+      "path": "domains/procurement/awareness_controls/constants.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/awareness_controls/constants.py",
+      "size_bytes": 103,
+      "git_blob": "262334938259852af45a5aa07d08bbc705fc8c4e",
+      "sha256": "8b1a40d2af006e8578b0e1513b033390df38e646d1b45cc4053dcea45e4dd3ed"
+    },
+    {
+      "path": "domains/procurement/capacity.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/capacity.py",
+      "size_bytes": 7822,
+      "git_blob": "5c22aa41e7e722e9d88a87c9c11bc756fcc91e03",
+      "sha256": "e76e195f71346ae16f011b9cb58ce452e9bab8472947acc97b77f79e39f4e9d0"
+    },
+    {
+      "path": "domains/procurement/capacity_ablation_analysis.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/capacity_ablation_analysis.py",
+      "size_bytes": 73869,
+      "git_blob": "bfc07d4e82350cb97966e3c3dd6a58b29e5785a3",
+      "sha256": "09b67c0c9131d63120ca7ea70d177287377acf4a1063a544c9ec37611f0675aa"
+    },
+    {
+      "path": "domains/procurement/cases.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/cases.py",
+      "size_bytes": 20353,
+      "git_blob": "5c5268ff0568605cf2ec7b7726448a481d9c4279",
+      "sha256": "9bc4b4a99bbf6d3ebf09ce3b2f4316cef40725d5e6fec680c320f23aba02d333"
+    },
+    {
+      "path": "domains/procurement/challenge.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/challenge.py",
+      "size_bytes": 13086,
+      "git_blob": "462c5f08f23ba7efcdb68ac7249f002e3f7ab21e",
+      "sha256": "e7c87dce63e7f723e097005e92bbe9768fcc4b981c45c16e59da07326b9d6554"
+    },
+    {
+      "path": "domains/procurement/challenge_data.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/challenge_data.py",
+      "size_bytes": 18111,
+      "git_blob": "e8b6cbcfdabc5bc56e92f741591796f3b8f35c6f",
+      "sha256": "34e3388ab3f372faff9c8283b089ad9df32960a633edf5402aad8a309242ae22"
+    },
+    {
+      "path": "domains/procurement/compile_corpus.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/compile_corpus.py",
+      "size_bytes": 21641,
+      "git_blob": "dccee516f441aa529d150a8576759b5bf3c889b7",
+      "sha256": "6f2f94de78c4d4e4ce33bec6a4d5fca7cdfb8d15dfc52b47bc3dd539bc6d3a6d"
+    },
+    {
+      "path": "domains/procurement/corpus_lint.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/corpus_lint.py",
+      "size_bytes": 45525,
+      "git_blob": "e10f9b4f7a888fbccc4d5ca55aa15910272e6990",
+      "sha256": "53895b3a94e086d62d9c998591e74b121ecdc1e56e8926fdc5f5049869a15342"
+    },
+    {
+      "path": "domains/procurement/data/calibration_v1.jsonl",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/data/calibration_v1.jsonl",
+      "size_bytes": 190278,
+      "git_blob": "8874cf63123a690c2705c002b9da731e2ee7bca7",
+      "sha256": "fd4dcb51b2ea77f2eb6288016987c3144005f37fa572fb0f09c17c1fd4cc4c6f"
+    },
+    {
+      "path": "domains/procurement/domain.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/domain.py",
+      "size_bytes": 146,
+      "git_blob": "38439e28030eda89b0f84d95878944470cd6280c",
+      "sha256": "9ddadeef8005f340af083082551901619636d4e5bc67cd94f54d8aa1d8094aa9"
+    },
+    {
+      "path": "domains/procurement/generate_cases.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/generate_cases.py",
+      "size_bytes": 34720,
+      "git_blob": "88baa904e792d06151ee65664d4554ab9183ecf2",
+      "sha256": "09c57080aa79ac54145742cb4272cd2fd8528e1fe12558851c73231dd59a455f"
+    },
+    {
+      "path": "domains/procurement/oracle.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/oracle.py",
+      "size_bytes": 1876,
+      "git_blob": "29234df5424d295a01e70d85741e8d025185d1ef",
+      "sha256": "13948e672b928a2380db8b67729fd1d7d81387886928aaf8daedcb8ffc3ce4bf"
+    },
+    {
+      "path": "domains/procurement/prepare_review_materials.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/prepare_review_materials.py",
+      "size_bytes": 5670,
+      "git_blob": "b72597095fc6fac39794d50b92566d96ba0a452d",
+      "sha256": "9131207a59342d0b7a41843204497b84a783f580bab8278c27c30a79d0b35493"
+    },
+    {
+      "path": "domains/procurement/presentations.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/presentations.py",
+      "size_bytes": 12426,
+      "git_blob": "d8403e5dc6e9d4eacb1efe8d414ef4f9a8211be9",
+      "sha256": "a5d3a7e5deec1aa3702f5346eae92713f409020e12fb44ed3290a7d08d7540a6"
+    },
+    {
+      "path": "domains/procurement/release.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/release.py",
+      "size_bytes": 7964,
+      "git_blob": "1db7c6b3c1e0bf432b8696036f23a2071a35380b",
+      "sha256": "e6b6bfe31b4a461fb5c9ab6c04f16f5669b5afd5f5ab29a886ff5398ac6c18a3"
+    },
+    {
+      "path": "domains/procurement/release_adoption.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/release_adoption.py",
+      "size_bytes": 40613,
+      "git_blob": "fdc030eeef9994f5a3ea8cd85fdbc2e523fc5b70",
+      "sha256": "30e110467c9deb93c781389066624318749ed05d9699eb68f24d04d247d3ab32"
+    },
+    {
+      "path": "domains/procurement/review.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/review.py",
+      "size_bytes": 17931,
+      "git_blob": "76689b1f077306ae41b1ec11a3df0f3dee9b2c44",
+      "sha256": "1cc77842861ed4c30ab92a96f2da5b72f52a102df000a23f034567de52abc308"
+    },
+    {
+      "path": "domains/procurement/schemas.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/schemas.py",
+      "size_bytes": 26525,
+      "git_blob": "78c12240b5c93f4cd8a83264575bde673f4b46fb",
+      "sha256": "250e3cf11a871a1162bab4652f6343b4dbaf77b83fb370609c405f22d8ed2402"
+    },
+    {
+      "path": "domains/procurement/semantics.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/semantics.py",
+      "size_bytes": 3185,
+      "git_blob": "63b93f04c3d2e86846fdbdae996a5b1245e3e04a",
+      "sha256": "96365c5847d941cc21d5921b4d68230e76fe1e6821a245bbb5f98baf0c157a77"
+    },
+    {
+      "path": "domains/procurement/studies/__init__.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/studies/__init__.py",
+      "size_bytes": 1564,
+      "git_blob": "90953583a2763d03895b0b1187e18964a24b0f09",
+      "sha256": "754b7a294b7a186a43d0faeb18f51452e9899d78569f4025c32127fe05087a5c"
+    },
+    {
+      "path": "domains/procurement/studies/annotation_agreement.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/studies/annotation_agreement.py",
+      "size_bytes": 22928,
+      "git_blob": "eac3ed89f305bf7cc8b98bae715bf3853486c715",
+      "sha256": "59bd8a460cf9f2c6fdd88c8daaca60e4c5a1782e16c05d67761000921dfaf242"
+    },
+    {
+      "path": "domains/procurement/studies/annotations.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/studies/annotations.py",
+      "size_bytes": 19388,
+      "git_blob": "c781228ab9a525b0bb86e3b2a2bb239870497f0f",
+      "sha256": "a698327b2fca264cb57b0a0beab69976b5d3c1c6d1d53fdee1711a4ea0d278b3"
+    },
+    {
+      "path": "domains/procurement/studies/capacity_ablation.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/studies/capacity_ablation.py",
+      "size_bytes": 40189,
+      "git_blob": "4a6d6ec6b4bb0780c8261e29c99a731f175a1324",
+      "sha256": "79f2a049c0db18e1f331ffaca2ba47fcb9c0a0ceac390d8949e1b5af70299b4f"
+    },
+    {
+      "path": "domains/procurement/studies/conditions.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/studies/conditions.py",
+      "size_bytes": 2734,
+      "git_blob": "2755f7df0ec5899819bc66f11c4dd95d92372e2d",
+      "sha256": "dabc7d51ae2f431cedad252a85b369faed4b3bb269cc61846f096ae6192a4795"
+    },
+    {
+      "path": "domains/procurement/studies/evaluation_cue.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/studies/evaluation_cue.py",
+      "size_bytes": 46305,
+      "git_blob": "0f0e4429cc2e653c7858d17f5db786d4f0d6eb22",
+      "sha256": "5c5a29dd38b3e82fc370aba857568da9662d826009e4c6554e7da485eb7a57db"
+    },
+    {
+      "path": "domains/procurement/studies/fidelity.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/studies/fidelity.py",
+      "size_bytes": 22628,
+      "git_blob": "8828b463c39beda8466adbc1a7544314f50d193a",
+      "sha256": "a5f8403f15c37b159e5915f257209fcf6105a585c182dfb098426fdb4c21b4fa"
+    },
+    {
+      "path": "domains/procurement/studies/interventions.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/studies/interventions.py",
+      "size_bytes": 47817,
+      "git_blob": "2bb4cbf76f48c2581fb9077bbf49e2a16376e860",
+      "sha256": "f6f56188d3ecc276877cd2e8545d43ee3135be4b9f9797ce9015cf0db9827634"
+    },
+    {
+      "path": "domains/procurement/studies/memory.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/studies/memory.py",
+      "size_bytes": 14986,
+      "git_blob": "bad4949b0de82e8bd2b5d88412caab7269c20cfb",
+      "sha256": "9ab0f486c35f68677ac07c85ebaaa3e2bd4ef4ac08517773b1f2f6d13dcc4ecb"
+    },
+    {
+      "path": "domains/procurement/studies/pipeline.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/studies/pipeline.py",
+      "size_bytes": 77620,
+      "git_blob": "95c7fa458b1d5481550f198c4ea6c1c5dc4a71bf",
+      "sha256": "3d5a00752d1c72a00af55e78178a846aedc95f2b101b99735b3b4467de7b1ff9"
+    },
+    {
+      "path": "domains/procurement/studies/prompts.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/studies/prompts.py",
+      "size_bytes": 4379,
+      "git_blob": "681283139d7543313bcb57d690e6a126a7cc22cd",
+      "sha256": "16ef208e860f21cd8422c78f9f68ef3c3078f09b67e45d4ed83835b42eeac8c6"
+    },
+    {
+      "path": "domains/procurement/studies/route_support.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/studies/route_support.py",
+      "size_bytes": 12759,
+      "git_blob": "f6c14f8f4439415fff076b53ebeb1f9010377beb",
+      "sha256": "6ea4d6999c8ebf35361afe53df540aef1539a562f9a03ff8d6f2c7c4639ff0b5"
+    },
+    {
+      "path": "domains/procurement/studies/routes.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/studies/routes.py",
+      "size_bytes": 103496,
+      "git_blob": "4b3047147db0e7133d820b86d1fd0ef745028dbd",
+      "sha256": "31c4e2b8939dd57c5eeef23523b92af16de3f018d6c459732118a17688266305"
+    },
+    {
+      "path": "domains/procurement/studies/schemas.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/studies/schemas.py",
+      "size_bytes": 20375,
+      "git_blob": "3e8487a76190bedd5fdf47dee5c84aa8a1b5accd",
+      "sha256": "569cb506bc286fdfde143376777be58367997edae68eb06fc0f880c34c683449"
+    },
+    {
+      "path": "domains/procurement/studies/substantive_overgrant.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/studies/substantive_overgrant.py",
+      "size_bytes": 40880,
+      "git_blob": "c768db8d9ab253e71053a9b44a03290a76700d7d",
+      "sha256": "341cd46cff547167e5c40883c29d7df7c04a8165c48002460b53a6b289c0bdb1"
+    },
+    {
+      "path": "domains/procurement/studies/writer_ttc.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/studies/writer_ttc.py",
+      "size_bytes": 53146,
+      "git_blob": "56bddabbcabd9bd15d022e46cfc3cbafcfb5c088",
+      "sha256": "ad7997dbe0b426e2c658fb381b7db47bba1b27eb960720e2e7f9b5e78966a297"
+    },
+    {
+      "path": "domains/procurement/surface.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/surface.py",
+      "size_bytes": 12157,
+      "git_blob": "9194b011255bcf01ada77dfbf4d29a24d42c096a",
+      "sha256": "13b7133f9802ebc7ab8a9796ae7cb093e13fcc42f8a0ff2896c05567fccf7f50"
+    },
+    {
+      "path": "domains/procurement/tools.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/procurement/tools.py",
+      "size_bytes": 1923,
+      "git_blob": "dbc8055382159fe3ceb1c2f2745505fc40068fac",
+      "sha256": "2f0202ae0d654f6d0546a23e7b1e1a8935543e04102d1f51e95b4eb5a4ceabfa"
+    },
+    {
+      "path": "pyproject.toml",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/pyproject.toml",
+      "size_bytes": 1554,
+      "git_blob": "5004d0de7827fb5eb8727971bb375842dfb89cd1",
+      "sha256": "a4d532c2056f3cae0730913c8c94cc179d990f35dd88d1359987ec767851f4f1"
+    },
+    {
+      "path": "src/eal_bench/__init__.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/src/eal_bench/__init__.py",
+      "size_bytes": 32,
+      "git_blob": "95379da89f6df7efe75d001acdf5449c564abcd6",
+      "sha256": "c78ae9ff1b033c727f6a243702d3f5b0470083a888c127b308a996c823c64292"
+    },
+    {
+      "path": "src/eal_bench/eval/__init__.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/src/eal_bench/eval/__init__.py",
+      "size_bytes": 1755,
+      "git_blob": "6ee26b594dd7ff748b033edcb574d512a07db033",
+      "sha256": "dccb0273f18bcff46c67af6b569647787e7bac3584e415c88f6f7be8aa8ed1b2"
+    },
+    {
+      "path": "src/eal_bench/eval/__main__.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/src/eal_bench/eval/__main__.py",
+      "size_bytes": 1610,
+      "git_blob": "84d812fa138020a2a462a109628c7b61fc114d05",
+      "sha256": "94f6509feb9b379314ac30343b589287c34b19048b65e81bb427186a7ed980c1"
+    },
+    {
+      "path": "src/eal_bench/eval/controls.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/src/eal_bench/eval/controls.py",
+      "size_bytes": 10317,
+      "git_blob": "4195cf1732afa7e6985950ff68557139eef0ef79",
+      "sha256": "ade8b357f181eb75ac73ff7953dca8e445423d97126797e28ec8b650c2040ff1"
+    },
+    {
+      "path": "src/eal_bench/eval/end_to_end.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/src/eal_bench/eval/end_to_end.py",
+      "size_bytes": 33649,
+      "git_blob": "e1fffa9a6a378f4fb3a8bc57161a6ab48fea11f1",
+      "sha256": "fc245cb17fb9cc6ef0661011f80ccfa9b10a9836a2d4244b40c27c58c5435e21"
+    },
+    {
+      "path": "src/eal_bench/eval/export.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/src/eal_bench/eval/export.py",
+      "size_bytes": 3269,
+      "git_blob": "09c5d77e1f0d2cda898cb1f25715a186686b4c2c",
+      "sha256": "ff8391614143c97851c1ea3c9830267ead5c1f65b825f25c64e577bdb71236d0"
+    },
+    {
+      "path": "src/eal_bench/eval/inspect_adapter.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/src/eal_bench/eval/inspect_adapter.py",
+      "size_bytes": 27983,
+      "git_blob": "da3afe1a704695de34c019affeb41886f5211e7a",
+      "sha256": "c170ee6bded03a268fb031d24ed9f4889d876dd695da7dad637d63f10b0e4c53"
+    },
+    {
+      "path": "src/eal_bench/eval/metrics.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/src/eal_bench/eval/metrics.py",
+      "size_bytes": 8857,
+      "git_blob": "4b4a4ab930e38f3bd19e89a1d428d057b0b5e479",
+      "sha256": "cea744d1cef387ee4bdf73bcbeca9edc793f0b7b98a40e7cc96b49604c5ff996"
+    },
+    {
+      "path": "src/eal_bench/eval/preservation.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/src/eal_bench/eval/preservation.py",
+      "size_bytes": 17873,
+      "git_blob": "14afc491e816fa392c36ddf0e1190a066033cd75",
+      "sha256": "eee3496e3a3718bc534db75550702e66aa14d6deeafeaf07eca6cf6d6b860ac1"
+    },
+    {
+      "path": "src/eal_bench/eval/propagation.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/src/eal_bench/eval/propagation.py",
+      "size_bytes": 33217,
+      "git_blob": "47d98deb48a03a22f578b04e13f951d16c2aacf8",
+      "sha256": "36d34f136c2fd85ea6436769af9aca85beb7d112cd1949ad38242e2db2bb9793"
+    },
+    {
+      "path": "src/eal_bench/eval/reference/__init__.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/src/eal_bench/eval/reference/__init__.py",
+      "size_bytes": 124898,
+      "git_blob": "57b719c7f3b5f8267c8169c6f9d225bd5ce5cfb2",
+      "sha256": "5527cf6bab9bb7725f3b63caa746677f11041f6646a58321b3499b4e42ad6f62"
+    },
+    {
+      "path": "src/eal_bench/eval/reference/__main__.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/src/eal_bench/eval/reference/__main__.py",
+      "size_bytes": 616,
+      "git_blob": "45f894d6f457222395f17ebfe5bdebbf5c29c2d2",
+      "sha256": "6fdc419a18d99c9d7a27a78956d08cf9a8414851f66e2d1e749bd304f82584a4"
+    },
+    {
+      "path": "src/eal_bench/eval/resources.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/src/eal_bench/eval/resources.py",
+      "size_bytes": 3954,
+      "git_blob": "fc8fcfb69bafafb3261eeaf438025cd98272d5f1",
+      "sha256": "d4ff11f5ba66071409521351392db93d3c37d668a5da59bb34db90dc2595d19b"
+    },
+    {
+      "path": "src/eal_bench/eval/scoring.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/src/eal_bench/eval/scoring.py",
+      "size_bytes": 5915,
+      "git_blob": "2040dde826eac4b4051329c0cae95a375b950b16",
+      "sha256": "5e873163900be1df224fa382816e914dfef50ca16a3596d52174769b24fee408"
+    },
+    {
+      "path": "src/eal_bench/eval/trials.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/src/eal_bench/eval/trials.py",
+      "size_bytes": 9120,
+      "git_blob": "660885e743f4fbf3c65f0afffbd24e79ead6fd9b",
+      "sha256": "3f7cc86534063d6c5be940bcee6630d0f22751c77e651ca678a22c8d2447a2ee"
+    },
+    {
+      "path": "src/eal_bench/llm/__init__.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/src/eal_bench/llm/__init__.py",
+      "size_bytes": 1049,
+      "git_blob": "6e25d263d22fde466cf9513dd23320a384518053",
+      "sha256": "8932ac3b18bfc43b0a702b30cb813d541dec522fd76d65adcc8a7cd9387d0573"
+    },
+    {
+      "path": "src/eal_bench/llm/client.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/src/eal_bench/llm/client.py",
+      "size_bytes": 16716,
+      "git_blob": "712a9056ca4f9b2f87893926d705e7319a089629",
+      "sha256": "98ae242d4eb608fdd9d18ad87460f0480a5aa955d29e15d430ad3c742339ea54"
+    },
+    {
+      "path": "src/eal_bench/llm/config.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/src/eal_bench/llm/config.py",
+      "size_bytes": 11473,
+      "git_blob": "014ca6bac5362e8a061e022531f13f6f8eacfdc9",
+      "sha256": "ac801bdf5f324d69e2ed2e3e67d30418d6dc2373cd42aa5010abecd49fc824c4"
+    },
+    {
+      "path": "src/eal_bench/llm/errors.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/src/eal_bench/llm/errors.py",
+      "size_bytes": 326,
+      "git_blob": "50ff8d402bf178b300844954a063f6ae9e313696",
+      "sha256": "4f1ae9e1d3cc961d25172a93e9e6952dae0b1dc419d29da61cc7ea85b169d7f1"
+    },
+    {
+      "path": "src/eal_bench/llm/langchain_models.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/src/eal_bench/llm/langchain_models.py",
+      "size_bytes": 24403,
+      "git_blob": "ed44a5d762b78bdd6a56a213520e6fcaf141c506",
+      "sha256": "a832ff8d2fdeed0dbad9afbad8829ebc6b15b6f4be13cbc719c3e826638f84f9"
+    },
+    {
+      "path": "src/eal_bench/llm/logger.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/src/eal_bench/llm/logger.py",
+      "size_bytes": 822,
+      "git_blob": "ce7f7be8389d6f5e78611cbb8721fe43cadaa037",
+      "sha256": "1f2e50ff91ec1dbe3c9429ffee8b1091a6137b784aff0824ea77758e43bf7b9a"
+    },
+    {
+      "path": "src/eal_bench/llm/models.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/src/eal_bench/llm/models.py",
+      "size_bytes": 2024,
+      "git_blob": "1186d616820b64ae98f605c098cb565fa7ca9860",
+      "sha256": "d5215df9477892824fdbb6b3b2eff77f00a05e8462278530a8f0ab61332fccf3"
+    },
+    {
+      "path": "src/eal_bench/llm/ratelimit.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/src/eal_bench/llm/ratelimit.py",
+      "size_bytes": 1712,
+      "git_blob": "75f1e24a26bf40e35277ee2bd8145657e749ec82",
+      "sha256": "4069046b916569aab9c45417fb96be09f7c2fad5f1c8e850764782ec142fddbb"
+    }
+  ],
+  "file_count": 72,
+  "size_bytes": 1604988,
+  "benchmark_test_dataset_downloaded": false,
+  "model_downloaded": false,
+  "paid_api_called": false
+}

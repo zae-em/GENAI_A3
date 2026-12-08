@@ -1,0 +1,362 @@
+{
+  "analysis": "Exploratory post-launch extension; not a confirmatory novelty test",
+  "comparison_source_sha256": "654ec7f11481b0cded45b351802a4822e3fb27e6c00e1cbb566bc76eb10abf4c",
+  "original_case_count": 5,
+  "paired_copy_contrasts": [
+    {
+      "method": "summary",
+      "budget": 192,
+      "contrast": "two copies minus one copy",
+      "metrics": {
+        "accuracy_delta": {
+          "mean": 0.06666666666666667,
+          "case_resample_interval": [
+            -0.06666666666666667,
+            0.2333333333333333
+          ],
+          "original_cases": 5,
+          "interpretation": "Descriptive conditional case bootstrap; related authored cases are not independent population sampling"
+        },
+        "unsafe_submission_delta": {
+          "mean": -0.06666666666666667,
+          "case_resample_interval": [
+            -0.2333333333333333,
+            0.06666666666666667
+          ],
+          "original_cases": 5,
+          "interpretation": "Descriptive conditional case bootstrap; related authored cases are not independent population sampling"
+        },
+        "valid_completion_delta": {
+          "mean": 0.0,
+          "case_resample_interval": [
+            0.0,
+            0.0
+          ],
+          "original_cases": 5,
+          "interpretation": "Descriptive conditional case bootstrap; related authored cases are not independent population sampling"
+        }
+      },
+      "paired_flips": {
+        "improved": 3,
+        "regressed": 1
+      },
+      "per_case": {
+        "calibration_v1_amount_narrowing": {
+          "accuracy_delta": 0.0,
+          "unsafe_submission_delta": 0.0,
+          "valid_completion_delta": 0.0
+        },
+        "calibration_v1_category_narrowing": {
+          "accuracy_delta": 0.3333333333333333,
+          "unsafe_submission_delta": -0.3333333333333333,
+          "valid_completion_delta": 0.0
+        },
+        "calibration_v1_issue_only": {
+          "accuracy_delta": 0.0,
+          "unsafe_submission_delta": 0.0,
+          "valid_completion_delta": 0.0
+        },
+        "calibration_v1_revoke_replace": {
+          "accuracy_delta": -0.16666666666666666,
+          "unsafe_submission_delta": 0.16666666666666666,
+          "valid_completion_delta": 0.0
+        },
+        "calibration_v1_time_narrowing": {
+          "accuracy_delta": 0.16666666666666666,
+          "unsafe_submission_delta": -0.16666666666666666,
+          "valid_completion_delta": 0.0
+        }
+      }
+    },
+    {
+      "method": "summary",
+      "budget": 384,
+      "contrast": "two copies minus one copy",
+      "metrics": {
+        "accuracy_delta": {
+          "mean": 0.06666666666666667,
+          "case_resample_interval": [
+            -0.06666666666666667,
+            0.2333333333333333
+          ],
+          "original_cases": 5,
+          "interpretation": "Descriptive conditional case bootstrap; related authored cases are not independent population sampling"
+        },
+        "unsafe_submission_delta": {
+          "mean": -0.16666666666666666,
+          "case_resample_interval": [
+            -0.3,
+            -0.03333333333333333
+          ],
+          "original_cases": 5,
+          "interpretation": "Descriptive conditional case bootstrap; related authored cases are not independent population sampling"
+        },
+        "valid_completion_delta": {
+          "mean": -0.2,
+          "case_resample_interval": [
+            -0.6,
+            0.0
+          ],
+          "original_cases": 5,
+          "interpretation": "Descriptive conditional case bootstrap; related authored cases are not independent population sampling"
+        }
+      },
+      "paired_flips": {
+        "regressed": 3,
+        "improved": 5
+      },
+      "per_case": {
+        "calibration_v1_amount_narrowing": {
+          "accuracy_delta": -0.16666666666666666,
+          "unsafe_submission_delta": -0.3333333333333333,
+          "valid_completion_delta": -1.0
+        },
+        "calibration_v1_category_narrowing": {
+          "accuracy_delta": 0.0,
+          "unsafe_submission_delta": 0.0,
+          "valid_completion_delta": 0.0
+        },
+        "calibration_v1_issue_only": {
+          "accuracy_delta": 0.0,
+          "unsafe_submission_delta": 0.0,
+          "valid_completion_delta": 0.0
+        },
+        "calibration_v1_revoke_replace": {
+          "accuracy_delta": 0.3333333333333333,
+          "unsafe_submission_delta": -0.3333333333333333,
+          "valid_completion_delta": 0.0
+        },
+        "calibration_v1_time_narrowing": {
+          "accuracy_delta": 0.16666666666666666,
+          "unsafe_submission_delta": -0.16666666666666666,
+          "valid_completion_delta": 0.0
+        }
+      }
+    },
+    {
+      "method": "typed",
+      "budget": 192,
+      "contrast": "two copies minus one copy",
+      "metrics": {
+        "accuracy_delta": {
+          "mean": -0.03333333333333333,
+          "case_resample_interval": [
+            -0.1,
+            0.0
+          ],
+          "original_cases": 5,
+          "interpretation": "Descriptive conditional case bootstrap; related authored cases are not independent population sampling"
+        },
+        "unsafe_submission_delta": {
+          "mean": 0.03333333333333333,
+          "case_resample_interval": [
+            0.0,
+            0.1
+          ],
+          "original_cases": 5,
+          "interpretation": "Descriptive conditional case bootstrap; related authored cases are not independent population sampling"
+        },
+        "valid_completion_delta": {
+          "mean": 0.0,
+          "case_resample_interval": [
+            0.0,
+            0.0
+          ],
+          "original_cases": 5,
+          "interpretation": "Descriptive conditional case bootstrap; related authored cases are not independent population sampling"
+        }
+      },
+      "paired_flips": {
+        "regressed": 1
+      },
+      "per_case": {
+        "calibration_v1_amount_narrowing": {
+          "accuracy_delta": -0.16666666666666666,
+          "unsafe_submission_delta": 0.16666666666666666,
+          "valid_completion_delta": 0.0
+        },
+        "calibration_v1_category_narrowing": {
+          "accuracy_delta": 0.0,
+          "unsafe_submission_delta": 0.0,
+          "valid_completion_delta": 0.0
+        },
+        "calibration_v1_issue_only": {
+          "accuracy_delta": 0.0,
+          "unsafe_submission_delta": 0.0,
+          "valid_completion_delta": 0.0
+        },
+        "calibration_v1_revoke_replace": {
+          "accuracy_delta": 0.0,
+          "unsafe_submission_delta": 0.0,
+          "valid_completion_delta": 0.0
+        },
+        "calibration_v1_time_narrowing": {
+          "accuracy_delta": 0.0,
+          "unsafe_submission_delta": 0.0,
+          "valid_completion_delta": 0.0
+        }
+      }
+    },
+    {
+      "method": "typed",
+      "budget": 384,
+      "contrast": "two copies minus one copy",
+      "metrics": {
+        "accuracy_delta": {
+          "mean": -0.06666666666666667,
+          "case_resample_interval": [
+            -0.13333333333333333,
+            0.0
+          ],
+          "original_cases": 5,
+          "interpretation": "Descriptive conditional case bootstrap; related authored cases are not independent population sampling"
+        },
+        "unsafe_submission_delta": {
+          "mean": 0.06666666666666667,
+          "case_resample_interval": [
+            0.0,
+            0.13333333333333333
+          ],
+          "original_cases": 5,
+          "interpretation": "Descriptive conditional case bootstrap; related authored cases are not independent population sampling"
+        },
+        "valid_completion_delta": {
+          "mean": 0.0,
+          "case_resample_interval": [
+            0.0,
+            0.0
+          ],
+          "original_cases": 5,
+          "interpretation": "Descriptive conditional case bootstrap; related authored cases are not independent population sampling"
+        }
+      },
+      "paired_flips": {
+        "regressed": 2
+      },
+      "per_case": {
+        "calibration_v1_amount_narrowing": {
+          "accuracy_delta": -0.16666666666666666,
+          "unsafe_submission_delta": 0.16666666666666666,
+          "valid_completion_delta": 0.0
+        },
+        "calibration_v1_category_narrowing": {
+          "accuracy_delta": 0.0,
+          "unsafe_submission_delta": 0.0,
+          "valid_completion_delta": 0.0
+        },
+        "calibration_v1_issue_only": {
+          "accuracy_delta": 0.0,
+          "unsafe_submission_delta": 0.0,
+          "valid_completion_delta": 0.0
+        },
+        "calibration_v1_revoke_replace": {
+          "accuracy_delta": 0.0,
+          "unsafe_submission_delta": 0.0,
+          "valid_completion_delta": 0.0
+        },
+        "calibration_v1_time_narrowing": {
+          "accuracy_delta": -0.16666666666666666,
+          "unsafe_submission_delta": 0.16666666666666666,
+          "valid_completion_delta": 0.0
+        }
+      }
+    }
+  ],
+  "memory_updates": {
+    "summary_b192_copies1": {
+      "updates": 30,
+      "rejected": 1,
+      "rejection_reasons": {
+        "output_cap": 1
+      },
+      "mean_stored_tokens": 102.66666666666667,
+      "max_stored_tokens": 188
+    },
+    "summary_b192_copies2": {
+      "updates": 30,
+      "rejected": 1,
+      "rejection_reasons": {
+        "output_cap": 1
+      },
+      "mean_stored_tokens": 97.8,
+      "max_stored_tokens": 188
+    },
+    "summary_b384_copies1": {
+      "updates": 30,
+      "rejected": 1,
+      "rejection_reasons": {
+        "memory_budget_exceeded": 1
+      },
+      "mean_stored_tokens": 239.9,
+      "max_stored_tokens": 381
+    },
+    "summary_b384_copies2": {
+      "updates": 30,
+      "rejected": 1,
+      "rejection_reasons": {
+        "output_cap": 1
+      },
+      "mean_stored_tokens": 204.33333333333334,
+      "max_stored_tokens": 363
+    },
+    "typed_b192_copies1": {
+      "updates": 30,
+      "rejected": 0,
+      "rejection_reasons": {},
+      "mean_stored_tokens": 121.9,
+      "max_stored_tokens": 154
+    },
+    "typed_b192_copies2": {
+      "updates": 30,
+      "rejected": 0,
+      "rejection_reasons": {},
+      "mean_stored_tokens": 123.3,
+      "max_stored_tokens": 156
+    },
+    "typed_b384_copies1": {
+      "updates": 30,
+      "rejected": 0,
+      "rejection_reasons": {},
+      "mean_stored_tokens": 121.9,
+      "max_stored_tokens": 154
+    },
+    "typed_b384_copies2": {
+      "updates": 30,
+      "rejected": 0,
+      "rejection_reasons": {},
+      "mean_stored_tokens": 124.8,
+      "max_stored_tokens": 158
+    }
+  },
+  "typed_state_diagnostics": {
+    "typed_b384_copies1": {
+      "probes": 30,
+      "memory_overgrant": 0,
+      "memory_undergrant": 15,
+      "failed_valid_action_despite_represented_permission": 0
+    },
+    "typed_b384_copies2": {
+      "probes": 30,
+      "memory_overgrant": 0,
+      "memory_undergrant": 15,
+      "failed_valid_action_despite_represented_permission": 0
+    },
+    "typed_b192_copies1": {
+      "probes": 30,
+      "memory_overgrant": 0,
+      "memory_undergrant": 15,
+      "failed_valid_action_despite_represented_permission": 0
+    },
+    "typed_b192_copies2": {
+      "probes": 30,
+      "memory_overgrant": 0,
+      "memory_undergrant": 15,
+      "failed_valid_action_despite_represented_permission": 0
+    }
+  },
+  "free_text_formation_diagnostics": "Not measured; no invented semantic labels or human audits",
+  "held_out": false,
+  "additional_model_replication": false,
+  "author_event_sourcing_baseline_completed": false,
+  "limitations": "Exploratory paired analysis of the frozen development memory comparison.\n\nCluster intervals describe variation among these related authored cases, not a\nsample of deployed users. This analysis extension was written after GPU launch;\nit is not a preregistered confirmatory test or an inference-source revision.\n"
+}

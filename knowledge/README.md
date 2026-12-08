@@ -2,7 +2,8 @@
 
 **Current objective: independent research publication.** The university project
 is over. Zaeem, Abdullah and Musa are developing the paper together, without
-supervisor involvement. Start with `publication/STATE.json` and the
+supervisor involvement. Start with `publication/STATE.json`, the
+[completed pilot findings](../publication/pilot_v1/FINDINGS.md) and the
 [publication plan](../publication/RESEARCH_PLAN.html). The assignment state,
 checklist, artifacts and reproduction instructions below are historical evidence.
 They are not the requirements of the new paper.
@@ -11,7 +12,8 @@ The [focused publication verdict](../publication/PUBLICATION_VERDICT.html) recor
 the deeper literature check. It found substantial overlap, including research on
 query-critical false drops. The current recommendation is a credited replication
 and narrow extension pilot; field-wide novelty and publication acceptance are
-not established. Read it before starting a new study.
+not established. The subsequent Colab pilot found mixed duplication effects and
+a structured-memory identifier mismatch. Read both before starting a new study.
 
 Start here on another laptop or with another coding agent.
 

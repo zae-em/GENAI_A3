@@ -1,0 +1,10 @@
+{
+  "started_at": "2026-12-08T16:02:20.454646+05:00",
+  "pid": 16703,
+  "status": "capture_completed",
+  "inference_location": "Colab GPU",
+  "frozen_study_unchanged": true,
+  "stage": "memory",
+  "ended_at": "2026-12-08T16:57:14.924422+05:00",
+  "analysis_exit_code": 0
+}

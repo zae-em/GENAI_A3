@@ -10,13 +10,16 @@
     "Muhammad Musa Khan"
   ],
   "actual_contributions": "Record each member's real new work; authorship and contribution statements must reflect that work.",
-  "current_stage": "colab_control_restored_repairing_verified_setup_before_gpu_capture",
+  "current_stage": "completed_colab_development_pilot_and_local_diagnostics",
   "research_gap_status": "substantial_overlap_found_narrow_replication_extension_unconfirmed",
-  "latest_assessment": "publication/literature_verdict.json",
+  "latest_assessment": "publication/pilot_v1/FINDINGS.md",
+  "literature_assessment": "publication/literature_verdict.json",
   "primary_language_recommendation": "English; multilingual extension is optional future work",
   "new_study_registered": true,
   "new_experiments_started": true,
-  "new_results": "results/publication/pilot_v1/analysis.json: stopped CPU development controls and two preserved history timeouts; GPU capture pending",
+  "new_experiments_completed": true,
+  "held_out_publication_results": false,
+  "new_results": "results/publication/pilot_v1_cloud/121e1b1f1c4886ad/: complete frozen Colab GPU development capture, locally verified and rescored; see publication/pilot_v1/FINDINGS.md",
   "new_data_collection_started": false,
   "bulk_dataset_or_model_downloads_performed": true,
   "historical_assignment_evidence": "Preserved with its original frozen scope and limitations",
@@ -28,5 +31,5 @@
     "cloud_gpu_setup": "Owner explicitly approved the disclosed free Colab GPU setup and downloads; no billing or API keys",
     "inference_location": "Owner explicitly requires Colab only; local fallback stopped"
   },
-  "next_step": "Use the live Colab notebook and the separate cloud-resume orchestration helper. No further laptop inference. Verify original freeze and GPU before capture, then import/rescore the cloud ZIP."
+  "next_step": "Do not claim a publishable redundancy method from the mixed development result. Read publication/pilot_v1/FINDINGS.md; any confirmatory study requires a separately registered protocol, additional legitimate evidence and explicit approval for new assets."
 }

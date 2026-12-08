@@ -1,0 +1,13 @@
+{
+  "reason": "Direct pure-Python dependency of the approved reference oracle; no new dataset",
+  "commit": "fe7c72d04283e81af871cb04d98cdc47050949bc",
+  "files": [
+    {
+      "path": "domains/toolkit.py",
+      "url": "https://raw.githubusercontent.com/tommasocerruti/eal-bench/fe7c72d04283e81af871cb04d98cdc47050949bc/domains/toolkit.py",
+      "size_bytes": 24259,
+      "git_blob": "9a3c7a31630af5c36f455316d45fa0b39bccfff0",
+      "sha256": "10d2221232a4a3a62cb76f585449f59d4062e826e2bf8c8864ac3a15ebd24127"
+    }
+  ]
+}

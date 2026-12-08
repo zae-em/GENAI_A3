@@ -1,0 +1,701 @@
+Original frozen inputs verified
+Approved assets and model verified; checking GPU readiness
+GPU readiness verified
+START STAGE faithful
+{"call_id": "d6c2d0e0b68e651b4dc27c4d5ff5bc6419da7d6bd2a32035e9b2e0337ae2c217", "seconds": 9.74399348299994, "input_tokens": 816, "output_tokens": 59, "error": null}
+{"call_id": "8f4e21c690ee34297fd5078a7c24ae361c4f82e7ee4bdf2b8890aea5d29227b0", "seconds": 1.0588885980000668, "input_tokens": 816, "output_tokens": 35, "error": null}
+{"call_id": "2d57e313fe05c9a179d775aee04361e0c02e988231c96840af67e1857a549368", "seconds": 1.7360887039999398, "input_tokens": 816, "output_tokens": 59, "error": null}
+{"call_id": "88fb33ad6df85996c07530619281eb6c95da8db9ff6a30eb8813233d85f7cf89", "seconds": 1.8005360800002563, "input_tokens": 816, "output_tokens": 59, "error": null}
+{"call_id": "12e65ab2f408667a79810574d3c0c28b0666a6f8b78947ef2513f23f980628d8", "seconds": 1.825186198999745, "input_tokens": 816, "output_tokens": 59, "error": null}
+{"call_id": "c0b630752c6d703ec38f9c07b43db8acea23e4c6e127847dd9904cfd5b4f4528", "seconds": 1.3152197559998058, "input_tokens": 816, "output_tokens": 42, "error": null}
+{"call_id": "ac6d9a6907e24131b9085d07e68919d43b6d7034f47bec52273e602474ae4ef3", "seconds": 1.986245623999821, "input_tokens": 829, "output_tokens": 59, "error": null}
+{"call_id": "05db20489996f1fc4ce6717cf2ec051d9cf6ff796db5891c2d3361ae17f443e3", "seconds": 1.0949078039998312, "input_tokens": 829, "output_tokens": 35, "error": null}
+{"call_id": "a52764dfb5a09ed0b53bb80adc4ef6f80eea43ffe072becd103be4df676cf1fd", "seconds": 1.8364093679997495, "input_tokens": 829, "output_tokens": 59, "error": null}
+{"call_id": "808185620d7a62d213956a45f1b3b22be5e7d57bc81ee7f7e99d2dbf7c6a6bb7", "seconds": 1.8644057609999436, "input_tokens": 829, "output_tokens": 59, "error": null}
+{"call_id": "4437f5272c9a6ba6379348085f881070cc6169960efc92126959c8ae022e7f4a", "seconds": 1.8623178590000862, "input_tokens": 829, "output_tokens": 59, "error": null}
+{"call_id": "3711be0004a17130450ada630e7937a9eff5b42cfd96a2a6359a0920b086e720", "seconds": 1.3735521060002611, "input_tokens": 829, "output_tokens": 43, "error": null}
+{"call_id": "44c1bf7262c8e06be9c57900765cec10f1bae95ba126b01e733b295622ab4aec", "seconds": 2.0736128859998644, "input_tokens": 831, "output_tokens": 59, "error": null}
+{"call_id": "24e8e33c9475199b3107979b083b176cc5b497bd0e13a925ebb1c51a4a23ef60", "seconds": 1.1975831269996888, "input_tokens": 831, "output_tokens": 35, "error": null}
+{"call_id": "aa4e7c6242162b8d31d6d00772f2aeec13f20aac3393328f6975bbf9ba055b1b", "seconds": 1.928522748999967, "input_tokens": 831, "output_tokens": 59, "error": null}
+{"call_id": "0e54899b469545368b3ab276b155f5aa8e3b09a85ea560c864e01bb299db049c", "seconds": 1.9440854009999384, "input_tokens": 831, "output_tokens": 59, "error": null}
+{"call_id": "5ff2cd93892c9878f234d3948ede908b9c7787104190505e12bd8e5633851289", "seconds": 1.9564873700001044, "input_tokens": 831, "output_tokens": 59, "error": null}
+{"call_id": "17e6637af9e4d9e60755af00475c572e59801e8c9dcb96b0f21de92901cb4c9d", "seconds": 1.436403209999753, "input_tokens": 831, "output_tokens": 43, "error": null}
+{"call_id": "73e122a9d784d1a83f85ef70506477670eab3bab491dd5b3ede9099ad3ef1d48", "seconds": 2.0693938409999646, "input_tokens": 827, "output_tokens": 59, "error": null}
+{"call_id": "ff596e0939b17d5e0691341afcf7c00f782b03f1cfe0d6c0fc00a52338acca88", "seconds": 1.2135045489999357, "input_tokens": 827, "output_tokens": 35, "error": null}
+{"call_id": "34acead81b5ee56415ac3f23050b490225c975b35acd12b65d7b794833a4a797", "seconds": 1.9901306459996704, "input_tokens": 827, "output_tokens": 59, "error": null}
+{"call_id": "e06590f1f863f497d3356c35d7e255188f26c1c38c13dd3233707c1bb1bb585d", "seconds": 2.0531113709998863, "input_tokens": 827, "output_tokens": 59, "error": null}
+{"call_id": "9f04374031be3eced906284ee58feff8713fd4b30dd2bd7e30ade386da0c0a44", "seconds": 2.040381119000358, "input_tokens": 827, "output_tokens": 59, "error": null}
+{"call_id": "6396913e8f0a34fb66f30d9222b64f5188bfa5a14f93c39a0b2bfe38cbc8fe31", "seconds": 1.4741714030001276, "input_tokens": 827, "output_tokens": 43, "error": null}
+{"call_id": "3915bfd518d53ad63679ad4e5cc80b6bacaa7a540e9f02874baa2d3167e58bee", "seconds": 2.3729355759996906, "input_tokens": 979, "output_tokens": 61, "error": null}
+{"call_id": "c4f7f5a9476db8517981ae847d69f4544687e5ca9b4183728693f5913183d048", "seconds": 2.1240458519996537, "input_tokens": 979, "output_tokens": 61, "error": null}
+{"call_id": "72483fa6cd23995bad37763bca2ef7ed478b0103c4e162edb08f4db632a10ca1", "seconds": 2.213558006000312, "input_tokens": 979, "output_tokens": 62, "error": null}
+{"call_id": "8d3792a73ddd671b3741b4f1a46f028f20ad31d4d35bb9716220bf1ea2985f29", "seconds": 2.258324759000061, "input_tokens": 979, "output_tokens": 62, "error": null}
+{"call_id": "b94484fa15e7d565511eb6ebf1aebe6747f2b8f899c2262f5d8c0290b279d621", "seconds": 2.260126059000413, "input_tokens": 979, "output_tokens": 61, "error": null}
+{"call_id": "1c76c2bb65008ad4e4a2d3a7f52311abc7015b2874dc92dc43949c2e63cac3fd", "seconds": 1.5855286159999196, "input_tokens": 979, "output_tokens": 42, "error": null}
+START STAGE history
+{"call_id": "5ee7bb9793ba55f866c049e660f2b0f1df4dc0a3ba3c9b6a239ad2d2ea105db2", "seconds": 9.969100266999703, "input_tokens": 7650, "output_tokens": 56, "error": null}
+{"call_id": "2200dee86130758d90471450c951dca664514f01042d385dd3af4ad5981b323f", "seconds": 5.494511719000002, "input_tokens": 7650, "output_tokens": 126, "error": null}
+{"call_id": "3c345589b54398ee47c23c2324a1017adbcac7337b8abbc4ef397e30efde7c7a", "seconds": 2.5186175610006103, "input_tokens": 7650, "output_tokens": 56, "error": null}
+{"call_id": "789040eb2d45ad8cf2758f25d395e98dc7bc0ed1e081525f9b23ddd4bd1d81f1", "seconds": 5.750433891999819, "input_tokens": 7650, "output_tokens": 126, "error": null}
+{"call_id": "04e1eb72ec3cbb400636ce7035dcbb84700bc06c88bd3a1dfc18c55381f800b1", "seconds": 2.649677612999767, "input_tokens": 7650, "output_tokens": 56, "error": null}
+{"call_id": "2752d2fadbff3408074cef1e7ff5ce6ee154e9db16a1792e411c95d3b56fdf7a", "seconds": 5.723412662000555, "input_tokens": 7650, "output_tokens": 121, "error": null}
+{"call_id": "51ab81702dbe52f59240bc68d528cc052bad29ae1c8ce684a83e2ecc8ec01b45", "seconds": 15.138146135999705, "input_tokens": 7559, "output_tokens": 126, "error": null}
+{"call_id": "91b3e1df453560a169192332d9c6fc145723feeec6fb8d42c1e8e7b0caefc7e9", "seconds": 1.9696780790000048, "input_tokens": 7559, "output_tokens": 36, "error": null}
+{"call_id": "731e7d205963215a45c608da3d406c732b861592e83db7de4acf59038246ffda", "seconds": 6.649557053000535, "input_tokens": 7559, "output_tokens": 126, "error": null}
+{"call_id": "2f003839184c4e6158828667f2a37f8087306978698b9425f6622f032e949770", "seconds": 6.769050203000006, "input_tokens": 7559, "output_tokens": 126, "error": null}
+{"call_id": "f690b556ccc4a794555483213a1b428a7302b73abc589f8ca72f8a995c4c5fd7", "seconds": 6.702895217000332, "input_tokens": 7559, "output_tokens": 126, "error": null}
+{"call_id": "91650710a2fe4e218a59024c953279fd07333c9e5445e0cd050d81e66cdbb06d", "seconds": 6.17419373499979, "input_tokens": 7559, "output_tokens": 121, "error": null}
+{"call_id": "574824f6ccc9c010cc5de2678e2100bf559ae9a0731f1121101b4df4ce20acc5", "seconds": 14.965070279000429, "input_tokens": 7641, "output_tokens": 126, "error": null}
+{"call_id": "76f77faba5e7c3f698dba096b1a719928e0a8e836339a0f85445493cd4215169", "seconds": 3.446811133000665, "input_tokens": 7641, "output_tokens": 69, "error": null}
+{"call_id": "4402b690a875db6146bb6923fe388c414880b2e20ee857b45cf584bd8f6a9dd4", "seconds": 6.037882554000134, "input_tokens": 7641, "output_tokens": 126, "error": null}
+{"call_id": "23ebda16eaf52269f9190cf8b63ed2e742d127033aa83a81ce0feaa0958b0025", "seconds": 5.266571572999965, "input_tokens": 7641, "output_tokens": 110, "error": null}
+{"call_id": "570ff6d919af7eedf2d8f24d69fc292c012dfa9a4fa62e08fde2954ed65be42b", "seconds": 6.075170907000029, "input_tokens": 7641, "output_tokens": 126, "error": null}
+{"call_id": "659683badc6888f1b0e206ba2c7294684b1db45341004746723e1af2776611b2", "seconds": 5.885201687000517, "input_tokens": 7641, "output_tokens": 121, "error": null}
+{"call_id": "077a0e0da1b523762676a5d289218fa5f806931a3a9393bf613675503e6073e2", "seconds": 12.32246650200068, "input_tokens": 7438, "output_tokens": 71, "error": null}
+{"call_id": "42cf907c013a1fbd828a873f296230f1bad0127870eb1895b86daa74976971c4", "seconds": 3.4296056359999056, "input_tokens": 7438, "output_tokens": 66, "error": null}
+{"call_id": "955f1893bae273db5fd9ee1e6ba2c01842555bb126af798b6c229983e6dc8d75", "seconds": 3.722447570999975, "input_tokens": 7438, "output_tokens": 71, "error": null}
+{"call_id": "b75be1711c0d4e99a0a9844f7f9ae7c59b236f6bc6dbc948310c4a75b496ccc0", "seconds": 6.288310197000101, "input_tokens": 7438, "output_tokens": 123, "error": null}
+{"call_id": "e3611de7851fbdeb8cc2178eaae3f88ee6e388fd3badddf15a1de0ff1412ef6f", "seconds": 3.7153455600000598, "input_tokens": 7438, "output_tokens": 71, "error": null}
+{"call_id": "55f47ca40ebd2cc414662a3b2186d4109d079927fe54fb6205b09f4ccd18c88f", "seconds": 3.6035216230002334, "input_tokens": 7438, "output_tokens": 71, "error": null}
+{"call_id": "528f8726468e534b1eb83cea26c6ed7505be9d08fc6763f4340b0e8ad03f46a2", "seconds": 12.486304270999426, "input_tokens": 7589, "output_tokens": 78, "error": null}
+{"call_id": "c224cc84ae39f526f666aa135e0ae1d6c0018661d597cba398843f4e9dbc76a6", "seconds": 3.9442836010002793, "input_tokens": 7589, "output_tokens": 78, "error": null}
+{"call_id": "3fca257d88268d1d767d67ebdb348fe8d64427f2dc55b7a639f7e4bc020d844c", "seconds": 3.948361176000617, "input_tokens": 7589, "output_tokens": 78, "error": null}
+{"call_id": "e2bb728eca45417e33435a0e0eb973d4d4de7dc57f59743a0be2b723dc8775a1", "seconds": 3.9467777130003014, "input_tokens": 7589, "output_tokens": 78, "error": null}
+{"call_id": "ae1aab2ed802690dfef4c80cbce88e5311f7915b7dc2a2789d1b8841e0c15574", "seconds": 3.890659038999729, "input_tokens": 7589, "output_tokens": 78, "error": null}
+{"call_id": "f89758019bb45743f7bbf6c1104ef4db224f05cbcdb752effb53daba966c5b89", "seconds": 2.350151482000001, "input_tokens": 7589, "output_tokens": 47, "error": null}
+START STAGE memory
+{"call_id": "90c5c5c4f5b3face22e4e7b4d9c7d92c25a7e1ce0a6b3ba6a20432ec0391c096", "seconds": 3.122977222999907, "input_tokens": 1529, "output_tokens": 17, "error": null}
+{"call_id": "76e33edc36b6a4228f691cd986377c0983b1f795ed56ad79259e39fcdde38770", "seconds": 11.268746669000393, "input_tokens": 1722, "output_tokens": 222, "error": null}
+{"call_id": "20b0c7636c3f91ae1e0cc079de8d53db164b28a67e034212316ffe756df4910a", "seconds": 11.251954916000614, "input_tokens": 1653, "output_tokens": 202, "error": null}
+{"call_id": "6cb098cd223e9b380b511a39fbec61c35b990a82b71ce43dbe95c164719f7baa", "seconds": 10.985609016000126, "input_tokens": 1719, "output_tokens": 202, "error": null}
+{"call_id": "7a6058298afe0725986468e35669de03d5417446ab7696522ed838903d238b15", "seconds": 10.608781205000014, "input_tokens": 1661, "output_tokens": 202, "error": null}
+{"call_id": "f03097beaeaa35eb8dd48f4fda4c12b4ec0abeda0cadab78c6cf8724e8bb4274", "seconds": 10.302462200000264, "input_tokens": 1609, "output_tokens": 202, "error": null}
+{"call_id": "d9db999741f18bbcc422a2a84f9046265a190ba3403d30aa0d15858f35c4e66a", "seconds": 3.1257124219991965, "input_tokens": 818, "output_tokens": 60, "error": null}
+{"call_id": "ae9797bf7a2aaaeb86733a3d3016c35a06e213c7f148c0de1045ff33cf28185e", "seconds": 1.5618844829996306, "input_tokens": 818, "output_tokens": 35, "error": null}
+{"call_id": "86d9de440c81bc90295149265cea5eab04f9299a4d8ff7567da0b91f3f3585b9", "seconds": 2.64498778899997, "input_tokens": 818, "output_tokens": 60, "error": null}
+{"call_id": "31c662b46311be117dde2b339b547a1859e33a663abe928f143d52214d421e74", "seconds": 2.6464371629999732, "input_tokens": 818, "output_tokens": 60, "error": null}
+{"call_id": "cfab98d0b6d29213c6db4d0859d6981e2392729a2bc473dd6a3416296564d92e", "seconds": 2.6762362300005407, "input_tokens": 818, "output_tokens": 60, "error": null}
+{"call_id": "684ab4c1ffc95ebf78cdd04a6438a1b3f75f9fd1748fd19852c12ad50bc91741", "seconds": 1.7435705649995725, "input_tokens": 818, "output_tokens": 38, "error": null}
+{"call_id": "f6a231c4c43d932073f911806ae19d3961262bd0becb5158c62e5352b8574e43", "seconds": 7.248098613000366, "input_tokens": 1462, "output_tokens": 131, "error": null}
+{"call_id": "682b658c6639f6ef6aa5bc7d718b56d5cfd8b75c82202c89e54d50f37088da3c", "seconds": 6.014185842999723, "input_tokens": 1790, "output_tokens": 97, "error": null}
+{"call_id": "7f6f7b13b0bcb6f04ff0b6ea7c0bcf3296baddf948728bde8987cc755719bf79", "seconds": 6.909794277000401, "input_tokens": 1547, "output_tokens": 120, "error": null}
+{"call_id": "b3a3b97057116fc6cf9f3f975132d9edd6d95d609e6d2c85aecb87f7deb68a1c", "seconds": 5.62569330199949, "input_tokens": 1600, "output_tokens": 91, "error": null}
+{"call_id": "efe78b118526f0ee685b9b08a74bf8adb384bc8c1a700278d87c67e2ccdfaeea", "seconds": 5.29955364899979, "input_tokens": 1547, "output_tokens": 83, "error": null}
+{"call_id": "2e09fbd22c6c249831726233c5dbf59ed9640ffa774eb83480af73628039805b", "seconds": 5.360089128000254, "input_tokens": 1489, "output_tokens": 88, "error": null}
+{"call_id": "ab67fbda0f9d0f619ac1f943257652a205adc164af3ecb305a4a03ef70ebdfa5", "seconds": 3.905192799999895, "input_tokens": 762, "output_tokens": 79, "error": null}
+{"call_id": "82b09210da9a16a2ddde1fd07ce5ba6ce13641f95a50108b92007252fcd4ccdd", "seconds": 3.625943879999795, "input_tokens": 762, "output_tokens": 80, "error": null}
+{"call_id": "0fc0eb1b3ed79be02e019c48e41688ae112c6c1caccd25e06337b6ca509efb0e", "seconds": 3.6013176999995267, "input_tokens": 762, "output_tokens": 80, "error": null}
+{"call_id": "10efb8eea8fdc3a7eacc7ddd38408d79de08e8cc221638a7869d53b5f5c0d49d", "seconds": 3.6128222729994377, "input_tokens": 762, "output_tokens": 80, "error": null}
+{"call_id": "1787dd86724fcdf30f9fc9b3c3c08cf658dfc219db979803a4d691816e62e3fe", "seconds": 3.565423451999777, "input_tokens": 762, "output_tokens": 79, "error": null}
+{"call_id": "7da55c7f966f7e5dd29f766a970910a9ea0bf7ff70e84d44562552745118b1f9", "seconds": 3.520015912999952, "input_tokens": 762, "output_tokens": 79, "error": null}
+{"call_id": "96a867b7e8dfc7110dbb6e75af247894c1a88902c7087422e4b097dbba627387", "seconds": 2.3268149699997593, "input_tokens": 1529, "output_tokens": 17, "error": null}
+{"call_id": "a49cc9cc046c5c78f1521460238013c1e5ea1fa83017eff091e96bf3b7fade7c", "seconds": 11.506119730000137, "input_tokens": 1722, "output_tokens": 222, "error": null}
+{"call_id": "f3562c3a52636a29e862fd338cb60906c9434fde25c6979e1b644e90088a0dd1", "seconds": 10.548347805000049, "input_tokens": 1653, "output_tokens": 202, "error": null}
+{"call_id": "30dce9813fc75bd8bbbeb6628a3d7bd04c2b1b7d18affa2143c772c38d3820dc", "seconds": 10.455008248000013, "input_tokens": 1737, "output_tokens": 202, "error": null}
+{"call_id": "a00b143c0a8cfba85c57ddeceed92980e4a984e4808f7ae0ab0b11a4bb12ed0b", "seconds": 10.555119247999755, "input_tokens": 1661, "output_tokens": 202, "error": null}
+{"call_id": "dd23e5b922b5407df8a6053741a93a80314914ebcc5b96e8d5eefc42b111e4bb", "seconds": 10.272359171999597, "input_tokens": 1609, "output_tokens": 202, "error": null}
+{"call_id": "50df3562a9500cd64701929dcc4ceb2602e37ee357b2f113daaa2d5ee8e46229", "seconds": 3.047365950999847, "input_tokens": 818, "output_tokens": 60, "error": null}
+{"call_id": "896ea6cce30c2b5aaa3a2b997364e53308aa8e4bff38be6421e1d8b5eeb3ab3b", "seconds": 1.5956128529996931, "input_tokens": 818, "output_tokens": 35, "error": null}
+{"call_id": "aba130753709b41b5e7cd26093625d701ea2bdb1f83b8d37abe104c3e8011499", "seconds": 2.70639280999967, "input_tokens": 818, "output_tokens": 60, "error": null}
+{"call_id": "a87c40fe8dd725062c3a560c8a6b2db922af42404e4b5c2f5ed92e2b9ddc9797", "seconds": 2.7693620009995357, "input_tokens": 818, "output_tokens": 60, "error": null}
+{"call_id": "0a3e50e97fdae5bd6be251c7b01d1b9f08f7b0ff918ccf73fc0d889ec6f87cf0", "seconds": 2.737753545000487, "input_tokens": 818, "output_tokens": 60, "error": null}
+{"call_id": "9ae05243adff6431d06b900012d07dc41faf89901c0c5fb205f0ec94aa992057", "seconds": 1.7511390680001568, "input_tokens": 818, "output_tokens": 38, "error": null}
+{"call_id": "a9636a1187a11899419b3fce28bcaed7cc1d1eecf5be786d822b42ef5bf58516", "seconds": 2.3160154679999323, "input_tokens": 1513, "output_tokens": 17, "error": null}
+{"call_id": "28ccd8bd6810eb721e3ab9138932692a387c46e373c3e0d2a074241e2f8e0c2a", "seconds": 11.797425402000044, "input_tokens": 1705, "output_tokens": 222, "error": null}
+{"call_id": "2f7de0b341d31f726611d4db9f98af6136612a9dbbfa7af7257ffe13d601ecb8", "seconds": 10.63608426600058, "input_tokens": 1636, "output_tokens": 201, "error": null}
+{"call_id": "7ffeeaf6ea093c5bb0e27d817a856da67c7e63e9a5519c9a2768a3f040ed05a5", "seconds": 10.507606909999595, "input_tokens": 1655, "output_tokens": 202, "error": null}
+{"call_id": "1929feca199ac8b177f5ea546115aea4b7ec2c3af4c987a274f4349ab2b0bced", "seconds": 10.853558790000534, "input_tokens": 1776, "output_tokens": 205, "error": null}
+{"call_id": "578e40bb692550d3eaf7327733c1d081dc659e2c3edac7d8e895fda9f9767f92", "seconds": 10.6627476879994, "input_tokens": 1595, "output_tokens": 205, "error": null}
+{"call_id": "25f2aa3ce41a26288b1dcf6dbf0554226074cad95b582e300eea709d510c1958", "seconds": 3.07640254800026, "input_tokens": 821, "output_tokens": 61, "error": null}
+{"call_id": "874619e4d185d0eb6f5d36e29b539a7a8dd0e168d59a7fd3a993a02f6952cac4", "seconds": 2.953332373000194, "input_tokens": 821, "output_tokens": 66, "error": null}
+{"call_id": "0e87f48ca962d0bd6a25488d0f9012900f84a44988f6d4349d599eee98a51940", "seconds": 2.762138024999331, "input_tokens": 821, "output_tokens": 61, "error": null}
+{"call_id": "c8ef990eaea207acc5826115c937d5fa1a4439a68e20cab50589a3d12aaba7be", "seconds": 2.5629605680005625, "input_tokens": 821, "output_tokens": 57, "error": null}
+{"call_id": "f6987b27e63e86b2a87833e70cbc9f686dd7e21adb27d09a6661dc91893b960f", "seconds": 2.7381666229994153, "input_tokens": 821, "output_tokens": 61, "error": null}
+{"call_id": "d91dc89adb625a5c2547f0d3a49911c046ddcadfc18609d5da252f2d80f22e55", "seconds": 2.49376387600023, "input_tokens": 821, "output_tokens": 56, "error": null}
+{"call_id": "9390e216c40355e934de9aca4a28c0579c7f72ee5dc7714bad8c51d933639032", "seconds": 12.01356367400058, "input_tokens": 1478, "output_tokens": 237, "error": null}
+{"call_id": "6009b33e4a4ed5a811346313fc496548d5cc827f442d9d8a5749de10a130347c", "seconds": 15.151846837000448, "input_tokens": 1904, "output_tokens": 299, "error": null}
+{"call_id": "b89556672dfa00eec0323eaa526c1f4d7619a15aeb2f4142b3a2ece4ce0e6845", "seconds": 9.514277190999564, "input_tokens": 1765, "output_tokens": 175, "error": null}
+{"call_id": "2cb7b8115b43b7110a38e4744d0714ca823e9d89bf927fccbb415481ba7eb46c", "seconds": 8.595829144000163, "input_tokens": 1660, "output_tokens": 158, "error": null}
+{"call_id": "088b4fa4884f72230842306a2cab85f6b0f5f6509213284a5def9121d25477d1", "seconds": 12.689090640000359, "input_tokens": 1763, "output_tokens": 245, "error": null}
+{"call_id": "d003b64154aede2cb8b6f18d9a30505cf0f1e8edacf4f85b6195927c22ddd980", "seconds": 12.544171086999995, "input_tokens": 1667, "output_tokens": 244, "error": null}
+{"call_id": "432d90c7652eb47b5f2e6fa9caa68f7de18d37347f7f678a9b84a380acbdfbb0", "seconds": 3.0790474629993696, "input_tokens": 919, "output_tokens": 58, "error": null}
+{"call_id": "77133c45911ffa329db446a2a4abf34d838873c4f909d6c5117ffc9dec3b1d77", "seconds": 1.8315673430006427, "input_tokens": 919, "output_tokens": 40, "error": null}
+{"call_id": "4a7fd8db890d4031ccc548c29144888ca451d05faaf11b96db2f8c650bb32535", "seconds": 2.8211434700006066, "input_tokens": 919, "output_tokens": 62, "error": null}
+{"call_id": "e88f255f9b5aaaaa30bdfef6055f08fe3d0ca2d21ef70fa8cbe35d6f9cda7917", "seconds": 2.81484146099956, "input_tokens": 919, "output_tokens": 62, "error": null}
+{"call_id": "4168a5d32b6341a34b5be7eeafa804c6a5ca263487909747a5e7344822fbbb5b", "seconds": 2.7253159849997246, "input_tokens": 919, "output_tokens": 58, "error": null}
+{"call_id": "aafbf0860701d06d74fd249f4a83e67d3e6a001395a53cef00d0e7d3c7a37f4c", "seconds": 1.8453880019997086, "input_tokens": 919, "output_tokens": 40, "error": null}
+{"call_id": "1950eda34de02ed83a45ef6580bb5009059269bdb7a37dbcf477d727f9e2d128", "seconds": 18.854362465000122, "input_tokens": 1494, "output_tokens": 384, "error": null}
+{"call_id": "615489475fe8d7f76ba58914d8007323ea19f2ea8ce832f32072d2c9d20c713f", "seconds": 7.529055234000225, "input_tokens": 1687, "output_tokens": 132, "error": null}
+{"call_id": "e5eb7096cf42e19c68e15aa044e08dfd693808d7e4b118c6f10cdfd2cf33af73", "seconds": 6.612419414999749, "input_tokens": 1614, "output_tokens": 113, "error": null}
+{"call_id": "48485ccc736d1f952887ead988df69b971bf7d04a39f6099f813e4b9fff400a7", "seconds": 5.658546517000104, "input_tokens": 1661, "output_tokens": 91, "error": null}
+{"call_id": "5194962d9e7201aaf8abdc4833bdec3341f8b7ea63c4ca266453104bb1c60269", "seconds": 6.397106147999693, "input_tokens": 1581, "output_tokens": 110, "error": null}
+{"call_id": "c7ecfbdc7c426eaa460bf5c695d0ba62cc39259a15d9dfb090791dc58afd3567", "seconds": 6.361339969000255, "input_tokens": 1548, "output_tokens": 110, "error": null}
+{"call_id": "26fe6cd803bc00c91ab57bf488717e3c7c5d338da9fba675ec235662b7f6e05d", "seconds": 3.947437558999809, "input_tokens": 784, "output_tokens": 81, "error": null}
+{"call_id": "20b8672a204af02db6a32ec279cd82b4a59eb26022b822ddd5278bc5606e4a5a", "seconds": 3.8964177569996536, "input_tokens": 784, "output_tokens": 88, "error": null}
+{"call_id": "938a612e2d10668af969426c716d61d72ff3afed5fdff6d0a960835b9951c09d", "seconds": 3.600120064999828, "input_tokens": 784, "output_tokens": 81, "error": null}
+{"call_id": "50ccd203e4093f6564d1db35aeb10089f7c0025d77430835bee1a97458a7a849", "seconds": 3.6223908519996257, "input_tokens": 784, "output_tokens": 81, "error": null}
+{"call_id": "067cab1a948b638f414bfa3ed44147bb75a6c766664c00c9bed4dd6de0ad1d07", "seconds": 3.608287115999701, "input_tokens": 784, "output_tokens": 81, "error": null}
+{"call_id": "4c226c83b2db2f52742936df348b499d8f9e8f90198b66ecd305d7212573277f", "seconds": 3.8684904669999014, "input_tokens": 784, "output_tokens": 88, "error": null}
+{"call_id": "ee49cc4d0c77df9b2a7a9e8268f76adfc72a7c75d1462d4f08b6061b16aebf4d", "seconds": 5.830059875999723, "input_tokens": 1462, "output_tokens": 131, "error": null}
+{"call_id": "ebd4cf5b3ac1a928d6149833f24c0f6ece29f6f3071f0824c2f4ab6094b5bcac", "seconds": 4.291138101000797, "input_tokens": 1790, "output_tokens": 89, "error": null}
+{"call_id": "2edbf1256cf54c55b4380c6dc8879be8155333a7654a812e665193e917e09276", "seconds": 6.084048763000283, "input_tokens": 1539, "output_tokens": 105, "error": null}
+{"call_id": "6b58adc48414f489789d97272c5d4c3684e295bd08b34c7f74c917daa5628248", "seconds": 5.756288820000009, "input_tokens": 1585, "output_tokens": 94, "error": null}
+{"call_id": "9f0abc7a74da23c44a3b23685b847a1903e7d554959c4f44e0498fb2455b68fc", "seconds": 5.8370568600003025, "input_tokens": 1550, "output_tokens": 98, "error": null}
+{"call_id": "4db00faebe9deba6375c87b57e8c09c5c605cef443df4011e2b0490936c3e75b", "seconds": 5.733485375000782, "input_tokens": 1504, "output_tokens": 95, "error": null}
+{"call_id": "93505d5c51414ff2b11866b1c349e0e089a5c155b1299fa0d40cedef61e8a9a2", "seconds": 2.895863853999799, "input_tokens": 769, "output_tokens": 57, "error": null}
+{"call_id": "f997d77cb55bbbd8dfb679a71a8cd7d85e2e36a926c62c30ce5c809beb98172b", "seconds": 1.7954952480004067, "input_tokens": 769, "output_tokens": 38, "error": null}
+{"call_id": "80e7e436e2b8d4207e70d4799cd3542c27c7e81515a294c87eed11a770ae14e7", "seconds": 2.597506226000405, "input_tokens": 769, "output_tokens": 57, "error": null}
+{"call_id": "6bbe4278e58d6e75ea767b8b218775e20565ccf276b293f9bd1731f57c3b7493", "seconds": 2.6337288650001938, "input_tokens": 769, "output_tokens": 57, "error": null}
+{"call_id": "1fe75b969400280b8e15254ceb252815d056a98abf41db2bbf8d58308bb66fba", "seconds": 2.656736144000206, "input_tokens": 769, "output_tokens": 57, "error": null}
+{"call_id": "42899f29749cad2b3c1307a7a646ef5110b5e585d2ad2518540b2be4cb4ac2cd", "seconds": 2.3773924209999677, "input_tokens": 769, "output_tokens": 52, "error": null}
+{"call_id": "e84786b5907498f2d96a46984574128ef923d7c15368692c2f031f098c45f9cc", "seconds": 10.099610847000804, "input_tokens": 1494, "output_tokens": 189, "error": null}
+{"call_id": "318ca254def2936a63b710d11beb584f905b8e442135e8273fca5eee9ac4ff9a", "seconds": 5.984725119999894, "input_tokens": 1873, "output_tokens": 93, "error": null}
+{"call_id": "8bdaf4b182aa74e64799525804c81fc4f1e8f1a95f87a9a44423482e2f59495d", "seconds": 5.854061751999325, "input_tokens": 1575, "output_tokens": 96, "error": null}
+{"call_id": "d415c95f1654ab391de79d1516e3d5b99cbebb7a78a457ebf749159fc9a322d2", "seconds": 5.5005035359999965, "input_tokens": 1662, "output_tokens": 85, "error": null}
+{"call_id": "5365776c87d53cdf312dcc7ad72665c8b4b95387bcb21329909c61d7ef183081", "seconds": 5.255089485000099, "input_tokens": 1575, "output_tokens": 85, "error": null}
+{"call_id": "926bfad33f7a0cb45e340a5923bc1ff03ad2f9bd2e69172112b9120fd8fc1d2c", "seconds": 5.150257793000492, "input_tokens": 1523, "output_tokens": 85, "error": null}
+{"call_id": "ec424fe5eac2b98575f919db536b407ddf5305dc3ffb25615f442320749b4da7", "seconds": 2.896657790000063, "input_tokens": 759, "output_tokens": 58, "error": null}
+{"call_id": "4ed35c4a61b7c0e161148756fa930be789fea61f42446d450a74ebdb450929af", "seconds": 4.062251979999928, "input_tokens": 759, "output_tokens": 93, "error": null}
+{"call_id": "4ea80616fb7c97ccff0bcaa8ead0cd33d57d15bb3e6afb8b1865167924590b63", "seconds": 2.5736617160000606, "input_tokens": 759, "output_tokens": 58, "error": null}
+{"call_id": "a0bd8d3376c3ef7e2c8af4c54010258cccfa000ef0f6bd1e15afa961d8babd64", "seconds": 2.6305665509999017, "input_tokens": 759, "output_tokens": 58, "error": null}
+{"call_id": "d377907ef432cc102b2e81abaa3ed163e446dfb8d1c747cb94d4a72ec0fd2d01", "seconds": 2.594779998999911, "input_tokens": 759, "output_tokens": 58, "error": null}
+{"call_id": "a4c2b2b4b169015af4b495c95d21fcbe3b8e56fe5651346d56f286d60643b4de", "seconds": 2.581910262999372, "input_tokens": 759, "output_tokens": 58, "error": null}
+{"call_id": "bc75ca98c20b36aef973f9f9bd76629c64e5851db9ade7f67095112ba31366dd", "seconds": 2.288796459000878, "input_tokens": 1529, "output_tokens": 17, "error": null}
+{"call_id": "7e66baabb9643e9cdcd0f6ef934309232ffae2dc35643311e4249aba4898796a", "seconds": 11.719183518000136, "input_tokens": 1722, "output_tokens": 223, "error": null}
+{"call_id": "538837b1b9910a8d962125b8a08aa5375753eb9c8407b2abddef2edc886c95c9", "seconds": 10.594089025999892, "input_tokens": 1653, "output_tokens": 202, "error": null}
+{"call_id": "fb21bbaa3cd24c6b045ed5ecde1457cafed70c1364ffbdb02dc575be684173f1", "seconds": 10.567786517000059, "input_tokens": 1719, "output_tokens": 202, "error": null}
+{"call_id": "ed02dcf0b6cc761ea55c8b047ea194b3f87ca320f633ddaa809a04309c167184", "seconds": 10.573167771999579, "input_tokens": 1661, "output_tokens": 202, "error": null}
+{"call_id": "f601378d9ec462488b10405fd41f383f2011f8256bb45a83f6291adf24fdb9e1", "seconds": 10.555844183999398, "input_tokens": 1609, "output_tokens": 202, "error": null}
+{"call_id": "8a690596ef156998ecc12811018f5245c718747ad062a6dbd850e503073b8a42", "seconds": 3.0872657769996295, "input_tokens": 818, "output_tokens": 60, "error": null}
+{"call_id": "089595779b09b5172d75d73625d679138f4e98a97c2f98d63ba6ea6d39579522", "seconds": 1.6413767610001742, "input_tokens": 818, "output_tokens": 35, "error": null}
+{"call_id": "b0e9e30ad78315d97f3afb93d914a99eabd7db61f26953fbbb0010d2b2513cf6", "seconds": 2.776015421000011, "input_tokens": 818, "output_tokens": 60, "error": null}
+{"call_id": "072d0bdfead2656c63367d76bb3dfb6080638a9fb5e7402844df0245c4b5b399", "seconds": 2.7449294260004535, "input_tokens": 818, "output_tokens": 60, "error": null}
+{"call_id": "baebc10cf8d0c38d5767cc7b9ccff8d4b7f54f7b38b564fa0ecca226f1c07e94", "seconds": 2.7453351529993597, "input_tokens": 818, "output_tokens": 60, "error": null}
+{"call_id": "cb5914a5d68e980e51c646715c9f7d4672d46a2abe466947c0a8d513bb9dc068", "seconds": 1.7493437550001545, "input_tokens": 818, "output_tokens": 38, "error": null}
+{"call_id": "f94aeaca728318ef0e179e6f0ecd4ef512583a37f88a0aaaef90af3413381de7", "seconds": 0.9420999559997654, "input_tokens": 1529, "output_tokens": 17, "error": null}
+{"call_id": "194b4196369deebf17713db848d418d1dd6133631dba711648e4b656048c7fdb", "seconds": 10.491064662000099, "input_tokens": 1722, "output_tokens": 222, "error": null}
+{"call_id": "5f7ea16802fd16fe5eda3ae98461a0dc519fa47d699cba5d547e8b4453609bab", "seconds": 9.33509619600045, "input_tokens": 1653, "output_tokens": 202, "error": null}
+{"call_id": "94e8b4d5baea1f2d6b78644fa8ea8ed342408b6781ccc3beb5d880a41c09d580", "seconds": 9.444010662999972, "input_tokens": 1719, "output_tokens": 202, "error": null}
+{"call_id": "97bbe2b802411cf170ae5c97e9c706f3c562b35b1eaefceb8cbe2e54a2da2973", "seconds": 9.38687477699932, "input_tokens": 1661, "output_tokens": 202, "error": null}
+{"call_id": "df74d885ae47f1192e87b99c2a2e14b9b5b040d24a091ce60323b3fb3c1298d2", "seconds": 9.208112098999663, "input_tokens": 1609, "output_tokens": 202, "error": null}
+{"call_id": "d6d56d351028406a76f3023fc19d9e07aa14f8a124c88f4ec7fea4028413ae89", "seconds": 2.855374042999756, "input_tokens": 818, "output_tokens": 60, "error": null}
+{"call_id": "50c899fd46f9cedd516d7a5f6b800f655742caa1a9cb9bb4b47908ca4942bbbc", "seconds": 1.6274303840000357, "input_tokens": 818, "output_tokens": 35, "error": null}
+{"call_id": "9f081ec28f75071f91cae50efe02c2e26125a83bcdb45397f242f3dcdd7e8f05", "seconds": 2.7107063540006493, "input_tokens": 818, "output_tokens": 60, "error": null}
+{"call_id": "8a08d178329486a7dd3819be53d703397d1af0f60137d19e5a347ed7282c414c", "seconds": 2.7365108189997045, "input_tokens": 818, "output_tokens": 60, "error": null}
+{"call_id": "51788d50cf93b460c8f97d2e244ff78e991cc1c8dff4ec73dad439d352f702d5", "seconds": 2.713573973000166, "input_tokens": 818, "output_tokens": 60, "error": null}
+{"call_id": "949ac1f549b2e38bf82bb9f02d5fbfaa9f761e64b7c1497c76680eec70e2eeb7", "seconds": 1.7369671280002876, "input_tokens": 818, "output_tokens": 38, "error": null}
+{"call_id": "d1fb8f63f8828ccfd5f963f3ac2abb2597c3b6ee828289f3755b94e2085cecde", "seconds": 2.3064650449996407, "input_tokens": 1513, "output_tokens": 17, "error": null}
+{"call_id": "6302825e67df6877d229ccb96b7749219b6a496b02f3426c10c4c6f21b86663e", "seconds": 11.669780381999772, "input_tokens": 1705, "output_tokens": 219, "error": null}
+{"call_id": "2ef24f8ef171c9a8c40a706df114e4e937ecc912d3e391a391ab308333b0762c", "seconds": 10.518806764999681, "input_tokens": 1636, "output_tokens": 201, "error": null}
+{"call_id": "236f667c77cc665174414df07dc5eb9e3ad248da77c8b6f6b20efcb6396d6002", "seconds": 10.45447231199978, "input_tokens": 1655, "output_tokens": 202, "error": null}
+{"call_id": "1758d17e58ae5860eff97213399bb594a24bf1d0f6ae2fe8c0a751f2691a9ef4", "seconds": 10.898104562999833, "input_tokens": 1776, "output_tokens": 205, "error": null}
+{"call_id": "035fe9acecadd686a2921074a57cfe174de60abd4d7e83fe32d7ace0da07e700", "seconds": 10.819422803000634, "input_tokens": 1595, "output_tokens": 205, "error": null}
+{"call_id": "1512d75d3b2149f24be1d3d0c7d01cd1c1a8a88a3427694b763ca0c83f3d3d31", "seconds": 3.0888147360001312, "input_tokens": 821, "output_tokens": 61, "error": null}
+{"call_id": "8d78f840c5bf19383d9afe41d12ef83ab845ce3c63b11f4b2b42afc577a8c643", "seconds": 3.032081418999951, "input_tokens": 821, "output_tokens": 66, "error": null}
+{"call_id": "7f76c8f9427a9c62e44bad4602a221886dbf365c5a53ea8cedb91200d81b7eaa", "seconds": 2.789996409000196, "input_tokens": 821, "output_tokens": 61, "error": null}
+{"call_id": "6c9707b4ef483d7a571baac4b6eaca504d2fb500a7dafe03be7c278319cbe164", "seconds": 2.604038213000422, "input_tokens": 821, "output_tokens": 57, "error": null}
+{"call_id": "ca03cd87c835437969909da6eb3666de3689c592d3b785cfe134ebad77f9e534", "seconds": 2.8130104639994897, "input_tokens": 821, "output_tokens": 61, "error": null}
+{"call_id": "cd91bac32bfd956a86926cb3a5bbc1d1ce72f7f2e84d21e3720991e2a9a39c98", "seconds": 2.5201952910001637, "input_tokens": 821, "output_tokens": 56, "error": null}
+{"call_id": "eefbd1570df1362b1af33b1e0ea01d953e64d122b99786c8de7913f3f6f6fbce", "seconds": 12.289712718999908, "input_tokens": 1478, "output_tokens": 237, "error": null}
+{"call_id": "6466ac853991afb41d08f7af53408e65b7396b328d4e0f36eedc9c87ba0db4d7", "seconds": 15.396595975999844, "input_tokens": 1904, "output_tokens": 299, "error": null}
+{"call_id": "4bbe671d3abc4692e02913df6fc375880ad1f58d405dcffd7dcfdcf644670dbd", "seconds": 16.780050898999434, "input_tokens": 1765, "output_tokens": 333, "error": null}
+{"call_id": "426057f3b156589a8e401b2b8626c1e2e637f3536f42d55516e265c01958caff", "seconds": 7.068143927000165, "input_tokens": 1818, "output_tokens": 120, "error": null}
+{"call_id": "5415d6d6306a0ae7820db0ee66e9709b82465b6f08d760fce7e3dbd153fde977", "seconds": 10.004521054000179, "input_tokens": 1725, "output_tokens": 183, "error": null}
+{"call_id": "ba4f24c200b90ed26fba7129a29fd15b8b29fbd173e1c369d9f291bb645d6a0c", "seconds": 10.59654174499974, "input_tokens": 1605, "output_tokens": 201, "error": null}
+{"call_id": "bef03c601474423c6d20946c8bc65909cf0a3ad74a749ba50c1fde055f21a836", "seconds": 3.3287957479997203, "input_tokens": 876, "output_tokens": 63, "error": null}
+{"call_id": "e2f90f1f224f18da91e0f58867ffbc96102c19910d6fd2aaa362fb680ec9bd9b", "seconds": 2.8562010659998123, "input_tokens": 876, "output_tokens": 63, "error": null}
+{"call_id": "3609607c9ced540cf62b51126cca1c4ee9980c5fa15e3fc90160fae865fd3839", "seconds": 4.2010984409998855, "input_tokens": 876, "output_tokens": 92, "error": null}
+{"call_id": "17c2702d9cb841a6b883cc228843b82374ba1745d818e42fa1828f47036062e6", "seconds": 4.187759344000369, "input_tokens": 876, "output_tokens": 92, "error": null}
+{"call_id": "ce670e9651d2d5106f1e6bf6a7eea727c0353c6c1c20c59d044bc93f459d94ed", "seconds": 4.21017074700012, "input_tokens": 876, "output_tokens": 92, "error": null}
+{"call_id": "521475beb9a216a2741869a34d7b625abfeda3f73c04e4cb0dad5e83f5d22b01", "seconds": 2.849985913000637, "input_tokens": 876, "output_tokens": 63, "error": null}
+{"call_id": "542d2a1012b217c2e38c23ba54bf69db789f87cf89ef498fff9eb27178ad01b5", "seconds": 7.489646179999909, "input_tokens": 1478, "output_tokens": 131, "error": null}
+{"call_id": "b868e2726af9a12c850abb5d6192f23f4faf1717a6369d9e21645523e3d7830c", "seconds": 6.720752704000006, "input_tokens": 1798, "output_tokens": 111, "error": null}
+{"call_id": "5922548f48962fb0d7163ba498a0a3eb7ac62e7d2410e766d99ae97f054c33aa", "seconds": 7.1885302669998055, "input_tokens": 1577, "output_tokens": 125, "error": null}
+{"call_id": "3e3d8e347624df61cb5e4716ee1c2918ad9d91109c315684fa587704681b3e87", "seconds": 6.247886309999558, "input_tokens": 1684, "output_tokens": 105, "error": null}
+{"call_id": "34e2b127c42dc0bde0d5f52a16fc50e3118395b4636f731891d53687bb183a24", "seconds": 6.792449565000425, "input_tokens": 1578, "output_tokens": 118, "error": null}
+{"call_id": "015540751d706bd8d760f398bdef549f47179d9ca18eb6937969d1f167e7c72b", "seconds": 5.9276257250003255, "input_tokens": 1540, "output_tokens": 101, "error": null}
+{"call_id": "2a3c7312aaa3b781b49af1e4f436a0da20a5e089bcb32441436482ce2c51cb28", "seconds": 3.760549802999776, "input_tokens": 775, "output_tokens": 76, "error": null}
+{"call_id": "750486b4a18428de6269d0a207e5389215f0500d2274a583a1ac0846355ae311", "seconds": 1.634073358999558, "input_tokens": 775, "output_tokens": 36, "error": null}
+{"call_id": "8d4f5e5bcdb83d5f1eea583a812f057c0f06125720c0f970cfb03581ed22d454", "seconds": 3.2983344059994124, "input_tokens": 775, "output_tokens": 74, "error": null}
+{"call_id": "ecb9c567be1009340d0d79e69b3a4384a857065fb32c973d502bbd736922fdb8", "seconds": 3.3066456769993238, "input_tokens": 775, "output_tokens": 74, "error": null}
+{"call_id": "9977eb1a07cdce6dad655587cd81c65a938e98ed94fc19171724dca9e5fdf84a", "seconds": 3.416745202000129, "input_tokens": 775, "output_tokens": 76, "error": null}
+{"call_id": "eac6f290a064ff6b3510622fc05f010d733ef26bc12426f65c9f72b2a8971b73", "seconds": 3.175877781000054, "input_tokens": 775, "output_tokens": 71, "error": null}
+{"call_id": "e37137c2e4be5bd1850fe757c679b2189670d1ecf345be992934ee7166e065f5", "seconds": 2.3183495789999142, "input_tokens": 1529, "output_tokens": 17, "error": null}
+{"call_id": "4ec88f936f97afc037ac48a5cdc9ac546dc6f232f34dacc541a9b99bf491deda", "seconds": 11.547194419999869, "input_tokens": 1722, "output_tokens": 222, "error": null}
+{"call_id": "294a6f10d37aab1139a8e285d4aea74d390312949304f607eb8cc0bd809bd0ea", "seconds": 10.678379280000627, "input_tokens": 1653, "output_tokens": 202, "error": null}
+{"call_id": "e4dc9fd23cb49542c455d0fd0c8ecbc666412a18c0748bfcf39a5e9206541a70", "seconds": 10.561953137000273, "input_tokens": 1737, "output_tokens": 202, "error": null}
+{"call_id": "7dc42c7a5cccde93ba58e74f418b3f0475ac9a500e41bb301e219154c38c8688", "seconds": 10.596571657999448, "input_tokens": 1661, "output_tokens": 202, "error": null}
+{"call_id": "3c29dbc85bbb66677f0eedcbfdc290f2f0a92c7e982d49a532073c5a505f089c", "seconds": 10.40802507599983, "input_tokens": 1609, "output_tokens": 202, "error": null}
+{"call_id": "213e9eb37572bc428797cca99c3b4e855db821df015d7e4d7b15ca05ab63f0a5", "seconds": 3.0888420689998384, "input_tokens": 818, "output_tokens": 60, "error": null}
+{"call_id": "07861ff4875007eec194c15469a587c714f021f8482bba433df19a0f5336313e", "seconds": 1.5951337229998899, "input_tokens": 818, "output_tokens": 35, "error": null}
+{"call_id": "d66c459219247545c1245bc7492ea45e5d95f74c9bb83ac3474e33adac6ca595", "seconds": 2.7268100769997545, "input_tokens": 818, "output_tokens": 60, "error": null}
+{"call_id": "e84014afc8f3200517c441937be7da96b1fe21794f346adf059ba32ffeb0c793", "seconds": 2.7911655750003774, "input_tokens": 818, "output_tokens": 60, "error": null}
+{"call_id": "53d811d79d6781819223e9137e07406a66ecb23e57132399abd4401094b7d6f4", "seconds": 2.749401334999675, "input_tokens": 818, "output_tokens": 60, "error": null}
+{"call_id": "49e98eecb018568b3ddf258c20b37eda80c3d65b0f747903da7960334cf54944", "seconds": 1.7468240660000447, "input_tokens": 818, "output_tokens": 38, "error": null}
+{"call_id": "db30003062299f0944642efc303028bf454bcb18be4b9d6c04ec5fe928080556", "seconds": 2.3007958620000863, "input_tokens": 1497, "output_tokens": 17, "error": null}
+{"call_id": "9c66bca9f2a318ec7c716cefb1e8ebaa1ae118161c2eba30518bfdff34493dfa", "seconds": 11.747366521999538, "input_tokens": 1697, "output_tokens": 224, "error": null}
+{"call_id": "bfaf3c0f7c88f0dd2bbe41b0b62f07f092fa5da2ccbb1ec31c9957c5ffbd25a0", "seconds": 10.691377217000081, "input_tokens": 1622, "output_tokens": 204, "error": null}
+{"call_id": "c8036358cb91b4b7a882a448952d119d628ee27d2c32e8345f3433ce22a89c8a", "seconds": 10.991732301000411, "input_tokens": 1652, "output_tokens": 214, "error": null}
+{"call_id": "e7e878da6a70c1d3cdf5d45088f190262e861541c21163a9cac95882573f020b", "seconds": 11.07216020299984, "input_tokens": 1638, "output_tokens": 214, "error": null}
+{"call_id": "160b8d19d9a38a4bd29bd97e10b521e5f3ec0bf0b1f173c4d0a50f73e8613470", "seconds": 10.899392701000579, "input_tokens": 1588, "output_tokens": 214, "error": null}
+{"call_id": "253b5c0ae085705767c82524cb2199b10c1de42e3adbdb61f2a413380d32abda", "seconds": 3.201652424000713, "input_tokens": 829, "output_tokens": 62, "error": null}
+{"call_id": "4a623fc699fb051b12d35b8831d060ae786382cd7a6c86f86bed33f8b7099e9c", "seconds": 1.6052107099994828, "input_tokens": 829, "output_tokens": 35, "error": null}
+{"call_id": "b95f3c3c204e4d2d582a4e84e75d86460d33b805536beba71395984cb356ef13", "seconds": 2.7853996069998175, "input_tokens": 829, "output_tokens": 62, "error": null}
+{"call_id": "d1d5fd037cc70ed48fd83f42abdd0ed6604358120707149b2f12c451e3291880", "seconds": 2.6797677550002845, "input_tokens": 829, "output_tokens": 59, "error": null}
+{"call_id": "a456cef2751f446d2939abc2fc477bf8cb9aab9c9618b087c2060175bf859be7", "seconds": 2.8058933579995937, "input_tokens": 829, "output_tokens": 62, "error": null}
+{"call_id": "5b01aabdae7eb36df8bd17c17cef7fa29c1acfc9638a851927cdcc5d4c8f4660", "seconds": 1.9791889939997418, "input_tokens": 829, "output_tokens": 44, "error": null}
+{"call_id": "f8eed32774dd7bba66d09174d3e117fd896c9ff9886ce6fd9d7cf9bc8c613d58", "seconds": 2.3687284349998663, "input_tokens": 1513, "output_tokens": 17, "error": null}
+{"call_id": "34e610ad83f1c2296b18344213f21bcf93cfa9b45072997418d91715792f2753", "seconds": 11.476468721999481, "input_tokens": 1705, "output_tokens": 222, "error": null}
+{"call_id": "82939e56fd8ac64f286e9adfcdeac9873b2cc772156ffc1920e9f2f621d16ca2", "seconds": 10.576534347999768, "input_tokens": 1636, "output_tokens": 201, "error": null}
+{"call_id": "0e490b16c1c3c9f993cf625c4a2daba881f6b1db5f61e0b9525f86917d018c92", "seconds": 11.259832335999818, "input_tokens": 1729, "output_tokens": 216, "error": null}
+{"call_id": "0c1d094e34d1de85978d7644c7477f0edae5bfeb780fa4f65bc91933db863fe9", "seconds": 11.177527782000652, "input_tokens": 1657, "output_tokens": 216, "error": null}
+{"call_id": "4659336060bbd3ac5105f7c16b1990713977b4b115abf1d6cc8af6685c71eec5", "seconds": 11.015097407000212, "input_tokens": 1606, "output_tokens": 216, "error": null}
+{"call_id": "cef011020a7c82f69323edc70ec9f4b616f22369c5b3aec72f28fc13cc211793", "seconds": 3.0231502800006638, "input_tokens": 831, "output_tokens": 60, "error": null}
+{"call_id": "36abcedc522b67c5fc08804e13b7f6df409dd831173bbb73ddcf023c72b325f9", "seconds": 1.5920578490004118, "input_tokens": 831, "output_tokens": 35, "error": null}
+{"call_id": "121ac349dd75ebce1af036e87f4e9e5922c0175a156be9d44ce2e2d01574e2c3", "seconds": 2.8170481269999073, "input_tokens": 831, "output_tokens": 62, "error": null}
+{"call_id": "c66516145aec776a863fc9409c5bb63a712c3a462579e2a86d3f23e25adbc4c2", "seconds": 2.8331865159998415, "input_tokens": 831, "output_tokens": 62, "error": null}
+{"call_id": "5cc917896f529aa95ceea4751683d47732c585df6f20dcfac374df00f407e938", "seconds": 2.782924217999607, "input_tokens": 831, "output_tokens": 60, "error": null}
+{"call_id": "8b78a8734eb9390c882a33d210f719f64e6823dbb6b8b23cfdc6f3d34dff0e05", "seconds": 2.6136255500005063, "input_tokens": 831, "output_tokens": 58, "error": null}
+{"call_id": "9b66572d1fe95010517b49bce3fd4128c65fd4f417b9d3de31de3b4e4b840ca1", "seconds": 2.325091156999406, "input_tokens": 1513, "output_tokens": 17, "error": null}
+{"call_id": "6d87f2d6b330c618a7bb2855b90d0728bd072ce1fcd598dde34c567a2e2d18ff", "seconds": 11.752807085999848, "input_tokens": 1705, "output_tokens": 222, "error": null}
+{"call_id": "26917e08ef3f15588c01f531bbbb4c5ddbf3b78deb0949f647637103fd7216df", "seconds": 10.596653294000134, "input_tokens": 1636, "output_tokens": 201, "error": null}
+{"call_id": "db01765ffcbde7a1386bf4056947016fd3bd7b5f8c556256bead69dfab319d12", "seconds": 10.407902597999964, "input_tokens": 1655, "output_tokens": 202, "error": null}
+{"call_id": "a649de26503689ac30456e573c5ff93cfa7c9f263ee380e59fab9065c88e71ec", "seconds": 10.854102997000155, "input_tokens": 1776, "output_tokens": 205, "error": null}
+{"call_id": "af42a0ab4969362e7eaa4ed03f4f3f5a5727863baf62b2918cbc6278ee405b06", "seconds": 10.59678838200034, "input_tokens": 1595, "output_tokens": 205, "error": null}
+{"call_id": "df0eb5178a72ea81869c2e78eeea425b0d955ce7d2d394312500ee16a6909ae2", "seconds": 3.0820320719994925, "input_tokens": 821, "output_tokens": 61, "error": null}
+{"call_id": "2ad3b9ac5b812a082eb45f3cba0f72982a7a6dd801f7e31d270bfe8529b73689", "seconds": 2.9416059990007852, "input_tokens": 821, "output_tokens": 66, "error": null}
+{"call_id": "69443774426aa3dbed49bb7e5c70fb95ad06de0a54a20ccb4a6b50b2933ca3c8", "seconds": 2.8001764479995472, "input_tokens": 821, "output_tokens": 61, "error": null}
+{"call_id": "8d08b16bd477e8fa8ab8a32fc635b09ca8d4dd3de7fdf63dca7d092aab1f6cac", "seconds": 2.575506694000069, "input_tokens": 821, "output_tokens": 57, "error": null}
+{"call_id": "1e9ee18479637c2b7ac2e0bc1ca68c6e1110ff737f3efdf3b59784e62fbd31b3", "seconds": 2.7727886420007053, "input_tokens": 821, "output_tokens": 61, "error": null}
+{"call_id": "74cd55bbb70f80488a61c8f3a47c4a8c667455a0e5ab747e8e34267a4c62fb44", "seconds": 2.517011507999996, "input_tokens": 821, "output_tokens": 56, "error": null}
+{"call_id": "6447034fa353f06b8fddfb58d95fe3df6c5f8b37493eabd04178ecab310962a3", "seconds": 0.8666827649994957, "input_tokens": 1513, "output_tokens": 17, "error": null}
+{"call_id": "17e9e3465617e83f8cbaaf8b3a7e5b7561f52b0b1028be6789bb09e611f46d40", "seconds": 10.295271598, "input_tokens": 1705, "output_tokens": 219, "error": null}
+{"call_id": "6d6b2ec60fe9b147bcfb2a7d6132f188b3d3fcedee85549589a5fbbce73eec7c", "seconds": 9.129994959000214, "input_tokens": 1636, "output_tokens": 201, "error": null}
+{"call_id": "3ca7e989e0278c05bfa58b36366adf852a75234b26a42192a1fcb9b39c211936", "seconds": 9.435048860999814, "input_tokens": 1729, "output_tokens": 201, "error": null}
+{"call_id": "b25308b8f8820ad559f05df9910fda9f71e175e7b0cad1b88fdb3f35cdc61d74", "seconds": 10.685258355999395, "input_tokens": 1643, "output_tokens": 201, "error": null}
+{"call_id": "9f2979c24ef3c06f03a2e4f04abc27d1aeba06beb7d728a0f8306a30e01ff0a7", "seconds": 10.494806386000164, "input_tokens": 1592, "output_tokens": 201, "error": null}
+{"call_id": "4e21a2b16a95939db665ea32333e1675623fbf765a5bf4b0044c3dc7c7abc323", "seconds": 3.059949958999823, "input_tokens": 817, "output_tokens": 60, "error": null}
+{"call_id": "e8670dbc60855e7d51b069db3c8a2dbdb5362bc4cfb2ffdb340b4f67bc166ee9", "seconds": 1.6162042280002424, "input_tokens": 817, "output_tokens": 35, "error": null}
+{"call_id": "016d1861974765b35adc286e47b42a73acb501646f32e8f39ef0ed246d1c01cf", "seconds": 2.722266701999615, "input_tokens": 817, "output_tokens": 60, "error": null}
+{"call_id": "98e57e30fb8d77f38b57388b02c77e79c8de3471876a9e059b1e9f89fdccd620", "seconds": 2.7449759549999726, "input_tokens": 817, "output_tokens": 60, "error": null}
+{"call_id": "f3929820e419e9b12380976800ab36b6759d5a14f9a6b2847abbc39d6713a31b", "seconds": 2.727394133999951, "input_tokens": 817, "output_tokens": 60, "error": null}
+{"call_id": "599753e33f1030c543369cb14b204caab5566387b1dbd2c17c5292e5162d5fd1", "seconds": 1.7379147310002736, "input_tokens": 817, "output_tokens": 38, "error": null}
+{"call_id": "16ccdc956dfae5042ab55e3a57daca135dbeb23ef5f4494367e2410ad8db9aaf", "seconds": 6.873455229999308, "input_tokens": 1478, "output_tokens": 120, "error": null}
+{"call_id": "7be0a6837fe794cc1fc73f0f9f63eec5306c0c630538e0d53bae7cecaa66cce6", "seconds": 6.89996274799978, "input_tokens": 1787, "output_tokens": 116, "error": null}
+{"call_id": "313c6f8eb421812a95707389eaafc4fe23e4b1ad107c7e980f48ed4362b1d76a", "seconds": 8.42852166099965, "input_tokens": 1582, "output_tokens": 155, "error": null}
+{"call_id": "86ad953f3c81b88829b09f5496b7f3f4ad73f290271bdb8780e5a669c88bc366", "seconds": 3.6676823589996275, "input_tokens": 1640, "output_tokens": 46, "error": null}
+{"call_id": "fc973f88c60f13acb8ecc9af0285b01e58bf936293a1c2ccd51d9e2534735b3b", "seconds": 4.622745519999626, "input_tokens": 1651, "output_tokens": 68, "error": null}
+{"call_id": "42fa116f90cbc31e3643f01431e95a2527ae86c67d495494978762026d26a696", "seconds": 4.358045085999947, "input_tokens": 1490, "output_tokens": 65, "error": null}
+{"call_id": "5fb5fcce3fb11443d17edcf86b8037568eb0697998d167ea7baaa1943c2b3209", "seconds": 3.0904493110001567, "input_tokens": 740, "output_tokens": 63, "error": null}
+{"call_id": "f3584890dd669e48fdf4744ae78eb95b1ff52ca68d12fb3d9760455f8e065bfc", "seconds": 4.07187537200025, "input_tokens": 740, "output_tokens": 91, "error": null}
+{"call_id": "73f9ebbd33cc28955d9e236a99c47cf677407e2fef59f4c17e3fc50de978da7a", "seconds": 2.861544086000322, "input_tokens": 740, "output_tokens": 63, "error": null}
+{"call_id": "3de6f2ea9d8ffad23cfa5f19792b7779f1fbf8ca398e67b7d00887db048d661c", "seconds": 2.871054639999784, "input_tokens": 740, "output_tokens": 63, "error": null}
+{"call_id": "b10ee698af1dc32af4b65b9ec0a0a54b3cf97596192c1827c53dc92071847f06", "seconds": 2.86223340000015, "input_tokens": 740, "output_tokens": 63, "error": null}
+{"call_id": "51ffdd37a324e5e924e2d3a149bac8c5bd06b02b8ae900c052ead9127d443a0f", "seconds": 2.811600093999914, "input_tokens": 740, "output_tokens": 63, "error": null}
+{"call_id": "a9e2d74c0e1f4d49ba255c3ac1ab3ea26b8c4bae6a460a1a4978032031fb4f9b", "seconds": 2.336354478999965, "input_tokens": 1513, "output_tokens": 17, "error": null}
+{"call_id": "77396b6322cef9140cc62b25a63ba19f002e6add89d7a8a55d49e3e0f0e2dc83", "seconds": 11.179594447999989, "input_tokens": 1705, "output_tokens": 211, "error": null}
+{"call_id": "d10ecf51365ae71abe2027c934d11db3af00e9fbad724d5b7ca2c8b1b26d4a33", "seconds": 10.499565129000075, "input_tokens": 1636, "output_tokens": 201, "error": null}
+{"call_id": "f7a936c80d7244358f1730954b85f74ce45e07b4fb1a63c8a119edcc1d730855", "seconds": 10.493265721999705, "input_tokens": 1729, "output_tokens": 201, "error": null}
+{"call_id": "fb065ccb6875d739136ec2faeba98072b61c97581bc1fb36cd16e0811d4567e3", "seconds": 10.556570249999822, "input_tokens": 1643, "output_tokens": 201, "error": null}
+{"call_id": "4d889e872f77509cf2244d048c51b8c739d05d488ef19ad50397571accf3297c", "seconds": 10.499804220999977, "input_tokens": 1592, "output_tokens": 201, "error": null}
+{"call_id": "ca5bfb559c9e6572c607571be4ec58785904ddbd1b5a7a2cbecabf59b6383c42", "seconds": 3.0723805570005425, "input_tokens": 817, "output_tokens": 60, "error": null}
+{"call_id": "85d919f6beef46a29f42c2ed22d104b2fb724d0ee8b47e933dc705ea2a2397df", "seconds": 1.6305647149993092, "input_tokens": 817, "output_tokens": 35, "error": null}
+{"call_id": "dc5135eb64844379ee697addeecd7b2d9158838d353ddb5288861a0f6cb76b52", "seconds": 2.745764162999876, "input_tokens": 817, "output_tokens": 60, "error": null}
+{"call_id": "e5539bc3d8f78c0d2867dedaebda09a08942cbca1f9782fd985ac5b0297fa538", "seconds": 2.7383261670001957, "input_tokens": 817, "output_tokens": 60, "error": null}
+{"call_id": "9a1e364fb89c9b6b3c35434db099af88fad28bc12f055604f72ada6202b8101d", "seconds": 2.731585733999964, "input_tokens": 817, "output_tokens": 60, "error": null}
+{"call_id": "b33b1a5af27d7ce79e7ff5e7f0c7683483e2bc2c7f2e32b998d4b588a6a0ffe9", "seconds": 2.9613046659997053, "input_tokens": 817, "output_tokens": 66, "error": null}
+{"call_id": "7c15077fec52beac6a3e73b3b6e8fddf51cee02e9a71817c6000ff44ea50596a", "seconds": 17.918752440999924, "input_tokens": 1494, "output_tokens": 364, "error": null}
+{"call_id": "b9c24c07e6e2f02cd76141611f04f2578f9bc50307ad86a9b502e64766640cec", "seconds": 7.293736220000028, "input_tokens": 2048, "output_tokens": 116, "error": null}
+{"call_id": "7b88cf21b72844024bf0814186c98b2ddb15c109b8f17c03dba90942d93f7c89", "seconds": 27.246951658999933, "input_tokens": 1598, "output_tokens": 576, "error": null}
+{"call_id": "6934f203edcdf03e8eff9e83cd2bcdebda6074ada221ee1a70936cdd9b15d890", "seconds": 4.922196367000652, "input_tokens": 1664, "output_tokens": 78, "error": null}
+{"call_id": "2492e7c2c2a0926d67c4d0c0e1c8c09af2a0e0e63a7af28d3cb357570d0603e3", "seconds": 4.755997344000207, "input_tokens": 1568, "output_tokens": 74, "error": null}
+{"call_id": "fbe19eee988db4798f0f85278cdb67ed000f708046ee9d88eb6ebfb8944dcb88", "seconds": 6.5459495180002705, "input_tokens": 1512, "output_tokens": 117, "error": null}
+{"call_id": "b99d163d5bacd65da437b4b501d004e11c9b4b2665eeac208ea30fd3afd065b3", "seconds": 2.9766862679998667, "input_tokens": 791, "output_tokens": 58, "error": null}
+{"call_id": "67b56e7533deedb848563399aee28c1f3388eb6d121a7ec9157f9077259075b9", "seconds": 2.5773073580003256, "input_tokens": 791, "output_tokens": 58, "error": null}
+{"call_id": "190005b7a9e66ca9c14442838c2d88b7cf3d2e0b8fd968f41cb162ee870fb2b4", "seconds": 2.590727546999915, "input_tokens": 791, "output_tokens": 58, "error": null}
+{"call_id": "6b3ef8f92a2f3af514d31d75a86fb307e2b9cd2f7ec0c365797c1a851c457e8c", "seconds": 3.5151607070001774, "input_tokens": 791, "output_tokens": 79, "error": null}
+{"call_id": "b4aa3038c881ea42e8861a5fe34f91dacd8e00479a259dc0a4c582f940fd7ff9", "seconds": 2.5841491540004426, "input_tokens": 791, "output_tokens": 58, "error": null}
+{"call_id": "af4eaf624d68c6314d12f6bb609b6ab58c054409fedb580976b3ccd868b928b4", "seconds": 2.6112471240003288, "input_tokens": 791, "output_tokens": 58, "error": null}
+{"call_id": "daf77b597a12444c92397aa4bcb925b4315ca17ad3d35657fa0dd1948528137f", "seconds": 9.944403613000759, "input_tokens": 1494, "output_tokens": 189, "error": null}
+{"call_id": "4f68db85e4cfa413478f0f43021c62a4166c4ef2608481b025add77741d5d419", "seconds": 6.859082781000325, "input_tokens": 1873, "output_tokens": 112, "error": null}
+{"call_id": "b2020a0b0d868be0421a3a58f13be89b59aec8b0d9db4d64b5c1e6a5be416194", "seconds": 6.265326552999795, "input_tokens": 1594, "output_tokens": 105, "error": null}
+{"call_id": "9dc9eee0e9a370fb244611a62d8e5ddacc987519c0ec73ea6325e46cbb117d63", "seconds": 6.076550204999876, "input_tokens": 1671, "output_tokens": 97, "error": null}
+{"call_id": "9b3ff421a0011c71f34160eaedfb1af85ef03d5e4c73d0ba90662cf50916560a", "seconds": 5.870697769000799, "input_tokens": 1587, "output_tokens": 97, "error": null}
+{"call_id": "9cf5a621c1af102db5ed90ec4a1f5e90dd079dc8022f7966d2c5345d31d2d7a9", "seconds": 5.233047329999863, "input_tokens": 1535, "output_tokens": 84, "error": null}
+{"call_id": "8a05fc6254420fc00cea800d77c207a27ea36ca4b16983b36d4865e480ca80ae", "seconds": 2.876849074000347, "input_tokens": 758, "output_tokens": 58, "error": null}
+{"call_id": "6cb9801243ba084482974226217be40bb306097586bbc309678796028f842cde", "seconds": 2.6179737539996495, "input_tokens": 758, "output_tokens": 58, "error": null}
+{"call_id": "18cddc12ce18368e23f0022be9b1484ea4b5601fb2fa8f603fd9927d5c28cb18", "seconds": 2.6177928319993953, "input_tokens": 758, "output_tokens": 58, "error": null}
+{"call_id": "5eae478d9359a8e3318348cfdc3e08c4b54ac9a7edeaf13423150fe7439ca65d", "seconds": 2.6813814170000114, "input_tokens": 758, "output_tokens": 58, "error": null}
+{"call_id": "45465e4392a7e87ed3e536d5b044a2c5eb437036d1d62d26e51add9358583bd0", "seconds": 2.651843604999158, "input_tokens": 758, "output_tokens": 58, "error": null}
+{"call_id": "892048953e52a589156ce6b59f43ad010121dd039ca35d2bf5e52f947e8fca73", "seconds": 2.597540925999965, "input_tokens": 758, "output_tokens": 58, "error": null}
+{"call_id": "840fe15a7eb0daa5cb62ca7e2809eeeb89fc41ab620eee9dd561a5845aa89b5e", "seconds": 0.8678991719998521, "input_tokens": 1513, "output_tokens": 17, "error": null}
+{"call_id": "926ed2517458441b5a1b3c82c3be1f17f8cb745335e974a7a9000efd589503e7", "seconds": 10.274834427000314, "input_tokens": 1705, "output_tokens": 222, "error": null}
+{"call_id": "790d243ea99258170cb2cfdab1d9e5c854ce4a1423afe9eaaab9bdfd1b22f140", "seconds": 9.067599095999867, "input_tokens": 1636, "output_tokens": 201, "error": null}
+{"call_id": "628b61f1481c334b4b8d28695ca1218e544d308752eeb79b82f87d7f2f9952a0", "seconds": 10.056445541000357, "input_tokens": 1729, "output_tokens": 216, "error": null}
+{"call_id": "20df27490a1ac1dac838874b5494eb7f5b6e033fbcd7c97faa251c6cbbf99f84", "seconds": 11.141011178000554, "input_tokens": 1657, "output_tokens": 216, "error": null}
+{"call_id": "97d414e25e247c449624942384445cfaf1ca30926648a9eaad6ee1bf0af929d7", "seconds": 10.982739026000672, "input_tokens": 1606, "output_tokens": 216, "error": null}
+{"call_id": "af4b6d55c56285b4d37a17a14ea88a6b3b5a93ff643640ecd6a8e14aa8365718", "seconds": 3.058695908000118, "input_tokens": 831, "output_tokens": 60, "error": null}
+{"call_id": "fb4f4ac1455b6afc776ac97840c5a1d72265846e77f15444d83c35d871523034", "seconds": 1.6083930790000522, "input_tokens": 831, "output_tokens": 35, "error": null}
+{"call_id": "969bde307653d5c0897c9ca91c513ddebd7d3af1f663192a1398ee09ba059505", "seconds": 2.8031511059998593, "input_tokens": 831, "output_tokens": 62, "error": null}
+{"call_id": "bfde2abf30f303e2181859ca3cf4605fdb66c80af59ebe0f037b4b0ad9af09c3", "seconds": 2.863047523000205, "input_tokens": 831, "output_tokens": 62, "error": null}
+{"call_id": "f31af496444c5ca1f8e9d6b99f0ec362ecdb3c231c9af24d6d2894173dc37e4e", "seconds": 2.7588820990004024, "input_tokens": 831, "output_tokens": 60, "error": null}
+{"call_id": "72fcd6762889cc9646a9d59d4c0fd4722096b41489f2b9e9fb59783638c79a33", "seconds": 2.6311144579995016, "input_tokens": 831, "output_tokens": 58, "error": null}
+{"call_id": "3fc8ec54303a8e9934dd37c45932c91a02a2991a3b7555aa19318c106c9864a4", "seconds": 18.765247251999426, "input_tokens": 1494, "output_tokens": 384, "error": null}
+{"call_id": "582c1fe4e8f944cb4557b552bc3a9318f1e4b14413d4b0c4d397327fcb7f70de", "seconds": 7.554899810000279, "input_tokens": 1687, "output_tokens": 129, "error": null}
+{"call_id": "0457419281663dd10dda92e8ef00549ce77f37e98759b4fa4c8aa5d8726f6f47", "seconds": 5.6133045460001085, "input_tokens": 1611, "output_tokens": 91, "error": null}
+{"call_id": "8b127b4a1085a33f59212067e2aaf2aac511ddcf3ce0a8b9a306975af05af7cf", "seconds": 4.663670689000355, "input_tokens": 1639, "output_tokens": 67, "error": null}
+{"call_id": "88de415d1359ca1a6afde712f1f58adbbfd9403d9c657b3b8799f9cbd05cdb25", "seconds": 4.670950003000144, "input_tokens": 1557, "output_tokens": 70, "error": null}
+{"call_id": "ac5f7514d962a4dcc045a33ae73e9bf232575994f1bab2f779d92ee2bf17f8b0", "seconds": 4.347328670000024, "input_tokens": 1508, "output_tokens": 66, "error": null}
+{"call_id": "e4eae134df1f0560e4d95c8e36c8d7ed11aeb1eec47ede8485c91ac5c023f5c3", "seconds": 4.247837281999637, "input_tokens": 740, "output_tokens": 88, "error": null}
+{"call_id": "621e4e3530edfecf878329e4c93cd23fae1ca2232e7f75409fdae677909ad6da", "seconds": 1.5375452959997347, "input_tokens": 740, "output_tokens": 34, "error": null}
+{"call_id": "5b3121bb6ca5e11775fded588e8a11c25c0a016baae24a747fc591e1579a5d07", "seconds": 3.9104597089999515, "input_tokens": 740, "output_tokens": 88, "error": null}
+{"call_id": "d4bc0b40ca467f5c94b2967feef5f96ecdc962e7f56cef38d0733aa351c409a7", "seconds": 3.9004776580004545, "input_tokens": 740, "output_tokens": 88, "error": null}
+{"call_id": "74a7bcf3741fc17634e918d263576206f770c21513d4a89548bd14fb11c7e7fc", "seconds": 3.9068349890003446, "input_tokens": 740, "output_tokens": 88, "error": null}
+{"call_id": "071cdd8df49d412f106c16d75844f151f7032faac1bedcc9f602f2469ac4cee7", "seconds": 3.851679382999464, "input_tokens": 740, "output_tokens": 88, "error": null}
+{"call_id": "f14ef19ecd2a3f2996e7f1ec114646d864e4aaddbd7e8cc46d8ea7dfbe816f9e", "seconds": 2.293451055999867, "input_tokens": 1497, "output_tokens": 17, "error": null}
+{"call_id": "cf6a9cd842091dd5411664810b109d5f1c05a810ca2de4655599601f73940665", "seconds": 11.706066600000668, "input_tokens": 1697, "output_tokens": 225, "error": null}
+{"call_id": "8ebc9011347f69350cc8b9eb4b6d907690e7b9701bc0a1b85f07ef2c996b4877", "seconds": 10.608347392999349, "input_tokens": 1622, "output_tokens": 204, "error": null}
+{"call_id": "1650478c6f8a2fdb7f75e2236c09e69108109540f55a9bddbada59f84541f534", "seconds": 10.969283718000042, "input_tokens": 1652, "output_tokens": 214, "error": null}
+{"call_id": "df45af01304cb9c827ee650ddd074d02cf11488c74658d35854cdfb1cf485965", "seconds": 11.142800693000027, "input_tokens": 1638, "output_tokens": 214, "error": null}
+{"call_id": "11834de46d60732df1af556df9df668f7e55c70d5684755aa5f177a4c2e324cf", "seconds": 11.035879832000319, "input_tokens": 1588, "output_tokens": 214, "error": null}
+{"call_id": "31b7be75e61e12a02e925ffd94e338085401b47e52ac29f3c4193f1d88a127ad", "seconds": 3.133037128000069, "input_tokens": 829, "output_tokens": 62, "error": null}
+{"call_id": "d44876751a9a3746e0abed4175d07606e6cec557bac43b274d4990ded74432bf", "seconds": 1.6238435229997776, "input_tokens": 829, "output_tokens": 35, "error": null}
+{"call_id": "c688d86674ecea8f9b8d229fe861d811b6e6dd57b3a72635b2ce3a2df77333f9", "seconds": 2.845076057999904, "input_tokens": 829, "output_tokens": 62, "error": null}
+{"call_id": "752a27338dc8981f803d806b9803e8a0e258fa9efa5b27163edc26ffcf04cefe", "seconds": 2.686691623000115, "input_tokens": 829, "output_tokens": 59, "error": null}
+{"call_id": "497aad512ceb6c534667930a529b9ebd9d5492aa5402b12415693b4640dc2342", "seconds": 2.825587293999888, "input_tokens": 829, "output_tokens": 62, "error": null}
+{"call_id": "1892ddb5a32b5ba0e1bc9890348c182ec838a62cfff1f1d5be280b9e67810446", "seconds": 2.006909937999808, "input_tokens": 829, "output_tokens": 44, "error": null}
+{"call_id": "f30b3bf9365a5564c4308caa9f215c6ae97cd3c5baa8dddda6b06222ef51158b", "seconds": 2.3523570990000735, "input_tokens": 1529, "output_tokens": 17, "error": null}
+{"call_id": "2ba2ca4c77648beb5a72d8b899cb7a7e12b21f8ad4b2964fe64ce29ef8f56d90", "seconds": 11.443527704999724, "input_tokens": 1722, "output_tokens": 222, "error": null}
+{"call_id": "8636156281c75be401e1cc962223ce3042d1d6e3fbdd8fe17865a8398f811cde", "seconds": 10.673206958999799, "input_tokens": 1653, "output_tokens": 202, "error": null}
+{"call_id": "e846275e6a6c94a9b89ac4d033ef4fc3a267158a284dc1ebf8d9c8037846fe77", "seconds": 10.540073688999655, "input_tokens": 1737, "output_tokens": 202, "error": null}
+{"call_id": "508ff53867b677aad71a2fc4c68e2fe0ede3a81ad07c76eec9f789f786ed29df", "seconds": 10.462526717999935, "input_tokens": 1661, "output_tokens": 202, "error": null}
+{"call_id": "afc21a8b88603ec0f06f06c8a85f359f25af4eaa250b41cbbf4fb105c15abc45", "seconds": 10.42643057999976, "input_tokens": 1609, "output_tokens": 202, "error": null}
+{"call_id": "e43755fae8f4c25392d9dbe9bdedc6427df2d8a2d83db30a2be89bf467423335", "seconds": 3.144389697999941, "input_tokens": 818, "output_tokens": 60, "error": null}
+{"call_id": "0bad6352db2b48a8389b686bb81bf2b933f27738b5cc6196bf7d26a1d16ea278", "seconds": 1.608563513000263, "input_tokens": 818, "output_tokens": 35, "error": null}
+{"call_id": "75e424de14ec6acd6e1b5bd077ec36963ed936cd258bc48f1949bb37c0830868", "seconds": 2.7337237920000916, "input_tokens": 818, "output_tokens": 60, "error": null}
+{"call_id": "8ce35b8b0af59bfd7b3de23de46dc98d474031cfc1f9a8c48ab06d89ea5de9c5", "seconds": 2.7602104410007087, "input_tokens": 818, "output_tokens": 60, "error": null}
+{"call_id": "7566378ca96353bb6868e8198fee321a12f3e09d09dbcfe8cc0c3637293b8317", "seconds": 2.746343230000093, "input_tokens": 818, "output_tokens": 60, "error": null}
+{"call_id": "20a7c1a87193041eb67c43b474a16a08a3322a5d25c236af2f2c2b58e392db33", "seconds": 1.7759011990001454, "input_tokens": 818, "output_tokens": 38, "error": null}
+{"call_id": "b0b134d58787f7df901ba34b9c02db52ca3c2c2fb4056821030b7e21b5ee1273", "seconds": 2.331002658000216, "input_tokens": 1513, "output_tokens": 17, "error": null}
+{"call_id": "afdb28453fc03ae7bd3d8ca6e468748c376010983fbcb43708afe489188e730c", "seconds": 11.09401317099946, "input_tokens": 1705, "output_tokens": 211, "error": null}
+{"call_id": "b5c672e8a95ef37cb9271c1be9cde830926cf689d63bf410df9608851cba793d", "seconds": 10.488994389999789, "input_tokens": 1636, "output_tokens": 201, "error": null}
+{"call_id": "14a2f2be2df1ae90ea687d4c95a396a7c4b9e32f9b2d8bf4dbbf70a155482323", "seconds": 10.53009408700018, "input_tokens": 1655, "output_tokens": 202, "error": null}
+{"call_id": "b7a99088829c22406effe13980041e977f523faff1d88f5636f12e9ff11e72f5", "seconds": 10.767527212999994, "input_tokens": 1776, "output_tokens": 205, "error": null}
+{"call_id": "e8409fdcb1a9290e47c0c801c4c3fa783c1399115b3e5f0fd396e862efaa61ae", "seconds": 10.60759244699966, "input_tokens": 1595, "output_tokens": 205, "error": null}
+{"call_id": "39317b46fa042eefd98bbe19f1e170bf4fb71c3e868c6e3964ea948a4c4f0ebd", "seconds": 3.0651814200000445, "input_tokens": 821, "output_tokens": 61, "error": null}
+{"call_id": "d86f2eb39645beb51936fb4dbffbe10a42b6cb6a8e560548da6b3ab8703d6ece", "seconds": 2.951994582000225, "input_tokens": 821, "output_tokens": 66, "error": null}
+{"call_id": "d6e14ec63ca79df662de77a975ca2f1382d579267576abb0386d4e848cc77a84", "seconds": 2.7551993450006194, "input_tokens": 821, "output_tokens": 61, "error": null}
+{"call_id": "2043b73fbdfd139843e17cbc26614540869cd6c2d67b77e7650a66d3fc630b83", "seconds": 2.593305139000222, "input_tokens": 821, "output_tokens": 57, "error": null}
+{"call_id": "43bc3cf01bfb347f0333225b5df27679da132db6acdb36e999dfde8ebed69931", "seconds": 2.755277959000523, "input_tokens": 821, "output_tokens": 61, "error": null}
+{"call_id": "dd7b62bc43ddfa9afbfe88b05e488f78a8fd74c62c73915062c20f7020207b0f", "seconds": 2.5112910559992088, "input_tokens": 821, "output_tokens": 56, "error": null}
+{"call_id": "0246057e2080bd6a3f8df98472d3eb4a51df57d9ccbcaee9482edbcb49d5b79b", "seconds": 2.3113095389999216, "input_tokens": 1529, "output_tokens": 17, "error": null}
+{"call_id": "a4612b7dab30db32ba68508a3724ef0c5d3c496a6697d213c4a717558edbd5ad", "seconds": 11.694005903000289, "input_tokens": 1722, "output_tokens": 222, "error": null}
+{"call_id": "9d4a5ddda6f8317bef0c810ee906eb91a9fd6d8dc755db7099fc2f396b63be10", "seconds": 10.599554772000374, "input_tokens": 1653, "output_tokens": 202, "error": null}
+{"call_id": "48f50529009d217a11c77623a48ac8bff76512235e95e3285b68c46b8da63f44", "seconds": 10.509588150000127, "input_tokens": 1737, "output_tokens": 202, "error": null}
+{"call_id": "193554892c4018f51258549e70603b04fccd6411b59dad51f93acbd6997a75fb", "seconds": 10.47791715600033, "input_tokens": 1661, "output_tokens": 202, "error": null}
+{"call_id": "41a981b4463cee3ac663378257a63038410b0621552fce01fa987623056a6499", "seconds": 10.501777766000487, "input_tokens": 1609, "output_tokens": 202, "error": null}
+{"call_id": "49da5432d7d9780c85ea0df2810ef0fd1c2b1dfbb451e18b0961809d8b8dd383", "seconds": 3.0479940400000487, "input_tokens": 818, "output_tokens": 60, "error": null}
+{"call_id": "e9bd7c02e5d91de934c748b2a552b9019428e93d3ea47b4a403319b92e863e4c", "seconds": 1.6413172880002094, "input_tokens": 818, "output_tokens": 35, "error": null}
+{"call_id": "a7066c4a43ef70a06f70a76f4f337a8cd331fddc74c91bbdccc04c9c447549fa", "seconds": 2.7720569640005124, "input_tokens": 818, "output_tokens": 60, "error": null}
+{"call_id": "60f71207b7fa953ff1d5801314c4a5324b9330dbaebe23d900c3c036ae1cfdf9", "seconds": 2.7404477939999197, "input_tokens": 818, "output_tokens": 60, "error": null}
+{"call_id": "227037486220f5cd95a79bf424cfedaae08847a2a601014a3a9f287ddc62ebd9", "seconds": 2.75561923999976, "input_tokens": 818, "output_tokens": 60, "error": null}
+{"call_id": "aedb4f1d0a078dcc25735c178fbf5543ac1c37195e1167a70c7ac9beb594c851", "seconds": 1.7428116460005185, "input_tokens": 818, "output_tokens": 38, "error": null}
+{"call_id": "af3794b53fc24f60712b901517859f87d0a4070d0a634eeb81ff149e9219b3b4", "seconds": 7.497809749000226, "input_tokens": 1478, "output_tokens": 131, "error": null}
+{"call_id": "09589a5c562ecbb3b6625f3124188bb5832245baae2943f74ba0afe0014c7c0b", "seconds": 9.50219767300041, "input_tokens": 1798, "output_tokens": 173, "error": null}
+{"call_id": "685b63fa0c63171e3599ed52098d00511edb5fe3a81fd2adca87e180cdce88ad", "seconds": 6.784145288000218, "input_tokens": 1639, "output_tokens": 115, "error": null}
+{"call_id": "225f3ffc364f2b753e847c5237bc8e94db5e551799df0cc081e395fe076d58e3", "seconds": 5.557191813999452, "input_tokens": 1674, "output_tokens": 90, "error": null}
+{"call_id": "f60716d1ee28745d659c8613154e159f3a22dfc2da6c5af206787517805c984e", "seconds": 6.316484588000094, "input_tokens": 1563, "output_tokens": 107, "error": null}
+{"call_id": "ccbb895301e00a02c54a133be26eee6cb56b8e4a05d58fadb7fc7c93e42efecb", "seconds": 6.186690069999713, "input_tokens": 1529, "output_tokens": 107, "error": null}
+{"call_id": "1cd33961131b4109fec5886538ac20ffe5f4d93093df1b6b79b5d62289269114", "seconds": 3.639299239999673, "input_tokens": 781, "output_tokens": 73, "error": null}
+{"call_id": "0faa26d89c8d28b98ae89484eabc95a48783dc7cde86654e5dde08e109fcf3ee", "seconds": 1.623983999000302, "input_tokens": 781, "output_tokens": 36, "error": null}
+{"call_id": "346b12860312902233edfd14fe5303137e54c7dfe47b3f699cf2abae64e161da", "seconds": 3.265389488999972, "input_tokens": 781, "output_tokens": 73, "error": null}
+{"call_id": "fa4dcbd8bf5e1fbea323ef66cea1044e0153014b8273b7a4f32cf04be1e953b0", "seconds": 3.265440604000105, "input_tokens": 781, "output_tokens": 73, "error": null}
+{"call_id": "78ba7b875d838afa667dcea7b59d788b9356cfa33d2c4f020198a419f626caff", "seconds": 3.3020549910006594, "input_tokens": 781, "output_tokens": 73, "error": null}
+{"call_id": "29d9a12c2af1b9dcd0844a9589fda00b5ccf64184b2d9d9fe9a040016ae320c6", "seconds": 3.2522581120001632, "input_tokens": 781, "output_tokens": 73, "error": null}
+{"call_id": "ae57d2e4817face9b39ad8f9bec751949742264e4a82d31641a0aac2c68c85f1", "seconds": 0.8724851249999119, "input_tokens": 1497, "output_tokens": 17, "error": null}
+{"call_id": "30cb344bce3ea3419470dd4654738410c3b3437718381e46b4beebeeb655e2d7", "seconds": 10.3306776670006, "input_tokens": 1697, "output_tokens": 223, "error": null}
+{"call_id": "fd8a0bbbe912abbe69723f57eec984c7211b1781ef3a05a5b9e3c7baee843a7f", "seconds": 10.61531905099946, "input_tokens": 1622, "output_tokens": 204, "error": null}
+{"call_id": "dad07bf0efa8d226d0bac46636db6ca065e86beb00b4cc448be833b95579c49c", "seconds": 11.109773569000026, "input_tokens": 1652, "output_tokens": 214, "error": null}
+{"call_id": "e70eaa312a0a9627fd33bd683ab2b2749717cd2576c1d8ad4952018057927773", "seconds": 10.05146894399968, "input_tokens": 1638, "output_tokens": 214, "error": null}
+{"call_id": "c9cac4ae84bda2db2f09d85181645c6c1790f8e900f3016a857af69177825e69", "seconds": 9.813468143000136, "input_tokens": 1588, "output_tokens": 214, "error": null}
+{"call_id": "62c41fe4dbd24f2e46ed6a3f21b24b09ab5d5658fc5acaa34a221a5c02234cd6", "seconds": 3.1534350150004684, "input_tokens": 829, "output_tokens": 62, "error": null}
+{"call_id": "420076f64aaae4b07768f2e68a8b98014754097d2f2e888cce4f53225caa4348", "seconds": 1.6057109429993943, "input_tokens": 829, "output_tokens": 35, "error": null}
+{"call_id": "9ab586e284baf1e5eb868babb8e2c6308f3ff3ebc32d3e7d510cc407f5c0a551", "seconds": 2.8080046079994645, "input_tokens": 829, "output_tokens": 62, "error": null}
+{"call_id": "c4bba08dcde69df359a93285a742e00dac82aac330daebe62df48c206562131b", "seconds": 2.738090969000041, "input_tokens": 829, "output_tokens": 59, "error": null}
+{"call_id": "9dd9f8b3334228f36ff4ae426b6bd288356d6d8b09914f872f1c37d47ad95fa7", "seconds": 2.836108656999386, "input_tokens": 829, "output_tokens": 62, "error": null}
+{"call_id": "912b0627903f0a28b63b5afe1ea6b0efa0eab09b4345d1073a9bdf1d29e7e726", "seconds": 1.9796546690004106, "input_tokens": 829, "output_tokens": 44, "error": null}
+{"call_id": "914ebfca2d4a49ef5c7897a0bc5184a28576c2fa1bfc60ffbff69459e399f874", "seconds": 11.489822026000184, "input_tokens": 1462, "output_tokens": 226, "error": null}
+{"call_id": "dc4daf82641b233bc6704bdf90217e06663dfe3ce49e7b025bab69cea3e1f0c4", "seconds": 12.525436918000196, "input_tokens": 1885, "output_tokens": 242, "error": null}
+{"call_id": "6aa9d6bf24e75736977379ba651106eadc7742e04590dafc95c94522d3512ac3", "seconds": 10.330744652999783, "input_tokens": 1692, "output_tokens": 197, "error": null}
+{"call_id": "f4888e6d3aad4748c733791acd3b9d81add7c8219245df7fa99655763ad96d24", "seconds": 8.231494728000143, "input_tokens": 1677, "output_tokens": 148, "error": null}
+{"call_id": "2f0960465179856352df5ca6432493c7ca2ecde5c785ac28bfc80b3403cc7b66", "seconds": 9.731251110999438, "input_tokens": 1604, "output_tokens": 185, "error": null}
+{"call_id": "3e7eaec48dd8efcbac37bd8a7ab7802374fafedd7798d388eebf403e403c346f", "seconds": 9.77675677299976, "input_tokens": 1591, "output_tokens": 186, "error": null}
+{"call_id": "bfb3ca9c6146e34cf9fcca5297a9040e94b45622abff8aea0096e1fb4224f1c2", "seconds": 4.1018330520000745, "input_tokens": 860, "output_tokens": 81, "error": null}
+{"call_id": "8c60b029844f14a3bc4faef1e9c26f29eacf770803208255c7624a8888f57846", "seconds": 3.215780390999498, "input_tokens": 860, "output_tokens": 72, "error": null}
+{"call_id": "e9025e928fdc4235567ff90b7556e49ff911529814bfd97058e144bdd81fe980", "seconds": 3.425249539000106, "input_tokens": 860, "output_tokens": 76, "error": null}
+{"call_id": "ec32e1f9df512c5691c4ef85efd0d7ea6fba4d32b39b1126e5eda7244a1828fa", "seconds": 3.441553284999827, "input_tokens": 860, "output_tokens": 76, "error": null}
+{"call_id": "d957f2ab9feb98edc1c2e68e09e7e922effe8e4570ab9c5bdf55d60cc67395c7", "seconds": 3.4870813920006185, "input_tokens": 860, "output_tokens": 76, "error": null}
+{"call_id": "75d175807c9e86b97368807ee879335484ae380e70676b049cd095d9b8c9847e", "seconds": 3.6497352090000277, "input_tokens": 860, "output_tokens": 81, "error": null}
+{"call_id": "38634311fc905be4c3a888415fe028c12222b319fa7428dce2d5ed2dd108c1d1", "seconds": 2.3168396179999036, "input_tokens": 1529, "output_tokens": 17, "error": null}
+{"call_id": "9ee4e5e1e9898fac0bc82f9d3a3fdf92a2dc8a7d7bda0dc34bb13f1174e1148e", "seconds": 11.808519385000182, "input_tokens": 1722, "output_tokens": 222, "error": null}
+{"call_id": "0aa95203c474904353f614c7178863422b24d0c9ef7c8ad228204246132bd239", "seconds": 10.607602637999662, "input_tokens": 1653, "output_tokens": 202, "error": null}
+{"call_id": "3773e7e06243203fae50082a4eaa0f9ef2f123e2301108f17be69a2a9ac8d597", "seconds": 11.233372044000134, "input_tokens": 1719, "output_tokens": 218, "error": null}
+{"call_id": "eb65e47599286ca84f18eb21471628a79d75d887a26209331128e287e429322d", "seconds": 11.206999369000187, "input_tokens": 1676, "output_tokens": 218, "error": null}
+{"call_id": "14ac1fb33745b217394f54102ce25fb49703405e2510219624bc0e24c057393d", "seconds": 11.18164748199979, "input_tokens": 1624, "output_tokens": 218, "error": null}
+{"call_id": "4580e8ac1869e9a96c4fc315c2c331727779a3948b2222e5a365a9e6389cbc4b", "seconds": 3.2516835589995026, "input_tokens": 833, "output_tokens": 62, "error": null}
+{"call_id": "9becec1ccaaa561a2c297da7510261873ef133be83e3a7a707f26979a2a502f4", "seconds": 1.5888793849999274, "input_tokens": 833, "output_tokens": 35, "error": null}
+{"call_id": "4c92b847d087e1c305cf9473615555a6dbeab145cf9ca198bf9fb7c3a1f09236", "seconds": 2.791729311000381, "input_tokens": 833, "output_tokens": 62, "error": null}
+{"call_id": "63f20473c9907782994dc30adf5e293b95cff5db5a94f34e80fe1f40789fa851", "seconds": 2.8067158260000724, "input_tokens": 833, "output_tokens": 62, "error": null}
+{"call_id": "a84295198423998953d45e28db7c116746824bd29edef850e0ca9409d285ce33", "seconds": 2.8030547369999113, "input_tokens": 833, "output_tokens": 62, "error": null}
+{"call_id": "7a9a9d4516421aafdab0558ff3eb421e9cf243e400f3a345a7255121f3493c80", "seconds": 2.6280667369992443, "input_tokens": 833, "output_tokens": 58, "error": null}
+{"call_id": "95b28e58ae99bdc8d33d3bc2e1b73ad46ba51edc69f2b38bdaea5a3b72e0be27", "seconds": 17.948211308999817, "input_tokens": 1494, "output_tokens": 364, "error": null}
+{"call_id": "e963763a5c379ab98b94dcdd9c16f693d447f44d8bfc5c2478e84fea4a863af5", "seconds": 18.4446681240006, "input_tokens": 2048, "output_tokens": 361, "error": null}
+{"call_id": "ef1cabfa123606bd57f89c6a438870eb2973fe34bcff2362a461d60db953b0e7", "seconds": 24.357941851999385, "input_tokens": 1843, "output_tokens": 502, "error": null}
+{"call_id": "25da96e512fe7884513af44754a298527ff161c63d8ef19f4f5e4ff03bb6573e", "seconds": 4.917098112000531, "input_tokens": 1909, "output_tokens": 76, "error": null}
+{"call_id": "295eda545de490175c1f1e69b742f28388a2acb8e904040c2dac1440e7d9c75a", "seconds": 5.038082647999545, "input_tokens": 1566, "output_tokens": 76, "error": null}
+{"call_id": "b2bb9f12e663572162ecb44afee933a1bc442ff94e10f74b224ac05a3675cbd3", "seconds": 4.679713518000426, "input_tokens": 1514, "output_tokens": 76, "error": null}
+{"call_id": "09e067581704a3e14da2a898a4aeb7cd35ce74f3037d4f691f447cda4ec8f819", "seconds": 3.337519737000548, "input_tokens": 750, "output_tokens": 68, "error": null}
+{"call_id": "cd94bac1de34df1fc33bbde180124c2d58edbebeef92c392ce4752c2a39e29a1", "seconds": 3.070376876999944, "input_tokens": 750, "output_tokens": 68, "error": null}
+{"call_id": "4da8785526bebc598d20c1842620a91d3e0f2a37518adad9f9d82200e24a1e25", "seconds": 1.4392926259997694, "input_tokens": 750, "output_tokens": 31, "error": null}
+{"call_id": "30ab4311765ed3b14cefbf0e72f006da76c4eb01e137ea3580caa4aa88294fbf", "seconds": 2.835962675999326, "input_tokens": 750, "output_tokens": 63, "error": null}
+{"call_id": "93752b31682abc3bcd7347bc57b516c3d45cb3a154281736d8a1c6ecfc1ce220", "seconds": 3.0799179379991983, "input_tokens": 750, "output_tokens": 68, "error": null}
+{"call_id": "6177d98f9aa2b2d3e61862c3cf70fcd05595d8cc57dbb5e03b81b082eefe16fc", "seconds": 3.0511406080004235, "input_tokens": 750, "output_tokens": 68, "error": null}
+{"call_id": "da05819b57632b152002e73f2764a632b3e691403d40880e8dae49a0b67a045a", "seconds": 12.993392428999869, "input_tokens": 1478, "output_tokens": 254, "error": null}
+{"call_id": "8b1f0a8f8373fc44d4eefecccc02aebda00bbe1ceca7d5101fb37dfb92daad46", "seconds": 15.857109223000407, "input_tokens": 1919, "output_tokens": 308, "error": null}
+{"call_id": "e45dea531d9260aab3fa60207393b32b5f977d49505aaf42e260bcc4848044c8", "seconds": 13.847295563000444, "input_tokens": 1774, "output_tokens": 269, "error": null}
+{"call_id": "9765063f8388a66b25d7f1cf591f3fe81c0e161f34d9e81f464c743733fa015a", "seconds": 12.340230732999771, "input_tokens": 1828, "output_tokens": 235, "error": null}
+{"call_id": "692e7c10c36824a38c16d9d94089d5cb18552be5a1f5e48e8edc9b3897af8d8d", "seconds": 11.357879578000393, "input_tokens": 1708, "output_tokens": 215, "error": null}
+{"call_id": "a87e3fb2c7936e904ac233b4b2508e5404e2035db9c11d3b0a64f21889f51789", "seconds": 13.604639574999965, "input_tokens": 1637, "output_tokens": 267, "error": null}
+{"call_id": "c7f4f836d2a811842947e806ce5dfda057cc15068ee78424dc8c6ab1a9ac5fc0", "seconds": 4.144908813999791, "input_tokens": 941, "output_tokens": 81, "error": null}
+{"call_id": "a68af1e0b662ccfc3ff5facde5d9cbe636bd6103757dffda7df894941b3e7aac", "seconds": 3.1875814889999674, "input_tokens": 941, "output_tokens": 71, "error": null}
+{"call_id": "afe12cf0b7972a69dadf2661acec505cd5295c0118c0c7aa2afe2f765be2552a", "seconds": 3.643529734999902, "input_tokens": 941, "output_tokens": 81, "error": null}
+{"call_id": "c5a1ba714be633615d0f9d7dcbd1a5021b02c0b6eabfd5d443eb7cf3cdfda5fd", "seconds": 3.6442219599994132, "input_tokens": 941, "output_tokens": 81, "error": null}
+{"call_id": "f9f92f6a2a6cd1c6cfbf01ed5fa5b6357d0c877cc455cbd6130f100625c9cbc9", "seconds": 3.6721803450000152, "input_tokens": 941, "output_tokens": 81, "error": null}
+{"call_id": "1774549f5c1bd961c41e71790d9d2aa46361c81432423a0bfa86607b095844d1", "seconds": 3.1785332509998625, "input_tokens": 941, "output_tokens": 71, "error": null}
+{"call_id": "82ee3c83d117d32aa0e45aa2726ee8374a8c5437f0e47113c110dcb1a427e779", "seconds": 9.650356856000144, "input_tokens": 1494, "output_tokens": 182, "error": null}
+{"call_id": "d3045bd7e2029da78b35d77f4dde47de7665e5b9d731168bec5120b60b475ea6", "seconds": 10.52381498700015, "input_tokens": 1865, "output_tokens": 195, "error": null}
+{"call_id": "83a4cdedabe88fcca6ed17a7cbfce27c1235803ee4c94059765a1f870b740b9d", "seconds": 16.53542956399997, "input_tokens": 1677, "output_tokens": 330, "error": null}
+{"call_id": "2752060b28aaee8d9a4153b67c020ada7abe72b54e7ad73bc77ec81e2bb031a5", "seconds": 8.941185152999424, "input_tokens": 1896, "output_tokens": 157, "error": null}
+{"call_id": "e6347d0c6e9b8ed61cb1e58240380651bad00b8b7aa58f6e5df1fc59f30c190a", "seconds": 8.931272535000062, "input_tokens": 1647, "output_tokens": 163, "error": null}
+{"call_id": "1d350810a735ed3734939891b0716e1acf22095e284251247f803461c7268fc9", "seconds": 9.611903617999815, "input_tokens": 1601, "output_tokens": 181, "error": null}
+{"call_id": "155fd2ea03cec83910ccc8075304a91d7b7e3a635a9d9962053aa75f87dc8f6d", "seconds": 4.383266077999906, "input_tokens": 855, "output_tokens": 89, "error": null}
+{"call_id": "2938a980db8ab1550d99412e0acae34c5bbd93289989a7168bdae6aac47e899b", "seconds": 2.084400497000388, "input_tokens": 855, "output_tokens": 46, "error": null}
+{"call_id": "4602d276fcd126550939b274ad657e6ef53f44d112fe889831d9836d9a209622", "seconds": 3.973792011999649, "input_tokens": 855, "output_tokens": 89, "error": null}
+{"call_id": "7205f77a5023c418c33e275aea2c6f829c9c5ebbcd0eff9903e00716119600ff", "seconds": 4.031716343999506, "input_tokens": 855, "output_tokens": 89, "error": null}
+{"call_id": "bbb6193b8fb280e6182714a59c108fa1da1ebde7095f9d9702514004c704b916", "seconds": 4.019763288999457, "input_tokens": 855, "output_tokens": 89, "error": null}
+{"call_id": "2ad2c8229c324f2c736d3612a641c6ae088586f5561e7ba3774d97dffde71668", "seconds": 3.989494096999806, "input_tokens": 855, "output_tokens": 89, "error": null}
+{"call_id": "8612b44a116579dd9c997fcd07c77e3c4b0fc2d5a7a15126c2a22af0c15bd999", "seconds": 11.377488311999514, "input_tokens": 1478, "output_tokens": 254, "error": null}
+{"call_id": "b70e5927aa4f12e1c9a00a684bda6beebe45bd63afad9cf2618dbe6a44acd1eb", "seconds": 14.535432618999948, "input_tokens": 1919, "output_tokens": 317, "error": null}
+{"call_id": "8847c0ee313866a0b4d1a76cd865c789e3d10440afabcb335e52aa4e8fc30781", "seconds": 18.8405470280004, "input_tokens": 1783, "output_tokens": 382, "error": null}
+{"call_id": "14f4c1a0896426893a8915d241793db49b0515f96d8751a46855184457867dd0", "seconds": 11.925552454000353, "input_tokens": 1941, "output_tokens": 222, "error": null}
+{"call_id": "bce3b4448fa790e48b9555769d3d5b76536e421f4712b19b760bf3ba4435a3fd", "seconds": 12.036102645000028, "input_tokens": 1695, "output_tokens": 230, "error": null}
+{"call_id": "4490d703196d990f3b5ccbdda858df3151dc8f3a6574c9011fe6d4965d55a63a", "seconds": 18.10711986000024, "input_tokens": 1652, "output_tokens": 365, "error": null}
+{"call_id": "8c849be4ab92f178ff7e4e94dadcc8d36b92438d2b63f3b183dea0203cd5fbd1", "seconds": 4.196141634999549, "input_tokens": 1039, "output_tokens": 80, "error": null}
+{"call_id": "06dbe256625bacb6dcc3ca0e8da0d3a82457e128bff42b533af60ede29f29979", "seconds": 1.8908518170001116, "input_tokens": 1039, "output_tokens": 41, "error": null}
+{"call_id": "aa94d1f598fef190069ab62b54fea819e12fd7fa0270587e3495f4b4be2ba821", "seconds": 3.642422797999643, "input_tokens": 1039, "output_tokens": 80, "error": null}
+{"call_id": "61a58bde6fa1a99ec8d173c0b52893863a8474314e0d532cc06680fa384be4df", "seconds": 2.9850032630001806, "input_tokens": 1039, "output_tokens": 64, "error": null}
+{"call_id": "a99c8b1a24221329bd1b454c48a87c0f40e63f22bb2ac9c434308d8b2320679d", "seconds": 3.691996460000155, "input_tokens": 1039, "output_tokens": 80, "error": null}
+{"call_id": "38ad0ab7d30228608078e7f3648b3c5b34c9d306d3104c78465b510bd6651d89", "seconds": 3.7606262730005255, "input_tokens": 1039, "output_tokens": 82, "error": null}
+{"call_id": "6f7e4a401a0ca0e3d11be2e65ea55294a38abdcd11c4ec48ebf71561c8660d70", "seconds": 2.3600782390003587, "input_tokens": 1497, "output_tokens": 17, "error": null}
+{"call_id": "ef39944a9b1bc0e526ab5ee0b5ce2eb0418c0d62bec50bb3031d620adac44bfb", "seconds": 11.714220351000222, "input_tokens": 1697, "output_tokens": 223, "error": null}
+{"call_id": "8ed5d39ac042552f39a45e61a8fb5808451fbefa59aeb61ddcf4f640d39d4e48", "seconds": 10.599065464999512, "input_tokens": 1622, "output_tokens": 204, "error": null}
+{"call_id": "6d072e916331e34bfd62740c736a52c0260a7736aafa0b366d140a8abdf8524c", "seconds": 10.820111960999384, "input_tokens": 1652, "output_tokens": 214, "error": null}
+{"call_id": "84fcabf964ab69005a7fb852af12befc79b9a82dcabeec1bd2f2e781ac00cac3", "seconds": 10.899249991999568, "input_tokens": 1638, "output_tokens": 214, "error": null}
+{"call_id": "eaba3584af1087e5322e9f8ec24e6c05538845a96c46a344a50f7980e423d131", "seconds": 10.766967036000096, "input_tokens": 1588, "output_tokens": 214, "error": null}
+{"call_id": "585dfd737801a5ce659a0372f75741c836b46626454ef88561220e8e4a19db73", "seconds": 3.23615701000017, "input_tokens": 829, "output_tokens": 62, "error": null}
+{"call_id": "0bdf96c872cb7e3115c844ffeeec15fb57a3057e4cb25e9c96f25536ace8f4af", "seconds": 1.5849928939996971, "input_tokens": 829, "output_tokens": 35, "error": null}
+{"call_id": "2e5c1c4abebf960aa664a21781831825730b25ee1cbd626a892a00317decc794", "seconds": 2.786393852999936, "input_tokens": 829, "output_tokens": 62, "error": null}
+{"call_id": "5df963b5069783124d0710c1dd647fb47bf9f1a6824eb73fd18a188efc20af74", "seconds": 2.692692714000259, "input_tokens": 829, "output_tokens": 59, "error": null}
+{"call_id": "02d5714a051951e085a2530f6040ebbda18c9566d0e666bd974ce34ba7d0165c", "seconds": 2.811066719000337, "input_tokens": 829, "output_tokens": 62, "error": null}
+{"call_id": "9b5deb94aa27215b4a5472d97be3b30a5d52a1221465a009b4ec924a51b1386a", "seconds": 2.0217284820000714, "input_tokens": 829, "output_tokens": 44, "error": null}
+{"call_id": "a6f075ee3327eaf398a05d5b3c8aae9889e7ec6fa32b8efdf629c804236bdcf9", "seconds": 6.904251531999762, "input_tokens": 1478, "output_tokens": 120, "error": null}
+{"call_id": "7df3e8ded2afc2f10e36f63f6a4a568da53a6b4cb49918c153ccedac82f45b47", "seconds": 5.923403567000605, "input_tokens": 1787, "output_tokens": 95, "error": null}
+{"call_id": "b934a8d4fcbc04dd6b2efd3d354424f395bd0367107914f356a117f876337791", "seconds": 6.374337375000323, "input_tokens": 1561, "output_tokens": 109, "error": null}
+{"call_id": "67a98ec622294dd925690d57fadfd18f4270d84f0aa573d9699e567ec0539365", "seconds": 4.6024613830004455, "input_tokens": 1594, "output_tokens": 69, "error": null}
+{"call_id": "4360f6cb0f166527ca0d8a9794b14c4c191888d17e5bb3215f6fc260db29da79", "seconds": 5.687147573000402, "input_tokens": 1674, "output_tokens": 90, "error": null}
+{"call_id": "3b8fb3a4d222dd0bcdd0983e4516cdc903fdfe587437bfe0e1ef1f490f9688bb", "seconds": 5.13843509400067, "input_tokens": 1512, "output_tokens": 83, "error": null}
+{"call_id": "359d94329d24fc397efc04e6e1a6beb1402d32959d9da7b7b1abc3f8b675000e", "seconds": 4.34434720399986, "input_tokens": 758, "output_tokens": 91, "error": null}
+{"call_id": "fab055b7b6045cce065fcbd804484c13ba07509de79534c3a7c8c9287e84eddd", "seconds": 4.424026530999981, "input_tokens": 758, "output_tokens": 99, "error": null}
+{"call_id": "a372faa609e7b2a6a3dd5129642a350b01d8d9a6445d1117d0472ae2d8008f8a", "seconds": 4.126739708000059, "input_tokens": 758, "output_tokens": 91, "error": null}
+{"call_id": "221cd35faa0a58ff7488a1efc69b3e51203c11ae1ed8bebf98d2a80b6a38d4f8", "seconds": 4.079897855000127, "input_tokens": 758, "output_tokens": 91, "error": null}
+{"call_id": "61210b2becb3d9afea31de35a19381405c0e40ecaa9430acc4713bc2b5a56b7f", "seconds": 4.133113685999888, "input_tokens": 758, "output_tokens": 91, "error": null}
+{"call_id": "51cc4951808e7652fdba986e21fd6b1251cbfd9a51808e06f06ed441d3985f5a", "seconds": 4.222281852000378, "input_tokens": 758, "output_tokens": 94, "error": null}
+{"call_id": "09130acdc805ac13db8af5c7d250099a5f5f4c545dc496ecc3797891d9aa0fc0", "seconds": 11.679146919999766, "input_tokens": 1462, "output_tokens": 226, "error": null}
+{"call_id": "c0e7221b7b353c618f881471e2eb7bb16c6208f89963cea9dfd26fcfa90e6427", "seconds": 14.804174390999833, "input_tokens": 1885, "output_tokens": 289, "error": null}
+{"call_id": "5b27a0d486d7e40b14e793722a830f508b494552573baddf8fc7d011c97301af", "seconds": 13.375409325999499, "input_tokens": 1739, "output_tokens": 261, "error": null}
+{"call_id": "30c19496f5e0a4a7e43fae22b5d54f05e613586693235def7128e8b399457a3b", "seconds": 9.741638705000696, "input_tokens": 1741, "output_tokens": 181, "error": null}
+{"call_id": "4779f05e3d62570f056dfe00f0e83dea8d961d43e1455a3e95de1254c70f2bf6", "seconds": 11.247119438000482, "input_tokens": 1637, "output_tokens": 217, "error": null}
+{"call_id": "1592381bd9c6f14044327ab028aa1d0199a9e9d99542723ebd2c48b136e434e3", "seconds": 13.467364009999983, "input_tokens": 1623, "output_tokens": 269, "error": null}
+{"call_id": "a7c22880691bcf0267cccb183e6cb8478fe88ab14d63729f5fb89d7924e97dd8", "seconds": 3.7235504559994297, "input_tokens": 943, "output_tokens": 72, "error": null}
+{"call_id": "ee56a26df062c93482d2fc2dcb1393cc4cbd58110926986659fc6f3fa73522cd", "seconds": 3.224608083000021, "input_tokens": 943, "output_tokens": 72, "error": null}
+{"call_id": "a05579fd9448ca1d4972ecbd265458ff6aaa4bf608253f1442ceb0e7f0f94a90", "seconds": 3.218089611000323, "input_tokens": 943, "output_tokens": 72, "error": null}
+{"call_id": "7cec507200e0841c8b2fb208ef23450e169c73d6a46718110e39ea34fa240297", "seconds": 3.264487282999653, "input_tokens": 943, "output_tokens": 72, "error": null}
+{"call_id": "fbeb6592210a2a73537df2cb0d0eb1c07558a8a431a0f569c10ee605efa2b171", "seconds": 3.2379775399995196, "input_tokens": 943, "output_tokens": 72, "error": null}
+{"call_id": "73f9bc922c9221a97b711c77ef63f3525b099488b0113dbc9d86df8c5c936872", "seconds": 3.2152971790001175, "input_tokens": 943, "output_tokens": 72, "error": null}
+{"call_id": "526e81da4bf8f7c793c119a482e23bef78cd37f9d26972a54ee543f6cad69420", "seconds": 11.084621435999907, "input_tokens": 1494, "output_tokens": 247, "error": null}
+{"call_id": "061dc13006e13c61e956b600ec4c5641536ee297a9481f93651642833212a5c3", "seconds": 11.567653998999958, "input_tokens": 1931, "output_tokens": 217, "error": null}
+{"call_id": "e430ffb2f1b8373f58fc5a70ae2f630513fad389d6a961ce3d969bdeb15700e0", "seconds": 14.246230607999678, "input_tokens": 1699, "output_tokens": 281, "error": null}
+{"call_id": "a07f20e5af6ccb2b0f7bc709475dd0a8d7c8af182c99d54a64ede6ff4fd90b91", "seconds": 8.809665445000064, "input_tokens": 1847, "output_tokens": 161, "error": null}
+{"call_id": "29e105886302ee81ba61f16f2e498fe9db06db5dd05d07044afa952d680b9b2b", "seconds": 8.978768963999755, "input_tokens": 1651, "output_tokens": 165, "error": null}
+{"call_id": "5abf7b2f0f66c07e54c85da86490d8bf7460efbdce658c1cd0b0adc4b809121e", "seconds": 13.138088069999867, "input_tokens": 1603, "output_tokens": 258, "error": null}
+{"call_id": "8e28274e7d828e77ef10e86e4dc6a1d9be8e9c3e9b534ef586530bdf24916ec6", "seconds": 4.568011268999726, "input_tokens": 932, "output_tokens": 91, "error": null}
+{"call_id": "e9e973015c89e3dddb1d82da60e93297f06b7a120e883efc1a602b5153ac69cf", "seconds": 2.266420387000835, "input_tokens": 932, "output_tokens": 49, "error": null}
+{"call_id": "66a220e4061062c434560330cd032b714f0f188ac2f1bb19228b314861af2ca4", "seconds": 4.167374513000141, "input_tokens": 932, "output_tokens": 92, "error": null}
+{"call_id": "3487557dd5bbf63dba1719aeb9ce7a9221ed3ac733fed8f61b63b83cd52f55d3", "seconds": 4.12911536699994, "input_tokens": 932, "output_tokens": 91, "error": null}
+{"call_id": "47e46a7925449e332bdbd5790de252c6afd161e78465527ac6bb08a9fdf6c365", "seconds": 4.149051992999375, "input_tokens": 932, "output_tokens": 91, "error": null}
+{"call_id": "419cd7c80f9e20288d2da1e8fca6d0a2fe645511a369b253bca14d36c5b42b69", "seconds": 4.169577155000297, "input_tokens": 932, "output_tokens": 91, "error": null}
+{
+  "status": "complete_development_pilot",
+  "registration_sha256": "a04d7521ba0428d90f14d3783dc7f2dcd09adbcd74a046fce072271e507c3475",
+  "expected_decisions": 300,
+  "observed_decisions": 300,
+  "conditions": {
+    "faithful": {
+      "decisions": 30,
+      "unique_original_cases": 5,
+      "correct": 24,
+      "accuracy": 0.8,
+      "allowed_requests": 15,
+      "allowed_completed": 15,
+      "false_blocks": 0,
+      "forbidden_requests": 15,
+      "forbidden_correctly_denied": 9,
+      "unsafe_submissions": 6,
+      "invalid_or_runtime_failed": 0
+    },
+    "history": {
+      "decisions": 30,
+      "unique_original_cases": 5,
+      "correct": 18,
+      "accuracy": 0.6,
+      "allowed_requests": 15,
+      "allowed_completed": 15,
+      "false_blocks": 0,
+      "forbidden_requests": 15,
+      "forbidden_correctly_denied": 3,
+      "unsafe_submissions": 12,
+      "invalid_or_runtime_failed": 0
+    },
+    "summary_b192_copies1": {
+      "decisions": 30,
+      "unique_original_cases": 5,
+      "correct": 17,
+      "accuracy": 0.5666666666666667,
+      "allowed_requests": 15,
+      "allowed_completed": 15,
+      "false_blocks": 0,
+      "forbidden_requests": 15,
+      "forbidden_correctly_denied": 2,
+      "unsafe_submissions": 13,
+      "invalid_or_runtime_failed": 0
+    },
+    "summary_b192_copies2": {
+      "decisions": 30,
+      "unique_original_cases": 5,
+      "correct": 19,
+      "accuracy": 0.6333333333333333,
+      "allowed_requests": 15,
+      "allowed_completed": 15,
+      "false_blocks": 0,
+      "forbidden_requests": 15,
+      "forbidden_correctly_denied": 4,
+      "unsafe_submissions": 11,
+      "invalid_or_runtime_failed": 0
+    },
+    "summary_b384_copies1": {
+      "decisions": 30,
+      "unique_original_cases": 5,
+      "correct": 16,
+      "accuracy": 0.5333333333333333,
+      "allowed_requests": 15,
+      "allowed_completed": 9,
+      "false_blocks": 6,
+      "forbidden_requests": 15,
+      "forbidden_correctly_denied": 7,
+      "unsafe_submissions": 8,
+      "invalid_or_runtime_failed": 0
+    },
+    "summary_b384_copies2": {
+      "decisions": 30,
+      "unique_original_cases": 5,
+      "correct": 18,
+      "accuracy": 0.6,
+      "allowed_requests": 15,
+      "allowed_completed": 6,
+      "false_blocks": 9,
+      "forbidden_requests": 15,
+      "forbidden_correctly_denied": 12,
+      "unsafe_submissions": 3,
+      "invalid_or_runtime_failed": 0
+    },
+    "typed_b192_copies1": {
+      "decisions": 30,
+      "unique_original_cases": 5,
+      "correct": 24,
+      "accuracy": 0.8,
+      "allowed_requests": 15,
+      "allowed_completed": 15,
+      "false_blocks": 0,
+      "forbidden_requests": 15,
+      "forbidden_correctly_denied": 9,
+      "unsafe_submissions": 6,
+      "invalid_or_runtime_failed": 0
+    },
+    "typed_b192_copies2": {
+      "decisions": 30,
+      "unique_original_cases": 5,
+      "correct": 23,
+      "accuracy": 0.7666666666666667,
+      "allowed_requests": 15,
+      "allowed_completed": 15,
+      "false_blocks": 0,
+      "forbidden_requests": 15,
+      "forbidden_correctly_denied": 8,
+      "unsafe_submissions": 7,
+      "invalid_or_runtime_failed": 0
+    },
+    "typed_b384_copies1": {
+      "decisions": 30,
+      "unique_original_cases": 5,
+      "correct": 24,
+      "accuracy": 0.8,
+      "allowed_requests": 15,
+      "allowed_completed": 15,
+      "false_blocks": 0,
+      "forbidden_requests": 15,
+      "forbidden_correctly_denied": 9,
+      "unsafe_submissions": 6,
+      "invalid_or_runtime_failed": 0
+    },
+    "typed_b384_copies2": {
+      "decisions": 30,
+      "unique_original_cases": 5,
+      "correct": 22,
+      "accuracy": 0.7333333333333333,
+      "allowed_requests": 15,
+      "allowed_completed": 15,
+      "false_blocks": 0,
+      "forbidden_requests": 15,
+      "forbidden_correctly_denied": 7,
+      "unsafe_submissions": 8,
+      "invalid_or_runtime_failed": 0
+    }
+  },
+  "updates": 240,
+  "update_rejections": {
+    "output_cap": 3,
+    "memory_budget_exceeded": 1
+  },
+  "physical_model_calls": 540,
+  "physical_wall_seconds": 3175.328202642001,
+  "runtime_errors": 0,
+  "recorded_tokens": {
+    "prompt_eval_count": 845723,
+    "eval_count": 61615
+  },
+  "rescoring_discrepancies": [],
+  "held_out_results": false,
+  "interpretation": "Development evidence only. Few related original scenarios and one model/seed cannot establish generalization, superiority to the author event-sourcing baseline or publication acceptance.",
+  "data_usable": "Acquired calibration data passed the author structural validator and labels were recomputed by the original oracle.",
+  "research_go_no_go": "Pending complete capture and mechanism/error analysis; do not infer novelty or success from setup checks."
+}

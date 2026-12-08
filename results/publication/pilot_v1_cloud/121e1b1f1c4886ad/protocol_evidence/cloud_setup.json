@@ -1,0 +1,77 @@
+{
+  "platform": "Linux GPU notebook",
+  "gpu": "Tesla T4, 15360 MiB",
+  "runtime": {
+    "version": "0.40.21"
+  },
+  "approved_asset_downloads": [
+    {
+      "url": "https://github.com/ollama/ollama/releases/download/v0.40.21/ollama-linux-amd64.tar.zst",
+      "path": "runtime/cloud_assets/ollama-linux-amd64.tar.zst",
+      "size_bytes": 1678084821,
+      "sha256": "cd138f8e33433ad7d5c227859e7dc04f6333e69fb1ad1729da5d972602064d7b"
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/7c41481f57cb95916b40956ab2f0b139b296d974/Qwen3-8B-Q4_K_M.gguf",
+      "path": "models/qwen/Qwen3-8B-Q4_K_M.gguf",
+      "size_bytes": 5027783488,
+      "sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785"
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen3-8B/resolve/b968826d9c46dd6066d109eabc6255188de91218/tokenizer.json",
+      "path": "models/qwen/tokenizer/tokenizer.json",
+      "size_bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen3-8B/resolve/b968826d9c46dd6066d109eabc6255188de91218/tokenizer_config.json",
+      "path": "models/qwen/tokenizer/tokenizer_config.json",
+      "size_bytes": 9732,
+      "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+    }
+  ],
+  "models": {
+    "models": [
+      {
+        "name": "anchor-qwen:latest",
+        "model": "anchor-qwen:latest",
+        "size": 6114634628,
+        "digest": "333b508559ddec646eea4717d7e59ca14fbb0e6d0d235b45141b9122f184fc61",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "8.2B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-08T10:09:41.465610491Z",
+        "size_vram": 6114634628,
+        "context_length": 8192,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "warmup_not_a_research_observation": {
+    "model": "anchor-qwen:latest",
+    "created_at": "2026-12-08T10:04:41.465116145Z",
+    "message": {
+      "role": "assistant",
+      "content": "READY."
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 165679580035,
+    "load_duration": 92958517864,
+    "prompt_eval_count": 15,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 72641479000,
+    "eval_count": 3,
+    "eval_duration": 75527000
+  },
+  "new_model_family": false,
+  "paid_api_used": false,
+  "api_keys_created": false
+}

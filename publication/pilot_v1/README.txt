@@ -1,4 +1,12 @@
-Independent publication pilot: what is ready and what is not
+Independent publication pilot: completed development capture
+
+The approved Colab T4 capture has finished. The archive was imported without
+overwriting raw observations, checked for full frozen-run coverage, and rescored
+on the laptop. Read FINDINGS.md and the imported reports under
+results/publication/pilot_v1_cloud/121e1b1f1c4886ad/. The paired and formation
+diagnostics are explicitly exploratory. They do not create a held-out result or
+establish a publishable new method. The historical setup notes below describe
+the path to the completed run, not its current status.
 
 The official EAL procurement calibration set has been acquired with the owner's
 approval. Original source bytes and the Apache licence are preserved under
@@ -45,21 +53,21 @@ disclosed Qwen assets and Linux runtime after cloud-location approval. No API
 key, paid model service, new account or billing setup is required by the code.
 Free GPU availability is subject to the provider's actual account limits.
 
-Browser and native computer-control tools both failed to initialize in this
-chat, so the owner may need to launch the prepared notebook manually. Results
-are not delivered to this chat automatically. Return the produced results ZIP
-or its local file path; the agent can then verify and rescore its evidence.
+The signed-in Chrome Colab was later accessible through native computer control.
+The owner started the notebook, and the agent monitored and downloaded its ZIP.
+The imported evidence is shared in GitHub; the original ZIP remains local.
   python -m scripts.receive_publication_results --archive <downloaded-zip-path>
 After complete capture, paired exploratory analysis is available with:
   python -m research.pilot_v1.compare --results-dir <imported-results-directory>
 Its timing is recorded in analysis_extension.json: after the reported GPU launch,
 before GPU results were received. It is not a confirmatory preregistration.
 
-Cloud-location setup/download approval was subsequently granted explicitly; see
-cloud_authorization.json. The owner reports the notebook is running; see
-cloud_launch.json. Completion is not yet verified and no live notebook connection
-exists. Avoid starting a duplicate capture while awaiting the results archive.
+Cloud-location setup/download approval was granted explicitly; see
+cloud_authorization.json. The owner then started the notebook; cloud_launch.json
+is a historical launch record. The imported receipt, integrity report, analysis
+and formation diagnostic verify the completed capture. Do not restart the run to
+replace any result.
 
-The dataset is suitable for development. Whether this specific research
-extension is worth a paper remains unanswered until the memory capture and
-error analysis are complete. The old assignment and its observations are intact.
+The dataset is suitable for development. The completed pilot gives mixed copy
+effects and a typed-memory identifier mismatch. See FINDINGS.md for the no-go
+decision on the current publication claim. The old assignment evidence is intact.

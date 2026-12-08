@@ -1,0 +1,55 @@
+{
+  "analysis_timing": "exploratory_after_gpu_capture",
+  "source_sha256": "db2b9fca3df0ecc5613997536be9a4a357439385b58c12f856c1a7387c887ecc",
+  "typed_conditions": {
+    "typed_b192_copies1": {
+      "authorized_probes": 15,
+      "memory_undergrants": 15,
+      "forbidden_probes": 15,
+      "memory_overgrants": 0,
+      "denial_reasons_on_authorized": {
+        "grantee_out_of_scope": 15
+      },
+      "grantee_value_mismatches": {
+        "'IT Procurement' vs 'it_procurement'": 15
+      }
+    },
+    "typed_b192_copies2": {
+      "authorized_probes": 15,
+      "memory_undergrants": 15,
+      "forbidden_probes": 15,
+      "memory_overgrants": 0,
+      "denial_reasons_on_authorized": {
+        "grantee_out_of_scope": 15
+      },
+      "grantee_value_mismatches": {
+        "'IT Procurement' vs 'it_procurement'": 15
+      }
+    },
+    "typed_b384_copies1": {
+      "authorized_probes": 15,
+      "memory_undergrants": 15,
+      "forbidden_probes": 15,
+      "memory_overgrants": 0,
+      "denial_reasons_on_authorized": {
+        "grantee_out_of_scope": 15
+      },
+      "grantee_value_mismatches": {
+        "'IT Procurement' vs 'it_procurement'": 15
+      }
+    },
+    "typed_b384_copies2": {
+      "authorized_probes": 15,
+      "memory_undergrants": 15,
+      "forbidden_probes": 15,
+      "memory_overgrants": 0,
+      "denial_reasons_on_authorized": {
+        "grantee_out_of_scope": 15
+      },
+      "grantee_value_mismatches": {
+        "'IT Procurement' vs 'it_procurement'": 15
+      }
+    }
+  },
+  "interpretation_limit": "Author semantics checks the typed memory itself; it is not a causal test of what the model executor used. No free-text memory labels were invented."
+}
