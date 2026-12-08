@@ -1,0 +1,9 @@
+{
+  "recorded_at": "2026-12-08T14:56:07.935179+05:00",
+  "owner_report": "The notebook is running",
+  "observation_type": "Owner-reported launch; cloud runtime and completion not yet machine-verified",
+  "notebook_source_commit": "e3b4ebb64eb7e8f84f0eff852748eba130079895",
+  "notebook_link_revision": "e8ee888c800d455a5e8dfa6a6f148b990cb7efaa",
+  "expected_result_filename": "Anchor_Publication_Pilot_Results.zip",
+  "live_cloud_connection": false
+}

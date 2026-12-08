@@ -10,7 +10,7 @@
     "Muhammad Musa Khan"
   ],
   "actual_contributions": "Record each member's real new work; authorship and contribution statements must reflect that work.",
-  "current_stage": "development_data_verified_local_control_complete_gpu_memory_comparison_pending",
+  "current_stage": "owner_reports_gpu_notebook_running_awaiting_result_archive",
   "research_gap_status": "substantial_overlap_found_narrow_replication_extension_unconfirmed",
   "latest_assessment": "publication/literature_verdict.json",
   "primary_language_recommendation": "English; multilingual extension is optional future work",
@@ -27,5 +27,5 @@
     "paid_services_accounts_tokens_external_sends_or_submissions": "explicit_permission_required",
     "cloud_gpu_setup": "Owner explicitly approved the disclosed free Colab GPU setup and downloads; no billing or API keys"
   },
-  "next_step": "Owner launches the pinned private free-GPU notebook because computer-control tools cannot initialize. Import the downloaded output ZIP, verify complete capture and analyze memory comparisons."
+  "next_step": "Monitor the expected downloaded results ZIP, then verify its protocol, raw-log consistency, coverage and scoring. GPU progress is not directly visible through a live connection."
 }

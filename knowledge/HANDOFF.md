@@ -8,7 +8,9 @@ control is complete. The primary memory comparison has not run. The laptop
 has no NVIDIA GPU and the computer-control tools failed to initialize; a pinned
 free-GPU notebook is prepared. Cloud-location model/runtime downloads were
 explicitly approved in `publication/pilot_v1/cloud_authorization.json`. The owner
-has been given the pinned Colab link and asked to launch a free GPU runtime.
+reports that the pinned Colab notebook is running. This is an owner report,
+not a live connection or verified completion; see `cloud_launch.json`. Do not
+start a duplicate capture. The agent is waiting for the expected downloaded ZIP.
 Do not claim a research result from setup validation. Import the actual downloaded
 ZIP with `python -m scripts.receive_publication_results --archive <path>`; it
 verifies the frozen protocol, preserves raw logs and rescores actual proposals.
