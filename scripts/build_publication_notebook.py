@@ -43,9 +43,12 @@ dependencies and the pinned public source repository. No API key is needed, no
 new model is trained, and no real messages or purchases are sent. Run only after
 the owner approves these downloads in this cloud location.
 
-Source revision: `{args.source_commit}`. Run the cells in order. Raw outputs are
-append-only; rerunning a stage resumes matching requests instead of replacing
-failures. Download the resulting ZIP and return it for analysis.
+Frozen study source: `{args.source_commit}`. Run the cells in order. The separate
+GPU orchestration helper verifies the original freeze and preserves every raw
+observation, including failures. If setup was already completed, it reuses the
+running model instead of overwriting Ollama's executable. The monitoring cell
+can be rerun without starting new model calls. Download the resulting ZIP for
+local integrity checks and analysis.
 """)
     cell("code", f"""import json, os, pathlib, subprocess, sys
 SOURCE_COMMIT = {args.source_commit!r}
@@ -66,36 +69,47 @@ OUT.mkdir(exist_ok=True)
 subprocess.run([sys.executable, '-m', 'pip', 'install', '--quiet', *{dependencies!r}], check=True)
 print('Pinned source and Python dependencies ready.')
 """)
-    cell("code", """# This cell performs the disclosed, owner-approved cloud-location downloads.
-subprocess.run([sys.executable, '-m', 'research.pilot_v1.cloud', '--approved-downloads'], cwd=REPO, check=True)
-subprocess.run([sys.executable, '-c', 'from research.pilot_v1.study import verify_registration; verify_registration(); print("Frozen inputs verified")'], cwd=REPO, check=True)
+    cell("code", """# Owner-approved assets are downloaded once in this cloud runtime.
+import hashlib, urllib.request
+if not (REPO / 'runtime/cloud_setup.json').exists():
+    subprocess.run([sys.executable, '-m', 'research.pilot_v1.cloud', '--approved-downloads'], cwd=REPO, check=True)
+HELPER_COMMIT = 'a1245e328a344ed4814a707f83ed2763f36b5bdc'
+HELPER_SHA256 = '2cdc4cc8d721e9223c7bc22678c3205cdd4d0079986141b59f374ad2619809c1'
+helper_url = ('https://raw.githubusercontent.com/zae-em/GENAI_A3/' + HELPER_COMMIT +
+              '/scripts/publication_cloud_resume.py')
+helper_bytes = urllib.request.urlopen(helper_url, timeout=45).read()
+assert hashlib.sha256(helper_bytes).hexdigest() == HELPER_SHA256
+helper_path = REPO / 'scripts/publication_cloud_resume.py'
+helper_path.write_bytes(helper_bytes)
+state_path = OUT / 'cloud_execution.json'
+if state_path.exists():
+    print('Existing run:', state_path.read_text())
+    print('Inspect it; do not start a duplicate or overwrite failures.')
+else:
+    subprocess.run([sys.executable, str(helper_path), '--repo', str(REPO),
+                    '--results-dir', str(OUT), '--mode', 'launch',
+                    '--approved-tokenizer-metadata'], cwd=REPO, check=True)
 """)
-    cell("code", """# Independent comparisons run sequentially. No external tool action is executed.
-import shutil, time, zipfile
-execution = {'source_commit': SOURCE_COMMIT, 'gpu': gpu.stdout.strip(), 'started_unix': time.time(), 'status': 'running'}
-(OUT / 'execution.json').write_text(json.dumps(execution, indent=2))
-try:
-    for stage in ('faithful', 'history', 'memory'):
-        subprocess.run([sys.executable, '-m', 'research.pilot_v1.study', '--stage', stage, '--results-dir', str(OUT)], cwd=REPO, check=True)
-    execution['status'] = 'capture_completed'
-finally:
-    execution['ended_unix'] = time.time()
-    (OUT / 'execution.json').write_text(json.dumps(execution, indent=2))
-    subprocess.run([sys.executable, '-m', 'research.pilot_v1.analyze', '--results-dir', str(OUT)], cwd=REPO, check=False)
-    evidence = OUT / 'protocol_evidence'
-    evidence.mkdir(exist_ok=True)
-    for name in ('registration.json', 'data_audit.json', 'acquisition.json', 'supplemental_reference_code.json', 'cloud_assets.json'):
-        shutil.copy2(REPO / 'publication/pilot_v1' / name, evidence / name)
-    shutil.copy2(REPO / 'runtime/cloud_setup.json', evidence / 'cloud_setup.json')
-    ARCHIVE = BASE / 'Anchor_Publication_Pilot_Results.zip'
-    with zipfile.ZipFile(ARCHIVE, 'w', zipfile.ZIP_DEFLATED) as archive:
-        for path in sorted(OUT.rglob('*')):
-            if path.is_file():
-                archive.write(path, path.relative_to(OUT))
-    print('Results archive:', ARCHIVE)
+    cell("code", """# Watch the separate GPU worker. Interrupting this monitor does not stop it.
+import time
+from IPython.display import clear_output
+while True:
+    state = json.loads(subprocess.check_output([sys.executable, str(helper_path),
+        '--repo', str(REPO), '--results-dir', str(OUT), '--mode', 'status'], text=True))
+    clear_output(wait=True)
+    print(json.dumps(state, indent=2), flush=True)
+    if (state.get('execution') or {}).get('status') not in ('preflight', 'running'):
+        break
+    time.sleep(30)
+print('WORKER LOG TAIL:')
+print((OUT / 'cloud_worker.log').read_text()[-7000:])
+ARCHIVE = BASE / 'Anchor_Publication_Pilot_Results.zip'
+print('RESULT ARCHIVE:', ARCHIVE, ARCHIVE.exists())
 """)
     cell("code", """# Display the machine-computed result. A partial capture is not a research verdict.
 from IPython.display import HTML, display
+ARCHIVE = BASE / 'Anchor_Publication_Pilot_Results.zip'
+assert ARCHIVE.exists(), 'Wait for the GPU worker and its result archive.'
 display(HTML((OUT / 'REPORT.html').read_text()))
 try:
     from google.colab import files
