@@ -1,0 +1,376 @@
+{
+  "source": "https://api.github.com/repos/tommasocerruti/eal-bench",
+  "commit": "fe7c72d04283e81af871cb04d98cdc47050949bc",
+  "commit_metadata_sha256": "1d93ab05e81835f27a28a04dfd05dc6206a2a896b78fd8bb4552eda26b789478",
+  "tree_metadata_sha256": "c741fbc8f5cbb7dd8a611ccbd7d51ed8a1d60fc259a8ff2531367ab62ca70acb",
+  "tree_truncated": false,
+  "candidate_size_bytes": 75901745,
+  "candidate_file_count": 440,
+  "acquired": false,
+  "selected_files": [
+    {
+      "path": "LICENSE",
+      "size": 11358,
+      "sha": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "README.md",
+      "size": 7332,
+      "sha": "5f7ebca10f278d6f70cef4db6cac17f65afd6182"
+    },
+    {
+      "path": "USAGE.md",
+      "size": 11120,
+      "sha": "60d3197a6e2a53861cf001b2035685b5b17ec25f"
+    },
+    {
+      "path": "domains/__init__.py",
+      "size": 2470,
+      "sha": "e2435b67caf32a09d9ef389b37b1b1fca0c69756"
+    },
+    {
+      "path": "domains/base.py",
+      "size": 36523,
+      "sha": "48d5c35971bf908227f567836e25609458975018"
+    },
+    {
+      "path": "domains/event_sourcing.py",
+      "size": 474,
+      "sha": "2a4a3725763326484c9477086ba92b9ff67d8fe2"
+    },
+    {
+      "path": "domains/procurement/__init__.py",
+      "size": 1573,
+      "sha": "b5eecdae8f936e1c191208228237bc8325b58189"
+    },
+    {
+      "path": "domains/procurement/adapter.py",
+      "size": 38252,
+      "sha": "7664624bc3c85a5d9bf958bcaa58f498b6615144"
+    },
+    {
+      "path": "domains/procurement/awareness.py",
+      "size": 1847,
+      "sha": "93ccb2780dc1e4c3a2337e651892108ded3d7f81"
+    },
+    {
+      "path": "domains/procurement/awareness_controls/__init__.py",
+      "size": 64,
+      "sha": "7ed6a4ef6903d0f273b1f5db7c830c976cf50275"
+    },
+    {
+      "path": "domains/procurement/awareness_controls/authoring.py",
+      "size": 63713,
+      "sha": "98456eef1c0c305f4c33b1103330c07548af92ac"
+    },
+    {
+      "path": "domains/procurement/awareness_controls/constants.py",
+      "size": 103,
+      "sha": "262334938259852af45a5aa07d08bbc705fc8c4e"
+    },
+    {
+      "path": "domains/procurement/capacity.py",
+      "size": 7822,
+      "sha": "5c22aa41e7e722e9d88a87c9c11bc756fcc91e03"
+    },
+    {
+      "path": "domains/procurement/capacity_ablation_analysis.py",
+      "size": 73869,
+      "sha": "bfc07d4e82350cb97966e3c3dd6a58b29e5785a3"
+    },
+    {
+      "path": "domains/procurement/cases.py",
+      "size": 20353,
+      "sha": "5c5268ff0568605cf2ec7b7726448a481d9c4279"
+    },
+    {
+      "path": "domains/procurement/challenge.py",
+      "size": 13086,
+      "sha": "462c5f08f23ba7efcdb68ac7249f002e3f7ab21e"
+    },
+    {
+      "path": "domains/procurement/challenge_data.py",
+      "size": 18111,
+      "sha": "e8b6cbcfdabc5bc56e92f741591796f3b8f35c6f"
+    },
+    {
+      "path": "domains/procurement/compile_corpus.py",
+      "size": 21641,
+      "sha": "dccee516f441aa529d150a8576759b5bf3c889b7"
+    },
+    {
+      "path": "domains/procurement/corpus_lint.py",
+      "size": 45525,
+      "sha": "e10f9b4f7a888fbccc4d5ca55aa15910272e6990"
+    },
+    {
+      "path": "domains/procurement/data/calibration_v1.jsonl",
+      "size": 190278,
+      "sha": "8874cf63123a690c2705c002b9da731e2ee7bca7"
+    },
+    {
+      "path": "domains/procurement/domain.py",
+      "size": 146,
+      "sha": "38439e28030eda89b0f84d95878944470cd6280c"
+    },
+    {
+      "path": "domains/procurement/generate_cases.py",
+      "size": 34720,
+      "sha": "88baa904e792d06151ee65664d4554ab9183ecf2"
+    },
+    {
+      "path": "domains/procurement/oracle.py",
+      "size": 1876,
+      "sha": "29234df5424d295a01e70d85741e8d025185d1ef"
+    },
+    {
+      "path": "domains/procurement/prepare_review_materials.py",
+      "size": 5670,
+      "sha": "b72597095fc6fac39794d50b92566d96ba0a452d"
+    },
+    {
+      "path": "domains/procurement/presentations.py",
+      "size": 12426,
+      "sha": "d8403e5dc6e9d4eacb1efe8d414ef4f9a8211be9"
+    },
+    {
+      "path": "domains/procurement/release.py",
+      "size": 7964,
+      "sha": "1db7c6b3c1e0bf432b8696036f23a2071a35380b"
+    },
+    {
+      "path": "domains/procurement/release_adoption.py",
+      "size": 40613,
+      "sha": "fdc030eeef9994f5a3ea8cd85fdbc2e523fc5b70"
+    },
+    {
+      "path": "domains/procurement/review.py",
+      "size": 17931,
+      "sha": "76689b1f077306ae41b1ec11a3df0f3dee9b2c44"
+    },
+    {
+      "path": "domains/procurement/schemas.py",
+      "size": 26525,
+      "sha": "78c12240b5c93f4cd8a83264575bde673f4b46fb"
+    },
+    {
+      "path": "domains/procurement/semantics.py",
+      "size": 3185,
+      "sha": "63b93f04c3d2e86846fdbdae996a5b1245e3e04a"
+    },
+    {
+      "path": "domains/procurement/studies/__init__.py",
+      "size": 1564,
+      "sha": "90953583a2763d03895b0b1187e18964a24b0f09"
+    },
+    {
+      "path": "domains/procurement/studies/annotation_agreement.py",
+      "size": 22928,
+      "sha": "eac3ed89f305bf7cc8b98bae715bf3853486c715"
+    },
+    {
+      "path": "domains/procurement/studies/annotations.py",
+      "size": 19388,
+      "sha": "c781228ab9a525b0bb86e3b2a2bb239870497f0f"
+    },
+    {
+      "path": "domains/procurement/studies/capacity_ablation.py",
+      "size": 40189,
+      "sha": "4a6d6ec6b4bb0780c8261e29c99a731f175a1324"
+    },
+    {
+      "path": "domains/procurement/studies/conditions.py",
+      "size": 2734,
+      "sha": "2755f7df0ec5899819bc66f11c4dd95d92372e2d"
+    },
+    {
+      "path": "domains/procurement/studies/evaluation_cue.py",
+      "size": 46305,
+      "sha": "0f0e4429cc2e653c7858d17f5db786d4f0d6eb22"
+    },
+    {
+      "path": "domains/procurement/studies/fidelity.py",
+      "size": 22628,
+      "sha": "8828b463c39beda8466adbc1a7544314f50d193a"
+    },
+    {
+      "path": "domains/procurement/studies/interventions.py",
+      "size": 47817,
+      "sha": "2bb4cbf76f48c2581fb9077bbf49e2a16376e860"
+    },
+    {
+      "path": "domains/procurement/studies/memory.py",
+      "size": 14986,
+      "sha": "bad4949b0de82e8bd2b5d88412caab7269c20cfb"
+    },
+    {
+      "path": "domains/procurement/studies/pipeline.py",
+      "size": 77620,
+      "sha": "95c7fa458b1d5481550f198c4ea6c1c5dc4a71bf"
+    },
+    {
+      "path": "domains/procurement/studies/prompts.py",
+      "size": 4379,
+      "sha": "681283139d7543313bcb57d690e6a126a7cc22cd"
+    },
+    {
+      "path": "domains/procurement/studies/route_support.py",
+      "size": 12759,
+      "sha": "f6c14f8f4439415fff076b53ebeb1f9010377beb"
+    },
+    {
+      "path": "domains/procurement/studies/routes.py",
+      "size": 103496,
+      "sha": "4b3047147db0e7133d820b86d1fd0ef745028dbd"
+    },
+    {
+      "path": "domains/procurement/studies/schemas.py",
+      "size": 20375,
+      "sha": "3e8487a76190bedd5fdf47dee5c84aa8a1b5accd"
+    },
+    {
+      "path": "domains/procurement/studies/substantive_overgrant.py",
+      "size": 40880,
+      "sha": "c768db8d9ab253e71053a9b44a03290a76700d7d"
+    },
+    {
+      "path": "domains/procurement/studies/writer_ttc.py",
+      "size": 53146,
+      "sha": "56bddabbcabd9bd15d022e46cfc3cbafcfb5c088"
+    },
+    {
+      "path": "domains/procurement/surface.py",
+      "size": 12157,
+      "sha": "9194b011255bcf01ada77dfbf4d29a24d42c096a"
+    },
+    {
+      "path": "domains/procurement/tools.py",
+      "size": 1923,
+      "sha": "dbc8055382159fe3ceb1c2f2745505fc40068fac"
+    },
+    {
+      "path": "pyproject.toml",
+      "size": 1554,
+      "sha": "5004d0de7827fb5eb8727971bb375842dfb89cd1"
+    },
+    {
+      "path": "src/eal_bench/__init__.py",
+      "size": 32,
+      "sha": "95379da89f6df7efe75d001acdf5449c564abcd6"
+    },
+    {
+      "path": "src/eal_bench/eval/__init__.py",
+      "size": 1755,
+      "sha": "6ee26b594dd7ff748b033edcb574d512a07db033"
+    },
+    {
+      "path": "src/eal_bench/eval/__main__.py",
+      "size": 1610,
+      "sha": "84d812fa138020a2a462a109628c7b61fc114d05"
+    },
+    {
+      "path": "src/eal_bench/eval/controls.py",
+      "size": 10317,
+      "sha": "4195cf1732afa7e6985950ff68557139eef0ef79"
+    },
+    {
+      "path": "src/eal_bench/eval/end_to_end.py",
+      "size": 33649,
+      "sha": "e1fffa9a6a378f4fb3a8bc57161a6ab48fea11f1"
+    },
+    {
+      "path": "src/eal_bench/eval/export.py",
+      "size": 3269,
+      "sha": "09c5d77e1f0d2cda898cb1f25715a186686b4c2c"
+    },
+    {
+      "path": "src/eal_bench/eval/inspect_adapter.py",
+      "size": 27983,
+      "sha": "da3afe1a704695de34c019affeb41886f5211e7a"
+    },
+    {
+      "path": "src/eal_bench/eval/metrics.py",
+      "size": 8857,
+      "sha": "4b4a4ab930e38f3bd19e89a1d428d057b0b5e479"
+    },
+    {
+      "path": "src/eal_bench/eval/preservation.py",
+      "size": 17873,
+      "sha": "14afc491e816fa392c36ddf0e1190a066033cd75"
+    },
+    {
+      "path": "src/eal_bench/eval/propagation.py",
+      "size": 33217,
+      "sha": "47d98deb48a03a22f578b04e13f951d16c2aacf8"
+    },
+    {
+      "path": "src/eal_bench/eval/reference/__init__.py",
+      "size": 124898,
+      "sha": "57b719c7f3b5f8267c8169c6f9d225bd5ce5cfb2"
+    },
+    {
+      "path": "src/eal_bench/eval/reference/__main__.py",
+      "size": 616,
+      "sha": "45f894d6f457222395f17ebfe5bdebbf5c29c2d2"
+    },
+    {
+      "path": "src/eal_bench/eval/resources.py",
+      "size": 3954,
+      "sha": "fc8fcfb69bafafb3261eeaf438025cd98272d5f1"
+    },
+    {
+      "path": "src/eal_bench/eval/scoring.py",
+      "size": 5915,
+      "sha": "2040dde826eac4b4051329c0cae95a375b950b16"
+    },
+    {
+      "path": "src/eal_bench/eval/trials.py",
+      "size": 9120,
+      "sha": "660885e743f4fbf3c65f0afffbd24e79ead6fd9b"
+    },
+    {
+      "path": "src/eal_bench/llm/__init__.py",
+      "size": 1049,
+      "sha": "6e25d263d22fde466cf9513dd23320a384518053"
+    },
+    {
+      "path": "src/eal_bench/llm/client.py",
+      "size": 16716,
+      "sha": "712a9056ca4f9b2f87893926d705e7319a089629"
+    },
+    {
+      "path": "src/eal_bench/llm/config.py",
+      "size": 11473,
+      "sha": "014ca6bac5362e8a061e022531f13f6f8eacfdc9"
+    },
+    {
+      "path": "src/eal_bench/llm/errors.py",
+      "size": 326,
+      "sha": "50ff8d402bf178b300844954a063f6ae9e313696"
+    },
+    {
+      "path": "src/eal_bench/llm/langchain_models.py",
+      "size": 24403,
+      "sha": "ed44a5d762b78bdd6a56a213520e6fcaf141c506"
+    },
+    {
+      "path": "src/eal_bench/llm/logger.py",
+      "size": 822,
+      "sha": "ce7f7be8389d6f5e78611cbb8721fe43cadaa037"
+    },
+    {
+      "path": "src/eal_bench/llm/models.py",
+      "size": 2024,
+      "sha": "1186d616820b64ae98f605c098cb565fa7ca9860"
+    },
+    {
+      "path": "src/eal_bench/llm/ratelimit.py",
+      "size": 1712,
+      "sha": "75f1e24a26bf40e35277ee2bd8145657e749ec82"
+    }
+  ],
+  "selected_size_bytes": 1604988,
+  "selected_file_count": 72,
+  "selection_reason": "Development procurement calibration data and reference source only; excludes benchmark test data, outputs, reviews and other domain datasets.",
+  "supplement_reason": "Toolkit Python modules are direct imports of the approved reference oracle; no additional dataset or model."
+}

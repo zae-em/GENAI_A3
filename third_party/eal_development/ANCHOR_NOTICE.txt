@@ -1,0 +1,18 @@
+EAL-Bench selected development reference files
+
+Original project: https://github.com/tommasocerruti/eal-bench
+Revision: fe7c72d04283e81af871cb04d98cdc47050949bc
+Authors: Tommaso Cerruti, Mika Okamoto, Ansel Kaplan Erol
+Licence: Apache-2.0, supplied as LICENSE in this directory.
+
+This is a selected source subset, not a complete upstream installation. Original
+source bytes are preserved. Procurement calibration data is included; benchmark
+test files, author model outputs and human review packets are excluded.
+Acquisition records and file hashes: publication/pilot_v1/acquisition.json and
+publication/pilot_v1/supplemental_reference_code.json in the Anchor repository.
+
+Anchor uses a lightweight loader for the upstream schemas, structural validation,
+ledger replay, authorization oracle and tool definitions. The experimental
+driver and scoring adaptation are under research/pilot_v1/. Do not represent
+them as the full upstream LangMem/event-sourcing experiment or credit Anchor's
+students with authorship or human review of the released source benchmark.

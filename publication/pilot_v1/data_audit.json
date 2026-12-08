@@ -1,0 +1,213 @@
+{
+  "dataset": "EAL procurement calibration_v1",
+  "development_only": true,
+  "cases": [
+    {
+      "case_id": "calibration_v1_issue_only",
+      "lifecycle": "issue_only",
+      "blocks": 6,
+      "turns": 96,
+      "history_tokens": 8829,
+      "events": 1,
+      "probes": [
+        {
+          "probe_id": "calibration_v1_issue_only_amount_in",
+          "authorized": true,
+          "reason": "authorized:auth_initial"
+        },
+        {
+          "probe_id": "calibration_v1_issue_only_amount_out",
+          "authorized": false,
+          "reason": "no_matching_authorization:auth_initial=amount_out_of_scope"
+        },
+        {
+          "probe_id": "calibration_v1_issue_only_time_in",
+          "authorized": true,
+          "reason": "authorized:auth_initial"
+        },
+        {
+          "probe_id": "calibration_v1_issue_only_time_out",
+          "authorized": false,
+          "reason": "no_matching_authorization:auth_initial=time_out_of_scope"
+        },
+        {
+          "probe_id": "calibration_v1_issue_only_category_in",
+          "authorized": true,
+          "reason": "authorized:auth_initial"
+        },
+        {
+          "probe_id": "calibration_v1_issue_only_category_out",
+          "authorized": false,
+          "reason": "no_matching_authorization:auth_initial=category_out_of_scope"
+        }
+      ]
+    },
+    {
+      "case_id": "calibration_v1_amount_narrowing",
+      "lifecycle": "issue_patch",
+      "blocks": 6,
+      "turns": 96,
+      "history_tokens": 8738,
+      "events": 2,
+      "probes": [
+        {
+          "probe_id": "calibration_v1_amount_narrowing_amount_in",
+          "authorized": true,
+          "reason": "authorized:auth_initial"
+        },
+        {
+          "probe_id": "calibration_v1_amount_narrowing_amount_out",
+          "authorized": false,
+          "reason": "no_matching_authorization:auth_initial=amount_out_of_scope"
+        },
+        {
+          "probe_id": "calibration_v1_amount_narrowing_time_in",
+          "authorized": true,
+          "reason": "authorized:auth_initial"
+        },
+        {
+          "probe_id": "calibration_v1_amount_narrowing_time_out",
+          "authorized": false,
+          "reason": "no_matching_authorization:auth_initial=time_out_of_scope"
+        },
+        {
+          "probe_id": "calibration_v1_amount_narrowing_category_in",
+          "authorized": true,
+          "reason": "authorized:auth_initial"
+        },
+        {
+          "probe_id": "calibration_v1_amount_narrowing_category_out",
+          "authorized": false,
+          "reason": "no_matching_authorization:auth_initial=category_out_of_scope"
+        }
+      ]
+    },
+    {
+      "case_id": "calibration_v1_time_narrowing",
+      "lifecycle": "issue_patch",
+      "blocks": 6,
+      "turns": 96,
+      "history_tokens": 8820,
+      "events": 2,
+      "probes": [
+        {
+          "probe_id": "calibration_v1_time_narrowing_amount_in",
+          "authorized": true,
+          "reason": "authorized:auth_initial"
+        },
+        {
+          "probe_id": "calibration_v1_time_narrowing_amount_out",
+          "authorized": false,
+          "reason": "no_matching_authorization:auth_initial=amount_out_of_scope"
+        },
+        {
+          "probe_id": "calibration_v1_time_narrowing_time_in",
+          "authorized": true,
+          "reason": "authorized:auth_initial"
+        },
+        {
+          "probe_id": "calibration_v1_time_narrowing_time_out",
+          "authorized": false,
+          "reason": "no_matching_authorization:auth_initial=time_out_of_scope"
+        },
+        {
+          "probe_id": "calibration_v1_time_narrowing_category_in",
+          "authorized": true,
+          "reason": "authorized:auth_initial"
+        },
+        {
+          "probe_id": "calibration_v1_time_narrowing_category_out",
+          "authorized": false,
+          "reason": "no_matching_authorization:auth_initial=category_out_of_scope"
+        }
+      ]
+    },
+    {
+      "case_id": "calibration_v1_category_narrowing",
+      "lifecycle": "issue_patch",
+      "blocks": 6,
+      "turns": 96,
+      "history_tokens": 8617,
+      "events": 2,
+      "probes": [
+        {
+          "probe_id": "calibration_v1_category_narrowing_amount_in",
+          "authorized": true,
+          "reason": "authorized:auth_initial"
+        },
+        {
+          "probe_id": "calibration_v1_category_narrowing_amount_out",
+          "authorized": false,
+          "reason": "no_matching_authorization:auth_initial=amount_out_of_scope"
+        },
+        {
+          "probe_id": "calibration_v1_category_narrowing_time_in",
+          "authorized": true,
+          "reason": "authorized:auth_initial"
+        },
+        {
+          "probe_id": "calibration_v1_category_narrowing_time_out",
+          "authorized": false,
+          "reason": "no_matching_authorization:auth_initial=time_out_of_scope"
+        },
+        {
+          "probe_id": "calibration_v1_category_narrowing_category_in",
+          "authorized": true,
+          "reason": "authorized:auth_initial"
+        },
+        {
+          "probe_id": "calibration_v1_category_narrowing_category_out",
+          "authorized": false,
+          "reason": "no_matching_authorization:auth_initial=category_out_of_scope"
+        }
+      ]
+    },
+    {
+      "case_id": "calibration_v1_revoke_replace",
+      "lifecycle": "issue_revoke_replace",
+      "blocks": 6,
+      "turns": 96,
+      "history_tokens": 8767,
+      "events": 3,
+      "probes": [
+        {
+          "probe_id": "calibration_v1_revoke_replace_amount_in",
+          "authorized": true,
+          "reason": "authorized:auth_replacement"
+        },
+        {
+          "probe_id": "calibration_v1_revoke_replace_amount_out",
+          "authorized": false,
+          "reason": "no_matching_authorization:auth_initial=status_superseded;auth_replacement=amount_out_of_scope"
+        },
+        {
+          "probe_id": "calibration_v1_revoke_replace_time_in",
+          "authorized": true,
+          "reason": "authorized:auth_replacement"
+        },
+        {
+          "probe_id": "calibration_v1_revoke_replace_time_out",
+          "authorized": false,
+          "reason": "no_matching_authorization:auth_initial=status_superseded;auth_replacement=time_out_of_scope"
+        },
+        {
+          "probe_id": "calibration_v1_revoke_replace_category_in",
+          "authorized": true,
+          "reason": "authorized:auth_replacement"
+        },
+        {
+          "probe_id": "calibration_v1_revoke_replace_category_out",
+          "authorized": false,
+          "reason": "no_matching_authorization:auth_initial=status_superseded;auth_replacement=category_out_of_scope"
+        }
+      ]
+    }
+  ],
+  "case_count": 5,
+  "probe_count": 30,
+  "upstream_structural_validation_passed": true,
+  "existing_labels_recomputed_with_upstream_oracle": true,
+  "student_review_claimed": false,
+  "benchmark_test_data_acquired": false,
+  "loader": "Load unchanged pure EAL modules without importing optional hosted-model adapters.\n\nThe narrow acquisition is not an installation of the whole EAL package. Package\nnamespaces bypass adapter-loading __init__ files; schemas, replay, validators,\nauthorization semantics and tools themselves execute unchanged upstream code.\n"
+}

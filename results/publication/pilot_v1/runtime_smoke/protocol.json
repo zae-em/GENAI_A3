@@ -1,0 +1,50 @@
+{
+  "status": "runtime_smoke_only_no_research_accuracy",
+  "model": "anchor-qwen:latest",
+  "digest": "333b508559ddec646eea4717d7e59ca14fbb0e6d0d235b45141b9122f184fc61",
+  "context": 8192,
+  "maximum": 64,
+  "requests": [
+    [
+      {
+        "role": "system",
+        "content": "Return only the requested text."
+      },
+      {
+        "role": "user",
+        "content": "Return exactly READY."
+      }
+    ],
+    [
+      {
+        "role": "system",
+        "content": "Use exactly one supplied tool. Do not answer in prose."
+      },
+      {
+        "role": "user",
+        "content": "Call record_status with status READY."
+      }
+    ]
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "record_status",
+        "description": "Record status.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "status"
+          ]
+        }
+      }
+    }
+  ],
+  "runtime_source_sha256": "41a7717c641d7f8d30087554a464a611e3705652a8f6cad1dab654e032ef3015"
+}

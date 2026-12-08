@@ -1,0 +1,60 @@
+{
+  "runtime_version": "v0.40.21",
+  "runtime_release_url": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
+  "runtime_assets": [
+    {
+      "name": "ollama-linux-amd64-mlx.tar.zst",
+      "size": 1136180725,
+      "digest": "sha256:f0dbcb6edd03908949d81bf611ad646eb2c87842d12139440a0fe749fe43f183",
+      "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.21/ollama-linux-amd64-mlx.tar.zst"
+    },
+    {
+      "name": "ollama-linux-amd64.tar.zst",
+      "size": 1678084821,
+      "digest": "sha256:cd138f8e33433ad7d5c227859e7dc04f6333e69fb1ad1729da5d972602064d7b",
+      "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.21/ollama-linux-amd64.tar.zst"
+    }
+  ],
+  "qwen_approved_source": {
+    "repository": "Qwen/Qwen3-8B-GGUF",
+    "revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+    "tokenizer_repository": "Qwen/Qwen3-8B",
+    "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "checked_at": "2026-11-22T13:19:05.895149+00:00",
+    "files": [
+      {
+        "file": "models\\qwen\\Qwen3-8B-Q4_K_M.gguf",
+        "bytes": 5027783488,
+        "sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+        "official_lfs_sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785"
+      },
+      {
+        "file": "models\\qwen\\tokenizer\\tokenizer.json",
+        "bytes": 11422654,
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "official_lfs_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+      },
+      {
+        "file": "models\\qwen\\tokenizer\\tokenizer_config.json",
+        "bytes": 9732,
+        "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+        "official_lfs_sha256": null
+      }
+    ]
+  },
+  "python_dependencies": {
+    "httpx": "0.28.1",
+    "pydantic": "2.14.4",
+    "tokenizers": "0.23.3",
+    "jinja2": "3.1.6",
+    "tzdata": "2026.6",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sqlalchemy": "2.0.58",
+    "zstandard": "0.26.0"
+  },
+  "cloud_execution_not_yet_authorized": true,
+  "new_model_family": false,
+  "selected_runtime_asset": "ollama-linux-amd64.tar.zst",
+  "planned_asset_bytes": 6717300695
+}

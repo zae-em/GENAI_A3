@@ -1,0 +1,32 @@
+{
+  "data_case_count": 5,
+  "existing_probe_count": 30,
+  "existing_labels_passed_author_oracle": true,
+  "runtime_smoke_calls": 2,
+  "measurements": [
+    {
+      "call_id": "plain",
+      "wall_seconds": 20.0315716000041,
+      "prefill_tokens_per_second": 7.310917338706948,
+      "input_tokens": 27,
+      "output_tokens": 2,
+      "error": null
+    },
+    {
+      "call_id": "tool",
+      "wall_seconds": 25.81496689998312,
+      "prefill_tokens_per_second": 8.593136843881451,
+      "input_tokens": 165,
+      "output_tokens": 20,
+      "error": null
+    }
+  ],
+  "planned_writer_calls": 240,
+  "planned_memory_decisions": 240,
+  "planned_control_decisions": 60,
+  "gpu_comparison_complete": false,
+  "dataset_use_verdict": "Suitable for a development pilot; original permission labels verified by code",
+  "publication_verdict": "Pending actual memory-comparison results and their novelty/limitations review",
+  "computer_control_status": "Both browser and native computer tools failed to initialize: failed to write kernel assets; system cannot find the path specified",
+  "cloud_execution": "Not started; requires owner-approved cloud-location assets and access/manual notebook launch"
+}
